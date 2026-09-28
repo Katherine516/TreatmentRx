@@ -15,7 +15,7 @@ from treatmentrx import formulary
 
 from treatmentrx.contracts import Decision, PatientState
 from treatmentrx.domain import RecommendationStatus, SafetyFlag, StageRecord
-from treatmentrx.safety.feasible_set import allergy_matches
+from treatmentrx.safety.feasible_set import allergy_matches, usable_safety_lab
 
 # Organ-function and pregnancy limits for the drug classes that have them.
 ALT_CEILING = 120.0
@@ -36,6 +36,25 @@ HEPATOTOXIC_ARMS = formulary.arms_with_hazard(formulary.HAZARD_HEPATOTOXIC)
 RISING_ALT_FLOOR = 60.0
 CUMULATIVE_EXPOSURE_STAGES = 2
 
+#: How old a safety lab may be and still describe the patient at the decision.
+#:
+#: **This number is illustrative and has not been clinically approved.** It is
+#: not measured the way `DEFAULT_BLIP_RIDGE` or `SANDWICH_INFLATION` are,
+#: because it is not a property of this cohort at all: measured over 60
+#: simulated patients every ALT and eGFR reaching the latest stage is **0 days
+#: old**, so no bound in any plausible range fires here. The simulator writes a
+#: fresh observation at every visit; a real extract does not. 90 days is
+#: ordinary monitoring practice for these two labs and is a placeholder for a
+#: clinician's answer, which is why it warns rather than blocks by default.
+SAFETY_LAB_MAX_AGE_DAYS = 90
+
+#: Whether a stale safety lab blocks instead of warning. False, and stated as
+#: policy rather than caution, exactly as `BLOCK_ON_FLAGGED_BASIS` is: the
+#: threshold above is unapproved, and turning an unapproved number into a
+#: refusal is inventing clinical policy. Flip it for a deployment that would
+#: rather withhold than caveat, *after* setting the bound.
+BLOCK_ON_STALE_SAFETY_LAB = False
+
 # Out-of-distribution limits: beyond these the estimators are extrapolating.
 DAS28_CEILING = 8.0
 CRP_CEILING = 120.0
@@ -46,6 +65,20 @@ class SafetyRules:
     def evaluate(self, state: PatientState, decision: Decision) -> list[SafetyFlag]:
         flags: list[SafetyFlag] = []
         flags.extend(self._diagnostic_flags(state))
+        missing_labs = [
+            name for name in ("alt", "egfr")
+            if not usable_safety_lab(state.latest.features.get(name))
+        ]
+        if missing_labs:
+            flags.append(SafetyFlag(
+                "missing_safety_labs", "block",
+                "ALT and eGFR values must be present in the latest stage before "
+                "any treatment option can be shown; "
+                "missing or invalid: " + ", ".join(missing_labs) + ".",
+            ))
+        stale = self._stale_safety_labs(state.latest)
+        if stale:
+            flags.append(stale)
         flags.extend(self._allergy_flags(state, decision))
         delayed = self._delayed_toxicity(state.stages, decision)
         if delayed:
@@ -157,6 +190,56 @@ class SafetyRules:
             )
             subject = None
         return SafetyFlag("delayed_toxicity_accumulation", "warn", message, subject)
+
+    def _stale_safety_labs(self, stage: StageRecord) -> SafetyFlag | None:
+        """Is the ALT and eGFR this decision rests on old enough to mislead?
+
+        `missing_safety_labs` above asks whether the values are *there*. It used
+        to be phrased as though it also asked whether they were current, and it
+        could not: `StageRecord.features` is last-value-wins with no recency
+        bound, so an ALT drawn years before the patient's first visit satisfies
+        it. Measured, a 25-year-old ALT produced a clean recommendation with no
+        flag at all. The date is now carried in `feature_days` and this is the
+        rule that reads it.
+
+        **An unrecorded day is not a fresh one.** A builder that did not write
+        provenance leaves the age unknown, and unknown must not read as
+        satisfied — that is invariant 25's defect, and defaulting the unsafe way
+        is what made `blip_basis_unflagged` worth fixing. Both cases raise the
+        same flag and the message says which one happened, because "drawn too
+        long ago" and "we do not know when this was drawn" name different
+        repairs.
+        """
+        aged: list[str] = []
+        undated: list[str] = []
+        for name in ("alt", "egfr"):
+            if not usable_safety_lab(stage.features.get(name)):
+                continue  # absence is `missing_safety_labs`, not staleness
+            day = stage.feature_days.get(name)
+            if day is None:
+                undated.append(name)
+            elif stage.start_day - int(day) > SAFETY_LAB_MAX_AGE_DAYS:
+                aged.append(f"{name} ({stage.start_day - int(day)}d)")
+        if not aged and not undated:
+            return None
+        parts = []
+        if aged:
+            parts.append(
+                "older than the "
+                f"{SAFETY_LAB_MAX_AGE_DAYS}-day bound: " + ", ".join(aged)
+            )
+        if undated:
+            parts.append("carrying no measurement date: " + ", ".join(undated))
+        # The message says what was observed and what the bound is. It must not
+        # say what the status will be: `apply()` decides that afterwards, and a
+        # flag that narrates a routing is invariant 70's defect.
+        return SafetyFlag(
+            "stale_safety_labs",
+            "block" if BLOCK_ON_STALE_SAFETY_LAB else "warn",
+            "Organ-function values behind the feasible set are " + "; ".join(parts)
+            + f". The {SAFETY_LAB_MAX_AGE_DAYS}-day bound is an illustrative "
+            "placeholder and has not been clinically approved.",
+        )
 
     def _out_of_support(self, stage: StageRecord) -> bool:
         """Are the covariates past the edge of the training cohort's support?

@@ -4,6 +4,8 @@ from dataclasses import dataclass, field
 from enum import Enum
 from typing import Any
 
+from treatmentrx.regimens import DoseExposure
+
 
 class RegimeType(str, Enum):
     SPTR = "SPTR"
@@ -81,6 +83,7 @@ class TreatmentEvent:
     # missing measurement, an empty one is non-adherence.
     dispensed_name: str | None = None
     dispensed_days_supply: int | None = None
+    exposure: DoseExposure | None = None
 
 
 @dataclass(frozen=True)
@@ -94,6 +97,7 @@ class PatientRecord:
     observations: list[Observation]
     encounters: list[int]
     outcomes: dict[str, Any] = field(default_factory=dict)
+    realized_exposures: tuple[DoseExposure, ...] = ()
 
 
 @dataclass(frozen=True)
@@ -181,11 +185,21 @@ class StageRecord:
     features: dict[str, float | str | bool]
     response: str | None
     outcome: float
+    outcome_source: str = "unspecified"
+    # The day each entry of `features` was actually measured. Carry-forward is
+    # unbounded (a value recorded years ago wins if nothing newer exists), so
+    # without this the map cannot distinguish a lab drawn at the decision from
+    # one drawn before the patient's first visit. A safety rule that calls a
+    # value "current" needs the date to say so; see `safety/rules.py`.
+    # Empty means the builder did not record provenance, which is not the same
+    # as "measured today" and must never be read as fresh.
+    feature_days: dict[str, int] = field(default_factory=dict)
     care_goal: CareGoal = CareGoal.INDUCTION
     timing: TimingFeatures | None = None
     belief: BeliefState | None = None
     event: ClinicalEvent | None = None
     switching: SwitchingRecord | None = None
+    exposure: DoseExposure | None = None
 
 
 @dataclass(frozen=True)

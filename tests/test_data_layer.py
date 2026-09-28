@@ -221,10 +221,16 @@ class LeakageTests(unittest.TestCase):
         original = StageHistoryBuilder._features_until
 
         def unfiltered(self, observations, day):
-            return {
-                self._feature_name(observation.code): observation.value
-                for observation in observations
-            }
+            return (
+                {
+                    self._feature_name(observation.code): observation.value
+                    for observation in observations
+                },
+                {
+                    self._feature_name(observation.code): observation.days_from_baseline
+                    for observation in observations
+                },
+            )
 
         try:
             StageHistoryBuilder._features_until = unfiltered
@@ -583,6 +589,7 @@ class RealizedTreatmentTests(unittest.TestCase):
                     "medicationCodeableConcept": {"text": "adalimumab"},
                     "authoredOnDay": 0,
                     "stopDay": stop_day,
+                    "id": "order-1",
                     "response": "partial response",
                 }
             },
@@ -593,6 +600,7 @@ class RealizedTreatmentTests(unittest.TestCase):
                     "resource": {
                         "resourceType": "MedicationDispense",
                         "medicationCodeableConcept": {"text": dispensed},
+                        "authorizingPrescription": [{"reference": "MedicationRequest/order-1"}],
                         "whenHandedOverDay": 5,
                         "daysSupply": days_supply,
                     }

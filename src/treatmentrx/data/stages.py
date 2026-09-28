@@ -52,11 +52,13 @@ class StageHistoryBuilder:
                 if index + 1 < len(line_events)
                 else treatment.stop_day
             )
-            features = self._features_until(patient.observations, treatment.start_day)
-            outcome = (
-                UNKNOWN
+            features, feature_days = self._features_until(
+                patient.observations, treatment.start_day
+            )
+            outcome, outcome_source = (
+                (UNKNOWN, "pending")
                 if is_current_decision(treatment.name) and next_start is None
-                else self.endpoint.score(
+                else self.endpoint.score_with_source(
                     treatment.response,
                     patient.observations,
                     treatment.start_day,
@@ -73,18 +75,36 @@ class StageHistoryBuilder:
                     start_day=treatment.start_day,
                     end_day=next_start,
                     features=features,
+                    feature_days=feature_days,
                     response=treatment.response,
                     outcome=outcome,
+                    outcome_source=outcome_source,
+                    exposure=treatment.exposure,
                 )
             )
         return stages
 
-    def _features_until(self, observations: list[Observation], day: int) -> dict[str, float | str | bool]:
+    def _features_until(
+        self, observations: list[Observation], day: int
+    ) -> tuple[dict[str, float | str | bool], dict[str, int]]:
+        """Last value wins, and the day it was measured is kept beside it.
+
+        Carry-forward here is deliberately unbounded — a real extract often has
+        a serostatus drawn once and never repeated, and dropping it would be
+        worse than carrying it. What was missing is the *age*: the map recorded
+        which value won and discarded when it was taken, so nothing downstream
+        could tell a lab drawn at this visit from one drawn years earlier. The
+        two are returned together so a rule that wants recency has it, and the
+        default behaviour is unchanged for everything that does not.
+        """
         features: dict[str, float | str | bool] = {}
+        days: dict[str, int] = {}
         for observation in observations:
             if observation.days_from_baseline <= day:
-                features[self._feature_name(observation.code)] = observation.value
-        return features
+                name = self._feature_name(observation.code)
+                features[name] = observation.value
+                days[name] = observation.days_from_baseline
+        return features, days
 
     def _feature_name(self, code: str) -> str:
         return code.lower().replace(" ", "_").replace("-", "_")
