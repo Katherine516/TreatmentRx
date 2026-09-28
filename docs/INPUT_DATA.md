@@ -1,5 +1,15 @@
 # What data TreatmentRx needs
 
+The new opt-in [dose-aware research profile](DOSE_AWARE_WORKFLOW.md) is separate
+from the class-level RA workflow described below. The FHIR adapter now also
+preserves one exact fixed `dosageInstruction` (dose quantity, route and timing),
+including its source and unresolved-dose reason, on treatment and stage records.
+Dispensed/administered exposure records are retained separately on the patient.
+They do not automatically become observed adherence or a clinical training
+cohort. Complex, missing and free-text doses are not filled with default values.
+The fictional-dose study uses generated longitudinal data only; its model feature
+schema and action IDs must not be confused with those of the existing RA API.
+
 Two different questions, and they have very different answers:
 
 * **[Inference](#1-inference-one-patient)** — what one patient's record must
@@ -108,6 +118,13 @@ record, and quietly modelling it moves the recommendation with nothing to show.
 **A measured zero is a value, not a missing one.** An eGFR of 0 is the most
 extreme patient the range admits and is handled as such throughout.
 
+**ALT and eGFR values must be available in the latest stage to show feasible treatment options.**
+If either is missing, non-numeric, or non-finite in that stage, the
+safety layer blocks the recommendation and reports the missing lab. Historical
+values already carried into the latest stage can still pass: this prototype
+does **not** enforce a maximum lab age. A clinically approved freshness window
+is still required before real-world use.
+
 ### 1.6 What actually reaches the model
 
 Of everything ingested, the fitted estimators condition on exactly six numbers,
@@ -169,6 +186,7 @@ claim.
 | warning | a required variable family absent | recorded in the contract report |
 | warning | a ranged field recorded as a non-numeric string | estimators use a default, and you are told |
 | warning | no medication maps to a configured arm | recorded in the contract report |
+| safety block | ALT or eGFR absent/invalid in latest stage | no feasible action or treatment recommendation is published |
 
 ### 1.9 Minimum viable record
 
@@ -178,11 +196,13 @@ claim.
 2 MedicationRequest the prior line, plus the open decision point
 2 Encounter         to avoid the visit-intensity warning
 1 Observation       das28 at or before the decision day
+1 Observation       ALT at or before the decision day
+1 Observation       eGFR at or before the decision day
 ```
 
-Everything else improves the estimate or the safety check. With only that, every
-other covariate takes its default and the recommendation is close to a
-population average.
+The safety layer blocks if either lab is absent from the current stage. Other
+missing covariates may still use documented model defaults; such a record is
+not thereby clinically validated.
 
 ---
 
@@ -269,7 +289,12 @@ above now.
    outcome (mean absolute difference 0.43) than the text mapping does (0.19).
    The scales are different by construction, and reconciling them would mean
    re-tuning the simulation to flatter an endpoint. **On real data, set
-   `EULARResponseEndpoint` or your own.**
+   `EULARResponseEndpoint` or your own.** Missing pre/post DAS28 now raises by
+   default. Any text fallback must be requested explicitly and is marked
+   `fallback:response_text` in each stage's `outcome_source`; open stages are
+   marked `pending`. The current serving estimators reject measured and
+   fallback-derived history endpoints: a real measured-outcome pathway needs a
+   separately trained and validated model, not merely a new scoring function.
 
 2. **Supply the dispensing records.** `MedicationDispense` and
    `MedicationAdministration` are now read (`whenHandedOverDay` / `effectiveDay`,
@@ -324,9 +349,12 @@ Two independent prices, both extrapolations beyond what has been measured:
 
 * **~1,258 trajectories** to keep today's evaluation precision *and* add a final
   test whose regime value is identified (`cli power`, `final_test_feasibility`).
-* **~1,641 trajectories, with draws spanning 1,273 to 2,164**, to bring
+* **~9,945 trajectories, with draws spanning 5,197 to 18,445**, to bring
   abstention to 30% (`cli power`; the range is what redrawing the training
-  cohort does, see invariant 78).
+  cohort does, see invariant 78). This figure is extrapolated nine times beyond
+  the largest size measured and moved six-fold when the minimum-benefit rule
+  changed from a point gap to a simultaneous lower bound — read it as an order
+  of magnitude, and re-run the command rather than quoting it.
 
 They agree on the order of magnitude, which is the useful part: a first cohort
 of a few hundred patients does not clear the statistical gate, however clean it
@@ -334,7 +362,7 @@ is.
 
 ### 4.3 What the SILENT gate actually reads
 
-Six keys, and each can close the gate alone:
+Seven keys, and each can close the gate alone:
 
 | key | comes from |
 | --- | --- |
@@ -343,6 +371,7 @@ Six keys, and each can close the gate alone:
 | `ope_improvement_lower` | the held-out split |
 | `calibration_passed` | the held-out split |
 | `blip_basis_unflagged` | the specification test, run on every fit |
+| `independent_final_test` | a locked patient-disjoint set untouched by selection and calibration; absent in this build |
 | `live_data` | **a fact about provenance, not a measurement** |
 
 ### 4.4 What shadow mode needs, and what a simulation cannot give
@@ -375,3 +404,28 @@ fairness assessment would slice on, and nothing in this package computes one.
 
 Dispensing records (§3.2) are the other structural gap: without them adherence
 is an assumption and the ITT / per-protocol / as-treated split has no input.
+
+### 4.6 Every observation needs a date, and the simulator hides why
+
+Carry-forward here is unbounded and deliberately so — a serostatus drawn once
+and never repeated should be carried, not dropped. What that makes load-bearing
+is the **measurement date**, which Layer 1 discarded until `feature_days` was
+added: an ALT drawn 9,000 days before the decision satisfied the feasible set's
+presence check and produced a clean recommendation with no flag (invariant 81).
+
+Every simulated observation is written fresh at each visit, so on this cohort
+every covariate reaching the latest stage is **0 days old** — min, median and
+max over 60 patients. A real extract is not like that, so the requirement is
+easy to overlook precisely because the fixture never exercises it:
+
+* every `Observation` must carry an `effectiveDateTime` / `effectiveDay`. An
+  observation with no date is not treated as current — `_stale_safety_labs`
+  raises on unknown age exactly as it does on excessive age, because "we do not
+  know when this was drawn" and "this was drawn too long ago" are different
+  facts with different repairs, and neither may read as satisfied.
+* `SAFETY_LAB_MAX_AGE_DAYS` (90) is an **illustrative placeholder**, not a
+  measured constant. It cannot be derived from this cohort, since no bound in
+  any plausible range fires on it. It needs a clinician's answer, and
+  `BLOCK_ON_STALE_SAFETY_LAB` stays False until it has one.
+
+See `docs/OPEN_CLINICAL_DECISIONS.md` §2.

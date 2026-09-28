@@ -8,9 +8,10 @@ test fixture, not evidence.
 ## Commands
 
 ```bash
-PYTHONPATH=src python3 -m unittest discover -s tests    # 722 tests, ~7 min
+PYTHONPATH=src python3 -m unittest discover -s tests    # 912 tests, ~10 min
 PYTHONPATH=src python3 -m treatmentrx.cli demo          # one patient end to end
 PYTHONPATH=src python3 -m treatmentrx.cli evaluate      # estimator scorecard
+PYTHONPATH=src python3 -m treatmentrx.cli regimens      # synthetic dose-aware study + HTML case; research-only
 PYTHONPATH=src python3 -m treatmentrx.cli stability     # k-fold + seed sweep (~10s)
 PYTHONPATH=src python3 -m treatmentrx.cli inference     # sandwich vs bootstrap (~35s)
 PYTHONPATH=src python3 -m treatmentrx.cli audit         # layer-by-layer evaluation (~5s)
@@ -25,6 +26,8 @@ PYTHONPATH=src python3 -m treatmentrx.cli power          # data needed vs absten
 PYTHONPATH=src python3 -m treatmentrx.cli subgroups      # who does it abstain on? (~4s)
 PYTHONPATH=src python3 -m treatmentrx.cli transfer       # fit at site A, score at site B (~50s)
 PYTHONPATH=src python3 -m treatmentrx.cli specification  # is the blip basis missing a modifier? (~3s)
+PYTHONPATH=src python3 -m treatmentrx.feedback.ensemble_agreement  # do the two serving members converge? (~6m)
+PYTHONPATH=src python3 -m treatmentrx.feedback.nuisance_headroom   # what could a better propensity buy? (~3m)
 PYTHONPATH=src python3 -m treatmentrx.cli serve           # HTTP on 127.0.0.1:8371, stdlib only
 ```
 
@@ -32,6 +35,126 @@ PYTHONPATH=src python3 -m treatmentrx.cli serve           # HTTP on 127.0.0.1:83
 curl -s localhost:8371/model | python3 -m json.tool          # what it was fit on, what it won't say
 curl -s -XPOST localhost:8371/recommend -d @bundle.json      # a FHIR bundle in, a Recommendation out
 ```
+
+## Current readiness boundary
+
+Dose-contrast selection is opt-in with `selected_contrast` and
+`PYTHONPATH=src python3 -m treatmentrx.feedback.contrast_revision`.
+See `docs/CONTRAST_SELECTION.md`. Common training-only AIPW dose targets replace
+value loss only in this mode; preserve the comparator objective and support
+rules. Oracle error decomposition belongs exclusively to feedback after all
+selection/auditing, never to estimator fitting or model selection. Its signed
+components can cancel; their RMS values must not be added or treated as causal
+attributions. Final-test histories used for diagnosis are consumed development
+data, not a reusable confirmatory set.
+
+Prospective audit sizing and boundary-aware continuation are opt-in research:
+`PYTHONPATH=src python3 -m treatmentrx.feedback.profile_audit_sizing`, then
+`PYTHONPATH=src python3 -m treatmentrx.feedback.switching_revision`.
+See `docs/AUDIT_SIZING_AND_BOUNDARIES.md`. Oracle quantities belong only to
+explicit sizing controls, never fitted-agent training. The new first-stage
+candidate learns transitions and propagates the frozen continuation policy
+through joint residual nodes. Its invariant-history assumptions are fictional-
+profile restrictions. Preserve external audit separation, failed fits/resamples,
+the raw support floor, and disabled clinical gates.
+
+The assignment/profile diagnostic runs with
+`PYTHONPATH=src python3 -m treatmentrx.feedback.assignment_profiles`.
+See `docs/ASSIGNMENT_PROFILE_CHECKS.md`. Assignment ridge/temperature are selected
+only on development assignment labels, then frozen through nuisance refits and
+patient bootstraps. Independent profile-audit patients provide an approximate
+neighborhood equivalence screen, not proof of pointwise calibration. Unsupported
+or imprecise checks force first-stage review; no clinical gate changes.
+
+The stabilization ablation runs with
+`PYTHONPATH=src python3 -m treatmentrx.feedback.sequential_stability`.
+See `docs/SEQUENTIAL_STABILITY.md`. It compares the previous continuation
+procedure with fixed partial-pooling/assignment regularization and a smaller
+14-term modifier-interaction candidate. Data partitions, raw overlap thresholds
+and clinical gates are retained; shrinkage adds possible bias and requires
+independent evaluation before any calibration claim.
+
+The continuation redesign runs with
+`PYTHONPATH=src python3 -m treatmentrx.feedback.sequential_revision`.
+See `docs/SEQUENTIAL_VALUE_REDESIGN.md`. It separates policy learning from
+sequential model selection, constructs cross-fitted corrected continuation
+targets, and selects first-stage models on action-balanced sequential-value
+loss. This is a new development diagnostic, not a replacement for the locked
+v3 results or evidence of calibrated conditional inference.
+
+The prespecified v3 run uses
+`PYTHONPATH=src python3 -m treatmentrx.feedback.uncertainty_v3`.
+See `docs/UNCERTAINTY_V3.md` for development-only inference complexity
+selection, the sample-size stress study, a simulated overlap-screen audit, and
+the independent 200-dataset/499-bootstrap assessment. It is a synthetic study;
+the dose-serving clinical gate remains disabled.
+
+The v2 diagnostic comparison runs with
+`PYTHONPATH=src python3 -m treatmentrx.feedback.uncertainty_revision`.
+See `docs/UNCERTAINTY_REVISION_V2.md`. It adds fixed nonlinear/modifier FQE
+bases, paired fresh-seed evaluation and a dose-frequency/sample-size support
+grid. Count-based cohort proxies are not clinical sample-size calculations.
+No evaluation outcome can open the clinical gate.
+
+The uncertainty milestone is now executable with
+`PYTHONPATH=src python3 -m treatmentrx.feedback.uncertainty_validation`.
+See `docs/UNCERTAINTY_VALIDATION.md`. It uses honest development/inference/test
+splits, frozen common-continuation FQE, seven exact-truth stress scenarios and
+two provisional simultaneous-band methods. Research recommendations from this
+experiment are distinct from clinical authorization. Neither a favorable smoke
+run nor any report flag may enable clinical recommendations. Keep the finite
+probe family, conditional selected-policy target and model-dependence explicit.
+
+The opt-in `regimens` command implements the professor-driven dose/model-library
+revision. See `docs/DOSE_AWARE_WORKFLOW.md` for architecture, statistical targets
+and outstanding gates. It fits 16 uniquely identified algorithm/feature
+variants on a separate fictional-dose cohort, selects complete policies with
+patient-grouped validation, and exports an HTML case and frozen JSON models.
+It does not replace the class-level RA service. Its research candidate is
+separate from `recommended_action`, which remains null until valid simultaneous
+post-selection effect inference and independent clinical validation exist.
+Never interpret bootstrap selection frequencies or observed-outcome RMSE as
+calibrated treatment-effect uncertainty. Never feed clinical FHIR data directly
+to the fictional-dose profile or use its safety constants as prescribing rules.
+
+`RECOMMEND` now requires a singleton simultaneous-confidence candidate set
+**and** a smallest simultaneous lower bound clearing the care-goal threshold.
+Of those two the second is what moved the rate: measured over 120 patients the
+singleton rule alone would recommend 34, and the lower-bound bar takes it to
+14. Their combination sets an effective point-gap bar of **~0.071** (the 0.02
+threshold plus a 0.051 simultaneous half-width) against a population whose mean
+true top-two gap is 0.044, which is why three heavily overlapping strata —
+TNF-naive at 66% of the cohort, anti-CCP negative, and the top
+disease-activity tertile, union 207 of 240 patients — read **exactly 100%**
+abstention.
+
+**The bar decomposes, and the obvious culprit is its smallest term.** At the
+mean contrast SE of 0.01726 it is `0.0200` (the care-goal threshold) plus
+`0.0338` (an ordinary pointwise 95% half-width) plus `0.0168` (what Bonferroni
+adds on top). Ordinary sampling uncertainty at this cohort size dominates, not
+the multiplicity correction — and dropping the all-pairs family entirely, which
+invariant 32 argues against anyway, moves recommendations from 14/120 only to
+21/120 even with the singleton requirement also waived. The lever is sample
+size or the threshold, not the family. That is a decision rather than a defect,
+written up in `docs/OPEN_CLINICAL_DECISIONS.md` §1 and as a sendable draft in
+`docs/PROFESSOR_DECISION_RULE_QUESTION.md`.
+
+Missing ALT or eGFR blocks feasible actions; a *stale* or undated one warns
+(invariant 81) — `StageRecord.feature_days` carries the measurement date, which
+Layer 1 used to discard, and `SAFETY_LAB_MAX_AGE_DAYS` is an illustrative
+placeholder that fires on 0 of 40 cohort patients because the simulator writes
+every lab fresh. Measured EULAR scoring raises on
+missing pre/post DAS28 unless an explicit, traceable fallback is supplied.
+The current synthetic serving estimators reject measured or fallback-derived
+history endpoints rather than silently treating them as the training scale.
+The synthetic audit gives 13 recommendations and 107 equipoise decisions among
+120 scored patients under the simultaneous-lower-bound minimum-benefit rule.
+The SILENT gate also requires an untouched final test;
+this build has none, no live data, and sequential IPW effective sample size
+below its threshold. Historical figures in the change log below describe the
+rules as they existed when each experiment was run; the current executable
+measurements are `cli audit`, `cli power`, `cli subgroups`, and `cli transfer`.
+The draft study protocol is in `docs/VALIDATION_PROTOCOL.md`.
 
 ## Hard constraints
 
@@ -61,6 +184,12 @@ Three things a real deployment must set or supply, each with a seam and a
 measured default: the **endpoint** (`data/endpoints.py` — what a stage's outcome
 *is*), the **units** (`data/units.py` — checked, converted, or rejected), and
 the **propensity** (`estimation/propensity.py` — fitted, never the generator's).
+
+A fourth has a seam and an *unmeasured* default, which is the difference worth
+knowing: **how old a covariate may be** (`SAFETY_LAB_MAX_AGE_DAYS`). The other
+three carry numbers this cohort produced; this one cannot, because every
+simulated observation is drawn fresh at every visit. `docs/OPEN_CLINICAL_DECISIONS.md`
+collects it with the three other parameters only a clinician can set.
 
 ## Layout
 
@@ -108,19 +237,18 @@ has already gone wrong on it. Read the row before the diff, not after.
 | `q_values`, and anything that ranks from them | 5, 9, 32, 40, 45, 46, 53, 54, 55, 56, 58, 68, 71, 73, 79 |
 | `recommended_arm` / `top_scored_arm` | 2, 5, 36, 46, 48, 59, 79 |
 | what the card decomposes | 32, 54, 56, 57, 58, 60, 71 |
-| standard errors and the covariance | 38, 58, 65, 66, 68, 74 |
+| standard errors and the covariance | 38, 58, 65, 66, 68, 74, 82 |
 | `linalg` | 23, 38, 66, 67, 68, 72, 74, 77 |
-| the serving ensemble | 16, 18, 19, 42, 46, 53, 56, 71 |
+| the serving ensemble | 16, 18, 19, 42, 46, 53, 56, 71, 82 |
 | the candidate set and the abstention rate | 21, 22, 24, 32, 55, 77 |
 | the arm and molecule vocabularies | 3, 62, 63 |
 | Layer 1 ingestion and the contract | 6, 13, 51, 64 |
-| policy value and off-policy evaluation | 30, 39, 41, 42, 43 |
+| policy value and off-policy evaluation | 30, 39, 41, 42, 43, 83 |
 | the validation gate | 14, 25, 41, 79, 80 |
 | the blip basis | 57, 68, 72 |
-| the safety layer | 1, 35, 54, 61, 70 |
+| the safety layer | 1, 35, 54, 61, 70, 81 |
 | `cli audit` and the layer sections | 2, 33, 36, 62, 65, 66, 69 |
-
-It reaches **56 of 80**. The rest are one-offs — a single
+It reaches **59 of 83**. The rest are one-offs — a single
 component, found once, unlikely to be what you are holding — and they are not
 listed here because a row of one is not an index, it is a search result.
 `tests/test_docs.py` derives this table from the invariant bodies and fails when
@@ -476,7 +604,8 @@ it goes stale, which is the only thing that makes an index worth having.
     second decision path is the failure this file opens with. It binds to
     loopback, caps the body, and returns no traceback to a caller — a stack
     trace quotes field values and field values are PHI. `GET /model` exists
-    because the agent abstains on ~66% of patients, and a consumer that
+    because the agent abstains on ~88% of patients at the baseline simulated
+    transfer site, and a consumer that
     reads `equipoise` without knowing that reads a failure instead of a measured
     statement about sample size. The card also names the four unadjusted
     confounders, the measured interval coverage, and that only six covariates
@@ -498,6 +627,25 @@ it goes stale, which is the only thing that makes an index worth having.
     asserts the published ranges *bracket* what `subgroup_report()` actually
     returns, which is the property; pinning the digits would need updating in
     two places on any legitimate change and is how this went stale.
+
+    **The card survived a rule change that made every prose copy stale, and
+    the reason is that only the card has a test.** When `RECOMMEND` moved to
+    the simultaneous lower-bound rule, every abstention figure in the repo
+    moved with it. `GET /model` was updated correctly — `pooled_rate` 0.875,
+    the three ranges re-measured — because `tests/test_service.py` asserts the
+    published ranges bracket what `subgroup_report()` returns and fails
+    otherwise. `README.md` still printed the old subgroup table (98/53/77/56
+    against a measured 100/81/100/65) and the old power curve (63% at the
+    deployed size against 83.5%), and `docs/INPUT_DATA.md` §4.2 still asked a
+    live cohort for **1,641** trajectories where `cli power` now returns
+    **9,945**. Same drift, same cause, and the only difference was a test.
+
+    The 1,258 figure beside it did **not** move, which is the check that the
+    others moving is real: an identified final test is an effective-sample
+    question and the decision rule has no bearing on it, while 30% abstention
+    is a decision-rule question and moved six-fold. A drift that moves every
+    number equally is usually a measurement error; one that moves exactly the
+    rule-dependent numbers is the rule.
 
     **A third range, and the one the card was missing entirely.** Three commands
     report a pooled rate for the deployed fit and they disagree — `cli power`
@@ -3028,6 +3176,10 @@ it goes stale, which is the only thing that makes an index worth having.
    it: `power_curve` set `COHORT_SIZE`, called `reset()`, and scored every
    patient against the single ensemble that came back.
 
+   **The rates below predate the simultaneous lower-bound minimum-benefit rule
+   and are kept because the finding is the draw-to-draw spread, not the level;
+   `cli power` reads 93.8 / 85.8 / 83.5 / 70.2 / 60.5 today.**
+
    **The published table was already saying so and it read as a finding.**
    79% at train 98, **85%** at 196, 66% at 280 — non-monotone at the low end,
    which invites reading it as more data making the agent *less* decisive at
@@ -3186,8 +3338,11 @@ it goes stale, which is the only thing that makes an index worth having.
    **`docs/INPUT_DATA.md` §4 is the other half**: what a first *live* cohort
    must supply, with every figure read from the code so `tests/test_docs.py`
    fails when the two part. It states the order of magnitude honestly —
-   **~1,258 trajectories** for an identified final test and **~1,641 (1,273 to
-   2,164)** for 30% abstention, against 400 today, so a first cohort of a few
+   **~1,258 trajectories** for an identified final test and, under the current
+   minimum-benefit rule, **~9,945 (5,197 to 18,445)** for 30% abstention — the
+   first is unchanged because it is an effective-sample question and the second
+   moved six-fold because it is a decision-rule one — against 400 today, so a
+   first cohort of a few
    hundred does not clear the statistical gate however clean it is. It names the
    six SILENT keys, the four unadjusted confounders (`age`,
    `comorbidity_burden`, `gender`, `steroid_use`) that must be ingested **and
@@ -3196,6 +3351,164 @@ it goes stale, which is the only thing that makes an index worth having.
    that last part is still true — if someone wires one in, the document becomes
    wrong in the direction that matters, describing a gate that had quietly
    opened.
+
+81. **A safety rule called a value current when the map had thrown the date
+   away.** `FeasibleSet` gates every composite on ALT and eGFR, and its missing
+   -value branch was phrased — in the removal reason and in the `SafetyFlag`
+   both — as *"missing **decision-time** safety lab"*. It could not ask that.
+   `StageHistoryBuilder._features_until` is last-value-wins with no recency
+   bound and `StageRecord.features` was a plain `{name: value}` map, so the
+   measurement date was discarded at Layer 1 and nothing downstream could have
+   read it.
+
+   Measured: backdate the demo patient's ALT to **9,000 days** before the
+   decision — about 25 years — and the record is served a clean **RECOMMEND**
+   with **no flag at all**. Present satisfied the check; current was never
+   tested. That is invariants 27/45/51/72's rule — a name claiming more than
+   the arithmetic supports — on a *blocking safety path*, which is the one
+   place it had not yet appeared.
+
+   `StageRecord.feature_days` carries the day each winning value was measured,
+   and `_stale_safety_labs` is the rule that reads it. **Carry-forward itself
+   is deliberately unchanged**: a real extract often has a serostatus drawn
+   once and never repeated, and dropping it would be worse than carrying it.
+   What was missing was never the carry-forward, only the age.
+
+   **An unrecorded day is not a fresh one**, and that is the half a plausible
+   implementation gets wrong. A builder that did not write provenance leaves
+   the age *unknown*, and `feature_days.get(name)` returning `None` must raise
+   the flag rather than fall through — invariant 25's defect, in the direction
+   invariant 80 found `blip_basis_unflagged` defaulting. Both cases raise, and
+   the message says which, because "drawn too long ago" and "we do not know
+   when this was drawn" name different repairs.
+
+   **The bound cannot be measured from this cohort, and saying so is the
+   point.** Over 60 simulated patients every ALT, eGFR, DAS28, CRP and anti-CCP
+   reaching the latest stage is **0 days old** — min, median and max — because
+   the simulator writes a fresh observation at every visit. So no bound in any
+   plausible range fires here: measured, **0 of 40** cohort patients raise the
+   flag. `SAFETY_LAB_MAX_AGE_DAYS = 90` is ordinary monitoring practice and an
+   *illustrative placeholder*, not a measured constant in invariant 24's sense,
+   and `BLOCK_ON_STALE_SAFETY_LAB` is False on the same stated policy as
+   `BLOCK_ON_FLAGGED_BASIS`: an unapproved number must not become a refusal.
+   `docs/OPEN_CLINICAL_DECISIONS.md` §2 is where the question sits.
+
+   So this is a gate with no load on the fixture and real load on any live
+   extract, which is the leakage assertions' shape (invariant 69) — and the
+   tests say so explicitly rather than leaving a future reader to wonder why a
+   rule never fires. Fires at 91 days, quiet at 60, quiet at 0; fires with
+   provenance stripped; and the flag message is swept for routing words, since
+   invariant 70's defect reads naturally while being wrong.
+
+   **Nothing served changed, asserted rather than assumed.** Propensity
+   coefficients `a04aaa2773ff`, fitted covariances `ed1d234f4b74` and the
+   served output over 40 patients `8c245e236a11` are identical before and
+   after — the flag is additive, warn-severity, and fires on nobody here.
+
+82. **The ensemble's two members disagree by a fixed amount at one served stage
+   and by shrinking noise at the other, and only one of those is what invariant
+   16 assumes.** Invariant 16 bounds what `contrast_standard_error` reports by
+   `sum w_k SE_k` over the two members of `SERVING_ENSEMBLE`. That is a valid
+   Cauchy-Schwarz bound on the sampling
+   variance of the weighted average **with the weights fixed** — but proper
+   model averaging also carries a between-model term `sum w_k (theta_k -
+   theta_bar)^2`, and invariants 56 and 60 had measured the members disagreeing
+   by up to 0.041 on one patient's blip against a contrast SE of 0.0173. Whether
+   that term belongs had never been asked.
+
+   It turns on one thing. If both members are consistent for the **same**
+   estimand — which is exactly what invariant 18 requires of the ensemble —
+   their disagreement is itself sampling noise, is already inside
+   `Var(theta_bar)` through the covariance, and adding it would double-count.
+   If they are not, it is a bias no weighting repairs. Sampling noise decays at
+   `n^-0.5`; a structural gap does not decay at all, so the two are separable
+   by sweeping n. `feedback/ensemble_agreement.py` is the study. Three training
+   draws per size, 40 patients each, members compared on the
+   per-remaining-visit scale invariant 9 defines:
+
+   | horizon | n=140 | n=280 | n=560 | n=1120 | log-log slope |
+   | --- | --- | --- | --- | --- | --- |
+   | **1 (terminal — 95% of served patients)** | 0.0204 | 0.0164 | 0.0119 | 0.0082 | **-0.440** |
+   | 2 (stage 1 — the other 5%) | 0.0528 | 0.0499 | 0.0508 | 0.0488 | **-0.032** |
+
+   **At the terminal block the disagreement is noise and invariant 16's bound
+   is correct.** -0.44 against a nominal -0.50 over four sizes is what a
+   consistent pair looks like, so no between-model term should be added there,
+   and the temptation to widen the interval "for model uncertainty" is
+   measurably double-counting.
+
+   **At horizon 2 it is a fixed gap of about 0.050** — three times the contrast
+   SE — and it does not move over an eightfold change in n. That is invariant
+   40's mechanism, quantified: dWOLS publishes a single-visit blip and Q-Pooled
+   a value-to-go divided by the remaining horizon, and those coincide *exactly*
+   at a terminal block and nowhere else. Invariant 40 inferred it from the
+   members' construction and predicted the sign; this measures that it does not
+   vanish with sample size, which is the part that matters for the interval.
+   It has cost nothing measurable — stage-1 coverage reads 96.7% — because the
+   two biases run in opposite directions and partly cancel in the average, and
+   because the interval is wide. It is reported rather than acted on for the
+   same reason invariant 40 reports its stage-0 row: what keeps stage 1 rare is
+   Layer 1's stage bookkeeping, not a property of the estimator.
+
+   **The first version of this measurement took a max over patients and got
+   -0.014**, which reads as "the members never converge" and would have been
+   written down as an invariant-18 violation. The max is dominated by whichever
+   patient sits at the non-terminal stage, so it measured the stage mix rather
+   than the estimators — invariant 40's own lesson ("measure the denominator
+   before believing the quotient") recurring in the study written to extend it.
+   Splitting by horizon is what separated a known, bounded, 5% effect from a
+   claim about the whole ensemble.
+
+83. **What a better propensity model can buy, measured before anyone builds
+   one.** dWOLS's `|A - pi|` weight is doubly robust, so a flexible propensity
+   — a forest, say — protects the blip when the treatment-free surface is
+   wrong. That is a real argument and it is the standard place to put a
+   flexible learner in this architecture: the nuisance slots, never the blip,
+   which has no coefficient vector to decompose (invariants 56-60), no sandwich
+   (invariant 38), and so no candidate set or simultaneous level.
+
+   The ceiling is measurable without writing the learner, by substituting the
+   **generator's own** pair-conditional propensity, which no fitted model can
+   beat. `feedback/nuisance_headroom.py` is the study. 400 patients x 12 seeds,
+   pooled |bias| over the 20 blip parameters (invariant 40's distinction — a
+   systematic shift, not mean absolute error):
+
+   | curvature | OLS, no weight | deployed linear | oracle propensity | headroom |
+   | --- | --- | --- | --- | --- |
+   | **0.00 (deployed)** | 0.0380 | 0.0430 | 0.0475 | **-0.0045** |
+   | 0.05 | 0.4520 | 0.2634 | 0.2121 | +0.0513 |
+   | 0.10 | 0.5244 | 0.3362 | 0.2463 | +0.0900 |
+   | 0.15 | 0.5772 | 0.4488 | 0.3368 | +0.1120 |
+
+   **On the cohort that serves, the headroom is negative.** The deployed
+   linear-probability model already matches the generator's own, because
+   `assignment_probabilities` scores arms from `blip_basis(features)` and a
+   linear model on that basis is not misspecified. A forest cannot beat an
+   oracle, and the oracle buys nothing here, so a forest propensity is worth
+   **exactly zero** at curvature 0 — and this is a pure-Python, zero-dependency
+   package whose suite is already refit-bound at ~575s.
+
+   Where it *would* buy something is under `curvature > 0`, which is off by
+   default and is a test fixture rather than a seam (invariant 75). So the
+   honest disposition is: not built, and the reason recorded with its number so
+   the next person does not re-derive it. If one is ever built, the prediction
+   to state **in advance** is that it buys nothing at curvature 0 — and a
+   forest that *helps* there is evidence of a bug, not of a better model, which
+   is the control discipline invariant 75 used.
+
+   Two conditions on any future attempt, both non-negotiable. A flexible
+   nuisance needs **cross-fitting** or the plug-in bias breaks the sandwich's
+   asymptotics; `folds` already exists in the dose stack. And it goes in the
+   propensity, the treatment-free surface, the censoring model or the
+   augmenting Q of `sequential_dr_value` — never in the blip.
+
+   The sign of the headroom at curvature 0 is stable at 4 seeds (-0.0044) and
+   12 (-0.0045), so the conclusion does not rest on the seed block. The
+   absolute levels are not stable that way and should not be quoted from a
+   short run: `_pooled_bias` takes the absolute value of a mean, whose own
+   sampling noise inflates it upward at small seed counts, which is exactly
+   what invariant 74 recorded when five seeds reversed a sign that eight did
+   not.
 
 ## What is real vs. still a placeholder
 
@@ -3282,12 +3595,20 @@ Selection now happens where the model is, in
 `estimation.features.top_tailoring_variables`, ranked by `|psi_k * h_k(X)|`. Do
 not reintroduce a Layer 1 quantity that no estimator consumes.
 
-**Carry-forward is unbounded, its age is discarded, and on this cohort it costs
-nothing — all three measured.** `StageHistoryBuilder._features_until` takes every
-observation recorded up to the decision day, last one wins, with no recency
-bound; `StageRecord.features` is then a plain `{name: value}` map, so the
-measurement date is gone and nothing downstream could flag a stale covariate if
-it wanted to. Nothing in `data/` or `safety/` mentions recency at all.
+**Carry-forward is unbounded, its age is now recorded, and on this cohort it
+costs nothing — all three measured.** `StageHistoryBuilder._features_until`
+takes every observation recorded up to the decision day, last one wins, with no
+recency bound, and that is deliberate: a real extract often carries a
+serostatus drawn once and never repeated, and dropping it would be worse than
+carrying it.
+
+What used to be missing was the *age*. `StageRecord.features` was a plain
+`{name: value}` map, so the measurement date was discarded at Layer 1 and
+nothing downstream could flag a stale covariate if it wanted to — and a safety
+rule was meanwhile claiming to check exactly that. `StageRecord.feature_days`
+carries it now and `safety/rules._stale_safety_labs` reads it for the two
+covariates the feasible set gates on; see invariant 81. The **bound** is still
+unmeasured and is a clinical question, not a cohort property.
 
 Measured over 60 simulated patients, **every covariate the estimators read is 0
 days old** — min, median and max. That is the simulator writing a fresh
@@ -3396,26 +3717,35 @@ draws per size** (invariant 78 — this used to be one, and one is not a curve):
 
 | train n | abstains (mean of 4 draws) | spread across draws | mean contrast SE | mean \|contrast\| |
 | --- | --- | --- | --- | --- |
-| 98 | 79.3% | **0.263** | 0.0260 | 0.045 |
-| 196 | 68.9% | **0.271** | 0.0200 | 0.037 |
-| **280 (deployed)** | **62.9%** | **0.125** | 0.0174 | 0.039 |
-| 560 | 49.1% | 0.229 | 0.0124 | 0.044 |
-| 1120 | 36.8% | 0.133 | 0.0092 | 0.044 |
+| 98 | 93.8% | **0.175** | 0.0249 | 0.044 |
+| 196 | 85.8% | 0.092 | 0.0198 | 0.045 |
+| **280 (deployed)** | **83.5%** | **0.138** | 0.0171 | 0.042 |
+| 560 | 70.2% | 0.146 | 0.0127 | 0.042 |
+| 1120 | 60.5% | 0.146 | 0.0092 | 0.042 |
 
 The contrast itself is flat; only the precision moves. The standard error shrinks
 at n^-0.41 (range 0.388-0.433 across draws) against the n^-0.50 a correctly
-specified estimator earns. Under the simultaneous all-pairs rule, roughly
-**1,641 training trajectories (1,273 to 2,164 across draws)** would bring
-abstention to 30% — an extrapolation beyond the measured range, and now one that
-says how much a single draw moves it. `COHORT_SIZE = 400` is therefore a
-deliberate choice near the low end, not a tuned one — raise it and the agent
-recommends more, which is a statement about data, not about the method.
+specified estimator earns — **that part did not move when the decision rule
+did**, which is the tell that the exponent describes the estimator and the rate
+describes the rule.
 
-**Read the shape, not any one point.** The spread at a fixed size runs 0.125 to
-0.271, so the deployed 62.9% is a mean over draws that individually read 0.563
-to 0.688. The previously published single-draw figures — 79 / 85 / 66 / 40 / 33 —
-were non-monotone at the low end, which read as more data making the agent
-*less* decisive; replicated, the curve is monotone throughout.
+**The data requirement moved by six times and it is the number most likely to
+be quoted stale.** Under the earlier point-gap rule this read *1,641 training
+trajectories (1,273 to 2,164)* for 30% abstention. Under the simultaneous
+lower-bound minimum-benefit rule it reads **9,945, with draws spanning 5,197 to
+18,445** — and `target_is_extrapolated` is True, nine times beyond the largest
+size measured, so it is an order of magnitude rather than an estimate. What the
+six-fold jump prices is the rule, not the method: the bar moved from a point gap
+to a lower bound, so the precision needed to clear it moved with it.
+`COHORT_SIZE = 400` is therefore a deliberate choice near the low end, not a
+tuned one — raise it and the agent recommends more, which is a statement about
+data, not about the method.
+
+**Read the shape, not any one point.** The spread at a fixed size runs 0.092 to
+0.175, so the deployed 83.5% is a mean over draws that individually span about
+75% to 89%. Before this was replicated over draws the curve was non-monotone at
+the low end, which read as more data making the agent *less* decisive and was
+one unlucky fit (invariant 78).
 
 This table used to score only 60 patients, too few for a stable headline
 abstention estimate. The reference evaluation now uses 240 patients and four

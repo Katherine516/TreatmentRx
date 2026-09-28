@@ -1,13 +1,111 @@
 # TreatmentRx
 
+## Dose-aware research profile
+
+The opt-in dose workflow now includes 16 algorithm/feature specifications,
+exact dose actions, safety-constrained learning, patient-grouped policy selection,
+locked-test evaluation and an executable HTML case study. It is synthetic only;
+the existing class-level RA service is not silently replaced. See
+[implementation and remaining validation gates](docs/DOSE_AWARE_WORKFLOW.md).
+
+The next milestone adds a separately split, frozen-continuation uncertainty
+study with seven synthetic stress scenarios, simultaneous dose contrasts, and
+explicit coverage, error and abstention measurements. See the
+[study design](docs/UNCERTAINTY_VALIDATION.md) and
+[measured results](docs/UNCERTAINTY_VALIDATION_RESULTS.md). Its experimental inference does
+not unlock the dose-serving review gate or authorize clinical use.
+
+The [v2 inference revision](docs/UNCERTAINTY_REVISION_V2.md) compares fixed
+linear, nonlinear and measured-modifier inference bases on fresh paired
+datasets and quantifies dose-specific counts and local overlap across a
+sample-size/prescribing-frequency grid. This remains synthetic research.
+The [completed v2 results](docs/UNCERTAINTY_REVISION_V2_RESULTS.md) show improved
+modifier handling but remaining undercoverage and dose-level support limits.
+
+The [v3 validation protocol](docs/UNCERTAINTY_V3.md) adds development-only
+selection between lean and expanded modifier models, a stress-scenario
+sample-size study, an overlap-screen audit, and a larger locked assessment.
+The [completed v3 results](docs/UNCERTAINTY_V3_RESULTS.md) show that the
+prespecified research criteria fail, principally from first-stage contrast
+bias and weak dose support; clinical authorization remains disabled.
+
+The [continuation-value redesign](docs/SEQUENTIAL_VALUE_REDESIGN.md) adds
+cross-fitted corrected continuation targets and first-stage spline/modifier
+models, selected by held-out sequential-value loss. Policy learning, model
+selection, inference and final evaluation use separate patient partitions.
+Run `PYTHONPATH=src python3 -m treatmentrx.feedback.sequential_revision`
+for its paired development diagnostic; it does not establish clinical readiness.
+The [development results](docs/SEQUENTIAL_VALUE_RESULTS.md) report a small
+modifier-error improvement, no consistent overall accuracy gain, and substantial
+nuisance-fit/overlap failures at smaller sample sizes.
+
+The [stabilization revision](docs/SEQUENTIAL_STABILITY.md) adds a 14-term
+modifier-interaction candidate and partial pooling of terminal dose regressions.
+`PYTHONPATH=src python3 -m treatmentrx.feedback.sequential_stability` compares
+these changes with the previous procedure on fresh paired synthetic datasets.
+The [completed ablation](docs/SEQUENTIAL_STABILITY_RESULTS.md) found no increase
+in usable inference; propensity estimation and conditional first-stage coverage
+remain development priorities.
+
+The [assignment/profile revision](docs/ASSIGNMENT_PROFILE_CHECKS.md) selects
+assignment regularization and probability scaling on development labels, then
+checks local first-stage contrasts using a separate audit partition. Lack of
+precision or support forces review; passing is not proof of pointwise coverage.
+Run `PYTHONPATH=src python3 -m treatmentrx.feedback.assignment_profiles`
+for a fresh paired development comparison. No clinical gate is changed.
+The [completed results](docs/ASSIGNMENT_PROFILE_RESULTS.md) show better selection
+availability in two small cells, unchanged family coverage, and insufficient
+local audit support for every first-stage profile.
+
+The [dose-contrast selection and error-decomposition revision](docs/CONTRAST_SELECTION.md)
+adds an opt-in `selected_contrast` research selector and simulator-only
+transition/terminal/residual error accounting. Run
+`PYTHONPATH=src python3 -m treatmentrx.feedback.contrast_revision` for the
+fresh paired comparison; independent audits and clinical gates are preserved.
+The [completed contrast-selection results](docs/CONTRAST_SELECTION_RESULTS.md)
+show identical selections in this fresh small study; the error decomposition
+points to residual-function estimation as the next development priority.
+
+The [prospective audit-sizing and switching-boundary revision](docs/AUDIT_SIZING_AND_BOUNDARIES.md)
+adds explicit correct/biased simulation controls for independent audit size,
+followed by a learned-transition continuation candidate. Run
+`PYTHONPATH=src python3 -m treatmentrx.feedback.profile_audit_sizing` first, then
+`PYTHONPATH=src python3 -m treatmentrx.feedback.switching_revision`.
+The second command requires a completed sizing report; audit outcomes never
+select its outcome models, and clinical authorization remains disabled.
+The [completed sizing and boundary results](docs/AUDIT_SIZING_AND_BOUNDARY_RESULTS.md)
+selected 61,440 as the smallest tested control-qualified additional audit size
+in two synthetic scenarios. The augmented library substantially improved
+modifier-scenario contrasts, while selection alignment, local bias and rare-dose
+support remain unresolved; this is not a real-cohort sample-size prescription.
+
+```bash
+PYTHONPATH=src python3 -m treatmentrx.cli regimens --output artifacts/dose_case_study.html
+```
+
 A research-stage clinical decision-support agent for **sequential** treatment
 decisions in rheumatoid arthritis. It estimates the value of each next-step
 therapy from a patient's longitudinal history, reports how confident it is,
 enforces safety in code, and explains itself from the model rather than around
 it.
 
+The [latest six-layer review](docs/CLAUDE_CHANGE_REVIEW.md) covers safety-lab
+provenance, the current lower-bound decision rule, subgroup abstention, and the
+[draft question for the biostatistics professor](docs/PROFESSOR_DECISION_RULE_QUESTION.md).
+
 **Research scaffolding, not a medical device.** Nothing here is clinically
 validated, and the synthetic cohort is a test fixture, not evidence.
+
+The current research decision rule first checks composite-action feasibility,
+then requires the smallest simultaneous lower confidence bound against every
+feasible alternative to exceed the care-goal minimum-benefit threshold. It does
+not silently replace an infeasible top-scored arm. Missing contrasts, failed
+outcome calibration, and the current out-of-support screen route to review;
+hard safety failures block. On the baseline simulated site this stricter rule
+abstains for 87.5% of cases (107/120 in `cli audit`). The thresholds and the
+support screen are not clinically validated. Historical experiments below
+describe the decision rule in force when each was measured; rerun their CLI
+commands before treating any older rate as current.
 
 ```bash
 PYTHONPATH=src python3 -m treatmentrx.cli demo
@@ -47,9 +145,10 @@ and is never scored by the RA model as a fallback.
 
 It also exposes `GET /biomarkers`, `POST /trial/precision`, and
 `POST /trial/power`. These are deliberately separate from `/recommend`:
-randomized-trial precision adjustment estimates a marginal trial effect and can
-never publish an individualized treatment recommendation. No frozen biomarker
-artifact is registered by default.
+the precision route estimates a complete-case randomized contrast, not a
+verified ITT effect, and cannot publish an individualized recommendation. No
+frozen biomarker artifact is registered by default; callers cannot certify one
+by setting a request flag.
 
 ```bash
 PYTHONPATH=src python3 -m unittest discover -s tests
@@ -69,10 +168,20 @@ the adapter reads, the observation codes with their units and plausible ranges,
 which six of them actually reach the estimators, what gets a record rejected, and
 the separate and much larger contract a *training* cohort has to satisfy.
 
+**What must happen before clinical use:**
+[`docs/VALIDATION_PROTOCOL.md`](docs/VALIDATION_PROTOCOL.md) records the draft
+estimand, real-data, independent-test, shadow-study, and biomarker gates. It is
+not a signed protocol or evidence of clinical readiness.
+
 Three things a deployment supplies rather than inherits, each a seam with a
 measured default: the **endpoint** (what a stage's outcome is), the **units**
 (checked and converted, not assumed), and the **propensity** (fitted from the
 data, never read off a generator).
+
+Selecting a measured EULAR endpoint does **not** make the synthetic serving
+model valid for that outcome. The current estimators reject measured or
+fallback-derived history outcomes; a clinically meaningful endpoint requires a
+new fit and external validation on matching real data.
 
 ## Architecture
 
@@ -210,10 +319,9 @@ does not treat that post-selection top-two interval as an ordinary pointwise
 unordered arm pairs; the same simultaneous threshold governs both the action
 decision and candidate-set exclusions.
 
-Equipoise now needs two independent conditions to fail. The care goal sets how
-large a difference is worth acting on; the interval decides whether the data can
-resolve a difference that size at all. A gap that clears the clinical bar but
-sits inside its own confidence interval is equipoise, not a recommendation.
+The care goal sets the minimum difference worth acting on. A recommendation
+requires every eligible comparator's simultaneous **lower** interval bound to
+exceed that threshold. A point-estimated gap above the bar is not sufficient.
 
 ### Where the sandwich is not enough
 
@@ -599,27 +707,35 @@ PYTHONPATH=src python3 -m treatmentrx.cli power
 ```
 
 The obvious next question — is abstaining on most patients a property of the
-method or of the cohort? — has an answer. The same 240 patients, the ensemble
-refit at each training size:
+method or of the cohort? — has an answer. The same 240 reference patients are
+scored after four independent ensemble refits at each training size; rates below
+are means across those fits:
 
 | train n | abstains | mean contrast SE | mean \|contrast\| | mean z |
 | --- | --- | --- | --- | --- |
-| 98 | 79% | 0.0260 | 0.045 | 1.73 |
-| 196 | 85% | 0.0200 | 0.037 | 1.86 |
-| **280 (deployed)** | **66%** | 0.0174 | 0.039 | 2.27 |
-| 560 | 40% | 0.0124 | 0.044 | 3.53 |
-| 1120 | 33% | 0.0092 | 0.044 | 4.84 |
+| 98 | 94% | 0.0249 | 0.044 | 1.77 |
+| 196 | 86% | 0.0198 | 0.045 | 2.25 |
+| **280 (deployed size)** | **84%** | 0.0171 | 0.042 | 2.46 |
+| 560 | 70% | 0.0127 | 0.042 | 3.34 |
+| 1120 | 61% | 0.0092 | 0.042 | 4.62 |
 
 The contrast itself is flat across the sweep — the effect is not changing, the
-precision is. The standard error shrinks at **n^-0.43** against the n^-0.50 a
-correctly specified estimator earns. With simultaneous all-pairs inference, the
-current extrapolated estimate is about **1,430 training trajectories** to bring
-abstention to 30%.
+precision is. The standard error shrinks at n^-0.41, and *that* did not move
+when the decision rule did, which is how you can tell the exponent describes
+the estimator and the rate describes the rule.
 
-The n=196 row sitting *above* n=98 is not a reversal of the trend — it is the
-same Monte Carlo noise the rest of the curve is fit through, on one draw per
-cohort size, and the shrinkage exponent is estimated from the standard errors
-rather than from the abstention rates for exactly that reason.
+With simultaneous all-pairs inference and the lower-bound minimum-benefit rule,
+the extrapolated estimate is about **9,945 training trajectories** to bring
+abstention to 30% — against roughly 1,641 under the earlier point-gap rule. The
+six-fold jump prices the rule change, not the method, and the figure is
+extrapolated nine times past the largest size measured, so read it as an order
+of magnitude. This is a synthetic planning exercise, not a real-study
+sample-size calculation.
+
+The mean is monotone, but individual draws vary: at train n=280 the four
+abstention rates span roughly 75% to 89%. Scoring more reference patients does
+not remove this fit-to-fit variation, because every patient at a given size
+shares one fitted ensemble.
 
 This study is also what caught a defect that had been invisible: `dwols.py` kept
 its own module-level model cache, so `training.reset()` refit the Q-learning half
@@ -640,22 +756,35 @@ changes.
 PYTHONPATH=src python3 -m treatmentrx.cli subgroups
 ```
 
-A pooled rate cannot see a subgroup, and this one hides a **58-point spread**.
-Two things drive abstention and they mean opposite things: the arms are genuinely
-close (*signal* — declining is correct), or the standard error is large
-(*precision* — declining is a statement about the training data). Stratifying on
-the non-intercept terms of `BLIP_BASIS`, the covariates the true effect actually
-varies over, separates them:
+A pooled rate cannot see a subgroup, and this one hides a **35-point spread**
+around a pooled 87.9%. Two things drive abstention and they mean opposite
+things: the arms are genuinely close (*signal* — declining is correct), or the
+standard error is large (*precision* — declining is a statement about the
+training data). Stratifying on the non-intercept terms of `BLIP_BASIS`, the
+covariates the true effect actually varies over, separates them:
 
 | stratum | n | abstains | true gap | contrast SE | at pooled SE |
 | --- | --- | --- | --- | --- | --- |
-| anti-CCP negative | 90 | **97%** | 0.034 | 0.0179 | 97% |
-| anti-CCP positive | 150 | 53% | 0.051 | 0.0169 | 74% |
-| TNF naive | 158 | 76% | 0.038 | 0.0166 | 98% |
-| prior TNF exposure | 82 | 57% | 0.056 | 0.0186 | 52% |
-| das28 < 3.85 | 80 | 74% | 0.045 | 0.0167 | 78% |
-| das28 3.85–5.89 | 80 | **39%** | 0.056 | 0.0155 | 78% |
-| das28 ≥ 5.89 | 80 | **96%** | 0.032 | 0.0195 | 93% |
+| anti-CCP negative | 90 | **100%** | 0.034 | 0.0179 | 97% |
+| anti-CCP positive | 150 | 81% | 0.051 | 0.0169 | 74% |
+| TNF naive | 158 | **100%** | 0.038 | 0.0166 | 98% |
+| prior TNF exposure | 82 | **65%** | 0.056 | 0.0185 | 52% |
+| das28 < 3.85 | 80 | 84% | 0.045 | 0.0168 | 78% |
+| das28 3.85–5.89 | 80 | 80% | 0.056 | 0.0155 | 78% |
+| das28 ≥ 5.89 | 80 | **100%** | 0.032 | 0.0195 | 92% |
+
+**Three strata are at exactly 100%, and one of them is two-thirds of the
+cohort.** TNF-naive patients (158 of 240) now receive no recommendation under
+any circumstances, and `abstain_rate_at_pooled_se` of 98% says that is where
+the bar sits rather than a precision artefact more data quickly fixes. That is
+a consequence of the minimum-benefit rule applying the care-goal threshold to
+the *simultaneous lower bound*: the effective point-gap bar is ~0.071 against a
+mean true gap of 0.044. That bar is 0.0200 threshold + 0.0338 ordinary 95%
+half-width + 0.0168 Bonferroni, so the multiplicity correction is its smallest
+term and removing it would move recommendations only from 14/120 to 21/120. The
+three strata overlap heavily — their union is 207 of 240 patients. It is a
+design decision, not a defect, and it is the first open question in
+`docs/OPEN_CLINICAL_DECISIONS.md`.
 
 The last column holds each patient's own contrast and substitutes the pooled
 standard error, so the gap between it and the abstention rate is the part that is
@@ -889,8 +1018,9 @@ to choose within, and both halves of that show up here.
 ### What the agent says when it will not recommend
 
 The most consequential measured fact about this agent is that it declines to name
-one arm for **most** patients it sees — 66% at the training population, 54–89%
-across the sites above, 97% for seronegative patients. That abstention is earned
+one arm for **most** patients it sees — 67% at the baseline simulated transfer
+site, 54–89% across sites, 97.8% for seronegative patients in `cli subgroups`.
+That abstention is earned
 (`cli subgroups` checks it stratum by stratum). But until recently it produced a
 status and a paragraph, and the clinician, who still has to prescribe something,
 got nothing to prescribe with.
@@ -940,10 +1070,10 @@ the true best arm about 91% of the time. Comparing the two directly was the erro
 in an earlier version of this paragraph, which also leaned on the interval
 running 1.27× the actual spread; it runs 1.04 now.
 
-**This is not a way to recommend more often.** The action bar is untouched, the
-status is unchanged, and a test pins the abstention rate so a later change cannot
-quietly collapse the set toward a single arm and call it an improvement. An arm
-inside the set has not been recommended.
+**This is not a way to recommend more often.** The action bar is untouched, but
+the current decision rule requires a singleton candidate set before it says
+`RECOMMEND`. A multi-arm set is an abstention, and no arm inside it has been
+recommended.
 
 It also caught a contradiction on the card. `WHY_NOT_REASONS` is hard-coded
 clinical prose hung on a model-derived gap, and it was printed for the top two
@@ -1071,7 +1201,8 @@ loopback and warns if told not to — an unauthenticated decision-support endpoi
 on `0.0.0.0` is a different class of mistake from a wrong standard error.
 
 `GET /model` is the route that matters. A consumer holding one `equipoise`
-response cannot see that the agent abstains on ~66% of patients by
+response cannot see that the agent abstains on ~88% of patients at the baseline
+simulated transfer site by
 design, so the card says it, alongside the measured interval coverage, the four
 confounders nothing adjusts for, that six covariates reach the estimators at all,
 that there is no held-back final test partition, and that the selection between
@@ -1086,6 +1217,8 @@ of `ValidationLadder`, not asserted by the card:
   "blockers": [
     "the regime's own value is not identified: sequential OPE effective sample
      size 15 is below 30; 3 trajectories follow the regime to the end",
+    "no independent final test: the current evaluation split also informed
+     model selection and calibration",
     "no live data: the held-out estimate comes from the same generating process
      the model was fit on, so it cannot establish stability on live data"
   ]
@@ -1098,9 +1231,8 @@ threshold — while what advances a rung is a three-stage regime whose own value
 estimated at an effective sample of 14.6. So the only thing holding SILENT shut
 was `live_data`, which is structural: flip it, as a first real cohort would, and
 the gate would have opened on a regime whose value is not identified. Both
-effective samples are now reported and both are gated, and a test strips
-`live_data` to check the statistical criteria can still close the gate on their
-own.
+effective samples and the independent-final-test requirement are now gated; a
+test strips `live_data` to check the other criteria can still close the gate.
 
 **There is no held-back final test.** `training.evaluation_partition()` builds
 the partition this build actually has and the card reports it: 280 training
@@ -1234,20 +1366,16 @@ not lowering a bar.
 Found the way the blocked card was — rendering all four statuses side by side
 rather than reading the code.
 
-Status is decided on the top-two contrast alone, so a *lower-scoring* arm with a
-wider interval can survive the candidate set's exclusion test while the runner-up
-fails it. **6 of 120 patients** were recommended with a two-arm set, and their
-cards read *"recommend methotrexate-optimization"* in the headline and, four
-paragraphs down, *"Cannot separate: methotrexate-optimization, rituximab … **This
-is not a recommendation**"*.
+Historically, status was decided on the nearest contrast alone, so a
+*lower-scoring* arm with a wider interval could survive the candidate set's
+exclusion test while the nearest comparator failed it. **6 of 120 patients**
+were then recommended with a two-arm set, creating contradictory cards. The
+current rule instead declines whenever more than one arm remains.
 
-The information is right and only the framing was wrong, which the oracle
-settles: on all four of the clearest cases the leader and the surviving arm have
-a **true value of 1.0000 each** — genuinely tied at the optimum — while the
-comparator the separation line names is worth 0.96–0.99. So the block is
-re-worded per status as `Not excluded:` rather than suppressed; hiding it would
-make the card more confident than the evidence. The rate does not move: 41
-commit / 79 decline, every `cli audit` decision metric unchanged.
+The historical simulation showed that the two surviving arms could be tied at
+the optimum. The previous rendering labelled the second arm `Not excluded:`;
+the current rule instead abstains whenever that second arm remains. The
+candidate set is still displayed for declined cases.
 
 ### The arm the recommendation was justified against
 
@@ -1280,10 +1408,10 @@ optimum** — both arms worth 1.0000 — so abstaining costs no regret and the s
 handed back holds two optimal arms. The ranking does not move a digit, so this is
 recommending less often about larger gaps, not ranking differently.
 
-It does *not* make a recommendation mean "separated from every arm": the smallest
-difference is not the smallest z, and 3 of 71 recommendations still carry an arm
-that is further away but less precisely estimated. That is what `Not excluded:`
-reports.
+The contrast alone does *not* make a recommendation mean "separated from every
+arm": the smallest difference is not the smallest z. The current singleton
+candidate-set gate supplies the missing all-arm check. The rates above are
+historical measurements from before that gate, not current audit results.
 
 ### A number attributed to "the model", under a line naming two
 
