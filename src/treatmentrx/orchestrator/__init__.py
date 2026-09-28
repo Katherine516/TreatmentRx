@@ -1,9 +1,9 @@
 """Sequencing only. No clinical logic lives here.
 
-The orchestrator's single job is to run the six layers in an order that cannot
-be rearranged: safety after decision, explanation after safety, feedback last
-and non-blocking. It also assembles the audit event — the record of what was
-decided, by which model version, under which safety findings.
+The orchestrator runs the six layers in order. Composite feasibility is
+projected before statistical comparison, but the full safety gate still runs
+after decision and before explanation. Feedback is last and non-blocking.
+It also assembles the audit event.
 """
 
 from __future__ import annotations
@@ -32,6 +32,17 @@ LAYER_ORDER = ("data", "estimation", "decision", "safety", "agent", "feedback")
 
 
 class TreatmentRxOrchestrator:
+    def run_regimen_research(self, study, features: dict[str, float], stage: int = 0):
+        """Explicit fitted synthetic profile, never silently replace the RA API.
+
+        The artifact owns its catalog, adjustment set and frozen policy. This
+        path cannot promote synthetic results into treatment recommendations.
+        """
+        from treatmentrx.estimation.regimen_study import StudyBundle
+        if not isinstance(study, StudyBundle):
+            raise TypeError("A fitted dose study is required")
+        return study.decide(features, stage)
+
     def __init__(self, registry: DiseaseRegistry | None = None) -> None:
         self.registry = registry or DiseaseRegistry()
         self.fhir = FHIRAdapter()
@@ -83,7 +94,12 @@ class TreatmentRxOrchestrator:
             estimand_contract=estimand,
         )
         estimates = workflow.estimation.estimate(state)
-        decision = workflow.decision.decide(state, estimates)
+        feasible_arms = workflow.safety.feasible_arm_names(
+            state, list(estimates[0].q_values)
+        )
+        decision = workflow.decision.decide(
+            state, estimates, feasible_arms=feasible_arms
+        )
         safe = workflow.safety.apply(decision, state)
         context = workflow.agent.build_context(safe)
         recommendation = workflow.agent.compose(context, safe)
@@ -188,6 +204,11 @@ class TreatmentRxOrchestrator:
         estimand,
     ) -> dict[str, Any]:
         calibration = workflow.training.holdout_calibration()
+        leader_feasible = decision.recommended_arm in safe.feasible_arms
+        feasible_contrasts = [
+            test for arm, test in decision.candidate_contrasts.items()
+            if leader_feasible and arm in safe.feasible_arms
+        ]
         return {
             # The only wall-clock value the system produces.
             "timestamp": datetime.now(timezone.utc).isoformat(),
@@ -195,6 +216,10 @@ class TreatmentRxOrchestrator:
             "operating_mode": mode.value,
             "estimand_contract": estimand.as_dict(),
             "stage": state.stage,
+            "outcome_provenance": [
+                {"stage": stage.stage, "source": stage.outcome_source}
+                for stage in state.stages
+            ],
             "care_goal": state.care_goal.value,
             "selected_method": decision.selected.estimator,
             "regime_type": decision.selected.regime_type.value,
@@ -230,6 +255,19 @@ class TreatmentRxOrchestrator:
             "confidence_gap": decision.confidence_gap,
             "contrast": decision.contrast.as_dict() if decision.contrast else None,
             "goal_action": decision.goal_decision.act,
+            "minimum_benefit_rule": {
+                "threshold": decision.goal_decision.threshold,
+                "smallest_simultaneous_lower_bound": (
+                    round(min(test.lower for test in feasible_contrasts), 4)
+                    if feasible_contrasts else None
+                ),
+                "feasible_comparators_tested": len(feasible_contrasts),
+                "feasible_comparators_expected": (
+                    max(len(safe.feasible_arms) - 1, 0) if leader_feasible else None
+                ),
+                "calibration_passed": decision.uncertainty.calibrated,
+                "research_only": True,
+            },
             "tailoring_variables": decision.selected.top_tailoring_variables,
             "data_contract_passed": state.data_contract.passed,
             "dag_identified": state.dag_validation.identified,

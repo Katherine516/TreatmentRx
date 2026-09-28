@@ -7,3 +7,6 @@ __pycache__/
 
 # Scratch output from local tooling; never part of the artifact.
 tmp/
+
+# Generated research reports and protocol snapshots; keep them locally.
+artifacts/

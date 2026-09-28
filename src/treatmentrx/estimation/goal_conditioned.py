@@ -12,7 +12,8 @@ from treatmentrx.contracts import GoalDecision, RegimeEstimate
 from treatmentrx.domain import CareGoal
 
 
-# Minimum Q-gap required to make a confident recommendation, per goal.
+# Illustrative minimum benefit on the model's outcome scale. These values must
+# be prespecified and clinically approved before use outside research.
 GOAL_ACTION_THRESHOLD = {
     CareGoal.INDUCTION: 0.02,
     CareGoal.MAINTENANCE: 0.05,
@@ -27,6 +28,8 @@ class GoalConditionedThresholds:
         result: RegimeEstimate,
         care_goal: CareGoal,
         observed_gap: float | None = None,
+        lower_bound: float | None = None,
+        require_interval: bool = False,
     ) -> GoalDecision:
         """Is the top-two difference large enough to be worth acting on?
 
@@ -61,8 +64,26 @@ class GoalConditionedThresholds:
             ordered = sorted(result.q_values.values(), reverse=True)
             q_gap = round(ordered[0] - ordered[1], 4) if len(ordered) > 1 else 0.0
         threshold = GOAL_ACTION_THRESHOLD[care_goal]
-        act = q_gap >= threshold
-        if act:
+        # A point estimate can clear the clinical bar while its uncertainty
+        # interval does not. The decision path supplies the smallest lower
+        # bound across every eligible comparator; standalone exploratory callers
+        # without intervals retain their descriptive point-gap calculation.
+        if lower_bound is not None:
+            act = lower_bound > threshold
+        elif require_interval:
+            act = False
+        else:
+            act = q_gap >= threshold
+        if require_interval and lower_bound is None:
+            rationale = "No eligible simultaneous contrast is available to establish minimum benefit."
+        elif lower_bound is not None:
+            verdict = "clears" if act else "does not clear"
+            rationale = (
+                f"Q-gap {q_gap:.3f}; smallest simultaneous contrast lower bound "
+                f"{lower_bound:+.3f} {verdict} the {care_goal.value} minimum-benefit "
+                f"bar ({threshold:.2f})."
+            )
+        elif act:
             rationale = f"Q-gap {q_gap:.3f} clears the {care_goal.value} action bar ({threshold:.2f})."
         else:
             rationale = (

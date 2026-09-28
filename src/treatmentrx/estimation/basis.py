@@ -1,8 +1,9 @@
 """Shared design bases for the Layer 4 estimators.
 
-Q-learning and dWOLS must assume the *same* covariate space, otherwise their
-blip estimates are not comparable and model averaging across them is
-meaningless. Both bases live here so there is exactly one definition.
+The legacy RA coefficient ensemble requires these common bases. More generally,
+different feature spaces may estimate the same scientific target, but their
+coefficients cannot simply be averaged. The dose-aware registry deliberately
+allows heterogeneous bases and evaluates complete policies instead.
 
 `blip_basis` is re-exported from the simulation module: the tailoring variables
 the treatment effect is allowed to vary over are a property of the causal model

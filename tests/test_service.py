@@ -120,13 +120,15 @@ class ServiceRouteTests(unittest.TestCase):
                     "horizon_days": 365,
                     "reference_treatment": "control",
                     "independence_strategy": "external_frozen",
-                    "externally_validated": True,
+                    "externally_validated": False,
                 },
             },
         )
         self.assertEqual(status, 200)
         self.assertEqual(payload["operating_mode"], "randomized_trial")
         self.assertFalse(payload["can_recommend_individual_treatment"])
+        self.assertFalse(payload["biomarker_promotion_eligible"])
+        self.assertFalse(payload["external_validation_verified"])
         self.assertIn("prognostic_adjusted", payload)
 
     def test_invalid_trial_request_is_422_not_a_patient_error(self):
@@ -463,7 +465,8 @@ class ModelCardStaysCurrentTests(unittest.TestCase):
         """
         abstention = self.card["known_limitations"]["abstention"]
         low, high = abstention["training_draw_range"]
-        patient_sampling = (0.66 * 0.34 / 240) ** 0.5
+        pooled = abstention["pooled_rate"]
+        patient_sampling = (pooled * (1.0 - pooled) / 240) ** 0.5
         self.assertGreater(
             high - low,
             3.0 * patient_sampling,

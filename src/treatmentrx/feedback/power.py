@@ -1,7 +1,7 @@
 """How much data does it take before the agent will actually recommend?
 
 The most visible property of this system is how often it declines: at the
-deployed training size it abstains on roughly four fifths of the patients it sees. Read
+deployed training size it abstains on roughly two thirds of the patients it sees. Read
 without context that looks like a defect, and the tempting fix — lowering the
 action bar or narrowing the interval — would be the wrong one, because the
 abstention is *earned*: the patients it declines to separate really do have
@@ -53,10 +53,10 @@ DEFAULT_SEED = 909
 # agent less decisive. It was one unlucky draw. Measured over four cohorts at
 # 120 patients:
 #
-#   cohort 140: 0.625 to 0.917   spread 0.292
-#   cohort 280: 0.575 to 0.875   spread 0.300
-#   cohort 400: 0.525 to 0.692   spread 0.167   <- the deployed size
-#   cohort 800: 0.383 to 0.608   spread 0.225
+#   cohort 140: 0.646 to 0.904   spread 0.258
+#   cohort 280: 0.588 to 0.854   spread 0.267
+#   cohort 400: 0.579 to 0.688   spread 0.108   <- the deployed size
+#   cohort 800: 0.396 to 0.625   spread 0.229
 #
 # Binomial noise over 240 scored patients is about 0.032, an order of magnitude
 # too small to produce those spreads, so the fit-to-fit term dominates and was

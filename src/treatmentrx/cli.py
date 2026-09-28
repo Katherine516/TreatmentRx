@@ -25,6 +25,12 @@ def build_parser() -> argparse.ArgumentParser:
     subparsers = parser.add_subparsers(dest="command")
     subparsers.add_parser("demo", help="Run a synthetic RA patient through all six layers")
     subparsers.add_parser("evaluate", help="Score every estimator on the held-out cohort")
+    regimen = subparsers.add_parser("regimens", help="Synthetic dose-aware model-selection study and HTML case report")
+    regimen.add_argument("--patients", type=int, default=360)
+    regimen.add_argument("--seed", type=int, default=42)
+    regimen.add_argument("--bootstrap", type=int, default=20)
+    regimen.add_argument("--skip-nested", action="store_true", help="Development smoke test only; skip outer validation")
+    regimen.add_argument("--output", default="artifacts/dose_case_study.html")
     subparsers.add_parser("stability", help="Re-fit across seeds and folds to test the ranking")
     bootstrap = subparsers.add_parser(
         "inference", help="Compare sandwich and m-out-of-n bootstrap intervals"
@@ -94,6 +100,17 @@ def build_parser() -> argparse.ArgumentParser:
 def main(argv: list[str] | None = None) -> None:
     parser = build_parser()
     args = parser.parse_args(argv)
+
+    if args.command == "regimens":
+        from pathlib import Path
+        from treatmentrx.estimation.regimen_study import train_study, write_report
+        if Path(args.output).suffix.lower() != ".html":
+            parser.error("--output must end in .html")
+        study = train_study(args.patients, args.seed, args.bootstrap, not args.skip_nested)
+        report = write_report(study, args.output)
+        print(json.dumps({"report": str(report.resolve()), "study_id": study.manifest["study_id"],
+                          "winner": study.manifest["winner"], "clinical_release": False}, indent=2))
+        return
 
     if args.command == "audit":
         from treatmentrx.feedback.audit import full_audit

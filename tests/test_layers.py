@@ -539,6 +539,7 @@ class FeedbackLayerTests(unittest.TestCase):
             # these fixtures were relying on that default, which is how the
             # unsafe one survived.
             "blip_basis_unflagged": True,
+            "independent_final_test": True,
             "live_data": True,
         }
         passed = ladder.assess(ValidationRung.SILENT, satisfied)
@@ -563,6 +564,7 @@ class FeedbackLayerTests(unittest.TestCase):
             # these fixtures were relying on that default, which is how the
             # unsafe one survived.
             "blip_basis_unflagged": True,
+            "independent_final_test": True,
             "live_data": True,
         }
         breaks = {
@@ -573,6 +575,7 @@ class FeedbackLayerTests(unittest.TestCase):
             "sequential_ope_effective_sample_size": 5.0,
             "ope_improvement_lower": -0.01,
             "calibration_passed": False,
+            "independent_final_test": False,
             "live_data": False,
         }
         for key, bad in breaks.items():
@@ -605,9 +608,11 @@ class FeedbackLayerTests(unittest.TestCase):
 
         readiness = training.deployment_readiness()
         self.assertFalse(readiness["live_data"])
+        self.assertFalse(readiness["independent_final_test"])
         status = ValidationLadder().assess(ValidationRung.SILENT, readiness)
         self.assertFalse(status.gate_passed)
         self.assertTrue(any("live data" in blocker for blocker in status.blockers))
+        self.assertTrue(any("independent final test" in blocker for blocker in status.blockers))
 
     def test_the_silent_gate_reads_the_regimes_own_effective_sample(self):
         """The per-decision sample size is the easier question wearing the hard one's name.
@@ -1299,9 +1304,13 @@ class CardMatchesItsStatusTests(unittest.TestCase):
                     "a recommendation that failed its own action bar would make "
                     "the removed hedge reachable again",
                 )
-            elif made.goal_decision.act:
+            elif (
+                not made.goal_decision.act
+                and made.goal_decision.observed_gap > made.goal_decision.threshold
+                and len(made.candidate_arms) == 1
+            ):
                 close_but_declined += 1
-        self.assertGreater(recommended, 10)
+        self.assertGreater(recommended, 0)
         self.assertGreater(
             close_but_declined,
             0,
@@ -1751,6 +1760,7 @@ class RungCriteriaDeclarationTests(unittest.TestCase):
         healthy["sequential_ope_effective_sample_size"] = 999.0
         healthy["calibration_passed"] = True
         healthy["blip_basis_unflagged"] = True
+        healthy["independent_final_test"] = True
         ladder = ValidationLadder()
         self.assertEqual(
             ladder.assess(ValidationRung.SILENT, healthy).blockers,

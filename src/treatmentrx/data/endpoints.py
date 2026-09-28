@@ -12,9 +12,9 @@ Two endpoints, and picking one is a deployment decision rather than a default:
 * :class:`ResponseTextEndpoint` — the keyword mapping, kept because it is what
   reproduces this repo's synthetic cohort (see below) and because plenty of real
   extracts carry nothing better. It is a placeholder and says so.
-* :class:`EULARResponseEndpoint` — the real thing: EULAR response from the DAS28
-  change across the stage and the level attained, which is a published,
-  auditable definition computed from measurements.
+* :class:`EULARResponseEndpoint` — EULAR response from the DAS28 change across
+  the stage and the level attained. Missing measurements fail by default;
+  a text fallback must be explicitly requested and is recorded as such.
 
 **They disagree on the simulated cohort, by construction, and that is not a
 bug.** `simulation/ra_cohort` draws `outcome` as a synthetic 0..1 response
@@ -66,6 +66,13 @@ class Endpoint:
     ) -> float:
         raise NotImplementedError
 
+    def score_with_source(self, response, observations, start_day, end_day, default=UNKNOWN):
+        return self.score(response, observations, start_day, end_day, default), self.name
+
+
+class MissingEndpointError(ValueError):
+    """A measured endpoint lacks the required pre/post measurements."""
+
 
 class ResponseTextEndpoint(Endpoint):
     """Keyword match on the free-text response. A placeholder, and labelled one.
@@ -79,6 +86,17 @@ class ResponseTextEndpoint(Endpoint):
     measured = False
 
     def score(self, response, observations, start_day, end_day, default=UNKNOWN) -> float:
+        matched = self._matched_value(response)
+        return matched if matched is not None else default
+
+    def score_with_source(self, response, observations, start_day, end_day, default=UNKNOWN):
+        matched = self._matched_value(response)
+        if matched is None:
+            return default, "missing_default"
+        return matched, "response_text"
+
+    @staticmethod
+    def _matched_value(response: str | None) -> float | None:
         if response:
             normalized = response.lower()
             if "remission" in normalized or "good" in normalized:
@@ -87,7 +105,7 @@ class ResponseTextEndpoint(Endpoint):
                 return MODERATE
             if "inadequate" in normalized or "failure" in normalized or "none" in normalized:
                 return NONE
-        return default
+        return None
 
 
 @dataclass(frozen=True)
@@ -95,9 +113,8 @@ class EULARResponseEndpoint(Endpoint):
     """EULAR response, computed from the DAS28 the record actually carries.
 
     Needs two measurements: one at or before the decision, and one inside the
-    stage that follows it. When either is missing the stage is not scoreable from
-    measurements and the endpoint falls back to `fallback` rather than inventing
-    a number — a missing endpoint and a failed one are different facts.
+    stage that follows it. Missing measurements raise unless the caller
+    explicitly supplies a fallback, whose provenance is preserved on the stage.
 
         attained DAS28   improvement > 1.2   0.6 < improvement <= 1.2   <= 0.6
         <= 3.2           good                moderate                   none
@@ -107,14 +124,30 @@ class EULARResponseEndpoint(Endpoint):
 
     name = "eular_response"
     measured = True
-    fallback: Endpoint = ResponseTextEndpoint()
+    fallback: Endpoint | None = None
 
     def score(self, response, observations, start_day, end_day, default=UNKNOWN) -> float:
+        return self.score_with_source(response, observations, start_day, end_day, default)[0]
+
+    def score_with_source(self, response, observations, start_day, end_day, default=UNKNOWN):
         baseline = _das28_at_or_before(observations, start_day)
         attained = _das28_within(observations, start_day, end_day)
         if baseline is None or attained is None:
-            return self.fallback.score(response, observations, start_day, end_day, default)
-        return eular_response(baseline, attained)
+            if self.fallback is None:
+                raise MissingEndpointError(
+                    "EULAR response requires baseline and follow-up DAS28; "
+                    "declare an explicit missing-outcome strategy before analysis"
+                )
+            value, source = self.fallback.score_with_source(
+                response, observations, start_day, end_day, default
+            )
+            if source == "missing_default":
+                raise MissingEndpointError(
+                    "EULAR measurements and the declared fallback are both missing; "
+                    "an unknown outcome cannot be silently scored as response"
+                )
+            return value, "fallback:" + source
+        return eular_response(baseline, attained), "measured_das28"
 
 
 def eular_response(baseline: float, attained: float) -> float:
@@ -186,6 +219,7 @@ __all__ = [
     "UNKNOWN",
     "Endpoint",
     "EULARResponseEndpoint",
+    "MissingEndpointError",
     "ResponseTextEndpoint",
     "eular_response",
 ]

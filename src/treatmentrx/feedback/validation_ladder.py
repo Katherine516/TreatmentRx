@@ -107,6 +107,7 @@ _SILENT_KEYS = (
     "ope_improvement_lower",
     "calibration_passed",
     "blip_basis_unflagged",
+    "independent_final_test",
     "live_data",
 )
 
@@ -244,7 +245,7 @@ class ValidationLadder:
                     f" The doubly-robust estimate is {doubly_robust:.3f} "
                     f"({interval[0]:.3f} to {interval[1]:.3f}) over "
                     f"{m.get('sequential_dr_trajectories')} trajectories, so the "
-                    f"value is identified under the outcome model — but the "
+                    f"estimate relies on the outcome model being correct — and the "
                     f"assumption-light check has no power to falsify that model."
                 )
             else:
@@ -296,6 +297,12 @@ class ValidationLadder:
                 f"the blip basis looks misspecified ({flagged} tests as an effect "
                 f"modifier); the reported contrasts are covariate-averaged and their "
                 f"intervals do not cover"
+            )
+
+        if not m.get("independent_final_test", False):
+            blockers.append(
+                "no independent final test: the current evaluation split also "
+                "informed model selection and calibration"
             )
 
         if not m.get("live_data", False):

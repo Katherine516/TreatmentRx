@@ -389,7 +389,7 @@ class DeploymentContractTests(unittest.TestCase):
         self.assertIn(f"**{MIN_OPE_EFFECTIVE_SAMPLE:.0f}**", self.section)
 
     def test_it_lists_exactly_the_silent_criteria(self):
-        """Six keys, each able to close the gate alone. A doc that lists five
+        """Seven keys, each able to close the gate alone. A doc that lists six
         tells a reader one of them does not matter."""
         from treatmentrx.feedback.validation_ladder import _SILENT_KEYS
 

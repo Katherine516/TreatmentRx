@@ -457,7 +457,7 @@ def audit_estimation() -> Section:
     )
     section.notes.append(
         "Every estimator's gain over the behaviour policy excludes zero, so the "
-        "improvement is real. Their values overlap each other, so the *ordering* is "
+        "improvement estimate is positive in this synthetic experiment, not independently validated. Their values overlap each other, so the *ordering* is "
         "not — `selected_estimator` is then an interpretability tie-break, not a "
         "measurement, and `estimator_ranking_resolved` says which of the two happened."
         if not training.ranking_is_resolved()

@@ -88,9 +88,9 @@ class EndpointTests(unittest.TestCase):
 
     def test_an_open_stage_has_no_measured_outcome(self):
         """Scoring the stage the patient is standing at would read the future."""
-        from treatmentrx.data.endpoints import EULARResponseEndpoint
+        from treatmentrx.data.endpoints import EULARResponseEndpoint, ResponseTextEndpoint
 
-        state = DataLayer(endpoint=EULARResponseEndpoint()).build_patient_state(
+        state = DataLayer(endpoint=EULARResponseEndpoint(fallback=ResponseTextEndpoint())).build_patient_state(
             sample_ra_bundle()
         )
         self.assertIsNone(state.stages[-1].end_day)
@@ -139,13 +139,19 @@ class EndpointTests(unittest.TestCase):
 
     def test_the_measured_endpoint_falls_back_rather_than_inventing(self):
         """A stage with no DAS28 inside it is not scoreable from measurements."""
-        from treatmentrx.data.endpoints import EULARResponseEndpoint, ResponseTextEndpoint
+        from treatmentrx.data.endpoints import EULARResponseEndpoint, MissingEndpointError, ResponseTextEndpoint
 
-        endpoint = EULARResponseEndpoint()
+        endpoint = EULARResponseEndpoint(fallback=ResponseTextEndpoint())
         self.assertEqual(
             endpoint.score("good response", [], start_day=0, end_day=90),
             ResponseTextEndpoint().score("good response", [], 0, 90),
         )
+        self.assertEqual(
+            endpoint.score_with_source("good response", [], 0, 90)[1],
+            "fallback:response_text",
+        )
+        with self.assertRaises(MissingEndpointError):
+            EULARResponseEndpoint().score("good response", [], 0, 90)
 
     def test_the_default_is_the_text_endpoint(self):
         """Documented, because it is the surprising choice.

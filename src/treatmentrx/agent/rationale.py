@@ -39,8 +39,10 @@ class RationaleGenerator:
                 f"Model: {decision.selected.estimator} under a {decision.selected.regime_type.value} regime, "
                 f"model-averaged over {len(decision.estimates)} estimators "
                 f"(weights {self._weights(decision.model_weights)}). "
-                f"Gap over the nearest arm is {decision.confidence_gap:.3f}, against a "
-                f"{decision.goal_decision.threshold:.2f} bar for this care goal."
+                f"Point-estimated gap over the nearest arm is {decision.confidence_gap:.3f}; "
+                "the minimum-benefit rule applies the "
+                f"{decision.goal_decision.threshold:.2f} care-goal bar to the smallest "
+                "simultaneous lower confidence bound."
             ),
             f"Tailoring drivers: {drivers}.",
             self._separation(decision),
@@ -49,7 +51,7 @@ class RationaleGenerator:
             self._why_not(safe),
             self._attribution(safe),
             safety_text,
-            f"Evidence: {evidence_text}",
+            f"Unverified prototype context (not a clinical citation): {evidence_text}",
             f"Uncertainty: {self.uncertainty_text(decision.uncertainty)}",
         ]
         sections.extend(self._memory_sections(context))
@@ -82,7 +84,8 @@ class RationaleGenerator:
         """
         if safe.status is RecommendationStatus.EQUIPOISE:
             return (
-                f"{goal}: EQUIPOISE — no arm is separated well enough to recommend. "
+                f"{goal}: EQUIPOISE — the evidence does not establish a clinically "
+                "meaningful advantage. "
                 f"{arm} scored highest; {safe.decision.rationale}"
             )
         if safe.status is RecommendationStatus.REVIEW:
@@ -102,9 +105,10 @@ class RationaleGenerator:
         arm = safe.decision.recommended_arm
         if safe.status is RecommendationStatus.EQUIPOISE:
             return (
-                "The model did not find enough separation between the leading treatment "
-                "options to suggest one. The care team should compare the options using "
-                "clinical judgement, safety considerations, and your preferences."
+                "The model did not establish enough benefit, after accounting for "
+                "uncertainty, to suggest one treatment. The care team should compare "
+                "the options using clinical judgement, safety considerations, and "
+                "your preferences."
             )
         if safe.status is RecommendationStatus.REVIEW:
             if self._safety_review(safe):
@@ -115,9 +119,9 @@ class RationaleGenerator:
                     "options rather than the model picking one for you."
                 )
             return (
-                "No treatment suggestion is being shown because this health record falls "
-                "outside the patient patterns on which the model was evaluated. The care "
-                "team should review the case without relying on the model's ranking."
+                "No treatment suggestion is being shown because the model's evidence "
+                "checks require review. The care team should review the case without "
+                "relying on the model's ranking."
             )
         # Only RECOMMEND reaches here — EQUIPOISE and REVIEW returned above, and
         # BLOCKED never calls this method (`AgentLayer.compose` branches on
@@ -259,14 +263,10 @@ class RationaleGenerator:
         not contain one of them. Nothing is re-ranked and nothing is promoted —
         removals are named, and an arm inside this set has not been recommended.
 
-        **The set is not empty on a recommendation, and the prose used not to
-        know that.** Status is decided on the top-two contrast alone, so a lower-
-        scoring arm with a wider interval can survive the exclusion test while
-        the runner-up fails it: measured over 120 patients, **6 (5%)** were
-        recommended with a two-arm set. Those cards read "recommend
-        methotrexate-optimization" in the headline and, four paragraphs down,
-        "Cannot separate: methotrexate-optimization, rituximab ... This is not a
-        recommendation" — invariant 35's defect, in the block written to fix it.
+        The decision layer now requires a singleton set for RECOMMEND. The
+        historical two-arm-recommendation branch below is retained for callers
+        that construct a SafeDecision directly, but the normal workflow cannot
+        enter it.
 
         The information is right and only the framing was wrong, which the oracle
         settles: on all four of the clearest cases the leader and the surviving
@@ -282,6 +282,17 @@ class RationaleGenerator:
         feasible = set(safe.feasible_arms)
         candidates = [arm for arm in decision.candidate_arms if arm in feasible]
         if len(decision.candidate_arms) < 2:
+            if (
+                safe.status is RecommendationStatus.EQUIPOISE
+                and not decision.goal_decision.act
+                and decision.candidate_arms
+            ):
+                return (
+                    "Minimum benefit not established: the top arm is statistically "
+                    "separated from the alternatives, but the smallest simultaneous "
+                    "lower confidence bound does not clear the care-goal threshold. "
+                    "This is not a recommendation."
+                )
             return ""
         withheld = [arm for arm in decision.candidate_arms if arm not in feasible]
         excluded = len(decision.q_values) - len(decision.candidate_arms)

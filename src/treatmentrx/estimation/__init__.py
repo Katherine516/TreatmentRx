@@ -52,6 +52,18 @@ class EstimationLayer:
             )
         if state.estimand_contract is None:
             raise ValueError("PatientState is missing its estimand contract")
+        incompatible_sources = sorted({
+            stage.outcome_source
+            for stage in state.stages
+            if stage.end_day is not None
+            and stage.outcome_source not in {"response_text", "missing_default"}
+        })
+        if incompatible_sources:
+            raise ValueError(
+                "the serving synthetic RA estimators have not been validated "
+                "with this history outcome definition: "
+                + ", ".join(incompatible_sources)
+            )
         menu = tuple(state.feasible_arms)
         # The menu about to be scored must be the one the contract declares.
         #

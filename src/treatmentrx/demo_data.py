@@ -70,6 +70,14 @@ def sample_ra_bundle() -> dict[str, Any]:
             },
             {
                 "resource": {
+                    "resourceType": "Observation",
+                    "code": {"text": "ALT"},
+                    "valueQuantity": {"value": 25, "unit": "U/L"},
+                    "effectiveDay": 365,
+                }
+            },
+            {
+                "resource": {
                     "resourceType": "MedicationRequest",
                     "medicationCodeableConcept": {"text": "methotrexate"},
                     "authoredOnDay": 0,

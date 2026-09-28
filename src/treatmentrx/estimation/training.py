@@ -593,6 +593,7 @@ def deployment_readiness() -> dict[str, object]:
         "expected_calibration_error": calibration.expected_calibration_error,
         "blip_basis_unflagged": not basis_is_flagged(),
         "flagged_modifiers": list(fitted().specification.get("flagged", [])),
+        "independent_final_test": evaluation_partition().has_final_test,
         "live_data": False,
     }
 

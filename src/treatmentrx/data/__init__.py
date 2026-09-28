@@ -39,7 +39,8 @@ class DataLayer:
     `endpoint` decides what a stage's outcome is — the reward everything
     downstream optimises. It defaults to the free-text mapping because that is
     what reproduces this repo's synthetic cohort; a real deployment passes
-    `EULARResponseEndpoint()` or its own. See `data/endpoints.py`.
+    `EULARResponseEndpoint()` or its own. Missing measured outcomes raise unless
+    a fallback is explicitly declared. See `data/endpoints.py`.
     """
 
     def __init__(self, endpoint: Endpoint | None = None) -> None:

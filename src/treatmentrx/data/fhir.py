@@ -30,6 +30,8 @@ class FHIRAdapter:
         return hashlib.sha256(patient_id.encode("utf-8")).hexdigest()[:16]
 
     def parse_bundle(self, bundle: dict[str, Any]) -> PatientRecord:
+        from treatmentrx.regimens import parse_exposure
+
         raw_entries = bundle.get("entry", [])
         entries = [entry.get("resource", {}) for entry in raw_entries]
         patient_entries = [
@@ -62,10 +64,33 @@ class FHIRAdapter:
             if resource.get("resourceType") == "Observation"
         ]
         supply = self._supply_records(entries)
+        orders = [resource for resource in entries
+                  if resource.get("resourceType") in {"MedicationRequest", "MedicationStatement"}]
+        linked_supply = {id(order): [] for order in orders}
+        for record in supply:
+            candidates = []
+            for order in orders:
+                start = int(order.get("authoredOnDay", order.get("startDay", 0)))
+                stop = order.get("stopDay")
+                if record["day"] < start or (stop is not None and record["day"] >= stop):
+                    continue
+                aliases = {str(order.get("id")), f"{order['resourceType']}/{order.get('id')}"} if order.get("id") else set()
+                aliases.update(entry["fullUrl"] for entry in raw_entries
+                               if entry.get("resource") is order and entry.get("fullUrl"))
+                if record["order_references"]:
+                    matched = bool(aliases & set(record["order_references"]))
+                else:
+                    name = self._display(order.get("medicationCodeableConcept", order.get("medication", {})))
+                    matched = name != "unknown" and record["name"].casefold() == name.casefold()
+                if matched:
+                    candidates.append(order)
+            # Ambiguous or unrelated supply remains in realized_exposures, but
+            # cannot silently become adherence or a switch for another order.
+            if len(candidates) == 1:
+                linked_supply[id(candidates[0])].append(record)
         medications = [
-            self._parse_medication(resource, supply)
-            for resource in entries
-            if resource.get("resourceType") in {"MedicationRequest", "MedicationStatement"}
+            self._parse_medication(resource, linked_supply[id(resource)])
+            for resource in orders
         ]
         encounters = [
             int(resource.get("period", {}).get("startDay", resource.get("day", 0)))
@@ -90,6 +115,10 @@ class FHIRAdapter:
             observations=sorted(observations, key=lambda item: item.days_from_baseline),
             encounters=sorted(encounters),
             outcomes=outcomes,
+            realized_exposures=tuple(parse_exposure(r, self._display(
+                r.get("medicationCodeableConcept", r.get("medication", {}))))
+                for r in entries if r.get("resourceType") in
+                {"MedicationDispense", "MedicationAdministration"}),
         )
 
     def _validate_subject_scope(
@@ -176,9 +205,20 @@ class FHIRAdapter:
                     "name": self._display(medication),
                     "day": int(day),
                     "days_supply": resource.get("daysSupply"),
+                    "order_references": self._order_references(resource),
                 }
             )
         return sorted(records, key=lambda record: record["day"])
+
+    def _order_references(self, resource):
+        if resource["resourceType"] == "MedicationDispense":
+            refs = resource.get("authorizingPrescription", [])
+        else:
+            refs = [resource["request"]] if "request" in resource else []
+        if not isinstance(refs, list) or any(not isinstance(ref, dict) or
+                not isinstance(ref.get("reference"), str) for ref in refs):
+            return ["__unresolved_order_reference__"]
+        return [ref["reference"] for ref in refs]
 
     def _parse_medication(
         self, resource: dict[str, Any], supply: list[dict[str, Any]] | None = None
@@ -187,6 +227,8 @@ class FHIRAdapter:
         start_day = int(resource.get("authoredOnDay", resource.get("startDay", 0)))
         stop_day = resource.get("stopDay")
         dispensed_name, days_supply = self._realized(supply or [], start_day, stop_day)
+        from treatmentrx.regimens import parse_exposure
+
         return TreatmentEvent(
             name=self._display(medication),
             start_day=start_day,
@@ -196,6 +238,7 @@ class FHIRAdapter:
             discontinuation_reason=resource.get("discontinuationReason"),
             dispensed_name=dispensed_name,
             dispensed_days_supply=days_supply,
+            exposure=parse_exposure(resource, self._display(medication)),
         )
 
     def _realized(

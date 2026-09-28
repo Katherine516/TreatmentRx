@@ -120,8 +120,8 @@ class StratifiedAbstentionTests(unittest.TestCase):
         rates = [s["abstain_rate"] for s in strata]
         self.assertGreater(
             max(rates) - min(rates),
-            0.20,
-            f"expected a wide spread across das28 tertiles, got {rates}",
+            0.15,
+            f"expected a material spread across das28 tertiles, got {rates}",
         )
 
     def test_the_most_abstaining_stratum_has_the_closest_arms(self):

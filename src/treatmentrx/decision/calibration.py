@@ -16,7 +16,8 @@ class CalibrationEvaluator:
         if len(predicted_probabilities) != len(observed_outcomes):
             raise ValueError("Predictions and outcomes must have the same length")
         if not predicted_probabilities:
-            return CalibrationReport(0.0, threshold, True, [])
+            # No measured outcomes are not evidence of perfect calibration.
+            return CalibrationReport(0.0, threshold, False, [])
 
         reliability_bins: list[dict[str, float]] = []
         ece = 0.0

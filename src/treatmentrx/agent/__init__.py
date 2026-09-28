@@ -93,7 +93,10 @@ class AgentLayer:
                 "feasible_actions": safe.feasible_actions,
             },
             evidence=[
-                Citation(source=f"RA knowledge base {self.knowledge_base.version}", text=passage)
+                Citation(
+                    source=f"Unverified prototype RA context {self.knowledge_base.version}",
+                    text=passage,
+                )
                 for passage in bundle["memory"]["evidence"]
             ],
             memory=bundle["memory"],
@@ -136,7 +139,7 @@ class AgentLayer:
 
     def _evidence_section(self, context: ContextBundle) -> str:
         if not context.evidence:
-            return "No retrieved guideline evidence was available for this arm."
+            return "No verified clinical reference is registered for this arm."
         return " ".join(citation.text for citation in context.evidence)
 
     def _blocked(self, context: ContextBundle, safe: SafeDecision, safety_text: str) -> Recommendation:
