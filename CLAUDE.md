@@ -8,7 +8,7 @@ test fixture, not evidence.
 ## Commands
 
 ```bash
-PYTHONPATH=src python3 -m unittest discover -s tests    # 912 tests, ~10 min
+PYTHONPATH=src python3 -m unittest discover -s tests    # 921 tests, ~10 min
 PYTHONPATH=src python3 -m treatmentrx.cli demo          # one patient end to end
 PYTHONPATH=src python3 -m treatmentrx.cli evaluate      # estimator scorecard
 PYTHONPATH=src python3 -m treatmentrx.cli regimens      # synthetic dose-aware study + HTML case; research-only
@@ -26,6 +26,7 @@ PYTHONPATH=src python3 -m treatmentrx.cli power          # data needed vs absten
 PYTHONPATH=src python3 -m treatmentrx.cli subgroups      # who does it abstain on? (~4s)
 PYTHONPATH=src python3 -m treatmentrx.cli transfer       # fit at site A, score at site B (~50s)
 PYTHONPATH=src python3 -m treatmentrx.cli specification  # is the blip basis missing a modifier? (~3s)
+PYTHONPATH=src python3 -m treatmentrx.feedback.decision_surface   # what each decision rule costs (~4m)
 PYTHONPATH=src python3 -m treatmentrx.feedback.ensemble_agreement  # do the two serving members converge? (~6m)
 PYTHONPATH=src python3 -m treatmentrx.feedback.nuisance_headroom   # what could a better propensity buy? (~3m)
 PYTHONPATH=src python3 -m treatmentrx.cli serve           # HTTP on 127.0.0.1:8371, stdlib only
@@ -234,21 +235,21 @@ has already gone wrong on it. Read the row before the diff, not after.
 
 | touching | read |
 | --- | --- |
-| `q_values`, and anything that ranks from them | 5, 9, 32, 40, 45, 46, 53, 54, 55, 56, 58, 68, 71, 73, 79 |
+| `q_values`, and anything that ranks from them | 5, 9, 32, 40, 45, 46, 53, 54, 55, 56, 58, 68, 71, 73, 79, 85 |
 | `recommended_arm` / `top_scored_arm` | 2, 5, 36, 46, 48, 59, 79 |
 | what the card decomposes | 32, 54, 56, 57, 58, 60, 71 |
 | standard errors and the covariance | 38, 58, 65, 66, 68, 74, 82 |
 | `linalg` | 23, 38, 66, 67, 68, 72, 74, 77 |
 | the serving ensemble | 16, 18, 19, 42, 46, 53, 56, 71, 82 |
-| the candidate set and the abstention rate | 21, 22, 24, 32, 55, 77 |
+| the candidate set and the abstention rate | 21, 22, 24, 32, 55, 77, 84 |
 | the arm and molecule vocabularies | 3, 62, 63 |
-| Layer 1 ingestion and the contract | 6, 13, 51, 64 |
-| policy value and off-policy evaluation | 30, 39, 41, 42, 43, 83 |
+| Layer 1 ingestion and the contract | 6, 13, 51, 64, 85 |
+| policy value and off-policy evaluation | 30, 39, 41, 42, 43, 83, 86 |
 | the validation gate | 14, 25, 41, 79, 80 |
 | the blip basis | 57, 68, 72 |
 | the safety layer | 1, 35, 54, 61, 70, 81 |
 | `cli audit` and the layer sections | 2, 33, 36, 62, 65, 66, 69 |
-It reaches **59 of 83**. The rest are one-offs — a single
+It reaches **62 of 86**. The rest are one-offs — a single
 component, found once, unlikely to be what you are holding — and they are not
 listed here because a row of one is not an index, it is a search result.
 `tests/test_docs.py` derives this table from the invariant bodies and fails when
@@ -3509,6 +3510,156 @@ it goes stale, which is the only thing that makes an index worth having.
    sampling noise inflates it upward at small seed counts, which is exactly
    what invariant 74 recorded when five seeds reversed a sign that eight did
    not.
+
+84. **The conservative decision rule is not buying accuracy, and a table is
+   what says so.** The agent recommends for 11% of patients and three
+   overlapping strata (union 207 of 240) abstain for 100% of their members.
+   The question "is the bar right?" has no answer in the abstract, so
+   `feedback/decision_surface.py` sweeps the two levers that exist — the
+   care-goal threshold and the family-wise level that `simultaneous_alpha`
+   sets — and runs the **real** `DecisionLayer` in every cell rather than
+   reimplementing it, because a second decision path is the failure this repo
+   opens with.
+
+   | family | alpha | threshold | recommends | oracle arm | mean regret | strata at 100% |
+   | --- | --- | --- | --- | --- | --- | --- |
+   | 1 (pointwise) | 0.0500 | 0.00 | **47%** | **1.000** | **0.00000** | 0 |
+   | 1 | 0.0500 | 0.02 | 21% | 1.000 | 0.00000 | 0 |
+   | 5 | 0.0100 | 0.02 | 14% | 1.000 | 0.00000 | 0 |
+   | 15 | 0.0033 | 0.01 | 16% | 1.000 | 0.00000 | 0 |
+   | **15 (deployed)** | **0.0033** | **0.02** | **11%** | 1.000 | 0.00000 | **3** |
+   | 15 | 0.0033 | 0.06 | 2% | 1.000 | 0.00000 | 3 |
+
+   **The cost column is flat at zero across all fifteen cells.** Even the most
+   permissive — pointwise, no minimum benefit, recommending for 47% — picks the
+   oracle arm every time at zero regret over 56 commitments. So within this
+   range the conservative bar buys **no regret improvement whatsoever**. That
+   does not make it wrong: it is buying type-I error control on the *effect
+   estimate*, which is a different and legitimate goal. What it means is that
+   the usual argument for it — "we abstain because we would otherwise be
+   wrong" — is not supported by measurement on this cohort, and anyone
+   defending the bar should defend the error-rate claim instead.
+
+   The reason accuracy saturates is the singleton `candidate_arms`
+   requirement, which survives every cell: the patients whose ranking is wrong
+   are exactly those with tiny gaps, and a set that `robustly_distinguishable`
+   leaves non-singleton excludes them before the threshold is ever consulted. `if_forced_to_commit` reads 0.925 over all 120,
+   so the ranking is *not* perfect — it is perfect on everything that clears
+   the set.
+
+   **The threshold dominates the strata, not the family**, which is the
+   opposite of what an earlier reading of this file said and is the main reason
+   the surface was worth building:
+
+   | | threshold 0.00 | 0.02 | 0.04 |
+   | --- | --- | --- | --- |
+   | anti-CCP negative | 83-98% | 98-100% | **100%** |
+   | TNF naive | 63-78% | 91-100% | **100%** |
+   | das28 >= 5.89 | 77-93% | 93-100% | **100%** |
+
+   At threshold 0.04 and above every stratum is mute at every family size. The
+   deployed cell sits exactly on the corner where all three reach 100%, and one
+   notch on either lever takes them to 98/99/93 — off *exactly* 100%, which is
+   a qualitative change and barely a quantitative one. **No setting in this
+   range makes the agent usable for seronegative patients**, and that is
+   correct rather than a defect: rituximab's blip carries `+0.14 * anti_ccp`,
+   so removing seropositivity removes the main thing separating the arms
+   (invariant 32). `abstention_is_earned` holds in all fifteen cells.
+
+   Read the cost columns beside the rate, always. Every cell that recommends
+   more also recommends on smaller true gaps, and a rule that recommends twice
+   as often at ten times the regret is worse. This table exists so a clinician
+   can set the bar on evidence — not so anyone here can tune it until the rate
+   looks acceptable, which is what invariant 32 forbids.
+
+85. **Layer 1's headline metrics round-tripped correct records while the gate
+   behind them accepted five of six corrupt ones.** `stage_count_exact` and
+   `visit_interval_exact` both read 1.0, and they are honest — the
+   reconstruction really does recover the generator's stage structure from
+   dates and drug names. What they cannot see is the other direction, which is
+   invariant 64's lesson at a different object, and measuring it found a real
+   hole:
+
+   | malformed medication list | before | after |
+   | --- | --- | --- |
+   | stop day before start day | **accepted** | refused |
+   | duplicated FHIR resource | **accepted, 4 stages** | refused |
+   | line overlapping the next | accepted, silent | accepted, **warned** |
+   | two lines starting the same day | accepted, silent | accepted, warned |
+   | entries in reverse order | accepted | accepted *(control)* |
+   | no stop day on a completed line | accepted | accepted *(legitimate)* |
+
+   **The duplicate is the one that reached a number.** A repeated resource
+   reconstructed as a fourth stage, so `stage_index` moved — and with it the
+   remaining horizon `q_values` divides by (invariant 9) and the stage block
+   the blip is read from. No diagnostic fired anywhere. A stop day before a
+   start day is invariant 13's case exactly: an impossible value, like a DAS28
+   of -5 against `PLAUSIBLE_RANGES`, modelled silently. Both now raise
+   `DataContractError` at the gate rather than reaching an estimator.
+
+   Overlap is deliberately a **warning** and not a refusal, and the reason is
+   clinical rather than technical: combination and concomitant therapy overlap
+   legitimately and `is_concomitant` already filters the clearest cases, so
+   only *line* overlap troubles a one-arm-per-stage regime. Refusing it is a
+   decision about real extracts, not about this fixture, and it is left to
+   `docs/OPEN_CLINICAL_DECISIONS.md` rather than taken in passing — the same
+   disposition invariant 64 took on the ESR-instead-of-CRP record.
+
+   `stage_reconstruction_refuses_corruption` scores it with recall and
+   precision separate, for invariant 64's reason: a gate that refused every
+   record would post perfect recall, and the three legitimate rows are what
+   stop that reading. It reads 1.000 / 1.000 over 2 corrupt and 3 legitimate;
+   before the contract gained the checks, recall was **0.0**.
+
+86. **The research stack's headline is that more data made the wrong model more
+   confidently wrong, and the serving path selects on the same kind of
+   criterion.** Twenty-six modules, fourteen test files and twenty documents
+   arrived with no entry in this record. Reading them, one finding dominates
+   and it is `docs/UNCERTAINTY_V3_RESULTS.md`'s:
+
+   | scenario | N=600 | N=2,000 | N=6,000 |
+   | --- | --- | --- | --- |
+   | delayed harm, full-family coverage | 11/12 | 11/12 | **3/12** |
+   | recorded modifier, full-family coverage | 5/12 | **0/12** | **0/12** |
+   | recorded modifier, false research recommendations | 0 | 2 | **7** |
+
+   Coverage **degrading** as the sample grows is the signature this file has
+   catalogued twice already — invariant 40's stage-0 row and invariant 75's
+   clamp — a bias that stays fixed while the interval shrinks around it. The
+   diagnosis in that document is the useful part: immediate-reward
+   cross-validation selected a basis too simple for the conditional value under
+   the *future* policy, so the defect is in the **selection criterion**, not the
+   estimator, and no amount of data repairs a criterion that optimises the
+   wrong quantity.
+
+   **The RA serving path has the same shape.** `best_score()` and the Bayesian
+   model-averaging weights both key on `ipw_policy_value`, which invariant 39
+   established is a **per-decision** quantity, while what the agent deploys is a
+   three-stage regime whose own value is a different number (0.7405 against
+   0.8263, with effective samples 75.5 against 14.6). Invariant 39 calls that
+   "defensible for a per-decision comparison against a per-decision
+   `behaviour_value`", and that remains true — but the V3 study is the first
+   measurement anywhere here of what this class of mismatch does as n grows,
+   and it does not shrink.
+
+   **It is inert today for a fragile reason.** `ranking_is_resolved()` is
+   **False** and the BMA weights are **0.4985 / 0.5015** — the criterion cannot
+   separate the two serving members at all, so the interpretability tie-break
+   governs and the averaging is a coin-flip either way. The mismatch is
+   harmless because the criterion has no resolving power, which is not the same
+   as the criterion being right, and it stops being harmless exactly when more
+   data gives it power. That is the connection worth carrying out of the
+   research stack: its finding is about the criterion, and the criterion is
+   shared.
+
+   What is **not** claimed here: none of these modules has been independently
+   verified by me beyond running them and reading their outputs. Their tests
+   are genuinely adversarial — `test_pooled_fit_does_not_use_oracle_rewards_or_propensities`,
+   `test_failed_datasets_remain_in_denominators`, `test_repeated_rare_patients_do_not_create_independent_support`
+   — and the clinical gate is structurally quarantined (no module under
+   `data/`, `decision/`, `safety/`, `agent/`, `training.py` or `service.py`
+   imports the dose study; `recommended_action` is hardcoded null). That is the
+   boundary, and it held under inspection.
 
 ## What is real vs. still a placeholder
 

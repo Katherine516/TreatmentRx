@@ -85,6 +85,33 @@ artefact that more data fixes quickly — it is where the bar sits.
 question and carries the same decomposition; this file is the internal register
 of all four decisions.
 
+**The surface, so the choice is made on evidence rather than argument.**
+`feedback/decision_surface.py` runs the real `DecisionLayer` in every cell
+(invariant 84). Recommendation rate, and in every single cell the agent picks
+the oracle arm 100% of the time at zero regret:
+
+| | threshold 0.00 | 0.01 | 0.02 | 0.04 | 0.06 |
+| --- | --- | --- | --- | --- | --- |
+| pointwise (1) | **47%** | 35% | 21% | 10% | 8% |
+| leader-vs-each (5) | 34% | 23% | 14% | 8% | 5% |
+| **all pairs (15, deployed)** | 29% | 16% | **11%** | 8% | 2% |
+
+**No cell costs any accuracy.** Even at 47% the agent is never wrong, because
+the singleton candidate-set requirement excludes the small-gap patients before
+the threshold is consulted. So the argument for the current bar cannot be "we
+would otherwise recommend the wrong arm" — on this cohort that is measurably
+untrue. It has to be an argument about type-I error on the effect estimate,
+which is legitimate but different.
+
+The three 100% strata respond to the **threshold**, not the family, and no
+setting rescues seronegative patients:
+
+| | threshold 0.00 | 0.02 | 0.04 |
+| --- | --- | --- | --- |
+| anti-CCP negative | 83-98% | 98-100% | **100%** |
+| TNF naive | 63-78% | 91-100% | **100%** |
+| das28 >= 5.89 | 77-93% | 93-100% | **100%** |
+
 **What we recommend not doing:** tuning the threshold down to raise the
 recommendation rate. That is the direction invariant 32 exists to refuse. If
 87.9% is too silent, the honest levers are the family size (question 2) and

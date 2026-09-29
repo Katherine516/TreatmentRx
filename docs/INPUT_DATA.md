@@ -429,3 +429,25 @@ easy to overlook precisely because the fixture never exercises it:
   `BLOCK_ON_STALE_SAFETY_LAB` stays False until it has one.
 
 See `docs/OPEN_CLINICAL_DECISIONS.md` §2.
+
+### 4.7 The medication list has to reconstruct into stages
+
+Layer 1 rebuilds the treatment history from dates and drug names, and
+`stage_index` is what decides the remaining horizon `q_values` divides by
+(invariant 9). Three ways a real extract corrupts that, two of which used to
+be accepted silently (invariant 85):
+
+* a **stop day before its start day** is refused. An impossible duration is
+  invariant 13's case, like a DAS28 of -5.
+* a **duplicated resource** is refused. Repeating one `MedicationRequest`
+  reconstructed as an extra decision point, which moved the horizon and the
+  stage block the blip was read from, with no diagnostic anywhere.
+* **overlapping treatment lines** are *warned*, not refused. Combination and
+  concomitant therapy overlap legitimately; only two *line* treatments running
+  at once trouble a one-arm-per-stage regime. Whether a real extract should be
+  refused for it is a clinical question, not a technical one.
+
+Order does not matter — the adapter sorts — and a completed line with no stop
+day is legitimate, since the builder derives the end from the next start. Both
+are scored as controls so the refusal figures mean something.
+
