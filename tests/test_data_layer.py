@@ -995,3 +995,92 @@ class RetrospectiveBundleTests(unittest.TestCase):
             with self.subTest(through_stage=index):
                 with self.assertRaises(ValueError):
                     trajectory_to_bundle(trajectory, through_stage=index)
+
+
+class StageReconstructionGateTests(unittest.TestCase):
+    """A medication list that would mis-reconstruct the stage history.
+
+    `stage_count_exact` reads 1.0 and is an honest round-trip identity: the
+    reconstruction really does recover the generator's structure from dates and
+    drug names. It cannot see the other direction, and measured there, five of
+    six malformed lists were accepted. The duplicate is the one that reached a
+    number — it reconstructed as a fourth stage, moving `stage_index` and with
+    it the remaining horizon `q_values` divides by. See invariant 85.
+    """
+
+    @staticmethod
+    def _medications(bundle):
+        return [
+            entry["resource"] for entry in bundle["entry"]
+            if entry["resource"].get("resourceType") == "MedicationRequest"
+        ]
+
+    def _bundle(self):
+        import copy
+
+        from treatmentrx.demo_data import sample_ra_bundle
+
+        return copy.deepcopy(sample_ra_bundle())
+
+    @staticmethod
+    def _error():
+        from treatmentrx.data.contract import DataContractError
+
+        return DataContractError
+
+    def test_a_stop_day_before_its_start_day_is_refused(self):
+        bundle = self._bundle()
+        first = self._medications(bundle)[0]
+        first["stopDay"] = first["authoredOnDay"] - 50
+        with self.assertRaises(self._error()) as raised:
+            DataLayer().build_patient_state(bundle)
+        self.assertIn("ends before it starts", str(raised.exception))
+
+    def test_a_duplicated_resource_is_refused_rather_than_adding_a_stage(self):
+        """The defect, stated as the thing that would happen without the gate."""
+        bundle = self._bundle()
+        bundle["entry"].append({"resource": dict(self._medications(bundle)[0])})
+        with self.assertRaises(self._error()) as raised:
+            DataLayer().build_patient_state(bundle)
+        self.assertIn("Duplicate treatment event", str(raised.exception))
+        # And the reason it matters is named, not left to the reader.
+        self.assertIn("horizon", str(raised.exception))
+
+    def test_overlapping_lines_warn_rather_than_block(self):
+        """Deliberate, and clinical rather than technical: combination therapy
+        overlaps legitimately, so only *line* overlap is reported."""
+        bundle = self._bundle()
+        self._medications(bundle)[0]["stopDay"] = 10_000
+        state = DataLayer().build_patient_state(bundle)
+        overlaps = [
+            issue for issue in state.data_contract.issues
+            if "overlap" in issue.message
+        ]
+        self.assertEqual(len(overlaps), 1)
+        self.assertEqual(overlaps[0].severity, "warning")
+
+    def test_the_gate_admits_the_legitimate_records(self):
+        """Precision. A gate that refused everything would post perfect recall,
+        so the controls are what make the recall figure mean anything."""
+        unchanged = DataLayer().build_patient_state(self._bundle())
+
+        reversed_entries = self._bundle()
+        reversed_entries["entry"].reverse()
+        # The adapter sorts, so order must not matter.
+        self.assertEqual(
+            [stage.treatment for stage in
+             DataLayer().build_patient_state(reversed_entries).stages],
+            [stage.treatment for stage in unchanged.stages],
+        )
+
+        no_stop_day = self._bundle()
+        self._medications(no_stop_day)[0].pop("stopDay", None)
+        # Legitimate: the builder derives the end from the next start.
+        self.assertEqual(
+            len(DataLayer().build_patient_state(no_stop_day).stages),
+            len(unchanged.stages),
+        )
+        self.assertFalse([
+            issue for issue in unchanged.data_contract.issues
+            if issue.severity == "error"
+        ])

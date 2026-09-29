@@ -166,6 +166,7 @@ def audit_ingestion(n: int = 40, seed: int = AUDIT_SEED) -> Section:
         # only thing they can report is that the fixture is well formed. This is
         # the one Layer 1 number scored on records built to fail.
         "identification_matches_the_features": _identification_against_the_features(),
+        "stage_reconstruction_refuses_corruption": _stage_reconstruction_gate(),
         "leakage_assertions": {
             "patients": ingested,
             **leakage_fired,
@@ -1614,6 +1615,106 @@ def audit_runtime(repeats: int = 30) -> Section:
         "deterministic_across_runs": first == second,
     }
     return section
+
+
+def _stage_reconstruction_gate() -> dict[str, object]:
+    """Does Layer 1 refuse a medication list that would mis-reconstruct?
+
+    `stage_count_exact` and `visit_interval_exact` sit at 1.0 and are honest
+    round-trip identities — the reconstruction recovers a record the fixture
+    built correctly. What they cannot see is the other direction, and that is
+    where the defect was: of six malformed medication lists, **five were
+    accepted**, and a duplicated FHIR resource silently produced a fourth
+    stage. `stage_index` moves with the stage count, and with it the remaining
+    horizon `q_values` divides by (invariant 9) and the block the blip is read
+    from — so a duplicated resource reached a number.
+
+    Scored the way invariant 64 scores identification, with recall and
+    precision separate: a gate that refused every record would post perfect
+    recall, and the legitimate rows are what stop that reading. `reverse order`
+    is the negative control the adapter's sort is supposed to handle, and
+    `missing stop day` is ordinary (the builder derives the end from the next
+    start).
+
+    Overlap is deliberately a **warning** rather than a refusal: combination
+    and concomitant therapy overlap legitimately, and only *line* overlap is a
+    problem for a one-arm-per-stage regime. That is a judgement about real
+    extracts, so it is reported and served.
+    """
+    import copy
+
+    from treatmentrx.demo_data import sample_ra_bundle
+
+    def _medications(bundle):
+        return [
+            entry["resource"] for entry in bundle["entry"]
+            if entry["resource"].get("resourceType") == "MedicationRequest"
+        ]
+
+    def _stop_before_start(bundle):
+        meds = _medications(bundle)
+        meds[0]["stopDay"] = meds[0]["authoredOnDay"] - 50
+
+    def _duplicate(bundle):
+        bundle["entry"].append({"resource": dict(_medications(bundle)[0])})
+
+    def _reversed(bundle):
+        bundle["entry"].reverse()
+
+    def _no_stop_day(bundle):
+        _medications(bundle)[0].pop("stopDay", None)
+
+    # (label, mutation, must be refused)
+    cases = (
+        ("unmodified", lambda bundle: None, False),
+        ("stop day before start day", _stop_before_start, True),
+        ("duplicated medication resource", _duplicate, True),
+        ("entries in reverse order", _reversed, False),
+        ("no stop day on a completed line", _no_stop_day, False),
+    )
+
+    layer = DataLayer()
+    corrupt = legitimate = refused_corrupt = refused_legitimate = 0
+    accepted_corrupt: dict[str, int] = {}
+    refused_good: dict[str, str] = {}
+    for label, mutate, must_refuse in cases:
+        bundle = copy.deepcopy(sample_ra_bundle())
+        mutate(bundle)
+        try:
+            state = layer.build_patient_state(bundle)
+            refused = None
+        except DataContractError as error:
+            state, refused = None, str(error)
+        if must_refuse:
+            corrupt += 1
+            if refused is not None:
+                refused_corrupt += 1
+            else:
+                accepted_corrupt[label] = len(state.stages)
+        else:
+            legitimate += 1
+            if refused is not None:
+                refused_legitimate += 1
+                refused_good[label] = refused[:80]
+    return {
+        "cases": len(cases),
+        "corrupt_records": corrupt,
+        "refusal_recall": _rate(refused_corrupt, corrupt),
+        "legitimate_records": legitimate,
+        "refusal_precision": _rate(legitimate - refused_legitimate, legitimate),
+        "accepted_but_corrupt": accepted_corrupt,
+        "refused_but_legitimate": refused_good,
+        "note": (
+            "The companion to `stage_count_exact`, which is a round-trip "
+            "identity on a correct record and so can only report that the "
+            "fixture is correct. This asks the other direction. Before the "
+            "contract gained these checks, recall here was 0.0 and a "
+            "duplicated resource reconstructed as a fourth stage, moving "
+            "`stage_index` and the horizon that `q_values` divides by. "
+            "Overlapping treatment lines are a warning rather than a refusal "
+            "and are deliberately absent from the corrupt set."
+        ),
+    }
 
 
 def _rate(numerator: int, denominator: int) -> float | None:

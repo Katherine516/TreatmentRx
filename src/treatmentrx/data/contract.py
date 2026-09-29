@@ -155,6 +155,78 @@ class RADataContract:
                 )
             )
 
+        # Three ways a medication list corrupts the stage history, all of which
+        # `StageHistoryBuilder` reconstructed from silently. Invariant 13's rule:
+        # an impossible value is an error, because modelling it moves the
+        # recommendation with nothing to show for it. Measured before being
+        # written — of six malformed records, five were accepted.
+        negative = [
+            medication for medication in patient.medications
+            if medication.stop_day is not None
+            and medication.stop_day < medication.start_day
+        ]
+        if negative:
+            issues.append(
+                DataContractIssue(
+                    field="medications.stop_day",
+                    severity="error",
+                    message=(
+                        "A treatment event ends before it starts "
+                        f"({negative[0].name}: {negative[0].start_day} to "
+                        f"{negative[0].stop_day}); the stage it defines has no duration."
+                    ),
+                )
+            )
+
+        # A duplicated FHIR resource is the one that reaches a number. It adds
+        # a *stage*, so `stage_index` moves, and with it the remaining horizon
+        # that `q_values` divides by (invariant 9) and the stage block the blip
+        # is read from. Measured: duplicating one entry took the demo patient
+        # from three stages to four with no diagnostic anywhere.
+        seen: set[tuple[str, int]] = set()
+        for medication in patient.medications:
+            key = (medication.name, medication.start_day)
+            if key in seen:
+                issues.append(
+                    DataContractIssue(
+                        field="medications",
+                        severity="error",
+                        message=(
+                            f"Duplicate treatment event ({medication.name} on day "
+                            f"{medication.start_day}); it would be reconstructed as a "
+                            "second decision point and shift the remaining horizon."
+                        ),
+                    )
+                )
+                break
+            seen.add(key)
+
+        # Overlap is a *warning*, not an error, and the difference is clinical
+        # rather than technical: concomitant and combination therapy overlap
+        # legitimately, and `is_concomitant` already excludes the clearest
+        # cases from the line events above. What the estimators cannot
+        # represent is two *line* treatments running at once, because the
+        # sequential regime assumes one arm per stage. So it is reported and
+        # served rather than refused; widening this to an error is a decision
+        # about real extracts, not about this fixture.
+        overlaps = [
+            (first.name, second.name)
+            for first, second in zip(line_events, line_events[1:])
+            if first.stop_day is not None and first.stop_day > second.start_day
+        ]
+        if overlaps:
+            issues.append(
+                DataContractIssue(
+                    field="medications.stop_day",
+                    severity="warning",
+                    message=(
+                        f"{len(overlaps)} treatment line(s) overlap the next "
+                        f"(first: {overlaps[0][0]} into {overlaps[0][1]}); the "
+                        "sequential regime assumes one arm per stage."
+                    ),
+                )
+            )
+
         # Units first: a range check on a value in the wrong unit is a range
         # check on the wrong number, and the conversion has already happened by
         # the time the record reaches here.
