@@ -81,7 +81,7 @@ artefact that more data fixes quickly — it is where the bar sits.
    re-derived for their current role. This is invariant 24's rule — a measured
    constant whose meaning changed needs re-measuring.
 
-`docs/PROFESSOR_DECISION_RULE_QUESTION.md` is the sendable draft of this
+`docs/PROFESSOR_EMAIL.md` is the sendable draft of this
 question and carries the same decomposition; this file is the internal register
 of all four decisions.
 

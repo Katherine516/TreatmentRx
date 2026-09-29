@@ -6,7 +6,7 @@ this repository cannot be substituted for any item marked *pending*.
 
 ## 1. Lock the clinical question before accessing real outcomes
 
-The [professor-facing decision-rule question](PROFESSOR_DECISION_RULE_QUESTION.md)
+The [professor-facing decision-rule question](PROFESSOR_EMAIL.md)
 records the current synthetic interval width, overlapping abstention strata,
 and specific endpoint, benefit, and error-tolerance decisions needed before
 this rule can be considered for clinical validation.

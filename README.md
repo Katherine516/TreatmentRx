@@ -91,7 +91,7 @@ it.
 
 The [latest six-layer review](docs/CLAUDE_CHANGE_REVIEW.md) covers safety-lab
 provenance, the current lower-bound decision rule, subgroup abstention, and the
-[draft question for the biostatistics professor](docs/PROFESSOR_DECISION_RULE_QUESTION.md).
+[draft email to the biostatistics professor](docs/PROFESSOR_EMAIL.md).
 
 **Research scaffolding, not a medical device.** Nothing here is clinically
 validated, and the synthetic cohort is a test fixture, not evidence.

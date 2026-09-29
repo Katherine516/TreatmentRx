@@ -138,7 +138,7 @@ invariant 32 argues against anyway, moves recommendations from 14/120 only to
 21/120 even with the singleton requirement also waived. The lever is sample
 size or the threshold, not the family. That is a decision rather than a defect,
 written up in `docs/OPEN_CLINICAL_DECISIONS.md` §1 and as a sendable draft in
-`docs/PROFESSOR_DECISION_RULE_QUESTION.md`.
+`docs/PROFESSOR_EMAIL.md`.
 
 Missing ALT or eGFR blocks feasible actions; a *stale* or undated one warns
 (invariant 81) — `StageRecord.feature_days` carries the measurement date, which

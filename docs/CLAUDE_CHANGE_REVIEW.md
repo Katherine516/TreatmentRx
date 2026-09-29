@@ -22,7 +22,7 @@ must not be treated as clinical validation of this workflow.
    makes the remaining freshness gap explicit. The FHIR adapter also defaults
    an observation with no `effectiveDay` or `day` to day 0, so an undated lab
    can enter that same path.
-4. **Statistical decision:** the [question for the professor](PROFESSOR_DECISION_RULE_QUESTION.md)
+4. **Statistical decision:** the [question for the professor](PROFESSOR_EMAIL.md)
    contains the verified numbers, their denominators, and the decisions needed
    before any clinical threshold or multiplicity method changes.
 
