@@ -12,6 +12,24 @@ experiments merely to recover their results.
 
 ## Continuation checkpoint, 2026-10-08
 
+### Latest matched-policy development screen
+
+The next priorities are implemented and evaluated in
+`docs/MATCHED_CONTINUATION_PROTOCOL_20261008.md` and
+`docs/MATCHED_CONTINUATION_RESULTS_20261008.md`. A permanent fixed-policy
+reference, durable worker/draw accounting and an observed-data bounded terminal
+model now support a conditional-policy methods track. The independent 20-fit
+screen completed all 8,000 candidate bootstrap refits. Terminal high-clamp RMSE
+fell 38.4% versus the matched linear comparator, but bounded complete-follow-up
+stage-1 family coverage remained 81.5%. The retained target's 95.0% coverage at
+stage 1 accompanies much wider intervals and larger errors; it is not a reason
+to choose that target. No candidate was promoted, no confirmation seeds were
+inspected and no email was sent. All 1,162 regression tests passed; serving and
+cohort pins remain unchanged. The next technical priority is the conditional
+expectation of future value at stage 1, not oncology expansion.
+
+### Earlier checkpoint (preserved)
+
 The four logical checkpoint commits, external artifact archive, permanent
 qualified reference and seven-variant coverage diagnosis were already complete
 when work resumed. The diagnosis results had remained in scratch storage while

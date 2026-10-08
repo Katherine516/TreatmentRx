@@ -92,6 +92,12 @@ is in `docs/INVARIANTS.md`.
   rate or a measurement of clinician fallback.
 - **Six decisions block the next study**, including what dropout means and what
   to do with comorbid problem lists: `docs/OPEN_CLINICAL_DECISIONS.md`.
+- **Matched-policy research does not clear the inference gate.** The independent
+  20-fit study completed 8,000 bootstrap refits. Bounded terminal regression
+  reduced high-clamp RMSE by 38.4%, but complete-follow-up stage-1 family coverage
+  remained 81.5%. See `docs/MATCHED_CONTINUATION_RESULTS_20261008.md`. The next
+  focus is conditional continuation regression; serving is unchanged and
+  confirmation remains on hold. Professor email sending remains on hold too.
 - **Figures in `docs/INVARIANTS.md` are historical**: each describes the rules
   when it was measured. Check its recorded protocol and artifact before quoting
   it; do not repeat completed experiments solely to recover their results.

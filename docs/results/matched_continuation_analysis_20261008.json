@@ -1,0 +1,104 @@
+{
+  "scope": "posthoc_analysis_of_prespecified_development_results",
+  "summary_sha256": "e85f4aa85c001c85dbdb034d7404a88327d29e50e455313c6d3f835b3d42fc00",
+  "source_sha256": "e4f231d976aad0b987e6979b3f4df11f45ea6f8937b21bc4f91565c80c6f7a61",
+  "workers": 20,
+  "paired_complete": {
+    "1": {
+      "coverage_difference": {
+        "mean": 0.005,
+        "monte_carlo_se": 0.019834844406538182,
+        "approximate_95pct_interval": [
+          -0.03387629503681484,
+          0.04387629503681483
+        ]
+      },
+      "high_clamp_rmse_reduction": 0.1682506178803146,
+      "jackknife_se_of_reduction": 0.048234016838341096,
+      "approximate_95pct_interval_of_reduction": [
+        0.07371194487716605,
+        0.26278929088346314
+      ]
+    },
+    "2": {
+      "coverage_difference": {
+        "mean": 0.04,
+        "monte_carlo_se": 0.016858544608470492,
+        "approximate_95pct_interval": [
+          0.006957252567397834,
+          0.07304274743260217
+        ]
+      },
+      "high_clamp_rmse_reduction": 0.38373403934166517,
+      "jackknife_se_of_reduction": 0.0732741042016902,
+      "approximate_95pct_interval_of_reduction": [
+        0.2401167951063524,
+        0.5273512835769779
+      ]
+    }
+  },
+  "uncertainty": {
+    "bounded_complete": {
+      "1": {
+        "median_interval_halfwidth": 0.07757812489900634,
+        "maximum_reference_halfwidth": 0.001965904671009912
+      },
+      "2": {
+        "median_interval_halfwidth": 0.0663284510213069,
+        "maximum_reference_halfwidth": 0.0
+      }
+    },
+    "bounded_retained": {
+      "1": {
+        "median_interval_halfwidth": 0.2038497777601672,
+        "maximum_reference_halfwidth": 0.0023666048619540025
+      },
+      "2": {
+        "median_interval_halfwidth": 0.0663284510213069,
+        "maximum_reference_halfwidth": 0.0
+      }
+    },
+    "linear_complete": {
+      "1": {
+        "median_interval_halfwidth": 0.07616335811951458,
+        "maximum_reference_halfwidth": 0.001965904671009912
+      },
+      "2": {
+        "median_interval_halfwidth": 0.06724188412530496,
+        "maximum_reference_halfwidth": 0.0
+      }
+    },
+    "linear_retained": {
+      "1": {
+        "median_interval_halfwidth": 0.20350076265014852,
+        "maximum_reference_halfwidth": 0.0023666048619540025
+      },
+      "2": {
+        "median_interval_halfwidth": 0.06724188412530496,
+        "maximum_reference_halfwidth": 0.0
+      }
+    },
+    "q_fixed_complete": {
+      "1": {
+        "median_interval_halfwidth": 0.047015069679005136,
+        "maximum_reference_halfwidth": 0.001965904671009912
+      },
+      "2": {
+        "median_interval_halfwidth": 0.062133028601005634,
+        "maximum_reference_halfwidth": 0.0
+      }
+    }
+  },
+  "terminal_sd": {
+    "bounded_complete": {
+      "mean": 0.04747723212601354,
+      "minimum": 0.04488346948969395,
+      "maximum": 0.050332616075756634
+    },
+    "bounded_retained": {
+      "mean": 0.04747723212601354,
+      "minimum": 0.04488346948969395,
+      "maximum": 0.050332616075756634
+    }
+  }
+}

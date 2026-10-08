@@ -135,16 +135,29 @@ for stage-specific/subgroup or simultaneous endpoints. Revise and freeze the
 sample-size calculation using an independently specified precision/power goal
 before executing confirmation; record compute requirements prospectively.
 
-Proposed research gates, subject to statistical review: stage-specific family
-coverage close to nominal, an approved lower coverage tolerance and confidence
-bound, adequate numerical reference precision, explicit bootstrap failure
-limits, dose/history support and acceptable false-recommendation/abstention
-behavior. Clinical MCID, endpoint, comorbidity routing and clinical error limits
-still require domain decisions. **Confirmation is not launched if development
-still shows material bias or unexplained undercoverage.** The initial question,
-candidates and reserved seeds are frozen; acceptance thresholds and the final
-confirmation sample size are explicitly pending. Oncology and demographic
-confounding experiments remain downstream of that gate.
+### Confirmation planning addendum
+
+This planning detail does not change the committed v1 development predictions,
+candidates, seed block or analysis. Confirmation has not started.
+
+The proposed technical confirmation endpoint is the fit-level mean of the
+stage-specific operational family-coverage fraction. Protect the four primary
+bounded-model endpoints (two stages by two dropout targets) with simultaneous
+one-sided confidence bounds. A **0.93 lower coverage tolerance** is a proposed
+methodological margin below nominal 0.95; it is not a clinical safety threshold.
+Before confirmation, lock the confidence-bound construction and size it for at
+least 80% probability of clearing 0.93 when actual family coverage is 0.95.
+Also require complete failure accounting, qualified reference precision,
+prespecified support floors and a bootstrap Monte Carlo precision audit. Report
+recommendation errors and abstention as secondary endpoints; their clinical
+acceptance limits and the outcome MCID remain pending domain decisions.
+
+**Confirmation is not launched if development still shows material bias or
+unexplained undercoverage.** The initial question, candidates and reserved seeds
+are frozen. The proposed technical margin is explicit, while final sample size,
+confidence-bound construction and clinical acceptance criteria await the next
+protocol revision. Oncology and demographic confounding experiments remain
+downstream of that gate.
 
 ## Method references
 

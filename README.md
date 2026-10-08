@@ -19,6 +19,21 @@ service; its intermediate-stage reference containment remains inadequate.
 
 ## Current diagnostic priority
 
+The [matched-continuation protocol](docs/MATCHED_CONTINUATION_PROTOCOL_20261008.md)
+evaluates conditional treatment contrasts under a Q policy learned on a separate
+cohort and frozen by fingerprint. It compares linear and bounded terminal
+regressions, repeats the full backward fit in patient bootstraps, records every
+failed attempt and retains resumable raw results. Both dropout targets remain
+visible. Run:
+
+```bash
+PYTHONPATH=src python3 -m treatmentrx.feedback.matched_continuation_study --output-dir artifacts/matched-continuation-v1
+```
+
+The completed [results and layer evaluation](docs/MATCHED_CONTINUATION_RESULTS_20261008.md)
+show better bounded terminal estimates but unresolved earlier-stage coverage;
+confirmation remains on hold.
+
 The [priority bridge protocol](docs/PRIORITY_BRIDGE_PROTOCOL_20261007.md)
 adds an explicit frozen-continuation mode to the actual Q engine, a finite-world
 Q/dWOLS bridge, paired one-SE selection, optional switching-boundary continuation
