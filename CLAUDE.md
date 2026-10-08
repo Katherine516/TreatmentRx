@@ -106,6 +106,13 @@ is in `docs/INVARIANTS.md`.
   terminal EM convergence, action-history support and fresh calibration. Serving
   and clinical gates are unchanged; available-interval coverage is not the
   operational denominator.
+- **Fresh paired stability screen completed.** The opt-in likelihood solver
+  resolves both historical EM failures, but the affected cells contain only one
+  independent patient and remain regularization-sensitive. At N=800, all 2,880
+  baseline bootstrap fits complete; integrated stage-1 coverage is 95.0% complete
+  and 81.7% retained. Coarse stage-0 stress integration misses its precision
+  budget. See `docs/CONTINUATION_STABILITY_RESULTS_20261008.md`; next priority is
+  retained-benefit inference and local identification, not serving promotion.
 - **Figures in `docs/INVARIANTS.md` are historical**: each describes the rules
   when it was measured. Check its recorded protocol and artifact before quoting
   it; do not repeat completed experiments solely to recover their results.

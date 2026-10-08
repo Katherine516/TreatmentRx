@@ -12,6 +12,21 @@ experiments merely to recover their results.
 
 ## Continuation checkpoint, 2026-10-08
 
+### Stable likelihood and same-data ALT comparison
+
+`docs/CONTINUATION_STABILITY_RESULTS_20261008.md` is the latest continuation
+checkpoint. The opt-in solver resolves two historical EM failures without
+changing their saved study outcomes. Each failed subgroup represented only one
+independent patient; penalty sensitivity remains a substantive warning.
+The fresh N=800 screen completes all 2,880 requested baseline bootstrap fits
+and reduces stage-1 RMSE by 51.6% / 59.1% against bounded ALT-history regression.
+Complete/retained operational family coverage is 95.0% / 81.7%; only twelve
+independent triples were assessed. All 288 stress refits complete, but coarse
+stage-0 numerical qualification fails. None of this authorizes promotion.
+The full 1,194-test suite passes. Next: retained-benefit inference, local support,
+then adequately resolved stage-0 evaluation. `CONFIRMATION_READINESS_20261008.md`
+records what remains pending before confirmation or real-data acquisition.
+
 ### Conditional integration follow-up
 
 `docs/AGENT_LAYER_STATE_CONDITIONAL_INTEGRATION_20261008.md` contains the new

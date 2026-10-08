@@ -1,5 +1,10 @@
 # TreatmentRx: conditional continuation improvement and current layer state
 
+Later same-day checkpoint: see [continuation stability results](CONTINUATION_STABILITY_RESULTS_20261008.md)
+for the opt-in likelihood repair, fresh paired ALT comparison, support planning
+and stage-0 stress checks. The measurements below remain the original study's
+historical record; its failed attempts were not overwritten.
+
 Review date: 2026-10-08. This report distinguishes the operational RA prototype,
 opt-in statistical research, implemented simulation infrastructure and proposed
 clinical extensions. Project documentation is English. The professor email

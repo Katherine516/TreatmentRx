@@ -5,6 +5,11 @@ data custodian, privacy officer or ethics committee has approved this protocol.
 No data-access application, patient contact, upload or clinical deployment is
 authorized by this document. Existing research gates remain closed.
 
+The [2026-10-08 confirmation-readiness checklist](CONFIRMATION_READINESS_20261008.md)
+adds an aggregate-only feasibility packet and explicit pending sign-off fields.
+The new synthetic support-omission calculations are not clinical recruitment
+requirements and do not resolve the scientific target.
+
 ## Objective and decision before acquisition
 
 Determine whether ONE explicitly defined sequential treatment question can be
