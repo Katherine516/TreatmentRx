@@ -66,9 +66,10 @@ def transition_row(features, arm, outcome):
 
 
 class ConditionalTransition:
-    def __init__(self, cohort, stage, censoring, minimum=5):
+    def __init__(self, cohort, stage, censoring, minimum=5, bounded_solver="em"):
         rows, weights, following, ids = [], [], [], {a: set() for a in TREATMENT_ARMS}
         binary = {(a, p): [0., 0.] for a in TREATMENT_ARMS for p in (0, 1)}
+        cell_weights = {key: {} for key in binary}
         for patient in cohort:
             if len(patient.stages) <= stage+1:
                 continue
@@ -83,14 +84,21 @@ class ConditionalTransition:
             cell = binary[(current.arm, current.features["prior_tnf"])]
             cell[0] += weight*future.features["prior_tnf"]
             cell[1] += weight
+            cell_ids = cell_weights[(current.arm, current.features["prior_tnf"])]
+            cell_ids[patient.patient_index] = cell_ids.get(patient.patient_index, 0.)+weight
         self.support = {a: len(values) for a, values in ids.items()}
         if min(self.support.values()) < minimum or not rows or len(rows) <= len(rows[0]):
             raise ValueError(f"Insufficient independent transition support at stage {stage}: {self.support}")
         self.binary = {key: total/mass if mass else None for key, (total, mass) in binary.items()}
+        self.binary_support = {f"{arm}|prior={prior}": {
+            "independent_patients":len(values),
+            "patient_cluster_weight_ess":sum(values.values())**2/sum(w*w for w in values.values()) if values else 0.,
+            "probability":self.binary[(arm,prior)]}
+            for (arm,prior),values in cell_weights.items()}
         self.models = {}
         for key, (low, high) in BOUNDS.items():
             outcomes = [(f[key]-low)/(high-low) for f in following]
-            self.models[key] = BoundedNormalRegression(rows, outcomes, weights)
+            self.models[key] = BoundedNormalRegression(rows, outcomes, weights, solver=bounded_solver)
 
     def distribution(self, features, arm, outcome):
         row = transition_row(features, arm, outcome)
@@ -126,7 +134,7 @@ class IntegratedContinuationModel:
     """
 
     def __init__(self, cohort, policy, policy_id, target="complete_followup",
-                 n_stages=3, min_arm_count=5, integration_nodes=32):
+                 n_stages=3, min_arm_count=5, integration_nodes=32, bounded_solver="em"):
         if (not cohort or not callable(policy) or not isinstance(policy_id, str) or not policy_id
                 or target not in ("complete_followup", "retained")
                 or type(n_stages) is not int or n_stages < 2
@@ -162,13 +170,15 @@ class IntegratedContinuationModel:
             if min(counts.values()) < min_arm_count:
                 raise ValueError(f"Insufficient independent reward support at stage {j}: {counts}")
             self.support[str(j)] = counts
-            self.rewards[j] = BoundedNormalRegression(rows, values, weights)
+            self.rewards[j] = BoundedNormalRegression(rows, values, weights, solver=bounded_solver)
             if j < n_stages-1:
-                self.transitions[j] = ConditionalTransition(cohort, j, self.censoring, min_arm_count)
+                self.transitions[j] = ConditionalTransition(cohort, j, self.censoring, min_arm_count, bounded_solver)
         self.terminal = self.rewards[n_stages-1]
         self.diagnostics = {"integration_nodes_per_step": len(self.nodes),
                             "independent_support": self.support,
                             "transition_support": {str(j): t.support for j, t in self.transitions.items()},
+                            "binary_transition_support": {str(j): t.binary_support for j,t in self.transitions.items()},
+                            "bounded_solver":bounded_solver,
                             "transition_error_assumption": "conditionally independent latent normal margins",
                             "fit_mode": "full_data_parametric_plugin_no_crossfit"}
 

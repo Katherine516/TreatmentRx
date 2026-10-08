@@ -486,6 +486,7 @@ def generate_ra_cohort(
     curvature: float = DEFAULT_CURVATURE,
     blip_modifier: float = DEFAULT_BLIP_MODIFIER,
     shift: CohortShift | None = None,
+    transition_fn=None,
 ) -> list[CohortTrajectory]:
     """Generate `n` confounded multi-stage trajectories under the behaviour policy.
 
@@ -542,7 +543,7 @@ def generate_ra_cohort(
                 survival *= 1.0 - dropout_probability(features, outcome, arm)
                 interval = visit_interval(features, rng)
                 day += interval
-                features = transition(features, arm, outcome, rng)
+                features = (transition_fn or transition)(features, arm, outcome, rng)
 
         cohort.append(
             CohortTrajectory(

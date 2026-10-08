@@ -52,6 +52,57 @@ def latent_moments(y, mu, sd):
     return y, y * y
 
 
+def _log_cdf_mills(z):
+    """Stable log Phi and inverse Mills ratio, including far censored tails."""
+    if z < -8:
+        t, tail = -z, 0.
+        for k in range(60, 0, -1):
+            tail = k / (t + tail)
+        ratio = t + tail
+        return -.5*z*z-.5*math.log(2*math.pi)-math.log(ratio), ratio
+    probability = .5*math.erfc(-z/math.sqrt(2))
+    return math.log(probability), math.exp(-.5*z*z)/math.sqrt(2*math.pi)/probability
+
+
+def _bounded_objective(parameters, design, outcomes, weights, ridge, derivatives=True):
+    """Convex negative observed likelihood in theta=beta/sd, precision=1/sd.
+
+    The explicit penalty is ridge*||theta||^2/2. This is a regularized
+    estimator, not evidence that a separated latent coefficient is identified.
+    """
+    theta, precision = parameters[:-1], parameters[-1]
+    if precision <= 0:
+        return (float("inf"), None, None)
+    width = len(parameters)
+    value = .5*ridge*sum(b*b for b in theta)
+    gradient = [ridge*b for b in theta]+[0.]
+    hessian = [[0.]*width for _ in range(width)]
+    for i in range(width-1):
+        hessian[i][i] = ridge
+    for x, y, w in zip(design, outcomes, weights):
+        linear = linalg.dot(x, theta)
+        if y in (0, 1):
+            vector = [-v for v in x]+[0.] if y == 0 else list(x)+[-1.]
+            z = -linear if y == 0 else linear-precision
+            logcdf, mills = _log_cdf_mills(z)
+            value -= w*logcdf
+            slope, curvature = -w*mills, w*mills*(mills+z)
+        else:
+            vector = [-v for v in x]+[y]
+            residual = precision*y-linear
+            value += w*(.5*residual*residual-math.log(precision)+.5*math.log(2*math.pi))
+            slope, curvature = w*residual, w
+            gradient[-1] -= w/precision
+            hessian[-1][-1] += w/(precision*precision)
+        if derivatives:
+            active = [(i,v) for i,v in enumerate(vector) if v]
+            for i, a in active:
+                gradient[i] += slope*a
+                for j, b in active:
+                    hessian[i][j] += curvature*a*b
+    return value, gradient, hessian
+
+
 class BoundedNormalRegression:
     """Observed-data fit for Y = min(1, max(0, X beta + normal noise)).
 
@@ -60,7 +111,8 @@ class BoundedNormalRegression:
     Exhausting the iteration budget is a failed fit, never a converged model.
     """
 
-    def __init__(self, design, outcomes, weights=None, max_iterations=300, tolerance=1e-7):
+    def __init__(self, design, outcomes, weights=None, max_iterations=300, tolerance=1e-7,
+                 solver="em", ridge=1e-6):
         weights = [1.0] * len(outcomes) if weights is None else list(weights)
         if (not design or len(design) != len(outcomes) or len(weights) != len(outcomes)
                 or not design[0] or any(len(row) != len(design[0]) for row in design)
@@ -68,17 +120,21 @@ class BoundedNormalRegression:
                 or any(not math.isfinite(y) or not 0 <= y <= 1 for y in outcomes)
                 or any(not math.isfinite(w) or w <= 0 for w in weights)
                 or type(max_iterations) is not int or max_iterations < 1
-                or not math.isfinite(tolerance) or tolerance <= 0):
+                or not math.isfinite(tolerance) or tolerance <= 0
+                or solver not in ("em", "newton") or not math.isfinite(ridge) or ridge <= 0):
             raise ValueError("Finite aligned bounded observations and positive weights are required")
         if sum(0 < y < 1 for y in outcomes) <= len(design[0]):
             raise ValueError("Insufficient interior observations to identify latent mean and noise")
         width = len(design[0])
         rows = [[(i, v) for i, v in enumerate(row) if v] for row in design]
-        inverse = linalg.inverse(linalg.sparse_normal_matrix(rows, weights, width, 1e-6))
+        inverse = linalg.inverse(linalg.sparse_normal_matrix(rows, weights, width, ridge))
         solve = lambda y: linalg.solve_precomputed(inverse, rows, y, weights, width)
         beta = solve(outcomes)
         predicted = [linalg.dot(x, beta) for x in design]
         sd = max(math.sqrt(sum(w * (y-mu)**2 for w, y, mu in zip(weights, outcomes, predicted)) / sum(weights)), 1e-5)
+        if solver == "newton":
+            self._newton(design, outcomes, weights, beta, sd, max_iterations, tolerance, ridge)
+            return
         for iteration in range(1, max_iterations + 1):
             moments = [latent_moments(y, mu, sd) for y, mu in zip(outcomes, predicted)]
             updated = solve([m[0] for m in moments])
@@ -93,6 +149,38 @@ class BoundedNormalRegression:
                 self.endpoint_count = sum(y in (0, 1) for y in outcomes)
                 return
         raise ValueError("Censored-normal EM did not converge within the prespecified iteration budget")
+
+    def _newton(self, design, outcomes, weights, beta, sd, max_iterations, tolerance, ridge):
+        parameters = [b/sd for b in beta]+[1/sd]
+        history = []
+        for iteration in range(1, max_iterations+1):
+            value, gradient, hessian = _bounded_objective(parameters, design, outcomes, weights, ridge)
+            direction = linalg.solve(hessian, gradient)
+            decrement = linalg.dot(gradient, direction)
+            if not math.isfinite(decrement) or decrement < -1e-10:
+                raise ValueError("Invalid bounded-likelihood Newton direction")
+            history.append(value)
+            # Newton decrement is invariant to linear reparameterization; unlike
+            # an EM coefficient increment it measures remaining objective error.
+            if max(decrement, 0.) <= tolerance*tolerance*(1+abs(value)):
+                self.beta = tuple(b/parameters[-1] for b in parameters[:-1])
+                self.sd, self.iterations = 1/parameters[-1], iteration
+                self.endpoint_count = sum(y in (0, 1) for y in outcomes)
+                self.diagnostics = {"solver":"damped_newton_observed_likelihood",
+                    "ridge_on_standardized_mean":ridge,"objective":value,
+                    "newton_decrement":max(decrement,0.),"objective_history":history}
+                return
+            step = 1.
+            for _ in range(60):
+                trial = [p-step*d for p,d in zip(parameters,direction)]
+                candidate, _, _ = _bounded_objective(trial, design, outcomes, weights, ridge, False)
+                if math.isfinite(candidate) and candidate <= value-1e-4*step*decrement+1e-12:
+                    parameters = trial
+                    break
+                step *= .5
+            else:
+                raise ValueError("Bounded-likelihood line search failed")
+        raise ValueError("Bounded-likelihood Newton fit did not converge within the prespecified iteration budget")
 
     def predict(self, row):
         if len(row) != len(self.beta):
@@ -138,7 +226,8 @@ class FixedContinuationModel:
     """
 
     def __init__(self, cohort, policy, policy_id, target="complete_followup",
-                 terminal_method="censored_normal", n_stages=3, min_arm_count=5, alt_history=False):
+                 terminal_method="censored_normal", n_stages=3, min_arm_count=5, alt_history=False,
+                 bounded_solver="em"):
         if (not cohort or not callable(policy) or not isinstance(policy_id, str) or not policy_id
                 or target not in ("complete_followup", "retained")
                 or terminal_method not in ("linear", "censored_normal")
@@ -177,7 +266,7 @@ class FixedContinuationModel:
                 raise ValueError(f"Insufficient dose/action-history support at stage {j}: {counts}")
             self.support[str(j)] = counts
             if j == n_stages-1 and terminal_method == "censored_normal":
-                self.terminal = BoundedNormalRegression(rows, values, weights)
+                self.terminal = BoundedNormalRegression(rows, values, weights, solver=bounded_solver)
             else:
                 self.coefficients[j] = tuple(linalg.weighted_least_squares(rows, values, weights, ridge=0.01))
 

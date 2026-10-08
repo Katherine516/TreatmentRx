@@ -29,6 +29,7 @@ from treatmentrx.estimation.q_learning import QLearningModel, DEFAULT_POOLING_RI
 from treatmentrx.feedback import qualified_reference as qr
 from treatmentrx.feedback.coverage_diagnosis import clamp_probability
 from treatmentrx.feedback.study_artifacts import StudyStore
+from treatmentrx.feedback.continuation_support import support_plan
 from treatmentrx.score_target import legacy_score_target
 from treatmentrx.simulation.ra_cohort import generate_ra_cohort, TREATMENT_ARMS
 
@@ -41,14 +42,18 @@ PAIRS = tuple(combinations(sorted(TREATMENT_ARMS), 2))
 
 
 def protocol(replications=20, cohort_size=400, patients=10, bootstrap_replicates=80,
-             reference_draws=3200, base_seed=BASE_SEED):
+             reference_draws=3200, base_seed=BASE_SEED, version="v1", scenario="baseline"):
     for key, value in (("replications", replications), ("cohort_size", cohort_size), ("patients", patients),
                        ("bootstrap_replicates", bootstrap_replicates), ("reference_draws", reference_draws)):
         if type(value) is not int or value < (2 if key in ("bootstrap_replicates", "reference_draws") else 1):
             raise ValueError(f"{key} must be a valid positive integer")
     if type(base_seed) is not int or base_seed < 0:
         raise ValueError("base_seed must be a nonnegative integer")
-    return {"version": "integrated-continuation-development-v1", "replications": replications,
+    if version not in ("v1","v2") or scenario not in ("baseline","stage_zero","weak_support","nonlinear_transition"):
+        raise ValueError("Unknown integration protocol or scenario")
+    if version == "v1" and scenario != "baseline":
+        raise ValueError("Stress scenarios require the v2 protocol")
+    config = {"version": "integrated-continuation-development-"+version, "replications": replications,
             "cohort_size": cohort_size, "patients": patients, "bootstrap_replicates": bootstrap_replicates,
             "reference_draws": reference_draws, "base_seed": base_seed, "methods": list(METHODS),
             "stages": list(STAGES), "policy": "independent_Q_pooled_greedy_snapshot",
@@ -58,16 +63,32 @@ def protocol(replications=20, cohort_size=400, patients=10, bootstrap_replicates
             "integration_nodes": 2*INTEGRATION_NODES, "integration_audit_nodes": 2*AUDIT_NODES,
             "integration_contrast_budget": .001,
             "reference_halfwidth_multiplier": 3.5, "bootstrap_failure_rule": "any_failed_draw_makes_interval_unavailable"}
+    if version == "v2":
+        if base_seed in (BASE_SEED,203010081):
+            raise ValueError("v2 requires a fresh development seed, not a consumed or reserved block")
+        config.update(methods=[kind+"_"+target for target in ("complete","retained")
+                       for kind in ("linear_alt","bounded_alt","integrated")],
+            scenario=scenario, bounded_solver="newton", stages=[0,1,2] if scenario!="baseline" else [1,2],
+            integration_nodes=128 if scenario=="baseline" else 16,
+            integration_audit_nodes=512 if scenario=="baseline" else 64,
+            transition_alt_curve=20. if scenario=="nonlinear_transition" else 0.,
+            comparison="same_data_ALT_history_vs_integration_no_selection",
+            optimal_reference_computed=False)
+    return config
 
 
-def _fit(method, cohort, policy):
-    if method not in METHODS:
+def _fit(method, cohort, policy, config=None):
+    config = config or {"methods":METHODS,"integration_nodes":2*INTEGRATION_NODES}
+    if method not in config["methods"]:
         raise ValueError("Unknown prespecified integration-study candidate")
     target = "retained" if method.endswith("retained") else "complete_followup"
     if method.startswith("integrated_"):
         return IntegratedContinuationModel(cohort, policy, policy.policy_id, target=target,
-                                           integration_nodes=INTEGRATION_NODES)
-    return FixedContinuationModel(cohort, policy, policy.policy_id, target=target)
+                                           integration_nodes=config["integration_nodes"]//2,
+                                           bounded_solver=config.get("bounded_solver","em"))
+    return FixedContinuationModel(cohort, policy, policy.policy_id, target=target,
+        alt_history="_alt_" in method, terminal_method="linear" if method.startswith("linear_") else "censored_normal",
+        bounded_solver=config.get("bounded_solver","em"))
 
 
 def _target(method):
@@ -82,21 +103,23 @@ def _predictions(model, profiles):
     return values
 
 
-def _references(features, stage, policy, target, seed, draws):
-    current = qr.action_paths(features, stage, 3, target, draws=draws, seed=seed, continuation=policy)
-    optimal = qr.action_paths(features, stage, 3, target, draws=draws, seed=seed)
+def _references(features, stage, policy, target, seed, draws, config=None):
+    config = config or {}
+    world = qr.World(transition_alt_curve=config.get("transition_alt_curve",0.))
+    current = qr.action_paths(features, stage, 3, target, draws=draws, seed=seed, continuation=policy,world=world)
+    optimal = qr.action_paths(features, stage, 3, target, draws=draws, seed=seed,world=world) if config.get("optimal_reference_computed",True) else None
     values, pairs = {}, {}
     for a, samples in current.items():
         values[a] = sum(samples)/len(samples)/(3-stage)
     for a, b in PAIRS:
         samples = [x-y for x,y in zip(current[a], current[b])]
-        oracle_samples = [x-y for x,y in zip(optimal[a], optimal[b])]
+        oracle_samples = [x-y for x,y in zip(optimal[a], optimal[b])] if optimal else None
         method = "exact" if stage == 2 else "monte_carlo"
         matched = qr._summarise(samples, 3-stage, method, policy.policy_id)
-        best = qr._summarise(oracle_samples, 3-stage, method)
-        gap = qr._summarise([x-y for x,y in zip(samples,oracle_samples)], 3-stage, method, policy.policy_id)
-        pairs[(a,b)] = {"matched": asdict(matched), "optimal": asdict(best),
-                        "policy_contrast_gap": asdict(gap),
+        best = qr._summarise(oracle_samples, 3-stage, method) if optimal else None
+        gap = qr._summarise([x-y for x,y in zip(samples,oracle_samples)], 3-stage, method, policy.policy_id) if optimal else None
+        pairs[(a,b)] = {"matched": asdict(matched), "optimal": asdict(best) if best else None,
+                        "policy_contrast_gap": asdict(gap) if gap else None,
                         "clamp_probability": max(clamp_probability(features,a), clamp_probability(features,b))}
     return values, pairs
 
@@ -106,22 +129,24 @@ def _failure(kind, exc, **fields):
 
 
 def worker(seed, config):
-    policy_cohort = generate_ra_cohort(config["cohort_size"], seed)
+    world = qr.World(transition_alt_curve=config.get("transition_alt_curve",0.))
+    transition = lambda f,a,y,rng:qr.world_transition(f,a,y,rng,world)
+    policy_cohort = generate_ra_cohort(config["cohort_size"], seed,transition_fn=transition)
     policy_model = QLearningModel(policy_cohort, pooling_ridge=DEFAULT_POOLING_RIDGE, compute_covariance=False)
     if policy_model.n_stages != 3:
         raise ValueError("Policy training did not observe the prespecified three-stage horizon")
     policy = qr.freeze_q_policy(policy_model)
-    estimation = generate_ra_cohort(config["cohort_size"], seed+1)
-    assessment = generate_ra_cohort(config["patients"], seed+2, dropout=False)
-    profiles = [(t.patient_index, j, dict(t.stages[j].features)) for t in assessment for j in STAGES]
+    estimation = generate_ra_cohort(config["cohort_size"], seed+1,transition_fn=transition)
+    assessment = generate_ra_cohort(config["patients"], seed+2, dropout=False,transition_fn=transition)
+    profiles = [(t.patient_index, j, dict(t.stages[j].features)) for t in assessment for j in config["stages"]]
     references = {(i,j,target): _references(f,j,policy,target,
-                   qr.substream_seed(seed+2,"matched-reference",i,j), config["reference_draws"])
+                   qr.substream_seed(seed+2,"matched-reference",i,j), config["reference_draws"],config)
                   for i,j,f in profiles for target in qr.TARGETS}
     models, points, fit_failures, draws, bootstrap_failures = {}, {}, {}, {}, {}
-    for method in METHODS:
+    for method in config["methods"]:
         draws[method], bootstrap_failures[method] = [], []
         try:
-            candidate = _fit(method, estimation, policy)
+            candidate = _fit(method, estimation, policy,config)
             predictions = _predictions(candidate,profiles)
             models[method], points[method] = candidate, predictions
         except (ValueError, ArithmeticError) as exc:
@@ -131,7 +156,7 @@ def worker(seed, config):
         sample = [estimation[rng.randrange(len(estimation))] for _ in estimation]
         for method in models:
             try:
-                fitted = _fit(method,sample,policy)
+                fitted = _fit(method,sample,policy,config)
                 draws[method].append({"replicate": replicate, "values": _predictions(fitted,profiles),
                                       "terminal_sd": fitted.terminal.sd if hasattr(fitted,"terminal") else None})
             except (ValueError, ArithmeticError) as exc:
@@ -152,13 +177,13 @@ def worker(seed, config):
                                /(len(replicate_values)-1)) if usable else None
                 lower, upper = (point-critical*se,point+critical*se) if se is not None else (None,None)
                 truth = truth_pairs[(a,b)]
-                matched, optimal = truth["matched"]["value"], truth["optimal"]["value"]
+                matched, optimal = truth["matched"]["value"], truth["optimal"]["value"] if truth["optimal"] else None
                 halfwidth = config["reference_halfwidth_multiplier"]*truth["matched"]["monte_carlo_se"]
                 covered = lower is not None and lower <= matched <= upper
                 budget_ok = halfwidth <= config["reference_error_budget"]
                 row = {"arm":a,"comparator":b,"estimate":point,"standard_error":se,
                        "lower":lower,"upper":upper,**truth,
-                       "estimation_error":point-matched,"total_error_vs_optimal":point-optimal,
+                       "estimation_error":point-matched,"total_error_vs_optimal":point-optimal if optimal is not None else None,
                        "covered_point_reference":covered,"reference_precision_ok":budget_ok,
                        "covered_reference_band":lower is not None and lower <= matched-halfwidth and matched+halfwidth <= upper}
                 pair_rows.append(row)
@@ -191,7 +216,7 @@ def worker(seed, config):
         if not method.startswith("integrated_"):
             continue
         old_nodes = model.nodes
-        model.nodes, model._cache = normal_nodes(AUDIT_NODES), {}
+        model.nodes, model._cache = normal_nodes(config["integration_audit_nodes"]//2), {}
         refined = _predictions(model, profiles)
         model.nodes, model._cache = old_nodes, {}
         integration_audit[method] = [
@@ -199,29 +224,31 @@ def worker(seed, config):
              "maximum_absolute_contrast_change":max(abs(refined[i*len(PAIRS)+k]-points[method][i*len(PAIRS)+k])
                                                    for k in range(len(PAIRS)))}
             for i,(patient,stage,_) in enumerate(profiles)]
-    return {"integration_audit":integration_audit,"seed":seed,"policy_training_seed":seed,"estimation_seed":seed+1,"assessment_seed":seed+2,
+    return {"support_planning":support_plan(estimation,config["bootstrap_replicates"]),
+            "integration_audit":integration_audit,"seed":seed,"policy_training_seed":seed,"estimation_seed":seed+1,"assessment_seed":seed+2,
             "policy_id":policy.policy_id,"assessment_requested_per_method":len(profiles),
             "fit_failures":fit_failures,"bootstrap_failures":bootstrap_failures,
             "bootstrap_accounting":{m:{"requested":config["bootstrap_replicates"],
                                       "attempted":config["bootstrap_replicates"] if m in models else 0,
                                       "completed":len(draws[m]),"failed":len(bootstrap_failures[m]),
-                                      "not_attempted":config["bootstrap_replicates"] if m not in models else 0} for m in METHODS},
+                                      "not_attempted":config["bootstrap_replicates"] if m not in models else 0} for m in config["methods"]},
             "bootstrap_draws":draws,"fit_metadata":{m:{"support":getattr(v,"support",None),
                     "terminal_sd":v.terminal.sd if hasattr(v,"terminal") else None,
                     "terminal_iterations":v.terminal.iterations if hasattr(v,"terminal") else None,
+                    "terminal_solver_diagnostics":getattr(v.terminal,"diagnostics",None) if hasattr(v,"terminal") else None,
                     "diagnostics":getattr(v,"diagnostics",None)} for m,v in models.items()},
             "rows":rows}
 
 
 def summarise(results, failures, config):
-    requested = config["replications"]*config["patients"]*len(STAGES)
+    requested = config["replications"]*config["patients"]*len(config["stages"])
     report = {"protocol":config,"scope":"conditional_frozen_policy_development",
               "clinical_release":False,"confirmatory":False,"workers_requested":config["replications"],
               "workers_completed":len(results),"worker_failures":failures,"methods":{}}
-    for method in METHODS:
+    for method in config["methods"]:
         rows = [r for result in results for r in result["rows"] if r["method"] == method]
         cells = {}
-        for stage in STAGES:
+        for stage in config["stages"]:
             selected = [r for r in rows if r["stage"] == stage]
             pairs = [p for r in selected for p in r["pairs"]]
             denom = config["replications"]*config["patients"]
@@ -231,7 +258,7 @@ def summarise(results, failures, config):
                 "reference_band_coverage_operational":sum(r["all_pairs_band_covered"] for r in selected)/denom,
                 "reference_qualified_share_operational":sum(r["all_pairs_reference_qualified"] for r in selected)/denom,
                 "contrast_rmse_completed":math.sqrt(sum(e*e for e in errors)/len(errors)) if errors else None,
-                "mean_absolute_policy_contrast_gap":sum(abs(p["policy_contrast_gap"]["value"]) for p in pairs)/len(pairs) if pairs else None,
+                "mean_absolute_policy_contrast_gap":sum(abs(p["policy_contrast_gap"]["value"]) for p in pairs)/len(pairs) if pairs and all(p["policy_contrast_gap"] for p in pairs) else None,
                 "mean_absolute_estimation_error":sum(abs(e) for e in errors)/len(errors) if errors else None,
                 "clamp_bins":{}}
             for name, lower, upper in (("under_1pct",0,.01),("1_to_10pct",.01,.1),("over_10pct",.1,1.01)):
@@ -254,7 +281,7 @@ def summarise(results, failures, config):
         report["methods"][method]["bootstrap_counts"]["requested"] = config["replications"]*config["bootstrap_replicates"]
         report["methods"][method]["bootstrap_counts"]["not_attempted"] += len(failures)*config["bootstrap_replicates"]
     report["integration_precision"] = {}
-    for method in METHODS:
+    for method in config["methods"]:
         if not method.startswith("integrated_"):
             continue
         values = [row for result in results for row in result["integration_audit"].get(method,[])]
@@ -264,11 +291,12 @@ def summarise(results, failures, config):
             "maximum_absolute_contrast_change":max((r["maximum_absolute_contrast_change"] for r in values),default=None)}
     report["paired_coverage"] = {}
     for target in ("complete","retained"):
-        for stage in STAGES:
+        for stage in config["stages"]:
+            comparator = "bounded_alt_"+target if "bounded_alt_"+target in config["methods"] else "bounded_"+target
             differences = [(sum(r["all_pairs_point_covered"] for r in result["rows"]
                                 if r["method"]=="integrated_"+target and r["stage"]==stage)
                            -sum(r["all_pairs_point_covered"] for r in result["rows"]
-                                if r["method"]=="bounded_"+target and r["stage"]==stage))/config["patients"]
+                                if r["method"]==comparator and r["stage"]==stage))/config["patients"]
                            for result in results] + [0.]*len(failures)
             center = sum(differences)/config["replications"]
             count = len(differences)
@@ -282,6 +310,7 @@ def _run_one(seed,config):
     args = [sys.executable,"-m","treatmentrx.feedback.integrated_continuation_study","--worker","--base-seed",str(seed),
             "--cohort-size",str(config["cohort_size"]),"--patients",str(config["patients"]),
             "--bootstrap-replicates",str(config["bootstrap_replicates"]),"--reference-draws",str(config["reference_draws"])]
+    args += ["--version",config["version"].rsplit("-",1)[-1],"--scenario",config.get("scenario","baseline")]
     try:
         completed = subprocess.run(args,capture_output=True,text=True,check=True,timeout=3600)
         return {"result":json.loads(completed.stdout),"failure":None}
@@ -321,9 +350,11 @@ def main():
                           ("reference-draws",3200),("base-seed",BASE_SEED),("jobs",4)):
         parser.add_argument("--"+name,type=int,default=default)
     parser.add_argument("--output-dir")
+    parser.add_argument("--version",choices=("v1","v2"),default="v1")
+    parser.add_argument("--scenario",choices=("baseline","stage_zero","weak_support","nonlinear_transition"),default="baseline")
     parser.add_argument("--worker",action="store_true",help=argparse.SUPPRESS)
     args = parser.parse_args()
-    config = protocol(args.replications,args.cohort_size,args.patients,args.bootstrap_replicates,args.reference_draws,args.base_seed)
+    config = protocol(args.replications,args.cohort_size,args.patients,args.bootstrap_replicates,args.reference_draws,args.base_seed,args.version,args.scenario)
     if args.worker:
         result = worker(args.base_seed,config)
     else:

@@ -76,9 +76,22 @@ class World:
 
     curvature: float = rc.DEFAULT_CURVATURE
     blip_modifier: float = rc.DEFAULT_BLIP_MODIFIER
+    transition_alt_curve: float = 0.0
 
 
 DEFAULT_WORLD = World()
+
+
+def world_transition(features, arm, outcome, rng, world=DEFAULT_WORLD):
+    """Opt-in nonlinear transition stress, shared by generator and reference.
+
+    Kept outside estimation. Zero leaves the historical dynamics bit-for-bit
+    unchanged; a positive curve violates the fitted linear transition mean.
+    """
+    following = rc.transition(features, arm, outcome, rng)
+    if world.transition_alt_curve and arm in rc.HEPATOTOXIC_ARMS:
+        following["alt"] = rc.clamp(following["alt"]+world.transition_alt_curve*((features["alt"]-40)/40)**2,5.,200.)
+    return following
 
 
 @dataclass(frozen=True)
@@ -255,7 +268,7 @@ def _paths(
                 value += weight * outcome
                 if target == RETAINED:
                     weight *= 1.0 - rc.dropout_probability(current, outcome, action)
-                current = rc.transition(current, action, outcome, rng)
+                current = world_transition(current, action, outcome, rng, world)
                 action = continuation(current, j + 1)
             values.append(value)
         return values
@@ -268,7 +281,7 @@ def _paths(
             1.0 if target == COMPLETE_FOLLOWUP
             else 1.0 - rc.dropout_probability(features, outcome, arm)
         )
-        following = rc.transition(features, arm, outcome, rng)
+        following = world_transition(features, arm, outcome, rng, world)
         future = _continuation(
             following, stage + 1, stages, target, inner_draws,
             substream_seed(seed, "inner", index), world,
