@@ -1,0 +1,48 @@
+{
+  "schema_version": "oncology-source-inventory-draft-v1",
+  "status": "metadata_only_no_cohort_acquired",
+  "clinical_release": false,
+  "checked_date": "2026-10-03",
+  "sources": [
+    {
+      "source_name": "TCIA I-SPY2 Imaging Cohort 1",
+      "source_url": "https://www.cancerimagingarchive.net/collection/ispy2/",
+      "readable_source_reference": "https://wiki.cancerimagingarchive.net/pages/viewpage.action?pageId=70230072",
+      "evidence_status": "Official legacy collection page read; current collection endpoint failed to fetch",
+      "page_version_label": "Version 1, updated 2022-05-02; verify current download version before acquisition",
+      "clinical_access_page": "https://www.cancerimagingarchive.net/tcia-downloads/ispy2-da-clinical/ispy2-imaging-cohort-1-clinical-data/",
+      "listed_collection_patients": 719,
+      "listed_combined_imaging_cohort_patients": 985,
+      "listed_clinical_format": "CSV",
+      "access_conditions": "Readable page lists CC BY 4.0 for clinical data; verify downloaded asset terms and required citations",
+      "access_approved_for_proposed_study": false,
+      "intended_research_question": "Candidate neoadjuvant response-prediction feasibility, not the metastatic treatment-value SAP",
+      "eligible_unique_patients_for_proposed_study": null,
+      "action_by_stage_counts": null,
+      "event_counts_by_definition": null,
+      "field_missingness": null,
+      "unresolved_gaps": [
+        "Clinical file and dictionary not downloaded or inspected",
+        "Combined cohort includes ACRIN-6698 participants; prevent duplicate counting",
+        "Adaptive baseline randomization does not establish sequential rerandomization",
+        "Exact doses, availability times, longitudinal decisions and assignment probabilities unverified"
+      ]
+    },
+    {
+      "source_name": "TCIA CFB-GBM",
+      "source_url": "https://www.cancerimagingarchive.net/collection/cfb-gbm/",
+      "evidence_status": "Search located clinical, treatment and dictionary resources; direct collection-page retrieval failed in this run",
+      "verified_download_version": null,
+      "eligible_unique_patients_for_proposed_study": null,
+      "access_conditions": null,
+      "access_approved_for_proposed_study": false,
+      "intended_research_question": "Candidate GBM longitudinal event and imaging feasibility",
+      "unresolved_gaps": [
+        "Read the current collection page and asset-specific terms before acquisition",
+        "Pin clinical, treatment, dictionary and RANO table versions",
+        "Inspect structured tables before downloading bulk images",
+        "Confirm molecular eligibility, alternative-treatment support and adjudication requirements"
+      ]
+    }
+  ]
+}

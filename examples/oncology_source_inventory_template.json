@@ -1,0 +1,31 @@
+{
+  "schema_version": "oncology-source-inventory-draft-v1",
+  "status": "empty_template_not_acquired_data",
+  "clinical_release": false,
+  "instructions": "Complete from source dictionaries and approved aggregate counts; unknown is null, not zero. Do not include direct identifiers. Apply institutional small-cell disclosure rules.",
+  "sources": [],
+  "source_record_fields": {
+    "source_name": null,
+    "source_url": null,
+    "source_version": null,
+    "dictionary_reference": null,
+    "access_conditions": null,
+    "access_approved": false,
+    "intended_research_question": null,
+    "eligible_unique_patients": null,
+    "decision_count": null,
+    "action_by_stage_counts": null,
+    "event_counts_by_definition": null,
+    "followup_summary": null,
+    "field_missingness": null,
+    "dose_units_and_schedules_available": null,
+    "measurement_and_availability_times_present": null,
+    "reasons_for_treatment_selection_available": null,
+    "overlap_with_other_sources": null,
+    "endpoint_adjudication_status": null,
+    "external_site_available": null,
+    "evidence_checked_by": null,
+    "evidence_checked_date": null,
+    "unresolved_gaps": []
+  }
+}
