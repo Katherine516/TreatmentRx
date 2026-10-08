@@ -80,7 +80,10 @@ class RADataContract:
             if not is_concomitant(medication.name)
         ]
 
-        if "rheumatoid" not in patient.disease.lower():
+        from treatmentrx.diseases import rheumatoid_arthritis_definition
+        eligible = ([record.display for record in patient.condition_records if record.routing_eligible]
+                    if patient.condition_records else patient.conditions or [patient.disease])
+        if not any(rheumatoid_arthritis_definition().matches(name) for name in eligible):
             issues.append(
                 DataContractIssue(
                     field="disease",
@@ -233,6 +236,12 @@ class RADataContract:
         issues.extend(self._unit_issues(patient))
         issues.extend(self._implausible_values(patient))
         issues.extend(self._unusable_values(patient))
+        for record in patient.condition_records:
+            if record.verification_status is None:
+                issues.append(DataContractIssue(
+                    field="conditions.verification_status", severity="warning",
+                    message="Diagnosis verification status missing; accepted only under legacy research-input compatibility.",
+                ))
 
         families = self._available_families(patient)
         missing = [family for family in self.config.required_variable_families if family not in families]
@@ -335,22 +344,27 @@ class RADataContract:
         return [
             DataContractIssue(
                 field=f"observations.{self._normalise(observation.code)}",
-                severity="warning",
+                severity="error" if observation.value is None or isinstance(observation.value, bool) else "warning",
                 message=(
                     f"{self._normalise(observation.code)} is recorded as a non-numeric value "
-                    f"({observation.value!r}); estimators will fall back to a default."
+                    f"({observation.value!r}); " + (
+                        "missing or boolean numeric observations are refused."
+                        if observation.value is None or isinstance(observation.value, bool)
+                        else "estimators will fall back to a default."
+                    )
                 ),
             )
             for observation in patient.observations
             if self._normalise(observation.code) in PLAUSIBLE_RANGES
-            and not isinstance(observation.value, (int, float))
+            and (not isinstance(observation.value, (int, float)) or isinstance(observation.value, bool))
         ]
 
     def _normalise(self, code: str) -> str:
         return code.lower().replace("-", "_").replace(" ", "_")
 
     def _available_families(self, patient: PatientRecord) -> set[str]:
-        codes = {observation.code.lower().replace("-", "_").replace(" ", "_") for observation in patient.observations}
+        codes = {self._normalise(observation.code) for observation in patient.observations
+                 if observation.value is not None}
         families: set[str] = set()
         if codes & self.disease_activity_codes:
             families.add("disease_activity")

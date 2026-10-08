@@ -38,6 +38,7 @@ from treatmentrx.domain import (
     ValidationStatus,
 )
 from treatmentrx.scientific import EstimandContract, ScientificMode
+from treatmentrx.score_target import ScoreTarget
 
 
 @dataclass(frozen=True)
@@ -122,6 +123,7 @@ class RegimeEstimate:
     top_tailoring_variables: list[str] = field(default_factory=list)
     diagnostics: list[LayerDiagnostic] = field(default_factory=list)
     estimand_fingerprint: str = ""
+    score_target: ScoreTarget | None = None
 
 
 @dataclass(frozen=True)

@@ -36,6 +36,7 @@ from treatmentrx.feedback.override_governance import OverrideRouter
 from treatmentrx.feedback.validation_ladder import ValidationLadder
 from treatmentrx.safety import SafetyLayer
 from treatmentrx.safety.feasible_set import FeasibleSet
+from treatmentrx.score_target import legacy_score_target
 
 
 def _estimate(q_values, name="test"):
@@ -713,7 +714,7 @@ class FeedbackLayerTests(unittest.TestCase):
         receipt = FeedbackLayer().enqueue(state, recommendation, safe)
         self.assertEqual(
             {result.estimand for result in receipt.estimands},
-            {"ITT", "per_protocol", "as_treated"},
+            {"per_decision_policy_hajek", "no_arm_change_subset_hajek", "observed_outcome_mean"},
         )
         self.assertIn("observed_mean_outcome", receipt.ope)
 
@@ -837,6 +838,7 @@ class ClampedRankingTests(unittest.TestCase):
                 coefficients={},
                 top_tailoring_variables=[],
                 estimand_fingerprint="same",
+                score_target=legacy_score_target(2, 3, ("zeta-arm", "alpha-arm"), False),
             )
 
         averaged = BayesianModelAverager().aggregate(
@@ -1474,7 +1476,9 @@ class CounterfactualGapTests(unittest.TestCase):
         orchestrator = TreatmentRxOrchestrator()
         cls.scored = []
         for trajectory in generate_ra_cohort(60, seed=4242):
-            recommendation = orchestrator.run(trajectory_to_bundle(trajectory))
+            recommendation = orchestrator.run(trajectory_to_bundle(
+                trajectory, through_stage=len(trajectory.stages) - 1
+            ) if len(trajectory.stages) >= 2 else trajectory_to_bundle(trajectory))
             contrast = recommendation.audit_event.get("contrast")
             if contrast is None:
                 continue
@@ -1687,6 +1691,7 @@ class EnsembleRegimeLabelTests(unittest.TestCase):
             q_values={"a": 0.8, "b": 0.7},
             policy_value=0.74,
             confidence_band=(0.7, 0.9),
+            score_target=legacy_score_target(2, 3, ("a", "b"), False),
         )
 
     def test_disagreeing_members_are_labelled_hybrid(self):

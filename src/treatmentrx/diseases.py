@@ -59,8 +59,11 @@ class DiseaseDefinition:
     estimand_contracts: tuple[EstimandContract, ...] = ()
 
     def matches(self, diagnosis: str) -> bool:
-        normalised = diagnosis.lower()
-        return any(term.lower() in normalised for term in self.diagnosis_terms)
+        # An allowlist, not a natural-language diagnosis classifier. Free-text
+        # negation, family history and uncertain diagnoses require adjudication.
+        normalised = " ".join(diagnosis.casefold().split())
+        return normalised in {" ".join(term.casefold().split()) for term in
+                              (*self.diagnosis_terms, self.display_name, self.disease_id)}
 
     def capability(self) -> dict[str, object]:
         return {
@@ -160,7 +163,7 @@ def rheumatoid_arthritis_definition() -> DiseaseDefinition:
     return DiseaseDefinition(
         disease_id="rheumatoid_arthritis",
         display_name="Rheumatoid Arthritis",
-        diagnosis_terms=("rheumatoid",),
+        diagnosis_terms=("rheumatoid", "rheumatoid arthritis", "RA"),
         treatment_arms=TREATMENT_ARMS,
         endpoint="response_text (synthetic-cohort default)",
         dag="RA_v1.0",

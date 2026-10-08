@@ -29,7 +29,8 @@ from treatmentrx.estimation.basis import (
     blip_basis,
     treatment_free_basis,
 )
-from treatmentrx.estimation.features import model_features, top_tailoring_variables
+from treatmentrx.estimation.features import model_features, top_tailoring_variables, stage_index
+from treatmentrx.score_target import legacy_score_target
 from treatmentrx.estimation.inference import (
     DEFAULT_ALPHA,
     Z_QUANTILE,
@@ -476,6 +477,7 @@ class DWOLSSharedEstimator:
         half_width = Z_QUANTILE[DEFAULT_ALPHA] * model.blip_standard_error(recommended, features)
         return RegimeEstimate(
             estimator=self.method_name,
+            score_target=legacy_score_target(stage_index(stages, model.n_stages), model.n_stages, treatment_menu, False),
             regime_type=RegimeType.SPTR,
             recommended_arm=recommended,
             q_values=q_values,
@@ -508,7 +510,9 @@ class DWOLSSharedEstimator:
         features = model_features(stages)
         difference = model.blip(arm, features) - model.blip(comparator, features)
         standard_error = model.contrast_standard_error(arm, comparator, features)
-        margin = Z_QUANTILE.get(alpha, Z_QUANTILE[DEFAULT_ALPHA]) * standard_error
+        from treatmentrx.estimation.inference import normal_critical_value
+
+        margin = normal_critical_value(alpha) * standard_error
         return ContrastTest(
             arm=arm,
             comparator=comparator,

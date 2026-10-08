@@ -100,7 +100,8 @@ class StageHistoryBuilder:
         features: dict[str, float | str | bool] = {}
         days: dict[str, int] = {}
         for observation in observations:
-            if observation.days_from_baseline <= day:
+            available = observation.available_day if observation.available_day is not None else observation.days_from_baseline
+            if observation.days_from_baseline <= day and available <= day:
                 name = self._feature_name(observation.code)
                 features[name] = observation.value
                 days[name] = observation.days_from_baseline

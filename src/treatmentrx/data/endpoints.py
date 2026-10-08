@@ -167,6 +167,7 @@ def _das28_at_or_before(observations: list[Observation], day: int) -> float | No
             observation
             for observation in observations
             if _is_das28(observation) and observation.days_from_baseline <= day
+            and (observation.available_day is None or observation.available_day <= day)
         ]
     )
 

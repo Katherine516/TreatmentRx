@@ -8,7 +8,7 @@ It also assembles the audit event.
 
 from __future__ import annotations
 
-from dataclasses import replace
+from dataclasses import asdict, replace
 from datetime import datetime, timezone
 from typing import Any
 
@@ -74,7 +74,9 @@ class TreatmentRxOrchestrator:
         mode: ScientificMode = ScientificMode.DTR_RESEARCH,
     ) -> Recommendation:
         patient = request if isinstance(request, PatientRecord) else self.fhir.parse_bundle(request)
-        definition = self.registry.resolve_diagnoses(patient.conditions or [patient.disease])
+        diagnoses = ([record.display for record in patient.condition_records if record.routing_eligible]
+                     if patient.condition_records else patient.conditions or [patient.disease])
+        definition = self.registry.resolve_diagnoses(diagnoses)
         if mode not in definition.operating_modes:
             raise ValueError(
                 f"disease {definition.disease_id!r} does not support operating "
@@ -222,6 +224,20 @@ class TreatmentRxOrchestrator:
             ],
             "care_goal": state.care_goal.value,
             "selected_method": decision.selected.estimator,
+            "score_target": (
+                asdict(decision.selected.score_target)
+                if decision.selected.score_target is not None else None
+            ),
+            "score_target_fingerprint": (
+                decision.selected.score_target.fingerprint
+                if decision.selected.score_target is not None else None
+            ),
+            "estimator_exclusions": [
+                {"name": d.name, "reason": d.message}
+                for e in decision.estimates for d in e.diagnostics
+                if d.name.startswith("excluded_incompatible_estimator:")
+            ],
+            "ensemble_weighting": "heuristic_policy_score_softmax_not_Bayesian",
             "regime_type": decision.selected.regime_type.value,
             "recommended_arm": recommendation.recommended_arm,
             "candidate_arms": list(decision.candidate_arms),

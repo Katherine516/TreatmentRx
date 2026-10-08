@@ -447,7 +447,7 @@ class ModelCardStaysCurrentTests(unittest.TestCase):
         not come away with a point estimate."""
         abstention = self.card["known_limitations"]["abstention"]
         pooled = abstention["pooled_rate"]
-        for key in ("population_range", "stratum_range", "training_draw_range"):
+        for key in ("stratum_range",):
             with self.subTest(key=key):
                 low, high = abstention[key]
                 self.assertLess(low, pooled)
@@ -464,8 +464,11 @@ class ModelCardStaysCurrentTests(unittest.TestCase):
         describing the wrong quantity. Invariant 78.
         """
         abstention = self.card["known_limitations"]["abstention"]
-        low, high = abstention["training_draw_range"]
-        pooled = abstention["pooled_rate"]
+        self.assertIsNone(abstention["training_draw_range"])
+        self.assertIsNone(abstention["population_range"])
+        self.assertIn("not_current", abstention["historical_reference"]["scope"])
+        low, high = abstention["historical_reference"]["training_draw_range"]
+        pooled = abstention["historical_reference"]["pooled_rate"]
         patient_sampling = (pooled * (1.0 - pooled) / 240) ** 0.5
         self.assertGreater(
             high - low,

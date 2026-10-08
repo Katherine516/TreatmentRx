@@ -301,7 +301,7 @@ def oracle_action_value(
     stage_index: int = 0,
     stages: int = DEFAULT_STAGES,
 ) -> float:
-    """True value-to-go of taking `arm` now and playing optimally afterwards.
+    """Legacy mean-path reference; NOT exact stochastic value or a truth oracle.
 
     Backward induction over the *generating process*, with the transition taken
     at its conditional mean rather than integrated by Monte Carlo. The recursion
@@ -310,9 +310,10 @@ def oracle_action_value(
     policy that drives toxicity or burden is charged for the visits it costs,
     which is the whole reason the myopic blip argmax is not the oracle.
 
-    **It is a near-optimal reference, not a proven upper bound.** Certainty
-    equivalence moves the `max` inside the expectation, so the value it computes
-    sits below the true optimum by a Jensen gap. Measured over eight seeds at
+    **It is not a proven upper or lower bound.** Evaluating conditional-mean
+    states and noise-free clamped outcomes need not equal integration over
+    stochastic paths. Neither the sign nor size of the approximation error is
+    generally certified. Historical exploratory measurements over eight seeds at
     n=3000 rollouts each:
 
         oracle (this function)  2.1570      myopic blip argmax  2.1367
@@ -322,8 +323,8 @@ def oracle_action_value(
     usable regret reference. It clears the fitted Q-Shared policy by only +0.0016
     against a paired standard deviation of 0.0040 — that policy is at the
     certainty-equivalent optimum to within the noise, and on individual seeds it
-    can come out ahead. Read a small negative regret as "indistinguishable from
-    optimal", not as a bug.
+    can come out ahead. A negative reference-relative regret does not establish
+    optimality; approximation error and sampling error must be distinguished.
     """
     outcome = expected_outcome(features, arm)
     if stage_index >= stages - 1:

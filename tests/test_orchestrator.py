@@ -31,7 +31,7 @@ class OrchestratorTests(unittest.TestCase):
         self.assertIsNotNone(recommendation.validation)
         self.assertEqual(
             {result.estimand for result in recommendation.estimands},
-            {"ITT", "per_protocol", "as_treated"},
+            {"per_decision_policy_hajek", "no_arm_change_subset_hajek", "observed_outcome_mean"},
         )
 
     def test_no_raw_patient_identifier_reaches_the_output(self):

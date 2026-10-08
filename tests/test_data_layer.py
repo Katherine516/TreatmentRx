@@ -348,7 +348,10 @@ class SimulatedIngestionTests(unittest.TestCase):
     @classmethod
     def setUpClass(cls):
         cls.trajectories = generate_ra_cohort(20, seed=991)
-        cls.bundles = simulated_bundles(20, seed=991)
+        from treatmentrx.simulation.fhir_export import trajectory_to_bundle
+        # Ingestion checks the entire observed history. Serving requests below
+        # instead withhold the action at an actual supported decision point.
+        cls.bundles = [trajectory_to_bundle(t) for t in cls.trajectories]
         layer = DataLayer()
         cls.states = [layer.build_patient_state(bundle) for bundle in cls.bundles]
 
@@ -407,7 +410,7 @@ class SimulatedIngestionTests(unittest.TestCase):
 
     def test_the_whole_pipeline_runs_on_every_simulated_patient(self):
         """One demo patient exercises one path; twenty exercise the branches."""
-        recommendations = [TreatmentRxOrchestrator().run(bundle) for bundle in self.bundles]
+        recommendations = [TreatmentRxOrchestrator().run(bundle) for bundle in simulated_bundles(20, seed=991)]
         self.assertEqual(len(recommendations), 20)
         statuses = {recommendation.status for recommendation in recommendations}
         self.assertGreater(len(statuses), 1, "every patient took the same path")
@@ -914,8 +917,8 @@ class RetrospectiveBundleTests(unittest.TestCase):
         ]
         assert cls.cohort, "no trajectory long enough to truncate"
 
-    def test_the_default_bundle_is_unchanged(self):
-        """The parameter is additive: omitted, every byte is what it was."""
+    def test_serving_batch_withholds_the_last_observed_decision(self):
+        """Serving cannot append a decision beyond the fitted horizon."""
         import hashlib
         import json
 
@@ -926,7 +929,9 @@ class RetrospectiveBundleTests(unittest.TestCase):
         from treatmentrx.simulation.ra_cohort import generate_ra_cohort
 
         batch = simulated_bundles(20, seed=991)
-        rebuilt = [trajectory_to_bundle(t) for t in generate_ra_cohort(20, seed=991)]
+        rebuilt = [trajectory_to_bundle(t, through_stage=len(t.stages) - 1)
+                   if len(t.stages) >= 2 else trajectory_to_bundle(t)
+                   for t in generate_ra_cohort(20, seed=991)]
         digest = lambda o: hashlib.sha256(
             json.dumps(o, sort_keys=True).encode()
         ).hexdigest()

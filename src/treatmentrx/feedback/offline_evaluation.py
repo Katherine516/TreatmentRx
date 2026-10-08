@@ -168,20 +168,11 @@ def _hajek(weights: list[float], outcomes: list[float]) -> tuple[float, float]:
 def estimand_values(
     policy, holdout: list[CohortTrajectory], propensity=None
 ) -> dict[str, tuple[float, float]]:
-    """ITT, per-protocol and as-treated, each computed on held-out data.
+    """Per-decision policy-matching Hajek value and descriptive summaries.
 
-    These are *model-level* quantities and have to be measured on a population
-    where the deviations are actually observed. Scaling a policy value by one
-    patient's adherence fraction produces a number that is neither the effect of
-    the regime nor the effect on that patient.
-
-    * **ITT** — value of the learned policy as assigned, over every held-out
-      decision point, deviations included.
-    * **Per-protocol** — the same, restricted to decision points where the
-      clinician did not switch away from the previous arm. Informative only if
-      switching is not itself outcome-driven, which here it is: the number is
-      reported so that assumption is visible, not because it is safe.
-    * **As-treated** — the value actually realised under whatever was given.
+    No randomized-assignment ITT effect, adherence-adjusted per-protocol effect,
+    causal as-treated comparison, or mathematical upper bound is estimated.
+    This is a selected single-model policy, not the ensemble plus abstention.
     """
     itt_weights: list[float] = []
     itt_outcomes: list[float] = []
@@ -206,9 +197,9 @@ def estimand_values(
     protocol_value, protocol_ess = _hajek(protocol_weights, protocol_outcomes)
     as_treated = sum(realised) / len(realised) if realised else 0.0
     return {
-        "ITT": (round(itt_value, 4), round(itt_ess, 2)),
-        "per_protocol": (round(protocol_value, 4), round(protocol_ess, 2)),
-        "as_treated": (round(as_treated, 4), float(len(realised))),
+        "per_decision_policy_hajek": (round(itt_value, 4), round(itt_ess, 2)),
+        "no_arm_change_subset_hajek": (round(protocol_value, 4), round(protocol_ess, 2)),
+        "observed_outcome_mean": (round(as_treated, 4), float(len(realised))),
     }
 
 

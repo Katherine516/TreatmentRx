@@ -14,7 +14,7 @@ This layer decides; it does not gate. `status` here is a statistical reading
 from __future__ import annotations
 
 from treatmentrx.contracts import Decision, PatientState, RegimeEstimate
-from treatmentrx.decision.bma import BayesianModelAverager
+from treatmentrx.decision.policy_score_ensemble import PolicyScoreEnsemble
 from treatmentrx.decision.uncertainty import UncertaintyDecomposer
 from treatmentrx.domain import RecommendationStatus, Uncertainty
 from treatmentrx.estimation import training
@@ -36,7 +36,7 @@ OOD_REVIEW_THRESHOLD = 0.75
 
 class DecisionLayer:
     def __init__(self) -> None:
-        self.bma = BayesianModelAverager()
+        self.bma = PolicyScoreEnsemble()
         self.competing_endpoint = CompetingRiskEndpoint()
         self.belief_adjuster = BeliefAwareAdjuster()
         self.goal_thresholds = GoalConditionedThresholds()
@@ -82,16 +82,6 @@ class DecisionLayer:
         contrast = self._contrast(candidate_contrasts)
         # The care-goal bar judges the same difference the interval brackets, so
         # it is handed that difference rather than re-deriving one.
-        goal_decision = self.goal_thresholds.decide(
-            selected,
-            state.care_goal,
-            observed_gap=contrast.difference if contrast is not None else None,
-            lower_bound=(
-                min(test.lower for test in candidate_contrasts.values())
-                if candidate_contrasts else None
-            ),
-            require_interval=True,
-        )
         uncertainty = self.uncertainty.decompose(
             state.stages,
             selected,
@@ -107,13 +97,13 @@ class DecisionLayer:
             arm_contrasts=candidate_contrasts,
         )
 
-        status, rationale = self._status(
-            state, uncertainty, goal_decision, contrast, candidate_arms,
+        goal_decision, candidate_arms, contrast, status, rationale = self.assess_contrasts(
+            state, selected, uncertainty, candidate_contrasts,
             expected_comparators=(
                 len(feasible_arms) - 1 if feasible_arms is not None
                 else len(selected.q_values) - 1
             ),
-            observed_comparators=len(candidate_contrasts),
+            candidate_arms=candidate_arms,
         )
         return Decision(
             recommended_arm=selected.recommended_arm,
@@ -131,6 +121,32 @@ class DecisionLayer:
             candidate_arms=candidate_arms,
             candidate_contrasts=candidate_contrasts,
         )
+
+    def assess_contrasts(self, state, selected, uncertainty, contrasts, expected_comparators, candidate_arms=None):
+        """One decision rule for serving and precision-sensitivity diagnostics.
+
+        The caller may perturb interval widths, but must not substitute a
+        top-two-only test for the full family or drop the care-goal threshold.
+        """
+        contrast = self._contrast(contrasts)
+        candidates = tuple([selected.recommended_arm] + [
+            arm for arm, test in contrasts.items() if not test.robustly_distinguishable
+        ])
+        # Preserve untested options rather than shrinking a missing-interval set.
+        if candidate_arms is not None:
+            candidates = candidate_arms
+        goal = self.goal_thresholds.decide(
+            selected, state.care_goal,
+            observed_gap=contrast.difference if contrast else None,
+            lower_bound=min(test.lower for test in contrasts.values()) if contrasts else None,
+            require_interval=True,
+        )
+        status, rationale = self._status(
+            state, uncertainty, goal, contrast, candidates,
+            expected_comparators=expected_comparators,
+            observed_comparators=len(contrasts),
+        )
+        return goal, candidates, contrast, status, rationale
 
     @staticmethod
     def _contrast(arm_contrasts: dict):
@@ -203,6 +219,10 @@ class DecisionLayer:
         the only other stage Layer 1 can produce — and falls to 77.5% at stage 0,
         which is fitted and never served because `build_patient_state` appends
         the pending visit.
+
+        These are historical fixed-probe measurements, not current all-pair
+        coverage. The corrected-horizon pipeline diagnostic finds undercoverage;
+        target compatibility away from the terminal block remains unresolved.
         """
         if not arm_contrasts:
             return None
@@ -314,25 +334,30 @@ class DecisionLayer:
         """
         tests: dict[str, object] = {}
         for estimator in self.estimators:
+            if weights.get(estimator.method_name, 0.0) <= 0:
+                continue
             try:
                 tests[estimator.method_name] = estimator.contrast(
                     state.stages, arm, comparator, alpha
                 )
             except (KeyError, ValueError):
-                continue
+                return None  # never silently renormalize away a selected member
         if not tests:
             return None
 
         total = sum(weights.get(name, 0.0) for name in tests)
-        if total <= 0.0:  # no averaging weights available; fall back to equal ones
-            weights = {name: 1.0 for name in tests}
-            total = float(len(tests))
+        if total <= 0.0:
+            return None
 
         # If the estimators have been resampled together, their covariance is
         # measured and the bound is unnecessary.
         joint = self._joint_contrast(state, arm, comparator, weights, alpha)
         if joint is not None:
             return joint
+
+        if len(tests) == 1:
+            # Preserve the member's inference limitations/inflation flags.
+            return next(iter(tests.values()))
 
         difference = sum(weights.get(n, 0.0) * t.difference for n, t in tests.items()) / total
         standard_error = sum(weights.get(n, 0.0) * t.standard_error for n, t in tests.items()) / total
@@ -396,7 +421,7 @@ class DecisionLayer:
         }
         loadings = {
             name: build() for name, build in available.items()
-            if name in training.SERVING_ENSEMBLE
+            if name in training.SERVING_ENSEMBLE and weights.get(name, 0.0) > 0
         }
         try:
             return bootstrap.contrast(

@@ -211,8 +211,8 @@ def audit_ingestion(n: int = 40, seed: int = AUDIT_SEED) -> Section:
         "precision are separate because a certificate that refused every record "
         "would score perfect recall. "
         f"{identification['cases_the_data_contract_warned_about']} of "
-        f"{identification['cases']} of these records draw any contract "
-        "diagnostic at all — the family check accepts an ESR for a CRP and a "
+        f"{identification['cases']} of these records draw an observation-contract "
+        "diagnostic — diagnosis verification warnings are outside this metric. The family check accepts an ESR for a CRP and a "
         "rheumatoid factor for an anti-CCP, so the covariate is missing and "
         "Layer 1 says nothing."
     )
@@ -380,7 +380,7 @@ def _identification_against_the_features() -> dict[str, object]:
         identified = state.dag_validation.identified
         reason = state.dag_validation.blocked_reason or ""
         if any(
-            diagnostic.name.startswith("data_contract")
+            diagnostic.name.startswith("data_contract:observations.")
             for diagnostic in state.diagnostics
         ):
             contract_warned += 1
@@ -521,8 +521,8 @@ def audit_decision(n: int = AUDIT_PATIENTS, seed: int = AUDIT_SEED) -> Section:
     4000 rollouts it scores 2.134 against 2.149 for the agent's own policy, so
     the agent was being charged regret against a rule it beats, and the companion
     "optimal arm rate" rewarded whichever estimator was most myopic. Both are now
-    measured against `oracle_arm`, the backward-induction optimum under the
-    generating process (2.155). The myopic agreement rate is still reported,
+    measured against `oracle_arm`, a legacy mean-path approximation (historical
+    rollout value 2.155), NOT the exact stochastic optimum. The agreement rate is reported,
     under a name that says what it is.
 
     The equipoise check is the one that matters clinically: when the agent
@@ -619,6 +619,9 @@ def audit_decision(n: int = AUDIT_PATIENTS, seed: int = AUDIT_SEED) -> Section:
 
     section = Section("3 decision")
     section.metrics = {
+        "reference_qualification": "legacy_mean_path_noise_free_clamp_not_exact_stochastic_truth",
+        "clinical_accuracy_claim_authorized": False,
+        "full_system_fallback_value_identified": False,
         "status_distribution": statuses,
         # Named for the denominator, so neither can be read as the other.
         "when_it_commits": _regret_block(scored, oracle_hits, regrets),
@@ -657,10 +660,11 @@ def audit_decision(n: int = AUDIT_PATIENTS, seed: int = AUDIT_SEED) -> Section:
         "section read as a flawless decision layer."
     )
     section.notes.append(
-        "Regret is against the backward-induction optimum under the generating "
-        "process, which charges for delayed toxicity and lost visits. The myopic "
-        "agreement rate is reported for continuity and is not an accuracy score: "
-        "the myopic rule is itself worse than the agent's policy."
+        "Regret uses the legacy mean-transition, noise-free-clamped, retention-weighted "
+        "reference, NOT exact stochastic optimal value. The oracle-named metric keys "
+        "are retained for compatibility, not a clinical accuracy claim. Abstention "
+        "prices are hypothetical fallback sensitivities; actual clinician actions "
+        "are unavailable, so complete human-agent value is not identified."
     )
     return section
 

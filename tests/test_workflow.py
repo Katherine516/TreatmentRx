@@ -528,9 +528,9 @@ class EstimandDimensionTests(unittest.TestCase):
 
     def test_the_three_estimands_are_genuinely_different(self):
         values = {e.estimand: e.policy_value for e in TreatmentRxOrchestrator().run(sample_ra_bundle()).estimands}
-        self.assertEqual(set(values), {"ITT", "per_protocol", "as_treated"})
-        self.assertNotEqual(values["ITT"], values["as_treated"])
-        self.assertGreater(values["ITT"], values["as_treated"])
+        self.assertEqual(set(values), {"per_decision_policy_hajek", "no_arm_change_subset_hajek", "observed_outcome_mean"})
+        self.assertNotEqual(values["per_decision_policy_hajek"], values["observed_outcome_mean"])
+        self.assertGreater(values["per_decision_policy_hajek"], values["observed_outcome_mean"])
 
     def test_each_estimand_reports_its_own_effective_sample(self):
         for result in TreatmentRxOrchestrator().run(sample_ra_bundle()).estimands:

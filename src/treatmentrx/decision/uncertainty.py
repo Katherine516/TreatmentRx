@@ -17,12 +17,10 @@ UNKNOWN_EPISTEMIC = 1.0
 
 
 class UncertaintyDecomposer:
-    """The four uncertainty types, kept separate because they have different fixes.
+    """Report distinct diagnostics, without calling trajectory variation noise.
 
-    Aleatoric noise cannot be reduced by more data; epistemic uncertainty can;
-    model disagreement means the estimators contradict each other; and an
-    out-of-distribution patient means none of the three numbers can be trusted.
-    Collapsing them into one score would hide which of those is happening.
+    The legacy `aleatoric` field is a descriptive SD of completed, observed
+    outcomes; it is not an estimate of conditional irreducible variability.
     """
 
     def decompose(
@@ -42,8 +40,11 @@ class UncertaintyDecomposer:
         calibrated = calibration.passed if calibration is not None else False
 
         flags: list[str] = []
+        flags.append("trajectory_variability_not_conditional_noise")
+        if len(self._observed_outcomes(stages)) < 2:
+            flags.append("trajectory_variability_unavailable")
         if aleatoric >= ALEATORIC_FLAG:
-            flags.append("high_aleatoric")
+            flags.append("high_trajectory_variability")
         if epistemic >= EPISTEMIC_FLAG:
             flags.append("high_epistemic")
         if len(stages) < SHORT_HISTORY_STAGES:
@@ -76,11 +77,21 @@ class UncertaintyDecomposer:
         )
 
     def _aleatoric(self, stages: list[StageRecord]) -> float:
-        if len(stages) < 2:
-            return 0.2
-        mean = sum(stage.outcome for stage in stages) / len(stages)
-        variance = sum((stage.outcome - mean) ** 2 for stage in stages) / len(stages)
+        values = self._observed_outcomes(stages)
+        if len(values) < 2:
+            # Legacy numeric serialization; explicit unavailable flag above.
+            return 0.0
+        mean = sum(values) / len(values)
+        variance = sum((value - mean) ** 2 for value in values) / len(values)
         return min(math.sqrt(variance), 1.0)
+
+    @staticmethod
+    def _observed_outcomes(stages):
+        return [stage.outcome for stage in stages
+                if stage.end_day is not None
+                and stage.outcome_source not in {"pending", "missing_default", "unspecified"}
+                and isinstance(stage.outcome, (int, float))
+                and not isinstance(stage.outcome, bool) and math.isfinite(stage.outcome)]
 
     def _epistemic(self, contrast) -> float:
         """Parameter uncertainty: the standard error of the decision.

@@ -138,6 +138,8 @@ class QLearningModel:
         feature_design=None,
         reference_arm: str = REFERENCE_ARM,
         feasible_actions=None,
+        continuation_policy=None,
+        continuation_id: str | None = None,
     ) -> None:
         if not cohort:
             raise ValueError("Cannot fit a Q-learning model on an empty cohort")
@@ -160,6 +162,13 @@ class QLearningModel:
         self.reference_arm = reference_arm
         self.feature_design = feature_design
         self.feasible_actions = feasible_actions
+        if (continuation_policy is None) != (continuation_id is None):
+            raise ValueError("Fixed continuation requires both a callable and a versioned identity")
+        if continuation_policy is not None and (not callable(continuation_policy) or
+                not isinstance(continuation_id, str) or not continuation_id.strip()):
+            raise ValueError("Invalid fixed continuation policy")
+        self.continuation_policy = continuation_policy
+        self.continuation_id = continuation_id
         self._free_names = feature_design.free_names if feature_design else TREATMENT_FREE_BASIS
         self._blip_names = feature_design.blip_names if feature_design else BLIP_BASIS
         self._free_basis = feature_design.free if feature_design else treatment_free_basis
@@ -346,11 +355,11 @@ class QLearningModel:
             )
 
     def _future_terms(self, features: dict[str, float], stage_index: int):
-        """Column/value pairs for `max_a Q(features, a)` at a fixed stage.
+        """Column/value pairs for greedy or frozen-policy continuation.
 
         Returns the treatment-free pairs once, plus one list of blip pairs per
-        arm — everything the optimal-value calculation needs that does not
-        depend on the current coefficients.
+        arm (only the chosen arm for a frozen policy). Everything here is
+        independent of the current regression coefficients.
         """
         offset = stage_index * self._n_free
         free = [
@@ -359,9 +368,13 @@ class QLearningModel:
             if value != 0.0
         ]
         basis = self._blip_basis(features)
-        per_arm = [
-            tuple(self._blip_pairs(stage_index, arm, basis)) for arm in self._menu(features, stage_index)
-        ]
+        menu = self._menu(features, stage_index)
+        if self.continuation_policy is not None:
+            chosen = self.continuation_policy(dict(features), stage_index)
+            if chosen not in menu:
+                raise ValueError("Fixed continuation chose an infeasible action")
+            menu = (chosen,)
+        per_arm = [tuple(self._blip_pairs(stage_index, arm, basis)) for arm in menu]
         return free, per_arm
 
     def _optimal_value_from(self, terms, beta: list[float]) -> float:
@@ -439,7 +452,7 @@ class QLearningModel:
         )
 
     def raw_q(self, features: dict[str, float], arm: str, stage_index: int) -> float:
-        """Value-to-go: this stage's outcome plus the optimal remaining horizon.
+        """Value-to-go under the fitted greedy or explicitly frozen continuation.
 
         This is the quantity the policy maximises. It is *not* on the
         single-stage outcome scale — see `q_values` and `predict_outcome`.
@@ -469,9 +482,8 @@ class QLearningModel:
 
         Dividing the value-to-go by the number of remaining stages is a positive
         constant, so it leaves the ranking (and therefore the recommendation)
-        untouched, while putting every estimator's numbers on one interpretable
-        scale. Without this, model averaging would mix a two-visit value-to-go
-        from Q-learning with a single-visit outcome from dWOLS.
+        untouched. This display rescaling does NOT make sequential and immediate
+        outcomes compatible for model averaging; ScoreTarget checks are required.
         """
         arms = self._menu(features, stage_index, menu)
         horizon = self.remaining_stages(stage_index)
@@ -588,6 +600,8 @@ class QLearningModel:
             feature_design=self.feature_design,
             reference_arm=self.reference_arm,
             feasible_actions=self.feasible_actions,
+            continuation_policy=self.continuation_policy,
+            continuation_id=self.continuation_id,
         )
         if replica.n_features != self.n_features:
             # A resample that lost a whole stage cannot be aligned with the fit.

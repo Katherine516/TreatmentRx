@@ -447,7 +447,7 @@ class FlagMessagesReportObservationsTests(unittest.TestCase):
                               "valueQuantity": {"value": 12}, "effectiveDay": 365}),
         )
         orchestrator = TreatmentRxOrchestrator()
-        bundles = [trajectory_to_bundle(t) for t in generate_ra_cohort(15, seed=4242)]
+        bundles = simulated_bundles(15, seed=4242)
         bundles.append(sample_ra_bundle())
         cls.flags = [
             flag

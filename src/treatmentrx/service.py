@@ -176,6 +176,8 @@ class RecommendationService:
         )
 
         fit = training.fitted()
+        from treatmentrx.feedback.subgroups import abstention_model_card
+
         specification = training.basis_specification()
         readiness = training.deployment_readiness()
         dag = CausalDAGRegistry()._ra_v1()
@@ -263,76 +265,14 @@ class RecommendationService:
                 "instrumentation": instrumentation_coverage(readiness),
             },
             "known_limitations": {
-                "abstention": {
-                    "pooled_rate": 0.875,
-                    # The prose below has always said the pooled rate does not
-                    # transfer. These fields say it in the only form a consumer
-                    # that reads numbers will see: `pooled_rate` was the single
-                    # machine-readable figure here, so the structure invited
-                    # exactly the reading the strings warn against. All three
-                    # are measured, not padded — `cli transfer` for the
-                    # population range, `cli subgroups` for the stratum one, and
-                    # `cli power` for the training-cohort one.
-                    "population_range": [0.79, 0.96],
-                    "stratum_range": [0.6463, 1.0],
-                    # What a *different training cohort of the same size* gives,
-                    # which is the uncertainty nothing here used to carry.
-                    # Measured over four draws at n=400 (`cli power`): .8875,
-                    # .7500, .8417, .8625. It is not patient sampling — that is
-                    # about 0.02 on a rate this size, and these span 0.1375 — and it
-                    # cannot be reduced by scoring more patients, because every
-                    # patient shares the one fitted ensemble. See invariant 78.
-                    "training_draw_range": [0.75, 0.8875],
-                    "what_it_means": (
-                        "The deployed fit did not establish a clinically meaningful "
-                        "minimum benefit for 87.5% of patients at the baseline simulated "
-                        "transfer site under simultaneous all-pairs intervals. Equipoise is a "
-                        "measured result, not a failure: see `cli power`. "
-                        "Read `population_range`, `stratum_range` and "
-                        "`training_draw_range` before quoting the pooled "
-                        "figure: it describes one simulated case mix and one "
-                        "draw of the training cohort, "
-                        "and nothing else."
-                    ),
-                    "why_the_published_figures_differ": (
-                        "These synthetic reports use different cohorts: `cli power` "
-                        "averages four model refits (0.835 at n=400); `cli subgroups` "
-                        "scores the deployed fit on 240 patients (0.879); `cli audit` "
-                        "scores it on 120 (0.892); `cli transfer` scores the "
-                        "baseline site (0.875). Both patient sampling and refitting "
-                        "matter. `training_draw_range` is 0.750 to 0.888 across "
-                        "four refits at this cohort size; it is not a clinical range."
-                    ),
-                    # The pooled rate is the number a consumer will quote, but a
-                    # clinician seeing equipoise for a seronegative patient is
-                    # seeing the common case, not an unlucky one.
-                    # Measured at seven simulated sites (`cli transfer`): the
-                    # rate is a property of the population at least as much as
-                    # of the method, and a consumer reading 87.5% as a property of
-                    # the tool will be wrong by tens of points.
-                    "varies_by_population": (
-                        "79%-96% across seven simulated sites differing in case "
-                        "mix, prescribing and retention (`cli transfer`). The "
-                        "quoted rate describes this training population."
-                    ),
-                    "not_uniform": (
-                        "Abstention ranges from 64.6% to 100% across the measured "
-                        "clinical strata (`cli subgroups`), with 87.9% pooled over "
-                        "that run. The stricter minimum-benefit rule raises "
-                        "abstention even for some statistically separated arms; "
-                        "a declined case does not necessarily mean the arms are tied."
-                    ),
-                },
+                "abstention": abstention_model_card(),
                 "interval_coverage": (
-                    "The reported contrast interval covers 95.0% against a "
-                    "nominal 95% on a six-patient grid at n=280, at SE/spread "
-                    "1.04 (`cli coverage`). That figure is measured at the "
-                    "terminal decision, which is the only stage where both "
-                    "serving estimators target the same quantity. Swept over "
-                    "stages (`cli coverage --stages`) it holds at 96.7% for the "
-                    "other stage a patient can present at, and falls to 77.5% at "
-                    "stage 0 — which Layer 1 never produces, because it appends "
-                    "the pending visit."
+                    "Historical cli coverage measured fixed-probe pointwise contrasts "
+                    "with fixed weights, not the full selection-and-decision pipeline. "
+                    "Run treatmentrx.feedback.pipeline_validation for independent refits "
+                    "of the actual six-layer workflow and all-pair coverage. Full-family "
+                    "validity is not established; observed-outcome calibration does not "
+                    "validate treatment-effect intervals or authorize clinical release."
                 ),
                 # A partition that has set the averaging weights, selected the
                 # estimator, supplied the calibration and produced the headline

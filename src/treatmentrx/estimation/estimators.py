@@ -7,11 +7,14 @@ of the statistics lives in `q_learning.py` (outcome-model Q-learning with
 backward induction) and `dwols.py` (doubly-robust blip regression).
 
 `policy_value` on every result is the estimator's **held-out IPW policy value**,
-not a transform of its own scores — so Bayesian model averaging downstream
-weights estimators by out-of-sample performance.
+not a transform of its own scores. The downstream PolicyScoreEnsemble uses
+heuristic softmax weights, not Bayesian posterior model probabilities.
 """
 
 from __future__ import annotations
+
+import hashlib
+import json
 
 from treatmentrx.estimation import training
 from treatmentrx.estimation.features import (
@@ -29,6 +32,7 @@ from treatmentrx.simulation.ra_cohort import TREATMENT_ARMS
 from treatmentrx.contracts import RegimeEstimate
 from treatmentrx.domain import RegimeType, StageRecord
 from treatmentrx.estimation.inference import DEFAULT_ALPHA, ContrastTest
+from treatmentrx.score_target import legacy_score_target
 
 DEFAULT_TREATMENT_MENU = TREATMENT_ARMS
 
@@ -66,6 +70,9 @@ class _QLearningEstimator:
         half_width = Z_95 * model.blip_standard_error(recommended, features, index)
         return RegimeEstimate(
             estimator=self.method_name,
+            score_target=legacy_score_target(index, model.n_stages, treatment_menu, True,
+                model.continuation_id or self.method_name + ":" + hashlib.sha256(json.dumps(model._beta).encode()).hexdigest(),
+                frozen_continuation=model.continuation_policy is not None),
             regime_type=self.regime_type,
             recommended_arm=recommended,
             q_values=q_values,
@@ -157,5 +164,3 @@ from treatmentrx.estimation.dwols import DWOLS_METHOD, DWOLSSharedEstimator  # n
 # actual `SERVING_ENSEMBLE` member, which `.get(name, 99)` would have ranked
 # behind everything. Had anything called it, it would have selected the estimator
 # with the worst measured coverage in the repo.
-
-

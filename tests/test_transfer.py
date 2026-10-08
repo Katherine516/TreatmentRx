@@ -127,7 +127,13 @@ class TransferTests(unittest.TestCase):
                 continue
             rows, _ = _decisions_at_site(shift, 200, 4242)
             rates.append(_abstention(rows))
-        self.assertGreater(max(rates) - min(rates), 0.15, f"rates were {rates}")
+        # The old 15-point assertion pinned a historical post-terminal fixture.
+        # Check material spread relative to patient-sampling noise instead;
+        # this is a fixed-fit diagnostic, not a transportability hypothesis test.
+        import math
+        low, high = min(rates), max(rates)
+        noise_bound = 2 * (math.sqrt(low * (1 - low) / 200) + math.sqrt(high * (1 - high) / 200))
+        self.assertGreater(high - low, noise_bound, f"rates were {rates}")
 
     def test_calibration_detects_an_estimand_shift_that_policy_value_misses(self):
         """The sharpest result, and the one a deployment should act on.

@@ -60,7 +60,7 @@ class CoverageStudyTests(unittest.TestCase):
         self.assertLess(self.result.se_to_sd_ratio, 0.95)
         self.assertGreater(self.result.se_to_sd_ratio, 0.5)
         self.assertLess(self.result.coverage, coverage.NOMINAL)
-        self.assertIn("too narrow", coverage.verdict([self.result]))
+        self.assertIn("bias and width require separate diagnosis", coverage.verdict([self.result]))
 
     def test_the_default_penalty_keeps_bias_small(self):
         """Which is why the default is 0.25 rather than 1.0."""

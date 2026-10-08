@@ -144,7 +144,7 @@ class RationaleGenerator:
     def uncertainty_text(self, uncertainty: Uncertainty) -> str:
         flags = ", ".join(uncertainty.flags) if uncertainty.flags else "none"
         return (
-            f"aleatoric={uncertainty.aleatoric:.3f}; epistemic={uncertainty.epistemic:.3f}; "
+            f"completed-trajectory SD={uncertainty.aleatoric:.3f} (not conditional noise); epistemic={uncertainty.epistemic:.3f}; "
             f"model={uncertainty.model:.4f}; ood={uncertainty.ood:.3f}; "
             f"calibrated={uncertainty.calibrated}; flags={flags}"
         )

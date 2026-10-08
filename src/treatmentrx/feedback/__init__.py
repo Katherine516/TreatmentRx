@@ -10,8 +10,8 @@ Three separations that matter:
 * **Track A vs Track B.** Observational records are logged for audit; only
   outcome-bearing records enter the off-policy evaluation track. Neither retrains
   anything on its own.
-* **Estimands are reported side by side.** ITT, per-protocol and as-treated
-  answer different clinical questions, so the system reports all three rather
+* **Summaries are reported side by side.** Policy-matching Hajek values and descriptive
+  summaries answer different questions, so the system reports all three rather
   than silently picking the flattering one.
 * **Overrides do not retrain the model.** A clinician disagreeing is routed to a
   review channel; only an override whose *outcome* was later confirmed may
