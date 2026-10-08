@@ -1,0 +1,65 @@
+# TreatmentRx: consolidated professor decision draft
+
+**Unsent. Sending is on hold at the user's request (2026-10-08).** This merges
+the research idea and statistical-review requests in `PROFESSOR_EMAIL.md` and
+`TREATMENTRX_PLAN_PROFESSOR_EMAIL.txt`; those earlier drafts and the comprehensive
+review checklist are retained. No sending account or recipient was selected.
+
+Subject: TreatmentRx: choosing the estimand and a focused methods-paper question
+
+Dear Professor [Last Name],
+
+I would appreciate your guidance on TreatmentRx, a synthetic-data research
+prototype for dynamic treatment regimes. Building on your suggestions, it now
+includes multiple learning specifications, explicit medication–dose actions in
+a separate research workflow, uncertainty-based abstention, and auditable safety
+checks. I hope to develop a focused methodological/simulation paper from this
+work; no real cohort or clinical validation is available yet.
+
+Our RA reference integrates stochastic outcomes rather than using only mean
+transitions. An initial 20-refit study gave the following simultaneous coverage
+across all 15 treatment pairs (nominal 95%):
+
+| Stage | Legacy mean-path reference | Integrated retained-benefit target | Integrated complete-follow-up target |
+| --- | ---: | ---: | ---: |
+| Stage 1 (169 assessments) | 27.8% | 29.6% | 46.2% |
+| Final stage (631 assessments) | 86.4% | 85.9% | 85.9% |
+
+A separate 20-refit diagnosis found that bootstrap increased final-stage
+complete-follow-up coverage from 90.1% to 95.2%, but stage 1 only from 49.7% to
+50.3%. These are development results, not confirmation. At stage 1, we must also
+separate fitted-policy evaluation from the optimal-continuation reference.
+
+Could you advise on three decisions?
+
+1. Does dropout represent **missing follow-up** while benefit continues, or
+   **the end of accrued benefit**? Which endpoint, horizon and continuation-policy
+   target should define the analysis?
+2. Which paper question is strongest: valid inference for a frozen continuation
+   policy, or sequential policy learning and the value of the complete
+   abstaining system with a specified fallback? I suggest resolving the former
+   first rather than claiming both contributions at once.
+3. What family-wise coverage, false-recommendation limit, subgroup requirements
+   and abstention/fallback performance should the protocol require? The current
+   benefit thresholds are illustrative, not clinically established MCIDs.
+
+Population simulation would remain separate: demographic evidence informs
+composition, not treatment effects, and communication profiles affect wording
+only. Oncology expansion would follow a sound RA reference and an agreed protocol.
+
+Thank you for your guidance.
+
+Best regards,
+[Your Name]
+
+## Internal references, not part of the email
+
+- Initial reference comparison: `OPEN_CLINICAL_DECISIONS.md`, section 5;
+  training seed block 202710071, 20 refits, 800 assessments.
+- Fresh diagnostic block: `COVERAGE_DIAGNOSIS.md` and
+  `results/coverage_diagnosis_20261008.json`; seed block 202810081, 20 paired
+  refits per variant, 177 stage-1 and 623 final-stage assessments per variant.
+- The studies use different seeds and stage mixes; do not treat their difference
+  as a paired intervention effect. Both are synthetic development studies.
+- Detailed checklist: `PROFESSOR_EMAIL.md`. Current open decisions, including
+  comorbidity routing: `OPEN_CLINICAL_DECISIONS.md`.

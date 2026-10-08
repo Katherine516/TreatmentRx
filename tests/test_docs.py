@@ -25,6 +25,13 @@ import unittest
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 CLAUDE_MD = ROOT / "CLAUDE.md"
 README = ROOT / "README.md"
+# The defect record moved out of CLAUDE.md on 2026-10-08; the index that points
+# into it stayed. Checks on quoted constants follow the prose that quotes them.
+INVARIANTS_MD = ROOT / "docs" / "INVARIANTS.md"
+# CLAUDE.md is loaded into every agent session. At 267 KB it cost about 65,000
+# tokens a session; split, it is about 13 KB. The bound leaves room to grow and
+# fails long before the old size.
+CLAUDE_MD_MAX_BYTES = 40_000
 
 
 def _documented_commands(text: str) -> set[str]:
@@ -74,7 +81,7 @@ class QuotedConstantTests(unittest.TestCase):
         self.assertAlmostEqual(
             simultaneous_alpha(len(TREATMENT_ARMS)), DEFAULT_ALPHA / 15
         )
-        for source in (CLAUDE_MD, README):
+        for source in (INVARIANTS_MD, README):
             with self.subTest(doc=source.name):
                 self.assertIn("15 unordered pairs", source.read_text())
 
@@ -84,7 +91,7 @@ class QuotedConstantTests(unittest.TestCase):
 
         deployed = int(training.COHORT_SIZE * (1.0 - training.HOLDOUT_FRACTION))
         self.assertEqual(deployed, DEPLOYED_N)
-        for source in (CLAUDE_MD, README):
+        for source in (INVARIANTS_MD, README):
             with self.subTest(doc=source.name):
                 self.assertIn(f"n={deployed}", source.read_text())
 
@@ -92,7 +99,7 @@ class QuotedConstantTests(unittest.TestCase):
         from treatmentrx.feedback import coverage
 
         self.assertEqual(coverage.SERVED_STAGE_INDICES, (1, 2))
-        self.assertIn("SERVED_STAGE_INDICES", CLAUDE_MD.read_text())
+        self.assertIn("SERVED_STAGE_INDICES", INVARIANTS_MD.read_text())
 
 
 class ZeroDependencyTests(unittest.TestCase):
@@ -192,7 +199,7 @@ class InvariantIndexTests(unittest.TestCase):
         ("`linalg`",
          ("linalg", "weighted_least_squares", "gauss_jordan_inverse",
           "sandwich_product", "matmul", "cholesky_inverse")),
-        ("the serving ensemble", ("SERVING_ENSEMBLE", "BayesianModelAverager")),
+        ("the serving ensemble", ("SERVING_ENSEMBLE", "BayesianModelAverager", "PolicyScoreEnsemble")),
         ("the candidate set and the abstention rate",
          ("candidate_arms", "robustly_distinguishable", "simultaneous_alpha",
           "SANDWICH_INFLATION")),
@@ -214,14 +221,17 @@ class InvariantIndexTests(unittest.TestCase):
 
     @classmethod
     def setUpClass(cls):
+        # The index and its coverage claim are in CLAUDE.md; the bodies they are
+        # derived from are in docs/INVARIANTS.md.
         cls.text = CLAUDE_MD.read_text()
+        record = INVARIANTS_MD.read_text()
         heads = sorted(
             (int(m.group(1)), m.start())
-            for m in re.finditer(r"^(\d+)\. \*\*", cls.text, re.M)
+            for m in re.finditer(r"^(\d+)\. \*\*", record, re.M)
         )
-        end = cls.text.index("\n## What is real")
+        end = record.index("\n## What is real")
         cls.bodies = {
-            n: cls.text[a:b]
+            n: record[a:b]
             for (n, a), (_, b) in zip(heads, heads[1:] + [(0, end)])
         }
         cls.table = {
@@ -284,6 +294,28 @@ class InvariantIndexTests(unittest.TestCase):
         self.assertGreaterEqual(counts[busiest], 10)
 
 
+class ClaudeMdSizeTests(unittest.TestCase):
+    """CLAUDE.md is read in every session, so its size is a recurring cost.
+
+    It grew to 267 KB by appending one invariant and one study note at a time,
+    each defensible alone. The record now lives in docs/INVARIANTS.md and the
+    study notes in docs/RESEARCH_STATUS.md; this keeps them there.
+    """
+
+    def test_claude_md_stays_short(self):
+        size = len(CLAUDE_MD.read_bytes())
+        self.assertLess(size, CLAUDE_MD_MAX_BYTES,
+                        "CLAUDE.md is growing back: put new invariants in docs/INVARIANTS.md "
+                        "and study notes in docs/RESEARCH_STATUS.md")
+
+    def test_the_moved_record_is_where_claude_md_says(self):
+        text = CLAUDE_MD.read_text()
+        for moved in ("docs/INVARIANTS.md", "docs/RESEARCH_STATUS.md"):
+            with self.subTest(document=moved):
+                self.assertIn(moved, text)
+                self.assertTrue((ROOT / moved).exists())
+
+
 class TestCountTests(unittest.TestCase):
     """The count in `CLAUDE.md` is an instruction, so it has to be right.
 
@@ -342,7 +374,7 @@ class StaleFigureTests(unittest.TestCase):
             "abstention"
         ]["pooled_rate"]
         self.assertIsInstance(served, float)
-        for document in (CLAUDE_MD, README):
+        for document in (INVARIANTS_MD, README):
             quoted = re.search(r"abstains on ~(\d+)% of patients", document.read_text())
             with self.subTest(document=document.name):
                 self.assertIsNotNone(

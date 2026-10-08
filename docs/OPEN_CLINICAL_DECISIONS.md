@@ -5,10 +5,11 @@ not the corrected-horizon assessment. The previous subgroup pooled-SE
 counterfactual did not reproduce the full decision rule and must not be used
 to attribute abstention to precision versus signal. The corrected routine now
 reuses the actual decision rule. See `docs/P0_REMEDIATION_RESULTS.md` for current
-evidence; the clinical questions remain unresolved. The professor email is a
-separate pre-existing draft and has not been rewritten as part of this fix.
+evidence; the clinical questions remain unresolved. The current consolidated
+professor draft is `PROFESSOR_DECISION_EMAIL_20261008.md`; sending is on hold at
+the user's request. Earlier drafts and their review checklist are retained.
 
-Five questions this codebase cannot answer from data, each blocking something
+Six questions this codebase cannot answer from data, each blocking something
 specific. They are written with the measurement that makes them concrete,
 because the abstract form of each ("what is the right threshold?") has no
 answer and the concrete form usually does.
@@ -91,8 +92,8 @@ or a claim about how quickly more data would change it.
    constant whose meaning changed needs re-measuring.
 
 `docs/PROFESSOR_EMAIL.md` is the sendable draft of this
-question and carries the same decomposition; this file is the internal register
-of all four decisions.
+question; the consolidated draft is `PROFESSOR_DECISION_EMAIL_20261008.md`.
+This file is the internal register of all six decisions.
 
 **The surface, so the choice is made on evidence rather than argument.**
 `feedback/decision_surface.py` runs the real `DecisionLayer` in every cell
@@ -241,6 +242,41 @@ targets beside it.
 
 ---
 
+## 6. What should happen to an RA patient whose problem list carries another serious diagnosis?
+
+**The decision.** The resolver matches the problem list against an allowlist
+and routes to RA when RA is the only registered match. Nothing downstream reads
+the rest of the list. Measured on the demo bundle (2026-10-06, and pinned by
+`tests/test_multi_disease_routing.py`):
+
+| problem list | result today |
+| --- | --- |
+| Rheumatoid Arthritis | served |
+| Rheumatoid Arthritis + Malignant neoplasm of breast | served, **same recommendation and same safety flags as RA alone** |
+| Rheumatoid Arthritis + Systemic lupus erythematosus | served, same recommendation |
+| Malignant neoplasm of breast, or lupus, alone | refused (`UnsupportedDiseaseError`) |
+| RA marked unconfirmed, refuted or entered-in-error | refused |
+
+No safety rule, contract field or formulary hazard reads a malignancy history,
+although the knowledge base mentions the JAK inhibitors' malignancy warning.
+
+**The question.** For each case, should the agent serve, serve with a warning,
+route to review, or refuse?
+
+* An active or prior malignancy, which bears on JAK inhibitors and possibly
+  other arms. If it becomes a rule, it needs a structured, verified field,
+  not a string match on the problem list.
+* An overlapping autoimmune disease such as lupus, where the RA arm menu and
+  effect model may not describe the patient.
+* Family history and negated assertions, which the allowlist already refuses
+  by not matching. That is an accident of exact matching, not a designed
+  behaviour.
+
+This is a clinical and safety decision. The routing tests pin today's behaviour
+so that a change is deliberate and cited, not so that it is endorsed.
+
+---
+
 ## Where these bind
 
 | question | blocks |
@@ -250,6 +286,7 @@ targets beside it.
 | 3 endpoint | any use of measured outcomes; forces a full re-baseline |
 | 4 error target / option set | the deployment contract in `docs/INPUT_DATA.md` §4 |
 | 5 dropout target | which reference coverage is judged against; the stage-1 interval repair it implies |
+| 6 comorbid problem lists | whether a malignancy or overlap diagnosis must change what is served |
 
 None of them blocks the validation ladder, which is held shut by three
 statistical blockers and `live_data` regardless of how they are answered.

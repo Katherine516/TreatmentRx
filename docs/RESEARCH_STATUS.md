@@ -1,0 +1,276 @@
+# Research status: notes by study
+
+Moved verbatim from the "Current readiness boundary" section of `CLAUDE.md` on
+2026-10-08, so that `CLAUDE.md` stays short enough to load in every session.
+Each paragraph describes one opt-in research study, how to run it and what it
+does not establish. The short current summary is in `CLAUDE.md`; the defect
+record is in `docs/INVARIANTS.md`.
+
+Figures here describe each study as it was last run. Check the recorded protocol,
+code snapshot and saved output before quoting a number; do not rerun completed
+experiments merely to recover their results.
+
+## Continuation checkpoint, 2026-10-08
+
+The four logical checkpoint commits, external artifact archive, permanent
+qualified reference and seven-variant coverage diagnosis were already complete
+when work resumed. The diagnosis results had remained in scratch storage while
+the results document still said pending. They are now preserved unchanged in
+`docs/results/coverage_diagnosis_20261008.json` and interpreted in
+`docs/COVERAGE_DIAGNOSIS.md`; no statistical experiment was repeated to fill the
+report. The raw baseline rows reproduce its summary exactly.
+
+The fresh diagnosis does not support promoting bootstrap, changing pooling or
+declaring censoring weights the main stage-1 cause. Terminal bootstrap coverage
+improved, but stage-1 complete-follow-up coverage barely changed (49.72% to
+50.28%). High-clamp final-stage pairs had lower coverage. Most importantly, the
+optimal-continuation reference and fitted-policy declaration still need a
+matched-target decomposition before interval failure can be isolated. These
+findings are development evidence, not confirmation or clinical validation.
+
+Unblocked simulation scaffolding now includes fixed serving/cohort hashes,
+an import quarantine, diagnosis-routing/comorbidity tests, a versioned JSON
+table validator, independently keyed random streams and an illustrative joint
+age/sex sampler with a sampling audit. Empty or statistically unassessable audits
+do not pass; duplicate patient IDs and incompatible age units are refused.
+The table is invented and explicitly software-testing-only. No demographic
+confounding study, calibrated oncology population or oncology treatment fixture
+was introduced. The existing comorbidity-routing behavior is recorded as an
+open decision, not approved by its regression tests.
+
+`CLAUDE.md` now holds rules, commands and the derived invariant index. The
+historical record is retained in `INVARIANTS.md` (including new invariant 87),
+and the older per-study notes below remain historical. The two email drafts are
+consolidated in `PROFESSOR_DECISION_EMAIL_20261008.md`; sending is on hold at the
+user's request. Endpoint, dropout, paper scope and acceptance thresholds remain
+unresolved. A locked confirmation study must not be presented as completed.
+
+Verification for this checkpoint:
+
+- Full regression: **1,143 tests passed in 510.059 seconds** on Python 3.9;
+  the default cohort and serving projection pins did not change.
+- Population tests: 26 passed; documentation checks: 23 passed. These are
+  components of the full suite, not additional independent validation studies.
+- A 2,000-draw illustrative sampler smoke check (seed 202610081, version
+  `illustrative-population-smoke-v1`) assessed all 14 cells: maximum absolute
+  standardised residual 2.6245 versus diagnostic threshold 3.3840. This checks
+  sampling from the invented table, not its population validity. JSON resource
+  loading also passed from a ZIP-packaged source tree; a wheel build was not
+  tested.
+- All 39 public-oncology snapshot files and the three TCGA cohort counts passed
+  offline verification. No data were redownloaded or relabeled as representative.
+- The original `artifacts-20261008-9d7ddf7.tar.gz` checksum passed. Recovered
+  scratch results, inherited-worktree backup, provenance and verification logs
+  are retained in `artifacts/claude_continuation_20261008.6rgIdA/` (ignored by
+  Git), with a supplemental archive in the sibling `TreatmentRx-archives/`
+  directory named `continuation-20261008.tar.gz` and a SHA-256 sidecar.
+
+## Notes by study
+
+Estimator-owned score targets now exclude immediate dWOLS from intermediate
+sequential RA scores and inference. Matching upstream metadata is insufficient.
+`PolicyScoreEnsemble` is the canonical heuristic-weighting name; the old BMA
+class and serialized keys are compatibility aliases, not Bayesian claims.
+See `docs/EXACT_TARGET_VALIDATION_PROTOCOL.md` for the separate finite two-stage
+reference laboratory and locked independent benchmark. Its exact reference,
+compatible tabular/IPW baselines and fixed-fallback evaluation do not validate
+the old RA/survival references or the three-stage benefit pipeline. Preserve
+failed fits and bootstrap attempts, and distinguish conditional from operational
+coverage. `docs/REAL_DATA_FEASIBILITY_PROTOCOL.md` is pending human review.
+Clinical release remains disabled. Historical metrics below predate the
+stage-specific exclusions and must not be relabeled as current validation.
+
+The newer opt-in priority screens are documented in
+`docs/PRIORITY_BRIDGE_PROTOCOL_20261007.md` and run through
+`python3 -m treatmentrx.feedback.priority_study` with `PYTHONPATH=src`.
+Actual Q now accepts an explicit frozen continuation callable plus identity;
+the default greedy serving behavior is unchanged. The real-model finite bridge
+rejects observation loss, separates dWOLS terminal-only estimates, and zeros
+living prognostic/blip terms in the absorbing death state. Paired one-SE selection
+and 44-term boundary-aware augmentation are research options, not validated
+improvements. Preserve baseline candidates and failed attempts. The planned
+large confirmation and human real-data reviews remain distinct release gates.
+
+Assignment stabilization and augmented continuation are opt-in via
+`PYTHONPATH=src python3 -m treatmentrx.feedback.benefit_stability`.
+See `docs/BENEFIT_STABILITY_PROTOCOL.md`. Separate assignment-development
+patients select the basis/ridge by observed-action log loss; a reserved audit
+does not retune them. A two-fold original-patient split learns a bridge for
+missing next-state value, then adds an observation-weighted residual. Bootstrap
+duplicates retain their original fold identity. Policy and assignment
+specification remain frozen, so uncertainty is conditional on both. Preserve
+the baseline, raw support floor, failed attempts, and the distinction between
+this augmentation identity and a global double-robustness or coverage claim.
+The small default uses nine bootstrap draws as an execution screen only.
+The completed screen is in `docs/BENEFIT_STABILITY_RESULTS.md`: selected
+assignment specifications improved audit scores, but neither revised method
+had a complete observational bootstrap. Augmentation reduced first-stage
+error in the successful paired fits; it did not establish calibrated family
+coverage. Do not treat the method label `stable_assignment` as a success flag.
+
+The opt-in patient-benefit study runs with
+`PYTHONPATH=src python3 -m treatmentrx.feedback.patient_benefit_study`.
+See `docs/PATIENT_BENEFIT_PROTOCOL.md`. It defines a new fictional world with
+three decision stages, not 90 calendar days. Observation loss does not terminate
+clinical utility. Progression, serious toxicity, discontinuation, and absorbing
+death are separate clinical events. Both outcome models estimate total remaining
+utility under one independently learned, frozen, feasible myopic continuation
+policy; it is not an optimal-policy value claim. Independent observed-data
+contrast selection and conditional patient bootstrap never read simulator truth.
+Stochastic references belong to feedback and carry separate Monte Carlo errors.
+Failed fits/resamples remain in denominators; small development screens do not
+establish coverage. Legacy RA serving and dose/oncology clinical gates are unchanged.
+See `docs/PATIENT_BENEFIT_RESULTS.md` for the completed fresh-seed screen:
+6/8 point fits completed, but only the four randomized fits had complete
+bootstraps. Observational intervals were withheld. First-stage error remains;
+post hoc oracle assignment checks are feedback diagnostics, not selection data.
+
+Stage-specific target diagnostics run with
+`PYTHONPATH=src python3 -m treatmentrx.feedback.target_alignment`.
+See `docs/TARGET_ALIGNMENT_DIAGNOSTIC.md`. This is a feedback-only ablation,
+not a replacement serving estimator. Legacy mean-transition oracle references
+are not exact stochastic optimal values; retention and complete-followup
+targets differ. Never select a target because it produces better coverage.
+Preserve the distinction between the RA service and dose research StudyBundle.
+
+October review remediation: missing values and observation dates no longer become
+zero; explicit unconfirmed diagnosis assertions cannot route. The exact-label
+research adapter retains condition verification metadata and supports standard
+observation timestamps only with explicit baseline and availability. See
+`docs/INPUT_DATA.md` for compatibility changes. Holdout summaries no longer use
+ITT/PP/as-treated labels. The legacy aleatoric field describes completed-trajectory
+SD, not conditional irreducible noise. Subgroup precision sensitivity reuses the
+serving decision rule; coverage Monte Carlo SE clusters by independent fit.
+
+`PYTHONPATH=src python3 -m treatmentrx.feedback.pipeline_validation` refits the
+complete serving workflow in isolated subprocesses and checks all 15 unordered
+pairs on independent simulated assessment patients. It is diagnostic, not a
+release gate. `simulated_bundles` now withholds the last observed treatment when
+constructing a decision request; full-history `trajectory_to_bundle` is unchanged
+for ingestion audits. Histories beyond the fitted horizon are rejected rather
+than clamped, so earlier serving figures based on post-terminal requests are
+historical, not current measurements.
+
+`PYTHONPATH=src python3 -m treatmentrx.feedback.oncology_readiness --profile breast_hr_positive_her2_negative_metastatic`
+prints the draft data contract, or assesses an explicitly supplied JSON cohort
+with `--input`. See `docs/ONCOLOGY_DATA_FEASIBILITY.md` and
+`docs/ONCOLOGY_ESTIMAND_SAP_DRAFT.md`. Drafts never register oncology workflows;
+the RA estimators reject mismatched target fingerprints even with identical arms.
+
+Dose-contrast selection is opt-in with `selected_contrast` and
+`PYTHONPATH=src python3 -m treatmentrx.feedback.contrast_revision`.
+See `docs/CONTRAST_SELECTION.md`. Common training-only AIPW dose targets replace
+value loss only in this mode; preserve the comparator objective and support
+rules. Oracle error decomposition belongs exclusively to feedback after all
+selection/auditing, never to estimator fitting or model selection. Its signed
+components can cancel; their RMS values must not be added or treated as causal
+attributions. Final-test histories used for diagnosis are consumed development
+data, not a reusable confirmatory set.
+
+Prospective audit sizing and boundary-aware continuation are opt-in research:
+`PYTHONPATH=src python3 -m treatmentrx.feedback.profile_audit_sizing`, then
+`PYTHONPATH=src python3 -m treatmentrx.feedback.switching_revision`.
+See `docs/AUDIT_SIZING_AND_BOUNDARIES.md`. Oracle quantities belong only to
+explicit sizing controls, never fitted-agent training. The new first-stage
+candidate learns transitions and propagates the frozen continuation policy
+through joint residual nodes. Its invariant-history assumptions are fictional-
+profile restrictions. Preserve external audit separation, failed fits/resamples,
+the raw support floor, and disabled clinical gates.
+
+The assignment/profile diagnostic runs with
+`PYTHONPATH=src python3 -m treatmentrx.feedback.assignment_profiles`.
+See `docs/ASSIGNMENT_PROFILE_CHECKS.md`. Assignment ridge/temperature are selected
+only on development assignment labels, then frozen through nuisance refits and
+patient bootstraps. Independent profile-audit patients provide an approximate
+neighborhood equivalence screen, not proof of pointwise calibration. Unsupported
+or imprecise checks force first-stage review; no clinical gate changes.
+
+The stabilization ablation runs with
+`PYTHONPATH=src python3 -m treatmentrx.feedback.sequential_stability`.
+See `docs/SEQUENTIAL_STABILITY.md`. It compares the previous continuation
+procedure with fixed partial-pooling/assignment regularization and a smaller
+14-term modifier-interaction candidate. Data partitions, raw overlap thresholds
+and clinical gates are retained; shrinkage adds possible bias and requires
+independent evaluation before any calibration claim.
+
+The continuation redesign runs with
+`PYTHONPATH=src python3 -m treatmentrx.feedback.sequential_revision`.
+See `docs/SEQUENTIAL_VALUE_REDESIGN.md`. It separates policy learning from
+sequential model selection, constructs cross-fitted corrected continuation
+targets, and selects first-stage models on action-balanced sequential-value
+loss. This is a new development diagnostic, not a replacement for the locked
+v3 results or evidence of calibrated conditional inference.
+
+The prespecified v3 run uses
+`PYTHONPATH=src python3 -m treatmentrx.feedback.uncertainty_v3`.
+See `docs/UNCERTAINTY_V3.md` for development-only inference complexity
+selection, the sample-size stress study, a simulated overlap-screen audit, and
+the independent 200-dataset/499-bootstrap assessment. It is a synthetic study;
+the dose-serving clinical gate remains disabled.
+
+The v2 diagnostic comparison runs with
+`PYTHONPATH=src python3 -m treatmentrx.feedback.uncertainty_revision`.
+See `docs/UNCERTAINTY_REVISION_V2.md`. It adds fixed nonlinear/modifier FQE
+bases, paired fresh-seed evaluation and a dose-frequency/sample-size support
+grid. Count-based cohort proxies are not clinical sample-size calculations.
+No evaluation outcome can open the clinical gate.
+
+The uncertainty milestone is now executable with
+`PYTHONPATH=src python3 -m treatmentrx.feedback.uncertainty_validation`.
+See `docs/UNCERTAINTY_VALIDATION.md`. It uses honest development/inference/test
+splits, frozen common-continuation FQE, seven exact-truth stress scenarios and
+two provisional simultaneous-band methods. Research recommendations from this
+experiment are distinct from clinical authorization. Neither a favorable smoke
+run nor any report flag may enable clinical recommendations. Keep the finite
+probe family, conditional selected-policy target and model-dependence explicit.
+
+The opt-in `regimens` command implements the professor-driven dose/model-library
+revision. See `docs/DOSE_AWARE_WORKFLOW.md` for architecture, statistical targets
+and outstanding gates. It fits 16 uniquely identified algorithm/feature
+variants on a separate fictional-dose cohort, selects complete policies with
+patient-grouped validation, and exports an HTML case and frozen JSON models.
+It does not replace the class-level RA service. Its research candidate is
+separate from `recommended_action`, which remains null until valid simultaneous
+post-selection effect inference and independent clinical validation exist.
+Never interpret bootstrap selection frequencies or observed-outcome RMSE as
+calibrated treatment-effect uncertainty. Never feed clinical FHIR data directly
+to the fictional-dose profile or use its safety constants as prescribing rules.
+
+`RECOMMEND` now requires a singleton simultaneous-confidence candidate set
+**and** a smallest simultaneous lower bound clearing the care-goal threshold.
+Of those two the second is what moved the rate: measured over 120 patients the
+singleton rule alone would recommend 34, and the lower-bound bar takes it to
+14. Their combination sets an effective point-gap bar of **~0.071** (the 0.02
+threshold plus a 0.051 simultaneous half-width) against a population whose mean
+true top-two gap is 0.044, which is why three heavily overlapping strata —
+TNF-naive at 66% of the cohort, anti-CCP negative, and the top
+disease-activity tertile, union 207 of 240 patients — read **exactly 100%**
+abstention.
+
+**The bar decomposes, and the obvious culprit is its smallest term.** At the
+mean contrast SE of 0.01726 it is `0.0200` (the care-goal threshold) plus
+`0.0338` (an ordinary pointwise 95% half-width) plus `0.0168` (what Bonferroni
+adds on top). Ordinary sampling uncertainty at this cohort size dominates, not
+the multiplicity correction — and dropping the all-pairs family entirely, which
+invariant 32 argues against anyway, moves recommendations from 14/120 only to
+21/120 even with the singleton requirement also waived. The lever is sample
+size or the threshold, not the family. That is a decision rather than a defect,
+written up in `docs/OPEN_CLINICAL_DECISIONS.md` §1 and as a sendable draft in
+`docs/PROFESSOR_EMAIL.md`.
+
+Missing ALT or eGFR blocks feasible actions; a *stale* or undated one warns
+(invariant 81) — `StageRecord.feature_days` carries the measurement date, which
+Layer 1 used to discard, and `SAFETY_LAB_MAX_AGE_DAYS` is an illustrative
+placeholder that fires on 0 of 40 cohort patients because the simulator writes
+every lab fresh. Measured EULAR scoring raises on
+missing pre/post DAS28 unless an explicit, traceable fallback is supplied.
+The current synthetic serving estimators reject measured or fallback-derived
+history endpoints rather than silently treating them as the training scale.
+The corrected-horizon synthetic audit gives 12 recommendations and 108 equipoise
+decisions among 120 scored patients under the simultaneous-lower-bound minimum-benefit rule.
+The SILENT gate also requires an untouched final test;
+this build has none, no live data, and sequential IPW effective sample size
+below its threshold. Historical figures in the change log below describe the
+rules as they existed when each experiment was run; the current executable
+measurements are `cli audit`, `cli power`, `cli subgroups`, and `cli transfer`.
+The draft study protocol is in `docs/VALIDATION_PROTOCOL.md`.

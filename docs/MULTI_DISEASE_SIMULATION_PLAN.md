@@ -648,6 +648,25 @@ The order below replaces the original phase schedule. Effort estimates are not
 promises; milestones depend on scientific decisions and data access. Acquisition,
 illustrative software work and clinical approval have different completion states.
 
+**Implementation checkpoint, 2026-10-08.** Baseline cohort/serving pins, the
+serving import quarantine and the minimal routing matrix are implemented in
+`tests/test_baseline_pins.py` and `tests/test_multi_disease_routing.py`. The
+`simulation/population/` package implements canonical streams, the JSON table
+validator and an IID joint age/sex sampler with multiplicity-aware, rare-cell
+reporting. Its only table is invented and restricted to software testing.
+Validation rejects unsupported age units, malformed cells, Boolean masses and
+missing target metadata; an empty/unassessable audit cannot pass. The shared seed
+helper preserves the qualified reference's previous seed mapping.
+
+This completes the unblocked **scaffolding subset**, not all phase exit gates:
+no approved real-population recipe, source-uncertainty analysis, clinical
+demographic-role study, PCPP sidecar or oncology treatment generator exists in
+this package. Comorbid RA-plus-cancer routing is a recorded open decision, not
+endorsed behavior. The completed RA diagnosis is reported in
+`COVERAGE_DIAGNOSIS.md`; matched continuation targets and uncertainty remain
+unresolved, so demographic-confounding experiments stay on hold. The proposed
+layout below includes both implemented and future files.
+
 | Phase / priority | Deliverable | Exit gate and dependency |
 | --- | --- | --- |
 | 0 / P0 | Freeze baseline hashes, current import graph and study artifacts; record target/reference limitations and target-population decisions | Existing results reproducible; no new calibrated or exact-oracle claims without evidence |
