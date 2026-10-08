@@ -18,5 +18,10 @@ treatmentrx = "treatmentrx.cli:main"
 [tool.setuptools.packages.find]
 where = ["src"]
 
+# Versioned demographic aggregates are loaded with importlib.resources, so an
+# installed package has to carry them.
+[tool.setuptools.package-data]
+"treatmentrx.simulation.population" = ["tables/*.json"]
+
 [tool.pytest.ini_options]
 pythonpath = ["src"]

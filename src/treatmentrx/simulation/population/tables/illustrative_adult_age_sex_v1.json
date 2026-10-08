@@ -1,0 +1,153 @@
+{
+  "schema_version": "treatmentrx-demographic-table-v1",
+  "table_id": "illustrative-adult-age-sex",
+  "table_version": "1",
+  "evidence_status": "illustrative",
+  "sampling_status": "enabled",
+  "approved_use": "software_testing_only",
+  "population": {
+    "description": "No population. Invented adult age-by-sex shares for exercising the sampler and audit.",
+    "geography": "none",
+    "years": "none",
+    "case_definition": "none",
+    "unit": "persons",
+    "setting": "none",
+    "index_time": "none",
+    "intended_use": "software tests of the demographic sampler only; never a calibrated cohort"
+  },
+  "variables": {
+    "age": {
+      "unit": "years",
+      "bands": "[age_lower, age_upper)",
+      "open_upper_band": true
+    },
+    "sex": {
+      "semantics": "illustrative two-category sex label; not FHIR administrative gender",
+      "categories": [
+        "female",
+        "male"
+      ]
+    }
+  },
+  "cells": [
+    {
+      "age_lower": 18,
+      "age_upper": 30,
+      "sex": "female",
+      "status": "observed",
+      "mass": 0.02
+    },
+    {
+      "age_lower": 30,
+      "age_upper": 40,
+      "sex": "female",
+      "status": "observed",
+      "mass": 0.04
+    },
+    {
+      "age_lower": 40,
+      "age_upper": 50,
+      "sex": "female",
+      "status": "observed",
+      "mass": 0.075
+    },
+    {
+      "age_lower": 50,
+      "age_upper": 60,
+      "sex": "female",
+      "status": "observed",
+      "mass": 0.12
+    },
+    {
+      "age_lower": 60,
+      "age_upper": 70,
+      "sex": "female",
+      "status": "observed",
+      "mass": 0.15
+    },
+    {
+      "age_lower": 70,
+      "age_upper": 80,
+      "sex": "female",
+      "status": "observed",
+      "mass": 0.11
+    },
+    {
+      "age_lower": 80,
+      "age_upper": null,
+      "sex": "female",
+      "status": "observed",
+      "mass": 0.055
+    },
+    {
+      "age_lower": 18,
+      "age_upper": 30,
+      "sex": "male",
+      "status": "observed",
+      "mass": 0.01
+    },
+    {
+      "age_lower": 30,
+      "age_upper": 40,
+      "sex": "male",
+      "status": "observed",
+      "mass": 0.02
+    },
+    {
+      "age_lower": 40,
+      "age_upper": 50,
+      "sex": "male",
+      "status": "observed",
+      "mass": 0.04
+    },
+    {
+      "age_lower": 50,
+      "age_upper": 60,
+      "sex": "male",
+      "status": "observed",
+      "mass": 0.07
+    },
+    {
+      "age_lower": 60,
+      "age_upper": 70,
+      "sex": "male",
+      "status": "observed",
+      "mass": 0.13
+    },
+    {
+      "age_lower": 70,
+      "age_upper": 80,
+      "sex": "male",
+      "status": "observed",
+      "mass": 0.11
+    },
+    {
+      "age_lower": 80,
+      "age_upper": null,
+      "sex": "male",
+      "status": "observed",
+      "mass": 0.05
+    }
+  ],
+  "unknown_mass": {
+    "status": "none",
+    "mass": 0.0
+  },
+  "assumptions": {
+    "within_band_age": "uniform",
+    "open_band_width_years": 15,
+    "constructed_associations": "none",
+    "note": "shares invented to be unequal; they describe no real population"
+  },
+  "source": {
+    "citation": "none: invented for software tests",
+    "urls": [],
+    "retrieved": null,
+    "extraction": "hand-written in this repository"
+  },
+  "governance": {
+    "license": "same as this repository",
+    "redistribution": "unrestricted: contains no source data",
+    "review_status": "not reviewed; not eligible for any non-test use"
+  }
+}

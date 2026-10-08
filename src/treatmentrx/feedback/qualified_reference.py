@@ -45,13 +45,12 @@ modifier settings; it says nothing about real patients.
 
 from __future__ import annotations
 
-import hashlib
-import json
 import math
 import random
 from dataclasses import dataclass
 
 from treatmentrx.simulation import ra_cohort as rc
+from treatmentrx.simulation.population.streams import canonical_seed
 
 COMPLETE_FOLLOWUP = "complete_followup"
 RETAINED = "retained"
@@ -90,11 +89,11 @@ class ReferenceValue:
 def substream_seed(seed: int, *parts: object) -> int:
     """A reproducible integer seed for one named substream.
 
-    Hashes a canonical JSON list rather than calling `hash()`, which is salted
-    per process, or joining strings, which is ambiguous at the delimiter.
+    Delegates to `simulation.population.streams.canonical_seed`, the one
+    key-to-seed implementation: a canonical JSON list hashed with SHA-256, not
+    the per-process-salted `hash()` or an ambiguous delimiter join.
     """
-    key = json.dumps([seed, *parts], separators=(",", ":"), sort_keys=True)
-    return int.from_bytes(hashlib.sha256(key.encode("utf-8")).digest()[:8], "big")
+    return canonical_seed(seed, *parts)
 
 
 def _cdf(z: float) -> float:
