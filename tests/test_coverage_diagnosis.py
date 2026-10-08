@@ -43,6 +43,23 @@ class DiagnosisArithmeticTests(unittest.TestCase):
         self.assertAlmostEqual(rate["mean"], 0.5)
         self.assertAlmostEqual(rate["monte_carlo_se"], 0.5)
 
+    def test_failed_patient_rows_keep_the_requested_denominator(self):
+        covered = [_row(0, 2, [_pair("a", "b", 0.0, 0.1, 0.0)])]
+        result = {"training_seed":1,"rows":covered,"assessment_requested":4,
+                  "failures":[{"patient_index":i} for i in (1,2,3)]}
+        report = cd.summarise_variant([result],alpha=.05)
+        self.assertEqual(report["patient_failures"],3)
+        self.assertEqual(report["all_pairs_covered_by_reference"][qr.COMPLETE_FOLLOWUP]["mean"],.25)
+
+    def test_failed_fit_stays_in_the_operational_denominator(self):
+        from unittest.mock import patch
+        with patch.object(cd,"_run_one",return_value=("baseline",7,None,{"training_seed":7,"error":"support"})):
+            report = cd.run(variants=("baseline",),replications=1,patients=4,base_seed=7)
+        entry = report["variants"]["baseline"]
+        self.assertEqual(entry["assessment_requested"],4)
+        self.assertEqual(entry["operational_all_pairs_coverage"][qr.COMPLETE_FOLLOWUP],0)
+        self.assertEqual(len(report["fit_failures"]["baseline"]),1)
+
     def test_standard_error_ratio_pairs_the_same_fit_patient_and_pair(self):
         base = {"training_seed": 7, "rows": [_row(0, 1, [_pair("a", "b", 0.0, 0.1, 0.0)])]}
         wider = {"training_seed": 7, "rows": [_row(0, 1, [_pair("a", "b", 0.0, 0.15, 0.0)])]}

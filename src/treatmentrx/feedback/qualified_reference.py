@@ -3,8 +3,8 @@
 `ra_cohort.oracle_action_value` is a mean-path recursion: it evaluates the
 noise-free clamped outcome and follows the conditional-mean transition. Its
 docstring already says that is not the stochastic value. This module computes
-the value the generator actually defines, so that a coverage miss can be
-attributed to an estimator rather than to its yardstick.
+the value the generator defines for an explicitly chosen continuation. Reference
+integration and matching the continuation target are separate requirements.
 
 **What is integrated, and how.**
 
@@ -37,16 +37,19 @@ the pipeline diagnostic's stage-1 misses concentrate. Which one is the clinical
 estimand is a decision for the people who own the protocol
 (`docs/OPEN_CLINICAL_DECISIONS.md`), so neither is privileged here.
 
-**What it is not.** The continuation maximises over the whole arm menu, as the
-legacy oracle does; a safety-constrained or frozen continuation is a different
-target. It describes this generator only, with its curvature and omitted
-modifier settings; it says nothing about real patients.
+**Continuation identity.** By default continuation maximises over the whole arm
+menu. Supplying `FrozenContinuation` evaluates that identified policy instead;
+full forward paths avoid the nested-max bias at stage 0. `freeze_q_policy`
+captures a fitted greedy policy's coefficients and menu. Reference values record
+which continuation was used. This describes the synthetic generator only.
 """
 
 from __future__ import annotations
 
 import math
 import random
+import hashlib
+import json
 from dataclasses import dataclass
 
 from treatmentrx.simulation import ra_cohort as rc
@@ -84,6 +87,61 @@ class ReferenceValue:
     monte_carlo_se: float
     draws: int
     method: str  # "exact", "monte_carlo" or "nested_monte_carlo_outer_se_only"
+    continuation_id: str = "optimal_unconstrained"
+
+
+@dataclass(frozen=True)
+class FrozenContinuation:
+    """An explicitly identified deterministic future policy on a declared menu.
+
+    Generic callers own freezing their callable. `freeze_q_policy` captures
+    coefficients and basis functions, so later refits cannot change its actions.
+    """
+
+    policy_id: str
+    policy: object
+    arms: tuple[str, ...] = rc.TREATMENT_ARMS
+
+    def __post_init__(self):
+        if not isinstance(self.policy_id, str) or not self.policy_id.strip() or not callable(self.policy):
+            raise ValueError("A frozen continuation needs a callable and an explicit identity")
+        if not isinstance(self.arms, tuple) or not self.arms or len(set(self.arms)) != len(self.arms) or any(a not in rc.TREATMENT_ARMS for a in self.arms):
+            raise ValueError("Frozen continuation must declare a unique known action menu")
+
+    def __call__(self, features, stage):
+        chosen = self.policy(dict(features), stage)
+        if chosen not in self.arms:
+            raise ValueError("Frozen continuation chose an action outside its declared menu")
+        return chosen
+
+
+def freeze_q_policy(model) -> FrozenContinuation:
+    """Snapshot an unconstrained, greedy Q policy without retaining a live model.
+
+    Boundaries remain those learned by this particular fit. This does not freeze
+    an arbitrary external feasibility function or a mutable policy closure.
+    """
+    if model.feasible_actions is not None or model.continuation_policy is not None or model.feature_design is not None:
+        raise ValueError("Snapshot helper requires an unconstrained greedy Q model")
+    beta = tuple(model.flat_parameters())
+    arms, stages, width = tuple(model.arms), model.n_stages, model._n_free
+    free, blip = model._free_basis, model._blip_basis
+    starts = {j: {a: tuple(model._blip_starts(j, a)) for a in arms} for j in range(stages)}
+    payload = {"beta": beta, "arms": arms, "stages": stages,
+               "free_names": model._free_names, "blip_names": model._blip_names,
+               "starts": starts, "rule": "raw_q_argmax_first_in_menu_v1"}
+    identity = "q_snapshot:" + hashlib.sha256(json.dumps(payload, sort_keys=True).encode()).hexdigest()
+
+    def policy(features, stage):
+        if type(stage) is not int or not 0 <= stage < stages:
+            raise ValueError("Continuation stage outside the frozen policy horizon")
+        h = blip(features)
+        # Prognosis is common to all actions, but retain it to match raw Q.
+        base = sum(beta[stage * width + i] * value for i, value in enumerate(free(features)))
+        return max(arms, key=lambda a: base + sum(
+            beta[start + i] * value for start in starts[stage][a] for i, value in enumerate(h)))
+
+    return FrozenContinuation(identity, policy, arms)
 
 
 def substream_seed(seed: int, *parts: object) -> int:
@@ -175,12 +233,32 @@ def _paths(
     inner_draws: int,
     seed: int,
     world: World,
+    continuation: FrozenContinuation | None = None,
 ) -> list[float]:
     """Per-draw value-to-go of `arm` at a non-terminal stage.
 
     The same `seed` gives every arm the same noise sequence, and the inner seed
     depends only on the draw index, so nested evaluations are paired as well.
     """
+    if continuation is not None:
+        # Rao-Blackwellised full paths under a fixed policy: no noisy inner max.
+        rng = random.Random(seed)
+        values = []
+        for _ in range(draws):
+            current, action, weight, value = dict(features), arm, 1.0, 0.0
+            for j in range(stage, stages):
+                if j == stages - 1:
+                    value += weight * terminal_value(current, action, world)
+                    break
+                outcome = rc.clamp(latent_mean(current, action, world)
+                                   + rng.gauss(0.0, rc._OUTCOME_NOISE_SD), 0.0, 1.0)
+                value += weight * outcome
+                if target == RETAINED:
+                    weight *= 1.0 - rc.dropout_probability(current, outcome, action)
+                current = rc.transition(current, action, outcome, rng)
+                action = continuation(current, j + 1)
+            values.append(value)
+        return values
     mean = latent_mean(features, arm, world)
     rng = random.Random(seed)
     values = []
@@ -199,10 +277,10 @@ def _paths(
     return values
 
 
-def _method(stage: int, stages: int) -> str:
+def _method(stage: int, stages: int, continuation=None) -> str:
     if stage >= stages - 1:
         return "exact"
-    if stage == stages - 2:
+    if stage == stages - 2 or continuation is not None:
         return "monte_carlo"
     return "nested_monte_carlo_outer_se_only"
 
@@ -217,24 +295,29 @@ def action_paths(
     seed: int = 0,
     arms: tuple[str, ...] = rc.TREATMENT_ARMS,
     world: World = DEFAULT_WORLD,
+    continuation: FrozenContinuation | None = None,
 ) -> dict[str, list[float]]:
     """Value-to-go samples per arm, paired across arms; one sample if exact."""
     _validate(stage, stages, target, draws, inner_draws)
+    if not arms or len(set(arms)) != len(arms) or any(a not in rc.TREATMENT_ARMS for a in arms):
+        raise ValueError("Reference requires a unique known current action menu")
+    if continuation is not None and not isinstance(continuation, FrozenContinuation):
+        raise ValueError("Continuation must have an explicit frozen-policy identity")
     if stage >= stages - 1:
         return {arm: [terminal_value(features, arm, world)] for arm in arms}
     return {
-        arm: _paths(features, arm, stage, stages, target, draws, inner_draws, seed, world)
+        arm: _paths(features, arm, stage, stages, target, draws, inner_draws, seed, world, continuation)
         for arm in arms
     }
 
 
-def _summarise(samples: list[float], scale: float, method: str) -> ReferenceValue:
+def _summarise(samples: list[float], scale: float, method: str, continuation_id="optimal_unconstrained") -> ReferenceValue:
     count = len(samples)
     mean = sum(samples) / count
     if count < 2:
-        return ReferenceValue(mean / scale, 0.0, count, method)
+        return ReferenceValue(mean / scale, 0.0, count, method, continuation_id)
     variance = sum((value - mean) ** 2 for value in samples) / (count - 1)
-    return ReferenceValue(mean / scale, math.sqrt(variance / count) / scale, count, method)
+    return ReferenceValue(mean / scale, math.sqrt(variance / count) / scale, count, method, continuation_id)
 
 
 def action_value(
@@ -247,12 +330,14 @@ def action_value(
     inner_draws: int = DEFAULT_INNER_DRAWS,
     seed: int = 0,
     world: World = DEFAULT_WORLD,
+    continuation: FrozenContinuation | None = None,
 ) -> ReferenceValue:
     """Q(x, arm) as value-to-go, on the generator's undivided scale."""
     samples = action_paths(
-        features, stage, stages, target, draws, inner_draws, seed, (arm,), world
+        features, stage, stages, target, draws, inner_draws, seed, (arm,), world, continuation
     )[arm]
-    return _summarise(samples, 1.0, _method(stage, stages))
+    return _summarise(samples, 1.0, _method(stage, stages, continuation),
+                      continuation.policy_id if continuation else "optimal_unconstrained")
 
 
 def contrasts(
@@ -265,6 +350,7 @@ def contrasts(
     seed: int = 0,
     arms: tuple[str, ...] = rc.TREATMENT_ARMS,
     world: World = DEFAULT_WORLD,
+    continuation: FrozenContinuation | None = None,
 ) -> dict[tuple[str, str], ReferenceValue]:
     """Every ordered pair's contrast on the reported per-remaining-visit scale.
 
@@ -272,16 +358,17 @@ def contrasts(
     `QLearningModel.sandwich_contrast` are, so it can be compared with the
     served interval directly. Each arm's paths are computed once.
     """
-    paths = action_paths(features, stage, stages, target, draws, inner_draws, seed, tuple(arms), world)
+    paths = action_paths(features, stage, stages, target, draws, inner_draws, seed, tuple(arms), world, continuation)
     horizon = float(max(stages - stage, 1))
-    method = _method(stage, stages)
+    method = _method(stage, stages, continuation)
     result = {}
     for arm in arms:
         for comparator in arms:
             if arm == comparator:
                 continue
             differences = [a - b for a, b in zip(paths[arm], paths[comparator])]
-            result[(arm, comparator)] = _summarise(differences, horizon, method)
+            result[(arm, comparator)] = _summarise(differences, horizon, method,
+                                                  continuation.policy_id if continuation else "optimal_unconstrained")
     return result
 
 
@@ -296,12 +383,13 @@ def contrast(
     inner_draws: int = DEFAULT_INNER_DRAWS,
     seed: int = 0,
     world: World = DEFAULT_WORLD,
+    continuation: FrozenContinuation | None = None,
 ) -> ReferenceValue:
     """One pair's contrast; see `contrasts`."""
     if arm == comparator:
         raise ValueError("a contrast needs two different arms")
     return contrasts(
-        features, stage, stages, target, draws, inner_draws, seed, (arm, comparator), world
+        features, stage, stages, target, draws, inner_draws, seed, (arm, comparator), world, continuation
     )[(arm, comparator)]
 
 
@@ -314,6 +402,8 @@ __all__ = [
     "ReferenceValue",
     "TARGETS",
     "World",
+    "FrozenContinuation",
+    "freeze_q_policy",
     "action_paths",
     "action_value",
     "clamped_normal_mean",

@@ -114,7 +114,8 @@ def _worker(seed: int, cohort_size: int, patients: int, assessment_seed: int,
             failures.append({"patient_index": index, "type": type(exc).__name__, "error": str(exc)})
     return {"training_seed": seed, "assessment_seed": assessment_seed, "reference_draws": reference_draws,
             "training_patients": len(fit.train), "selection_calibration_patients": len(fit.holdout),
-            "assessment_requested": patients, "rows": rows, "failures": failures}
+            "assessment_requested": patients, "rows": rows, "failures": failures,
+            "bootstrap_accounting": (fit.pooled.bootstrap.accounting() if fit.pooled.bootstrap else None)}
 
 
 def _mean_se(values):
@@ -178,6 +179,12 @@ def evaluate_serving_pipeline(replications=20, cohort_size=400, patients=40, bas
         "mc_unit": "independent_training_and_assessment_dataset_pair",
         "coverage_family": "all_unordered_treatment_pairs_per_assessment_patient",
         "metrics_conditional_on_completed_fits": metrics,
+        "metrics_operational": {
+            key: sum(bool(row[key]) for row in rows) / (replications * patients)
+            for key in ("all_pairs_covered", "selected_leader_family_covered", "false_recommendation")},
+        "coverage_by_reference_operational": {
+            name: sum(bool(row["all_pairs_covered_by_reference"][name]) for row in rows) / (replications * patients)
+            for name in REFERENCE_NAMES},
         "reference_sensitivity": {
             "headline_reference": LEGACY_REFERENCE,
             "reference_draws": reference_draws,

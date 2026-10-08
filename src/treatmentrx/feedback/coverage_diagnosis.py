@@ -65,7 +65,7 @@ import math
 import subprocess
 import sys
 from collections import defaultdict
-from concurrent.futures import ThreadPoolExecutor
+from concurrent.futures import ThreadPoolExecutor, as_completed
 
 from treatmentrx.feedback import qualified_reference as qr
 from treatmentrx.feedback.pipeline_validation import LEGACY_REFERENCE, REFERENCE_NAMES
@@ -173,8 +173,9 @@ def _fit_level(results, key_of_row):
     rates = []
     for result in results:
         rows = result["rows"]
-        if rows:
-            rates.append(sum(bool(key_of_row(row)) for row in rows) / len(rows))
+        requested = result.get("assessment_requested", len(rows))
+        if requested:
+            rates.append(sum(bool(key_of_row(row)) for row in rows) / requested)
     mean = _mean(rates)
     sd = _sd(rates)
     return {"mean": mean, "monte_carlo_se": sd / math.sqrt(len(rates)) if sd is not None else None,
@@ -195,6 +196,10 @@ def summarise_variant(results: list[dict], alpha: float) -> dict:
     out = {
         "fits": len(results),
         "patients": len(rows),
+        "assessment_requested_in_completed_fits": sum(r.get("assessment_requested", len(r["rows"])) for r in results),
+        "patient_failures": sum(len(r.get("failures", [])) for r in results),
+        "bootstrap_accounting_by_fit": [{"training_seed": r["training_seed"],
+                                         "accounting": r.get("bootstrap_accounting")} for r in results],
         "status_counts": dict(sorted(
             {status: sum(1 for r in rows if r["status"] == status)
              for status in {r["status"] for r in rows}}.items())),
@@ -296,7 +301,7 @@ def _round(value, places=4):
 
 def run(variants=VARIANTS, replications=20, cohort_size=400, patients=40,
         base_seed=DEFAULT_BASE_SEED, reference_draws=qr.DEFAULT_DRAWS,
-        bootstrap_replicates=DEFAULT_BOOTSTRAP_REPLICATES, jobs=8):
+        bootstrap_replicates=DEFAULT_BOOTSTRAP_REPLICATES, jobs=8, output_dir=None):
     for name, value in (("replications", replications), ("cohort_size", cohort_size),
                         ("patients", patients), ("jobs", jobs), ("bootstrap_replicates", bootstrap_replicates)):
         if isinstance(value, bool) or not isinstance(value, int) or value <= 0:
@@ -304,11 +309,31 @@ def run(variants=VARIANTS, replications=20, cohort_size=400, patients=40,
     unknown = [v for v in variants if v not in VARIANTS]
     if unknown:
         raise ValueError(f"unknown variants {unknown}; choose from {VARIANTS}")
+    if not variants or len(set(variants)) != len(variants):
+        raise ValueError("A nonempty unique variant list is required")
     tasks = [(variant, base_seed + 2 * repetition, cohort_size, patients, reference_draws, bootstrap_replicates)
              for variant in variants for repetition in range(replications)]
+    protocol = {"variants": list(variants), "replications": replications, "cohort_size": cohort_size,
+                "patients": patients, "base_seed": base_seed, "reference_draws": reference_draws,
+                "bootstrap_replicates": bootstrap_replicates, "headline_reference": LEGACY_REFERENCE}
+    from treatmentrx.feedback.study_artifacts import StudyStore
+    store = StudyStore(output_dir, protocol) if output_dir else None
     results, failures = defaultdict(list), defaultdict(list)
+    pending, completed_records = [], []
+    for task in tasks:
+        previous = store.read(task[:2]) if store else None
+        if previous is not None:
+            completed_records.append((task[0], task[1], previous["result"], previous["failure"]))
+        else:
+            pending.append(task)
     with ThreadPoolExecutor(max_workers=jobs) as pool:
-        for variant, seed, result, failure in pool.map(_run_one, tasks):
+        futures = [pool.submit(_run_one, task) for task in pending]
+        for future in as_completed(futures):
+            variant, seed, result, failure = future.result()
+            if store:
+                store.save((variant, seed), {"result": result, "failure": failure})
+            completed_records.append((variant, seed, result, failure))
+        for variant, seed, result, failure in sorted(completed_records, key=lambda r: (r[0], r[1])):
             (results[variant].append(result) if result is not None else failures[variant].append(failure))
     from treatmentrx.estimation.inference import simultaneous_alpha
     from treatmentrx.simulation.ra_cohort import DEFAULT_STAGES, TREATMENT_ARMS
@@ -317,19 +342,27 @@ def run(variants=VARIANTS, replications=20, cohort_size=400, patients=40,
     report = {
         "scope": "development_diagnostic_not_confirmation",
         "clinical_release": False,
-        "protocol": {"variants": list(variants), "replications": replications, "cohort_size": cohort_size,
-                     "patients": patients, "base_seed": base_seed, "reference_draws": reference_draws,
-                     "bootstrap_replicates": bootstrap_replicates, "headline_reference": LEGACY_REFERENCE},
+        "protocol": protocol,
         "variants": {},
         "fit_failures": {v: failures[v] for v in variants if failures[v]},
     }
     for variant in variants:
         report["variants"][variant] = summarise_variant(results[variant], alpha)
+        entry = report["variants"][variant]
+        entry["fits_requested"] = replications
+        entry["assessment_requested"] = replications * patients
+        entry["operational_all_pairs_coverage"] = {
+            name: sum(bool(row["all_pairs_covered_by_reference"][name]) for r in results[variant]
+                      for row in r["rows"]) / (replications * patients) for name in REFERENCE_NAMES}
     if "baseline" in results:
         report["final_stage_clamp_analysis"] = clamp_analysis(results["baseline"], DEFAULT_STAGES - 1)
     report["standard_error_ratio_vs_baseline"] = {
         variant: standard_error_ratio(results, variant) for variant in variants if variant != "baseline"
     } if "baseline" in results else {}
+    if store:
+        store.finish(report)
+    else:
+        report["raw_replicates_by_variant"] = dict(results)
     return report
 
 
@@ -343,6 +376,7 @@ def main():
     parser.add_argument("--reference-draws", type=int, default=qr.DEFAULT_DRAWS)
     parser.add_argument("--bootstrap-replicates", type=int, default=DEFAULT_BOOTSTRAP_REPLICATES)
     parser.add_argument("--jobs", type=int, default=8)
+    parser.add_argument("--output-dir", help="Durable raw worker records and a resumable protocol manifest")
     parser.add_argument("--variant", help=argparse.SUPPRESS)
     parser.add_argument("--worker", action="store_true", help=argparse.SUPPRESS)
     args = parser.parse_args()
@@ -351,7 +385,7 @@ def main():
                          args.reference_draws, args.bootstrap_replicates)
     else:
         report = run(tuple(v for v in args.variants.split(",") if v), args.replications, args.cohort_size,
-                     args.patients, args.base_seed, args.reference_draws, args.bootstrap_replicates, args.jobs)
+                     args.patients, args.base_seed, args.reference_draws, args.bootstrap_replicates, args.jobs, args.output_dir)
     print(json.dumps(report, indent=2, allow_nan=False))
 
 

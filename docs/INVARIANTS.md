@@ -3453,6 +3453,23 @@ keep the clinical gates closed, and do not infer the value of human fallback
 from an abstention rate. See `docs/COVERAGE_DIAGNOSIS.md` for the frozen
 predictions, complete seven-variant results, provenance and ordered follow-up.
 
+88. **An empty bootstrap is missing uncertainty, not certainty.** Failed
+trajectory resamples used to disappear from the distribution, and fewer than two
+usable draws returned a zero standard error. The fit could therefore look
+precise after the resampling procedure had failed. `BootstrapDistribution` and
+`JointBootstrap` now retain requested/completed counts and indexed failure
+records. Non-finite or dimensionally incompatible coefficient vectors are
+failures. Zero or one usable draw cannot produce an interval or a standard error.
+
+The diagnosis harness retains raw worker records, patient failures, requested
+denominators and operational coverage. Its optional artifact store refuses a
+resume after source/runtime/protocol changes and retains failed attempts on
+resume. The matched-continuation study requires that store and treats any failed
+bootstrap draw as unavailable inference for that candidate/fit. These records
+are prerequisites for interpreting coverage; accounting does not calibrate an
+interval. The historical 20261008 diagnosis cannot acquire missing draw counts
+retroactively. See `docs/MATCHED_CONTINUATION_PROTOCOL_20261008.md`.
+
 ## What is real vs. still a placeholder
 
 Real: the four estimators, the cohort and its known blips, informative-dropout

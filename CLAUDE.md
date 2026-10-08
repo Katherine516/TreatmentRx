@@ -15,7 +15,7 @@ translating prose; do not translate raw data or quoted source material in place.
 ## Commands
 
 ```bash
-PYTHONPATH=src python3 -m unittest discover -s tests    # 1143 tests, ~13 min
+PYTHONPATH=src python3 -m unittest discover -s tests    # 1162 tests, ~13 min
 PYTHONPATH=src python3 -m treatmentrx.cli demo          # one patient end to end
 PYTHONPATH=src python3 -m treatmentrx.cli evaluate      # estimator scorecard
 PYTHONPATH=src python3 -m treatmentrx.cli regimens      # synthetic dose-aware study + HTML case; research-only
@@ -51,6 +51,8 @@ not establish.
 ```bash
 PYTHONPATH=src python3 -m treatmentrx.feedback.pipeline_validation     # refit the whole workflow; all-pair coverage against three references (~3m)
 PYTHONPATH=src python3 -m treatmentrx.feedback.coverage_diagnosis      # one suspected cause of undercoverage per variant (~25m with 8 jobs)
+PYTHONPATH=src python3 -m treatmentrx.feedback.matched_continuation_study --output-dir artifacts/matched-continuation-v1
+# independent frozen-policy targets, bounded terminal models and durable bootstrap records
 PYTHONPATH=src python3 -m treatmentrx.feedback.target_alignment        # stage-specific target diagnostics; feedback only
 PYTHONPATH=src python3 -m treatmentrx.feedback.priority_study          # reference bridges, paired selection, support stress worlds, sizing
 PYTHONPATH=src python3 -m treatmentrx.feedback.benefit_stability       # assignment stabilisation and augmented continuation
@@ -195,7 +197,7 @@ has already gone wrong on it. Read the row before the diff, not after.
 | the blip basis | 57, 68, 72 |
 | the safety layer | 1, 35, 54, 61, 70, 81 |
 | `cli audit` and the layer sections | 2, 33, 36, 62, 65, 66, 69 |
-It reaches **63 of 87**. The rest are one-offs — a single
+It reaches **63 of 88**. The rest are one-offs — a single
 component, found once, unlikely to be what you are holding — and they are not
 listed here because a row of one is not an index, it is a search result.
 `tests/test_docs.py` derives this table from the invariant bodies and fails when

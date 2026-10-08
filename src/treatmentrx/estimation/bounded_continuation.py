@@ -1,0 +1,187 @@
+"""Research regressions for a fixed continuation and a bounded terminal outcome.
+
+Two-sided censored-normal EM fits observed endpoint masses and interior density.
+The latent mean and noise SD are estimated, never supplied by a simulator.
+Backward regressions repeat nuisance fitting and pseudo-outcome construction in
+each patient bootstrap. They can still misspecify the continuation surface.
+"""
+from __future__ import annotations
+
+from dataclasses import replace
+import math
+
+from treatmentrx.arms import REFERENCE_ARM, TREATMENT_ARMS
+from treatmentrx.estimation import linalg
+from treatmentrx.estimation.basis import treatment_free_basis, blip_basis
+from treatmentrx.estimation.censoring import CensoringModel
+from treatmentrx.score_target import legacy_score_target
+
+
+def bounded_normal_mean(mu, sd):
+    """Integrate endpoint masses and the interior first moment independently.
+
+    Uses erfc for stable tail probabilities. The reference implementation is
+    separately checked against random draws; fitting has no reference imports.
+    """
+    if not math.isfinite(mu) or not math.isfinite(sd) or sd <= 0:
+        raise ValueError("A finite latent mean and positive SD are required")
+    a, b = -mu / sd, (1.0 - mu) / sd
+    cdf = lambda z: 0.5 * math.erfc(-z / math.sqrt(2.0))
+    pdf = lambda z: math.exp(-z * z / 2.0) / math.sqrt(2.0 * math.pi)
+    return mu * (cdf(b) - cdf(a)) + sd * (pdf(a) - pdf(b)) + cdf(-b)
+
+
+def _left_moments(mu, sd, bound):
+    z = (bound - mu) / sd
+    if z < -8:
+        t = -z
+        ratio = t + 1 / t - 2 / t**3 + 10 / t**5
+    else:
+        ratio = math.exp(-z*z/2) / math.sqrt(2*math.pi) / (0.5 * math.erfc(-z/math.sqrt(2)))
+    expected = mu - sd * ratio
+    variance = max(sd * sd * (1 - z * ratio - ratio * ratio), 0.0)
+    return expected, expected * expected + variance
+
+
+def latent_moments(y, mu, sd):
+    if y == 0:
+        return _left_moments(mu, sd, 0.0)
+    if y == 1:
+        first, second = _left_moments(-mu, sd, -1.0)
+        return -first, second
+    return y, y * y
+
+
+class BoundedNormalRegression:
+    """Observed-data fit for Y = min(1, max(0, X beta + normal noise)).
+
+    A small numerical ridge stabilises linear solves. This distributional
+    assumption is explicit; bounded values alone do not justify it in real data.
+    Exhausting the iteration budget is a failed fit, never a converged model.
+    """
+
+    def __init__(self, design, outcomes, weights=None, max_iterations=300, tolerance=1e-7):
+        weights = [1.0] * len(outcomes) if weights is None else list(weights)
+        if (not design or len(design) != len(outcomes) or len(weights) != len(outcomes)
+                or not design[0] or any(len(row) != len(design[0]) for row in design)
+                or any(not math.isfinite(v) for row in design for v in row)
+                or any(not math.isfinite(y) or not 0 <= y <= 1 for y in outcomes)
+                or any(not math.isfinite(w) or w <= 0 for w in weights)
+                or type(max_iterations) is not int or max_iterations < 1
+                or not math.isfinite(tolerance) or tolerance <= 0):
+            raise ValueError("Finite aligned bounded observations and positive weights are required")
+        if sum(0 < y < 1 for y in outcomes) <= len(design[0]):
+            raise ValueError("Insufficient interior observations to identify latent mean and noise")
+        width = len(design[0])
+        rows = [[(i, v) for i, v in enumerate(row) if v] for row in design]
+        inverse = linalg.inverse(linalg.sparse_normal_matrix(rows, weights, width, 1e-6))
+        solve = lambda y: linalg.solve_precomputed(inverse, rows, y, weights, width)
+        beta = solve(outcomes)
+        predicted = [linalg.dot(x, beta) for x in design]
+        sd = max(math.sqrt(sum(w * (y-mu)**2 for w, y, mu in zip(weights, outcomes, predicted)) / sum(weights)), 1e-5)
+        for iteration in range(1, max_iterations + 1):
+            moments = [latent_moments(y, mu, sd) for y, mu in zip(outcomes, predicted)]
+            updated = solve([m[0] for m in moments])
+            next_predicted = [linalg.dot(x, updated) for x in design]
+            variance = sum(w * max(second - 2 * mu * first + mu * mu, 0.0)
+                           for w, (first, second), mu in zip(weights, moments, next_predicted)) / sum(weights)
+            next_sd = max(math.sqrt(variance), 1e-5)
+            change = max(max(abs(a-b) for a, b in zip(beta, updated)), abs(sd-next_sd))
+            beta, predicted, sd = updated, next_predicted, next_sd
+            if change <= tolerance:
+                self.beta, self.sd, self.iterations = tuple(beta), sd, iteration
+                self.endpoint_count = sum(y in (0, 1) for y in outcomes)
+                return
+        raise ValueError("Censored-normal EM did not converge within the prespecified iteration budget")
+
+    def predict(self, row):
+        if len(row) != len(self.beta):
+            raise ValueError("Prediction design differs from the fitted model")
+        return bounded_normal_mean(linalg.dot(row, self.beta), self.sd)
+
+
+def _basis(features, rich=False):
+    free, blip = treatment_free_basis(features), blip_basis(features)
+    if rich:
+        severity, crp, alt = free[1], free[2], free[5]
+        ccp, prior = free[3], free[4]
+        free += [severity**2, crp**2, severity*ccp, severity*prior, crp*ccp, alt*severity]
+        blip += [severity**2, crp, alt, ccp*prior]
+    return free, blip
+
+
+def action_row(features, arm, rich=False, arms=TREATMENT_ARMS):
+    if arm not in arms:
+        raise ValueError("Unknown action in conditional value regression")
+    free, blip = _basis(features, rich)
+    return free + [value if arm == candidate else 0.0
+                   for candidate in arms if candidate != REFERENCE_ARM for value in blip]
+
+
+class FixedContinuationModel:
+    """Backward outcome regressions under an independently frozen future policy.
+
+    Complete follow-up drops unavailable continuation rows and weights them for
+    observation. Retained benefit includes a final dropout reward with zero
+    future benefit. Rich terms at earlier stages address curvature generated by
+    the fixed policy and transitions; they do not ensure correct specification.
+    """
+
+    def __init__(self, cohort, policy, policy_id, target="complete_followup",
+                 terminal_method="censored_normal", n_stages=3, min_arm_count=5):
+        if (not cohort or not callable(policy) or not isinstance(policy_id, str) or not policy_id
+                or target not in ("complete_followup", "retained")
+                or terminal_method not in ("linear", "censored_normal")
+                or type(n_stages) is not int or n_stages < 2):
+            raise ValueError("Explicit fixed policy, outcome target and terminal method are required")
+        self.policy, self.policy_id, self.target = policy, policy_id, target
+        self.terminal_method, self.n_stages, self.arms = terminal_method, n_stages, TREATMENT_ARMS
+        censoring = CensoringModel(cohort)
+        self.coefficients, self.support = {}, {}
+        for j in reversed(range(n_stages)):
+            rows, values, weights, counts = [], [], [], {a: 0 for a in self.arms}
+            for trajectory in cohort:
+                if len(trajectory.stages) <= j:
+                    continue
+                record = trajectory.stages[j]
+                following = trajectory.stages[j+1] if len(trajectory.stages) > j+1 else None
+                needs_next = j < n_stages-1 and target == "complete_followup"
+                if needs_next and following is None:
+                    continue
+                if j < n_stages-1 and following is None and not trajectory.censored:
+                    raise ValueError("Missing continuation without an explicit censoring event")
+                value = record.outcome
+                if j < n_stages-1 and following is not None:
+                    chosen = policy(dict(following.features), j+1)
+                    if chosen not in self.arms:
+                        raise ValueError("Frozen policy chose an unknown continuation action")
+                    value += self.raw_q(following.features, chosen, j+1)
+                rows.append(action_row(record.features, record.arm, rich=j < n_stages-1))
+                values.append(value)
+                weights.append(censoring.row_weight(trajectory, j, needs_next))
+                counts[record.arm] += 1
+            if min(counts.values()) < min_arm_count or not rows or len(rows) <= len(rows[0]):
+                raise ValueError(f"Insufficient dose/action-history support at stage {j}: {counts}")
+            self.support[str(j)] = counts
+            if j == n_stages-1 and terminal_method == "censored_normal":
+                self.terminal = BoundedNormalRegression(rows, values, weights)
+            else:
+                self.coefficients[j] = tuple(linalg.weighted_least_squares(rows, values, weights, ridge=0.01))
+
+    def raw_q(self, features, arm, stage):
+        if type(stage) is not int or not 0 <= stage < self.n_stages:
+            raise ValueError("Conditional score stage lies outside its horizon")
+        row = action_row(features, arm, rich=stage < self.n_stages-1)
+        if stage == self.n_stages-1 and self.terminal_method == "censored_normal":
+            return self.terminal.predict(row)
+        return linalg.dot(row, self.coefficients[stage])
+
+    def contrast(self, features, arm, comparator, stage):
+        return (self.raw_q(features, arm, stage)-self.raw_q(features, comparator, stage)) / (self.n_stages-stage)
+
+    def score_target(self, stage):
+        value = legacy_score_target(stage, self.n_stages, self.arms, True,
+                                    self.policy_id, frozen_continuation=True)
+        if stage < self.n_stages-1 and self.target == "retained":
+            value = replace(value, observation_strategy="benefit_stops_at_dropout")
+        return value
