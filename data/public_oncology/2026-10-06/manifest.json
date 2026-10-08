@@ -1,0 +1,549 @@
+{
+  "schema_version": "public-oncology-download-v1",
+  "snapshot_date": "2026-10-06",
+  "started_at_utc": "2026-10-06T08:16:45.900179+00:00",
+  "status": "complete",
+  "datasets": [
+    {
+      "source": "GDC release and field dictionary",
+      "downloads": [
+        {
+          "requested_url": "https://api.gdc.cancer.gov/status",
+          "effective_url": "https://api.gdc.cancer.gov/status",
+          "http_status": 200,
+          "content_type": "application/json",
+          "retrieved_at_utc": "2026-10-06T08:14:48.214715+00:00",
+          "bytes": 221,
+          "sha256": "a8b1c69f9cfc678486e1c897aee6d878f47fab9cb4c60eb6818598bbe30a7139",
+          "path": "raw/gdc/status_start.json",
+          "verified_cached_file": true
+        },
+        {
+          "requested_url": "https://api.gdc.cancer.gov/cases/_mapping",
+          "effective_url": "https://api.gdc.cancer.gov/cases/_mapping",
+          "http_status": 200,
+          "content_type": "application/json",
+          "retrieved_at_utc": "2026-10-06T08:14:51.500730+00:00",
+          "bytes": 284276,
+          "sha256": "4e5fd1736d2b5a17f6cd66929953a6893f4858a0a480480faa26ccafd2e798c8",
+          "path": "raw/gdc/cases_mapping.json",
+          "verified_cached_file": true
+        }
+      ]
+    },
+    {
+      "source": "NCI GDC public cases API",
+      "project_id": "TCGA-BRCA",
+      "case_count": 1098,
+      "diagnosis_record_count": 1342,
+      "sex_at_birth_counts": {
+        "female": 1085,
+        "male": 12,
+        "unknown": 1
+      },
+      "missing_age_at_index_count": 1,
+      "missing_demographic_record_count": 1,
+      "age_definition": "demographic.age_at_index in years; no age imputation",
+      "unit": "unique GDC case",
+      "nationally_representative": false,
+      "treatmentrx_training_ready": false,
+      "downloads": [
+        {
+          "requested_url": "https://api.gdc.cancer.gov/cases?filters=%7B%22op%22%3A%22in%22%2C%22content%22%3A%7B%22field%22%3A%22project.project_id%22%2C%22value%22%3A%5B%22TCGA-BRCA%22%5D%7D%7D&fields=case_id%2Csubmitter_id%2Cproject.project_id%2Cprimary_site%2Cdisease_type%2Cdemographic.age_at_index%2Cdemographic.sex_at_birth%2Cdemographic.race%2Cdemographic.ethnicity%2Cdemographic.vital_status%2Cdemographic.days_to_death%2Cdemographic.age_is_obfuscated%2Cdiagnoses.diagnosis_id%2Cdiagnoses.diagnosis_is_primary_disease%2Cdiagnoses.age_at_diagnosis%2Cdiagnoses.primary_diagnosis%2Cdiagnoses.ajcc_pathologic_stage%2Cdiagnoses.ajcc_clinical_stage%2Cdiagnoses.tumor_grade%2Cdiagnoses.who_cns_grade%2Cdiagnoses.morphology%2Cdiagnoses.tissue_or_organ_of_origin%2Cdiagnoses.days_to_last_follow_up%2Cdiagnoses.year_of_diagnosis&size=1000&from=0&sort=case_id%3Aasc&format=JSON",
+          "effective_url": "https://api.gdc.cancer.gov/cases?filters=%7B%22op%22%3A%22in%22%2C%22content%22%3A%7B%22field%22%3A%22project.project_id%22%2C%22value%22%3A%5B%22TCGA-BRCA%22%5D%7D%7D&fields=case_id%2Csubmitter_id%2Cproject.project_id%2Cprimary_site%2Cdisease_type%2Cdemographic.age_at_index%2Cdemographic.sex_at_birth%2Cdemographic.race%2Cdemographic.ethnicity%2Cdemographic.vital_status%2Cdemographic.days_to_death%2Cdemographic.age_is_obfuscated%2Cdiagnoses.diagnosis_id%2Cdiagnoses.diagnosis_is_primary_disease%2Cdiagnoses.age_at_diagnosis%2Cdiagnoses.primary_diagnosis%2Cdiagnoses.ajcc_pathologic_stage%2Cdiagnoses.ajcc_clinical_stage%2Cdiagnoses.tumor_grade%2Cdiagnoses.who_cns_grade%2Cdiagnoses.morphology%2Cdiagnoses.tissue_or_organ_of_origin%2Cdiagnoses.days_to_last_follow_up%2Cdiagnoses.year_of_diagnosis&size=1000&from=0&sort=case_id%3Aasc&format=JSON",
+          "http_status": 200,
+          "content_type": "application/json",
+          "retrieved_at_utc": "2026-10-06T08:15:00.570825+00:00",
+          "bytes": 855306,
+          "sha256": "73d65f874b9cd4d68e136d23e1fad3c23e740636921dd7a74d70af7e2904decb",
+          "path": "raw/gdc/TCGA-BRCA_cases_00000.json",
+          "query": {
+            "filters": "{\"op\":\"in\",\"content\":{\"field\":\"project.project_id\",\"value\":[\"TCGA-BRCA\"]}}",
+            "fields": "case_id,submitter_id,project.project_id,primary_site,disease_type,demographic.age_at_index,demographic.sex_at_birth,demographic.race,demographic.ethnicity,demographic.vital_status,demographic.days_to_death,demographic.age_is_obfuscated,diagnoses.diagnosis_id,diagnoses.diagnosis_is_primary_disease,diagnoses.age_at_diagnosis,diagnoses.primary_diagnosis,diagnoses.ajcc_pathologic_stage,diagnoses.ajcc_clinical_stage,diagnoses.tumor_grade,diagnoses.who_cns_grade,diagnoses.morphology,diagnoses.tissue_or_organ_of_origin,diagnoses.days_to_last_follow_up,diagnoses.year_of_diagnosis",
+            "size": 1000,
+            "from": 0,
+            "sort": "case_id:asc",
+            "format": "JSON"
+          },
+          "verified_cached_file": true
+        },
+        {
+          "requested_url": "https://api.gdc.cancer.gov/cases?filters=%7B%22op%22%3A%22in%22%2C%22content%22%3A%7B%22field%22%3A%22project.project_id%22%2C%22value%22%3A%5B%22TCGA-BRCA%22%5D%7D%7D&fields=case_id%2Csubmitter_id%2Cproject.project_id%2Cprimary_site%2Cdisease_type%2Cdemographic.age_at_index%2Cdemographic.sex_at_birth%2Cdemographic.race%2Cdemographic.ethnicity%2Cdemographic.vital_status%2Cdemographic.days_to_death%2Cdemographic.age_is_obfuscated%2Cdiagnoses.diagnosis_id%2Cdiagnoses.diagnosis_is_primary_disease%2Cdiagnoses.age_at_diagnosis%2Cdiagnoses.primary_diagnosis%2Cdiagnoses.ajcc_pathologic_stage%2Cdiagnoses.ajcc_clinical_stage%2Cdiagnoses.tumor_grade%2Cdiagnoses.who_cns_grade%2Cdiagnoses.morphology%2Cdiagnoses.tissue_or_organ_of_origin%2Cdiagnoses.days_to_last_follow_up%2Cdiagnoses.year_of_diagnosis&size=1000&from=1000&sort=case_id%3Aasc&format=JSON",
+          "effective_url": "https://api.gdc.cancer.gov/cases?filters=%7B%22op%22%3A%22in%22%2C%22content%22%3A%7B%22field%22%3A%22project.project_id%22%2C%22value%22%3A%5B%22TCGA-BRCA%22%5D%7D%7D&fields=case_id%2Csubmitter_id%2Cproject.project_id%2Cprimary_site%2Cdisease_type%2Cdemographic.age_at_index%2Cdemographic.sex_at_birth%2Cdemographic.race%2Cdemographic.ethnicity%2Cdemographic.vital_status%2Cdemographic.days_to_death%2Cdemographic.age_is_obfuscated%2Cdiagnoses.diagnosis_id%2Cdiagnoses.diagnosis_is_primary_disease%2Cdiagnoses.age_at_diagnosis%2Cdiagnoses.primary_diagnosis%2Cdiagnoses.ajcc_pathologic_stage%2Cdiagnoses.ajcc_clinical_stage%2Cdiagnoses.tumor_grade%2Cdiagnoses.who_cns_grade%2Cdiagnoses.morphology%2Cdiagnoses.tissue_or_organ_of_origin%2Cdiagnoses.days_to_last_follow_up%2Cdiagnoses.year_of_diagnosis&size=1000&from=1000&sort=case_id%3Aasc&format=JSON",
+          "http_status": 200,
+          "content_type": "application/json",
+          "retrieved_at_utc": "2026-10-06T08:15:03.172585+00:00",
+          "bytes": 85252,
+          "sha256": "31a419bbdd0b87eba5c32ef20d6ee55f13503ec3b387b8a674637272552c16a4",
+          "path": "raw/gdc/TCGA-BRCA_cases_01000.json",
+          "query": {
+            "filters": "{\"op\":\"in\",\"content\":{\"field\":\"project.project_id\",\"value\":[\"TCGA-BRCA\"]}}",
+            "fields": "case_id,submitter_id,project.project_id,primary_site,disease_type,demographic.age_at_index,demographic.sex_at_birth,demographic.race,demographic.ethnicity,demographic.vital_status,demographic.days_to_death,demographic.age_is_obfuscated,diagnoses.diagnosis_id,diagnoses.diagnosis_is_primary_disease,diagnoses.age_at_diagnosis,diagnoses.primary_diagnosis,diagnoses.ajcc_pathologic_stage,diagnoses.ajcc_clinical_stage,diagnoses.tumor_grade,diagnoses.who_cns_grade,diagnoses.morphology,diagnoses.tissue_or_organ_of_origin,diagnoses.days_to_last_follow_up,diagnoses.year_of_diagnosis",
+            "size": 1000,
+            "from": 1000,
+            "sort": "case_id:asc",
+            "format": "JSON"
+          },
+          "verified_cached_file": true
+        }
+      ],
+      "access_policy": "https://gdc.cancer.gov/access-data/data-access-policies"
+    },
+    {
+      "source": "NCI GDC public cases API",
+      "project_id": "TCGA-GBM",
+      "case_count": 617,
+      "diagnosis_record_count": 1158,
+      "sex_at_birth_counts": {
+        "female": 230,
+        "male": 366,
+        "unknown": 21
+      },
+      "missing_age_at_index_count": 21,
+      "missing_demographic_record_count": 17,
+      "age_definition": "demographic.age_at_index in years; no age imputation",
+      "unit": "unique GDC case",
+      "nationally_representative": false,
+      "treatmentrx_training_ready": false,
+      "downloads": [
+        {
+          "requested_url": "https://api.gdc.cancer.gov/cases?filters=%7B%22op%22%3A%22in%22%2C%22content%22%3A%7B%22field%22%3A%22project.project_id%22%2C%22value%22%3A%5B%22TCGA-GBM%22%5D%7D%7D&fields=case_id%2Csubmitter_id%2Cproject.project_id%2Cprimary_site%2Cdisease_type%2Cdemographic.age_at_index%2Cdemographic.sex_at_birth%2Cdemographic.race%2Cdemographic.ethnicity%2Cdemographic.vital_status%2Cdemographic.days_to_death%2Cdemographic.age_is_obfuscated%2Cdiagnoses.diagnosis_id%2Cdiagnoses.diagnosis_is_primary_disease%2Cdiagnoses.age_at_diagnosis%2Cdiagnoses.primary_diagnosis%2Cdiagnoses.ajcc_pathologic_stage%2Cdiagnoses.ajcc_clinical_stage%2Cdiagnoses.tumor_grade%2Cdiagnoses.who_cns_grade%2Cdiagnoses.morphology%2Cdiagnoses.tissue_or_organ_of_origin%2Cdiagnoses.days_to_last_follow_up%2Cdiagnoses.year_of_diagnosis&size=1000&from=0&sort=case_id%3Aasc&format=JSON",
+          "effective_url": "https://api.gdc.cancer.gov/cases?filters=%7B%22op%22%3A%22in%22%2C%22content%22%3A%7B%22field%22%3A%22project.project_id%22%2C%22value%22%3A%5B%22TCGA-GBM%22%5D%7D%7D&fields=case_id%2Csubmitter_id%2Cproject.project_id%2Cprimary_site%2Cdisease_type%2Cdemographic.age_at_index%2Cdemographic.sex_at_birth%2Cdemographic.race%2Cdemographic.ethnicity%2Cdemographic.vital_status%2Cdemographic.days_to_death%2Cdemographic.age_is_obfuscated%2Cdiagnoses.diagnosis_id%2Cdiagnoses.diagnosis_is_primary_disease%2Cdiagnoses.age_at_diagnosis%2Cdiagnoses.primary_diagnosis%2Cdiagnoses.ajcc_pathologic_stage%2Cdiagnoses.ajcc_clinical_stage%2Cdiagnoses.tumor_grade%2Cdiagnoses.who_cns_grade%2Cdiagnoses.morphology%2Cdiagnoses.tissue_or_organ_of_origin%2Cdiagnoses.days_to_last_follow_up%2Cdiagnoses.year_of_diagnosis&size=1000&from=0&sort=case_id%3Aasc&format=JSON",
+          "http_status": 200,
+          "content_type": "application/json",
+          "retrieved_at_utc": "2026-10-06T08:14:56.424108+00:00",
+          "bytes": 571430,
+          "sha256": "125d113610ec71640f09916cc0281810fb7b5769f9756078d1bc38f046e52a4f",
+          "path": "raw/gdc/TCGA-GBM_cases_00000.json",
+          "query": {
+            "filters": "{\"op\":\"in\",\"content\":{\"field\":\"project.project_id\",\"value\":[\"TCGA-GBM\"]}}",
+            "fields": "case_id,submitter_id,project.project_id,primary_site,disease_type,demographic.age_at_index,demographic.sex_at_birth,demographic.race,demographic.ethnicity,demographic.vital_status,demographic.days_to_death,demographic.age_is_obfuscated,diagnoses.diagnosis_id,diagnoses.diagnosis_is_primary_disease,diagnoses.age_at_diagnosis,diagnoses.primary_diagnosis,diagnoses.ajcc_pathologic_stage,diagnoses.ajcc_clinical_stage,diagnoses.tumor_grade,diagnoses.who_cns_grade,diagnoses.morphology,diagnoses.tissue_or_organ_of_origin,diagnoses.days_to_last_follow_up,diagnoses.year_of_diagnosis",
+            "size": 1000,
+            "from": 0,
+            "sort": "case_id:asc",
+            "format": "JSON"
+          },
+          "verified_cached_file": true
+        }
+      ],
+      "access_policy": "https://gdc.cancer.gov/access-data/data-access-policies"
+    },
+    {
+      "source": "NCI GDC public cases API",
+      "project_id": "TCGA-LGG",
+      "case_count": 516,
+      "diagnosis_record_count": 779,
+      "sex_at_birth_counts": {
+        "female": 230,
+        "male": 285,
+        "unknown": 1
+      },
+      "missing_age_at_index_count": 1,
+      "missing_demographic_record_count": 0,
+      "age_definition": "demographic.age_at_index in years; no age imputation",
+      "unit": "unique GDC case",
+      "nationally_representative": false,
+      "treatmentrx_training_ready": false,
+      "downloads": [
+        {
+          "requested_url": "https://api.gdc.cancer.gov/cases?filters=%7B%22op%22%3A%22in%22%2C%22content%22%3A%7B%22field%22%3A%22project.project_id%22%2C%22value%22%3A%5B%22TCGA-LGG%22%5D%7D%7D&fields=case_id%2Csubmitter_id%2Cproject.project_id%2Cprimary_site%2Cdisease_type%2Cdemographic.age_at_index%2Cdemographic.sex_at_birth%2Cdemographic.race%2Cdemographic.ethnicity%2Cdemographic.vital_status%2Cdemographic.days_to_death%2Cdemographic.age_is_obfuscated%2Cdiagnoses.diagnosis_id%2Cdiagnoses.diagnosis_is_primary_disease%2Cdiagnoses.age_at_diagnosis%2Cdiagnoses.primary_diagnosis%2Cdiagnoses.ajcc_pathologic_stage%2Cdiagnoses.ajcc_clinical_stage%2Cdiagnoses.tumor_grade%2Cdiagnoses.who_cns_grade%2Cdiagnoses.morphology%2Cdiagnoses.tissue_or_organ_of_origin%2Cdiagnoses.days_to_last_follow_up%2Cdiagnoses.year_of_diagnosis&size=1000&from=0&sort=case_id%3Aasc&format=JSON",
+          "effective_url": "https://api.gdc.cancer.gov/cases?filters=%7B%22op%22%3A%22in%22%2C%22content%22%3A%7B%22field%22%3A%22project.project_id%22%2C%22value%22%3A%5B%22TCGA-LGG%22%5D%7D%7D&fields=case_id%2Csubmitter_id%2Cproject.project_id%2Cprimary_site%2Cdisease_type%2Cdemographic.age_at_index%2Cdemographic.sex_at_birth%2Cdemographic.race%2Cdemographic.ethnicity%2Cdemographic.vital_status%2Cdemographic.days_to_death%2Cdemographic.age_is_obfuscated%2Cdiagnoses.diagnosis_id%2Cdiagnoses.diagnosis_is_primary_disease%2Cdiagnoses.age_at_diagnosis%2Cdiagnoses.primary_diagnosis%2Cdiagnoses.ajcc_pathologic_stage%2Cdiagnoses.ajcc_clinical_stage%2Cdiagnoses.tumor_grade%2Cdiagnoses.who_cns_grade%2Cdiagnoses.morphology%2Cdiagnoses.tissue_or_organ_of_origin%2Cdiagnoses.days_to_last_follow_up%2Cdiagnoses.year_of_diagnosis&size=1000&from=0&sort=case_id%3Aasc&format=JSON",
+          "http_status": 200,
+          "content_type": "application/json",
+          "retrieved_at_utc": "2026-10-06T08:14:56.394177+00:00",
+          "bytes": 437604,
+          "sha256": "8869d821b9f526e0b032ba25c763b6476beb8b1f7b25d7d16e200bda531808bd",
+          "path": "raw/gdc/TCGA-LGG_cases_00000.json",
+          "query": {
+            "filters": "{\"op\":\"in\",\"content\":{\"field\":\"project.project_id\",\"value\":[\"TCGA-LGG\"]}}",
+            "fields": "case_id,submitter_id,project.project_id,primary_site,disease_type,demographic.age_at_index,demographic.sex_at_birth,demographic.race,demographic.ethnicity,demographic.vital_status,demographic.days_to_death,demographic.age_is_obfuscated,diagnoses.diagnosis_id,diagnoses.diagnosis_is_primary_disease,diagnoses.age_at_diagnosis,diagnoses.primary_diagnosis,diagnoses.ajcc_pathologic_stage,diagnoses.ajcc_clinical_stage,diagnoses.tumor_grade,diagnoses.who_cns_grade,diagnoses.morphology,diagnoses.tissue_or_organ_of_origin,diagnoses.days_to_last_follow_up,diagnoses.year_of_diagnosis",
+            "size": 1000,
+            "from": 0,
+            "sort": "case_id:asc",
+            "format": "JSON"
+          },
+          "verified_cached_file": true
+        }
+      ],
+      "access_policy": "https://gdc.cancer.gov/access-data/data-access-policies"
+    },
+    {
+      "source": "NCI SEER Cancer Stat Facts",
+      "name": "female_breast",
+      "downloads": [
+        {
+          "requested_url": "https://seer.cancer.gov/statfacts/html/breast.html",
+          "effective_url": "https://seer.cancer.gov/statfacts/html/breast.html",
+          "http_status": 200,
+          "content_type": "text/html; charset=UTF-8",
+          "retrieved_at_utc": "2026-10-06T08:14:59.699114+00:00",
+          "bytes": 86580,
+          "sha256": "40a86f1a6d4ab90b207f07fef957e8ab67bd6450bf382cd4139219680754338d",
+          "path": "raw/seer/female_breast.html",
+          "verified_cached_file": true
+        }
+      ],
+      "extracted_distributions": [
+        {
+          "kind": "age_distribution",
+          "rows": 8,
+          "reported_percent_sum": 100.1,
+          "sum_difference_percentage_points": 0.09999999999999432,
+          "sampling_weights_available": true,
+          "quality_warning": null
+        }
+      ],
+      "table_count": 9,
+      "limitations": [
+        "Separate marginals do not identify a multivariable joint distribution",
+        "Age-adjusted rates are not sampling probabilities",
+        "Incident diagnosis age does not identify current treatment-decision age",
+        "Female breast statistics exclude male breast cancer"
+      ],
+      "treatmentrx_training_ready": false
+    },
+    {
+      "source": "NCI SEER Cancer Stat Facts",
+      "name": "brain_nervous_system_cancer",
+      "downloads": [
+        {
+          "requested_url": "https://seer.cancer.gov/statfacts/html/brain.html",
+          "effective_url": "https://seer.cancer.gov/statfacts/html/brain.html",
+          "http_status": 200,
+          "content_type": "text/html; charset=UTF-8",
+          "retrieved_at_utc": "2026-10-06T08:14:59.658572+00:00",
+          "bytes": 86755,
+          "sha256": "cb7aaee4476a5fe096fba61380cc7e2604b13e59f2d3fd772e8132ef7c3cf9f8",
+          "path": "raw/seer/brain_nervous_system_cancer.html",
+          "verified_cached_file": true
+        }
+      ],
+      "extracted_distributions": [
+        {
+          "kind": "age_distribution",
+          "rows": 8,
+          "reported_percent_sum": 99.9,
+          "sum_difference_percentage_points": -0.09999999999999432,
+          "sampling_weights_available": true,
+          "quality_warning": null
+        }
+      ],
+      "table_count": 9,
+      "limitations": [
+        "Separate marginals do not identify a multivariable joint distribution",
+        "Age-adjusted rates are not sampling probabilities",
+        "Incident diagnosis age does not identify current treatment-decision age",
+        "Female breast statistics exclude male breast cancer"
+      ],
+      "treatmentrx_training_ready": false
+    },
+    {
+      "source": "NCI SEER Cancer Stat Facts",
+      "name": "female_breast_subtypes",
+      "downloads": [
+        {
+          "path": "raw/seer/female_breast_subtypes.html",
+          "bytes": 60375,
+          "sha256": "1cb094d1730069123ae0f7e12572b5712838152b088d7ca1e935b273572a88a2",
+          "effective_url": null,
+          "http_status": 200,
+          "content_type": "text/html; charset=UTF-8",
+          "retrieved_at_utc": "2026-10-06T08:15:01.284639+00:00",
+          "retrieval_time_basis": "raw_file_mtime; response metadata absent in partial manifest",
+          "requested_url": "https://seer.cancer.gov/statfacts/html/breast-subtypes.html",
+          "verified_cached_file": true
+        }
+      ],
+      "extracted_distributions": [
+        {
+          "kind": "subtype_distribution",
+          "rows": 5,
+          "reported_percent_sum": 99.69364426790032,
+          "sum_difference_percentage_points": -0.30635573209967504,
+          "sampling_weights_available": false,
+          "quality_warning": "Source high-precision percentages do not sum to 100; preserved without repair"
+        }
+      ],
+      "table_count": 5,
+      "limitations": [
+        "Separate marginals do not identify a multivariable joint distribution",
+        "Age-adjusted rates are not sampling probabilities",
+        "Incident diagnosis age does not identify current treatment-decision age",
+        "Female breast statistics exclude male breast cancer"
+      ],
+      "treatmentrx_training_ready": false
+    },
+    {
+      "source": "CBTRUS 2024 report via PubMed Central",
+      "publication_year": 2024,
+      "diagnosis_period": "2017-2021; some molecular tables use 2018-2021",
+      "unit": "registered primary brain/CNS tumor",
+      "table_count": 18,
+      "downloads": [
+        {
+          "requested_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11456825/",
+          "effective_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11456825/",
+          "http_status": 200,
+          "content_type": "text/html; charset=utf-8",
+          "retrieved_at_utc": "2026-10-06T08:15:03.703208+00:00",
+          "bytes": 1023221,
+          "sha256": "1f2295d0174b7565451062c8fcce0ca813ce33b5abb3a9e2040c4b33fdd39915",
+          "path": "raw/cbtrus/report_2024_diagnoses_2017_2021.html",
+          "verified_cached_file": true
+        }
+      ],
+      "treatmentrx_training_ready": false,
+      "limitations": [
+        "Primary tumors, including non-malignant tumors; not brain metastases",
+        "Complex table headers and suppressed cells require interpretation",
+        "Counts, rates, age medians and percentages have different denominators",
+        "A newer 2025 report exists; this accessible older snapshot is labeled explicitly"
+      ],
+      "newer_report_url": "https://doi.org/10.1093/neuonc/noaf194"
+    },
+    {
+      "source": "GDC release at completion",
+      "downloads": [
+        {
+          "requested_url": "https://api.gdc.cancer.gov/status",
+          "effective_url": "https://api.gdc.cancer.gov/status",
+          "http_status": 200,
+          "content_type": "application/json",
+          "retrieved_at_utc": "2026-10-06T08:15:05.397336+00:00",
+          "bytes": 221,
+          "sha256": "a8b1c69f9cfc678486e1c897aee6d878f47fab9cb4c60eb6818598bbe30a7139",
+          "path": "raw/gdc/status_end.json",
+          "verified_cached_file": true
+        }
+      ]
+    }
+  ],
+  "errors": [],
+  "scope": "Public aggregate statistics and open TCGA clinical metadata for offline exploration",
+  "integration": "No runtime, simulator, policy model or clinical recommendation changes",
+  "access_pending": [
+    {
+      "resource": "SEER/USCS registry-level age-by-sex-by-histology exports",
+      "status": "registration_required; not downloaded",
+      "url": "https://seer.cancer.gov/data/access.html"
+    },
+    {
+      "resource": "CBTRUS 2025 report",
+      "status": "newer release; download unavailable in this run",
+      "url": "https://doi.org/10.1093/neuonc/noaf194"
+    }
+  ],
+  "downloader_sha256": "ebfc6012f0b46268c9299916fa60d7547927f91a7968fce6adf07beb46e2a413",
+  "original_download_started_at_utc": "2026-10-06T08:14:46.771859+00:00",
+  "rebuilt_at_utc": "2026-10-06T08:16:45.900447+00:00",
+  "gdc_release": {
+    "commit": "8f7c2a51ab0084b216ad1b62a3fae8b945439c53",
+    "data_release": "Data Release 46.0 - August 10, 2026",
+    "data_release_version": {
+      "major": 46,
+      "minor": 0,
+      "release_date": "2026-08-10"
+    },
+    "status": "OK",
+    "tag": "8.5.0",
+    "version": 1
+  },
+  "completed_at_utc": "2026-10-06T08:16:46.837309+00:00",
+  "files": [
+    {
+      "path": "derived/cbtrus_2024_table_cells.csv",
+      "bytes": 286650,
+      "sha256": "e0961a5255428b963931ca9f7c4803897e5ad6b35ea0c676b3b28d42fcd7d9ec"
+    },
+    {
+      "path": "derived/cbtrus_2024_tables.json",
+      "bytes": 1319430,
+      "sha256": "a7679499f691db2f4fd13dd678393e49d610e1b1f2dec85442d06ff3b212cdb4"
+    },
+    {
+      "path": "derived/seer_brain_nervous_system_cancer_age_distribution.csv",
+      "bytes": 1988,
+      "sha256": "d0d6c94c16b568b1a101ee866a187bb6acbe9115797284213e00b2502110baa3"
+    },
+    {
+      "path": "derived/seer_brain_nervous_system_cancer_tables.json",
+      "bytes": 77810,
+      "sha256": "910f12b70d9043c9de2283c3ac0544a84de6d6cfcce8f47f408a8bb1178ebf78"
+    },
+    {
+      "path": "derived/seer_female_breast_age_distribution.csv",
+      "bytes": 1709,
+      "sha256": "92b7a4c54b6d5a7442a8a6435d0cb6c2625858e0ce50ef72e7ef62b0dd34252f"
+    },
+    {
+      "path": "derived/seer_female_breast_subtypes_subtype_distribution.csv",
+      "bytes": 1334,
+      "sha256": "1299986694b9da640138b77cac134327a10423c2c2c109708621109eb449559c"
+    },
+    {
+      "path": "derived/seer_female_breast_subtypes_tables.json",
+      "bytes": 13632,
+      "sha256": "91ad3fa9824175a508403ac33fbc37cd68ce7e7448be1ed7d5da056fe6dcb802"
+    },
+    {
+      "path": "derived/seer_female_breast_tables.json",
+      "bytes": 77242,
+      "sha256": "9da6379c5905008f20094b8b46c740a0410363794a4fa394caf05d6e2cef8da5"
+    },
+    {
+      "path": "derived/tcga-brca_age_sex_counts.csv",
+      "bytes": 1356,
+      "sha256": "8187ce53ceced8093709238cfd0d14602431997d7f53a9edc8827d1df2bd81d1"
+    },
+    {
+      "path": "derived/tcga-gbm_age_sex_counts.csv",
+      "bytes": 1716,
+      "sha256": "abf169a39daa9acb1c00bec344ba257dbc3757505fe7058f28ae6c53e8abf065"
+    },
+    {
+      "path": "derived/tcga-lgg_age_sex_counts.csv",
+      "bytes": 1519,
+      "sha256": "d20caaa547207051878ec79065b92a86e7b5693a42f2f8ccd4ee973cac818bb6"
+    },
+    {
+      "path": "derived/tcga_brca_cases.csv",
+      "bytes": 175394,
+      "sha256": "d420eccba4549f9b0433421f036d76ed6f6540765a77ec19e05ed7da06ea03db"
+    },
+    {
+      "path": "derived/tcga_brca_diagnoses.csv",
+      "bytes": 223381,
+      "sha256": "ac61116037d9a865384e48d3e28bbb2a7b46ebb8f7717508d680dfca4882b2c9"
+    },
+    {
+      "path": "derived/tcga_gbm_cases.csv",
+      "bytes": 82745,
+      "sha256": "fdc7f6fc8629f3c5c98c8d396d9fbf62618193b22348d0405952bc9bb4428631"
+    },
+    {
+      "path": "derived/tcga_gbm_diagnoses.csv",
+      "bytes": 157628,
+      "sha256": "3ad606e3872aadef90e8c38c9715e8d75bc088a3e8e3c10c6718fa942b6be6ff"
+    },
+    {
+      "path": "derived/tcga_lgg_cases.csv",
+      "bytes": 68982,
+      "sha256": "e12582b1ef430f0647a38e03e45ef3612a4776f540dcd122ccc1801717a6d3c0"
+    },
+    {
+      "path": "derived/tcga_lgg_diagnoses.csv",
+      "bytes": 115352,
+      "sha256": "ee71d4d0da0cb256db7c99016c205614d4aa3a5434142bb861c20e1210dd758f"
+    },
+    {
+      "path": "raw/cbtrus/report_2024_diagnoses_2017_2021.html",
+      "bytes": 1023221,
+      "sha256": "1f2295d0174b7565451062c8fcce0ca813ce33b5abb3a9e2040c4b33fdd39915"
+    },
+    {
+      "path": "raw/cbtrus/report_2024_diagnoses_2017_2021.html.headers.txt",
+      "bytes": 810,
+      "sha256": "5218f2987133d79e60a6d9be2e1488eace24f01d799ddab436c516043d466dd3"
+    },
+    {
+      "path": "raw/gdc/TCGA-BRCA_cases_00000.json",
+      "bytes": 855306,
+      "sha256": "73d65f874b9cd4d68e136d23e1fad3c23e740636921dd7a74d70af7e2904decb"
+    },
+    {
+      "path": "raw/gdc/TCGA-BRCA_cases_00000.json.headers.txt",
+      "bytes": 589,
+      "sha256": "2f439ee312dc9921c09e4b87b1beda54035ff8309b592d73442d05e4b6d166dd"
+    },
+    {
+      "path": "raw/gdc/TCGA-BRCA_cases_01000.json",
+      "bytes": 85252,
+      "sha256": "31a419bbdd0b87eba5c32ef20d6ee55f13503ec3b387b8a674637272552c16a4"
+    },
+    {
+      "path": "raw/gdc/TCGA-BRCA_cases_01000.json.headers.txt",
+      "bytes": 588,
+      "sha256": "7745e66a6ba42604b20cac63ea15abed44d38f094b47171750b0f6eaeb29540c"
+    },
+    {
+      "path": "raw/gdc/TCGA-GBM_cases_00000.json",
+      "bytes": 571430,
+      "sha256": "125d113610ec71640f09916cc0281810fb7b5769f9756078d1bc38f046e52a4f"
+    },
+    {
+      "path": "raw/gdc/TCGA-GBM_cases_00000.json.headers.txt",
+      "bytes": 589,
+      "sha256": "e8f49ee91b7b152bf764204d4ab86532fad5e766fb76bd1c57ca627f52d58a63"
+    },
+    {
+      "path": "raw/gdc/TCGA-LGG_cases_00000.json",
+      "bytes": 437604,
+      "sha256": "8869d821b9f526e0b032ba25c763b6476beb8b1f7b25d7d16e200bda531808bd"
+    },
+    {
+      "path": "raw/gdc/TCGA-LGG_cases_00000.json.headers.txt",
+      "bytes": 589,
+      "sha256": "182cc96248e1cc3fceed8eae41712a7239b7c8ce9fc7f8007636439b4e04bbe9"
+    },
+    {
+      "path": "raw/gdc/cases_mapping.json",
+      "bytes": 284276,
+      "sha256": "4e5fd1736d2b5a17f6cd66929953a6893f4858a0a480480faa26ccafd2e798c8"
+    },
+    {
+      "path": "raw/gdc/cases_mapping.json.headers.txt",
+      "bytes": 337,
+      "sha256": "c047b8caf41f3389f76d2928c316c8f675dfde2db7eba875486d341d3e4f2f16"
+    },
+    {
+      "path": "raw/gdc/status_end.json",
+      "bytes": 221,
+      "sha256": "a8b1c69f9cfc678486e1c897aee6d878f47fab9cb4c60eb6818598bbe30a7139"
+    },
+    {
+      "path": "raw/gdc/status_end.json.headers.txt",
+      "bytes": 334,
+      "sha256": "de09d6a14fa35c4f83f0d0c24728380f01aa373f85a29a0ed1b1837e4c90d121"
+    },
+    {
+      "path": "raw/gdc/status_start.json",
+      "bytes": 221,
+      "sha256": "a8b1c69f9cfc678486e1c897aee6d878f47fab9cb4c60eb6818598bbe30a7139"
+    },
+    {
+      "path": "raw/gdc/status_start.json.headers.txt",
+      "bytes": 334,
+      "sha256": "ce9cad058a64d3e795585c435c98b1ff5f33ebb5a1843b3760d1efda7b39cc02"
+    },
+    {
+      "path": "raw/seer/brain_nervous_system_cancer.html",
+      "bytes": 86755,
+      "sha256": "cb7aaee4476a5fe096fba61380cc7e2604b13e59f2d3fd772e8132ef7c3cf9f8"
+    },
+    {
+      "path": "raw/seer/brain_nervous_system_cancer.html.headers.txt",
+      "bytes": 491,
+      "sha256": "13bbc7fcfbf422cdcad5855adf6fda0cc019eb786b069de2a11fe439fb22adcf"
+    },
+    {
+      "path": "raw/seer/female_breast.html",
+      "bytes": 86580,
+      "sha256": "40a86f1a6d4ab90b207f07fef957e8ab67bd6450bf382cd4139219680754338d"
+    },
+    {
+      "path": "raw/seer/female_breast.html.headers.txt",
+      "bytes": 491,
+      "sha256": "e8855467520a42fe0ffe3b89089527178716051fe6660738c3d69494a114012e"
+    },
+    {
+      "path": "raw/seer/female_breast_subtypes.html",
+      "bytes": 60375,
+      "sha256": "1cb094d1730069123ae0f7e12572b5712838152b088d7ca1e935b273572a88a2"
+    },
+    {
+      "path": "raw/seer/female_breast_subtypes.html.headers.txt",
+      "bytes": 491,
+      "sha256": "6d7cdd9e19809dae0da24b06f07ba1657baeb7102cd12cdfe5149e123abb6d4d"
+    }
+  ]
+}

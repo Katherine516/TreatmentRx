@@ -1,0 +1,6 @@
+category,reported_percent,reported_proportion,rounding_normalized_sampling_weight,distribution_status,source_url,source_table_id,source_period,registry,population,joint_age_sex_available
+HR+/HER2-,70.1054781980336,0.701054781980336,,source_percent_total_inconsistent; sampling_disabled,https://seer.cancer.gov/statfacts/html/breast-subtypes.html,scrapeTable_01,2019-2023,SEER 21,female incident breast cancer,False
+HR-/HER2-,10.7778319947694,0.107778319947694,,source_percent_total_inconsistent; sampling_disabled,https://seer.cancer.gov/statfacts/html/breast-subtypes.html,scrapeTable_01,2019-2023,SEER 21,female incident breast cancer,False
+HR+/HER2+,9.28770770817845,0.0928770770817845,,source_percent_total_inconsistent; sampling_disabled,https://seer.cancer.gov/statfacts/html/breast-subtypes.html,scrapeTable_01,2019-2023,SEER 21,female incident breast cancer,False
+HR-/HER2+,3.99034828883046,0.0399034828883046,,source_percent_total_inconsistent; sampling_disabled,https://seer.cancer.gov/statfacts/html/breast-subtypes.html,scrapeTable_01,2019-2023,SEER 21,female incident breast cancer,False
+Unknown,5.53227807808842,0.0553227807808842,,source_percent_total_inconsistent; sampling_disabled,https://seer.cancer.gov/statfacts/html/breast-subtypes.html,scrapeTable_01,2019-2023,SEER 21,female incident breast cancer,False

@@ -10,3 +10,11 @@ tmp/
 
 # Generated research reports and protocol snapshots; keep them locally.
 artifacts/
+
+# Public oncology source downloads and case-level exports remain local.
+# Small aggregate tables, manifests, documentation and the downloader are tracked.
+/data/public_oncology/*/raw/
+/data/public_oncology/*/derived/tcga_*_cases.csv
+/data/public_oncology/*/derived/tcga_*_diagnoses.csv
+/data/public_oncology/*/derived/cbtrus_2024_tables.json
+/data/public_oncology/*/derived/cbtrus_2024_table_cells.csv

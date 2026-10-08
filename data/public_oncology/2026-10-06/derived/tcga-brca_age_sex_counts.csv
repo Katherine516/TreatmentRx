@@ -1,0 +1,14 @@
+project_id,age_band_at_index,sex_at_birth,case_count,cohort_proportion,population
+TCGA-BRCA,20-34,female,28,0.025500910746812388,TCGA selected cohort; not a US population estimate
+TCGA-BRCA,35-44,female,131,0.11930783242258652,TCGA selected cohort; not a US population estimate
+TCGA-BRCA,35-44,male,1,0.0009107468123861566,TCGA selected cohort; not a US population estimate
+TCGA-BRCA,45-54,female,286,0.2604735883424408,TCGA selected cohort; not a US population estimate
+TCGA-BRCA,45-54,male,2,0.0018214936247723133,TCGA selected cohort; not a US population estimate
+TCGA-BRCA,55-64,female,302,0.2750455373406193,TCGA selected cohort; not a US population estimate
+TCGA-BRCA,55-64,male,4,0.0036429872495446266,TCGA selected cohort; not a US population estimate
+TCGA-BRCA,65-74,female,199,0.18123861566484517,TCGA selected cohort; not a US population estimate
+TCGA-BRCA,65-74,male,2,0.0018214936247723133,TCGA selected cohort; not a US population estimate
+TCGA-BRCA,75-84,female,112,0.10200364298724955,TCGA selected cohort; not a US population estimate
+TCGA-BRCA,75-84,male,3,0.00273224043715847,TCGA selected cohort; not a US population estimate
+TCGA-BRCA,>84,female,27,0.02459016393442623,TCGA selected cohort; not a US population estimate
+TCGA-BRCA,unknown,unknown,1,0.0009107468123861566,TCGA selected cohort; not a US population estimate

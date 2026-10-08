@@ -1,0 +1,3912 @@
+[
+  {
+    "id": "scrapeTable_01",
+    "caption": "",
+    "rows": [
+      [
+        {
+          "text": "Year",
+          "tag": "th",
+          "rowspan": "2",
+          "colspan": "1"
+        },
+        {
+          "text": "Rate of New Cases — SEER 8",
+          "tag": "th",
+          "rowspan": "1",
+          "colspan": "2"
+        },
+        {
+          "text": "Rate of New Cases — SEER 12",
+          "tag": "th",
+          "rowspan": "1",
+          "colspan": "2"
+        },
+        {
+          "text": "Death Rate — U.S.",
+          "tag": "th",
+          "rowspan": "1",
+          "colspan": "2"
+        },
+        {
+          "text": "5-Year Relative Survival — SEER 8",
+          "tag": "th",
+          "rowspan": "1",
+          "colspan": "2"
+        }
+      ],
+      [
+        {
+          "text": "Observed",
+          "tag": "th",
+          "rowspan": "1",
+          "colspan": "1"
+        },
+        {
+          "text": "Modeled Trend",
+          "tag": "th",
+          "rowspan": "1",
+          "colspan": "1"
+        },
+        {
+          "text": "Observed",
+          "tag": "th",
+          "rowspan": "1",
+          "colspan": "1"
+        },
+        {
+          "text": "Modeled Trend",
+          "tag": "th",
+          "rowspan": "1",
+          "colspan": "1"
+        },
+        {
+          "text": "Observed",
+          "tag": "th",
+          "rowspan": "1",
+          "colspan": "1"
+        },
+        {
+          "text": "Modeled Trend",
+          "tag": "th",
+          "rowspan": "1",
+          "colspan": "1"
+        },
+        {
+          "text": "Observed",
+          "tag": "th",
+          "rowspan": "1",
+          "colspan": "1"
+        },
+        {
+          "text": "Modeled Trend",
+          "tag": "th",
+          "rowspan": "1",
+          "colspan": "1"
+        }
+      ],
+      [
+        {
+          "text": "1975",
+          "tag": "td",
+          "rowspan": "1",
+          "colspan": "1"
+        },
+        {
+          "text": "105.94",
+          "tag": "td",
+          "rowspan": "1",
+          "colspan": "1"
+        },
+        {
+          "text": "103.49",
+          "tag": "td",
+          "rowspan": "1",
+          "colspan": "1"
+        },
+        {
+          "text": "-",
+          "tag": "td",
+          "rowspan": "1",
+          "colspan": "1"
+        },
+        {
+          "text": "-",
+          "tag": "td",
+          "rowspan": "1",
+          "colspan": "1"
+        },
+        {
+          "text": "31.45",
+          "tag": "td",
+          "rowspan": "1",
+          "colspan": "1"
+        },
+        {
+          "text": "31.49",
+          "tag": "td",
+          "rowspan": "1",
+          "colspan": "1"
+        },
+        {
+          "text": "76.16%",
+          "tag": "td",
+          "rowspan": "1",
+          "colspan": "1"
+        },
+        {
+          "text": "75.64%",
+          "tag": "td",
+          "rowspan": "1",
+          "colspan": "1"
+        }
+      ],
+      [
+        {
+          "text": "1976",
+          "tag": "td",
+          "rowspan": "1",
+          "colspan": "1"
+        },
+        {
+          "text": "102.11",
+          "tag": "td",
+          "rowspan": "1",
+          "colspan": "1"
+        },
+        {
+          "text": "103.31",
+          "tag": "td",
+          "rowspan": "1",
+          "colspan": "1"
+        },
+        {
+          "text": "-",
+          "tag": "td",
+          "rowspan": "1",
+          "colspan": "1"
+        },
+        {
+          "text": "-",
+          "tag": "td",
+          "rowspan": "1",
+          "colspan": "1"
+        },
+        {
+          "text": "31.83",
+          "tag": "td",
+          "rowspan": "1",
+          "colspan": "1"
+        },
+        {
+          "text": "31.60",
+          "tag": "td",
+          "rowspan": "1",
+          "colspan": "1"
+        },
+        {
+          "text": "75.83%",
+          "tag": "td",
+          "rowspan": "1",
+          "colspan": "1"
+        },
+        {
+          "text": "75.83%",
+          "tag": "td",
+          "rowspan": "1",
+          "colspan": "1"
+        }
+      ],
+      [
+        {
+          "text": "1977",
+          "tag": "td",
+          "rowspan": "1",
+          "colspan": "1"
+        },
+        {
+          "text": "101.68",
+          "tag": "td",
+          "rowspan": "1",
+          "colspan": "1"
+        },
+        {
+          "text": "103.14",
+          "tag": "td",
+          "rowspan": "1",
+          "colspan": "1"
+        },
+        {
+          "text": "-",
+          "tag": "td",
+          "rowspan": "1",
+          "colspan": "1"
+        },
+        {
+          "text": "-",
+          "tag": "td",
+          "rowspan": "1",
+          "colspan": "1"
+        },
+        {
+          "text": "32.49",
+          "tag": "td",
+          "rowspan": "1",
+          "colspan": "1"
+        },
+        {
+          "text": "31.72",
+          "tag": "td",
+          "rowspan": "1",
+          "colspan": "1"
+        },
+        {
+          "text": "76.46%",
+          "tag": "td",
+          "rowspan": "1",
+          "colspan": "1"
+        },
+        {
+          "text": "76.02%",
+          "tag": "td",
+          "rowspan": "1",
+          "colspan": "1"
+        }
+      ],
+      [
+        {
+          "text": "1978",
+          "tag": "td",
+          "rowspan": "1",
+          "colspan": "1"
+        },
+        {
+          "text": "101.97",
+          "tag": "td",
+          "rowspan": "1",
+          "colspan": "1"
+        },
+        {
+          "text": "102.96",
+          "tag": "td",
+          "rowspan": "1",
+          "colspan": "1"
+        },
+        {
+          "text": "-",
+          "tag": "td",
+          "rowspan": "1",
+          "colspan": "1"
+        },
+        {
+          "text": "-",
+          "tag": "td",
+          "rowspan": "1",
+          "colspan": "1"
+        },
+        {
+          "text": "31.75",
+          "tag": "td",
+          "rowspan": "1",
+          "colspan": "1"
+        },
+        {
+          "text": "31.83",
+          "tag": "td",
+          "rowspan": "1",
+          "colspan": "1"
+        },
+        {
+          "text": "75.40%",
+          "tag": "td",
+          "rowspan": "1",
+          "colspan": "1"
+        },
+        {
+          "text": "76.21%",
+          "tag": "td",
+          "rowspan": "1",
+          "colspan": "1"
+        }
+      ],
+      [
+        {
+          "text": "1979",
+          "tag": "td",
+          "rowspan": "1",
+          "colspan": "1"
+        },
+        {
+          "text": "102.60",
+          "tag": "td",
+          "rowspan": "1",
+          "colspan": "1"
+        },
+        {
+          "text": "102.79",
+          "tag": "td",
+          "rowspan": "1",
+          "colspan": "1"
+        },
+        {
+          "text": "-",
+          "tag": "td",
+          "rowspan": "1",
+          "colspan": "1"
+        },
+        {
+          "text": "-",
+          "tag": "td",
+          "rowspan": "1",
+          "colspan": "1"
+        },
+        {
+          "text": "31.23",
+          "tag": "td",
+          "rowspan": "1",
+          "colspan": "1"
+        },
+        {
+          "text": "31.94",
+          "tag": "td",
+          "rowspan": "1",
+          "colspan": "1"
+        },
+        {
+          "text": "75.23%",
+          "tag": "td",
+          "rowspan": "1",
+          "colspan": "1"
+        },
+        {
+          "text": "76.39%",
+          "tag": "td",
+          "rowspan": "1",
+          "colspan": "1"
+        }
+      ],
+      [
+        {
+          "text": "1980",
+          "tag": "td",
+          "rowspan": "1",
+          "colspan": "1"
+        },
+        {
+          "text": "103.21",
+          "tag": "td",
+          "rowspan": "1",
+          "colspan": "1"
+        },
+        {
+          "text": "102.61",
+          "tag": "td",
+          "rowspan": "1",
+          "colspan": "1"
+        },
+        {
+          "text": "-",
+          "tag": "td",
+          "rowspan": "1",
+          "colspan": "1"
+        },
+        {
+          "text": "-",
+          "tag": "td",
+          "rowspan": "1",
+          "colspan": "1"
+        },
+        {
+          "text": "31.70",
+          "tag": "td",
+          "rowspan": "1",
+          "colspan": "1"
+        },
+        {
+          "text": "32.06",
+          "tag": "td",
+          "rowspan": "1",
+          "colspan": "1"
+        },
+        {
+          "text": "75.88%",
+          "tag": "td",
+          "rowspan": "1",
+          "colspan": "1"
+        },
+        {
+          "text": "76.58%",
+          "tag": "td",
+          "rowspan": "1",
+          "colspan": "1"
+        }
+      ],
+      [
+        {
+          "text": "1981",
+          "tag": "td",
+          "rowspan": "1",
+          "colspan": "1"
+        },
+        {
+          "text": "105.04",
+          "tag": "td",
+          "rowspan": "1",
+          "colspan": "1"
+        },
+        {
+          "text": "102.44",
+          "tag": "td",
+          "rowspan": "1",
+          "colspan": "1"
+        },
+        {
+          "text": "-",
+          "tag": "td",
+          "rowspan": "1",
+          "colspan": "1"
+        },
+        {
+          "text": "-",
+          "tag": "td",
+          "rowspan": "1",
+          "colspan": "1"
+        },
+        {
+          "text": "31.93",
+          "tag": "td",
+          "rowspan": "1",
+          "colspan": "1"
+        },
+        {
+          "text": "32.17",
+          "tag": "td",
+          "rowspan": "1",
+          "colspan": "1"
+        },
+        {
+          "text": "76.29%",
+          "tag": "td",
+          "rowspan": "1",
+          "colspan": "1"
+        },
+        {
+          "text": "76.76%",
+          "tag": "td",
+          "rowspan": "1",
+          "colspan": "1"
+        }
+      ],
+      [
+        {
+          "text": "1982",
+          "tag": "td",
+          "rowspan": "1",
+          "colspan": "1"
+        },
+        {
+          "text": "105.32",
+          "tag": "td",
+          "rowspan": "1",
+          "colspan": "1"
+        },
+        {
+          "text": "106.90",
+          "tag": "td",
+          "rowspan": "1",
+          "colspan": "1"
+        },
+        {
+          "text": "-",
+          "tag": "td",
+          "rowspan": "1",
+          "colspan": "1"
+        },
+        {
+          "text": "-",
+          "tag": "td",
+          "rowspan": "1",
+          "colspan": "1"
+        },
+        {
+          "text": "32.21",
+          "tag": "td",
+          "rowspan": "1",
+          "colspan": "1"
+        },
+        {
+          "text": "32.29",
+          "tag": "td",
+          "rowspan": "1",
+          "colspan": "1"
+        },
+        {
+          "text": "77.70%",
+          "tag": "td",
+          "rowspan": "1",
+          "colspan": "1"
+        },
+        {
+          "text": "76.94%",
+          "tag": "td",
+          "rowspan": "1",
+          "colspan": "1"
+        }
+      ],
+      [
+        {
+          "text": "1983",
+          "tag": "td",
+          "rowspan": "1",
+          "colspan": "1"
+        },
+        {
+          "text": "110.01",
+          "tag": "td",
+          "rowspan": "1",
+          "colspan": "1"
+        },
+        {
+          "text": "111.56",
+          "tag": "td",
+          "rowspan": "1",
+          "colspan": "1"
+        },
+        {
+          "text": "-",
+          "tag": "td",
+          "rowspan": "1",
+          "colspan": "1"
+        },
+        {
+          "text": "-",
+          "tag": "td",
+          "rowspan": "1",
+          "colspan": "1"
+        },
+        {
+          "text": "32.09",
+          "tag": "td",
+          "rowspan": "1",
+          "colspan": "1"
+        },
+        {
+          "text": "32.40",
+          "tag": "td",
+          "rowspan": "1",
+          "colspan": "1"
+        },
+        {
+          "text": "77.62%",
+          "tag": "td",
+          "rowspan": "1",
+          "colspan": "1"
+        },
+        {
+          "text": "77.12%",
+          "tag": "td",
+          "rowspan": "1",
+          "colspan": "1"
+        }
+      ],
+      [
+        {
+          "text": "1984",
+          "tag": "td",
+          "rowspan": "1",
+          "colspan": "1"
+        },
+        {
+          "text": "115.77",
+          "tag": "td",
+          "rowspan": "1",
+          "colspan": "1"
+        },
+        {
+          "text": "116.43",
+          "tag": "td",
+          "rowspan": "1",
+          "colspan": "1"
+        },
+        {
+          "text": "-",
+          "tag": "td",
+          "rowspan": "1",
+          "colspan": "1"
+        },
+        {
+          "text": "-",
+          "tag": "td",
+          "rowspan": "1",
+          "colspan": "1"
+        },
+        {
+          "text": "32.91",
+          "tag": "td",
+          "rowspan": "1",
+          "colspan": "1"
+        },
+        {
+          "text": "32.52",
+          "tag": "td",
+          "rowspan": "1",
+          "colspan": "1"
+        },
+        {
+          "text": "79.21%",
+          "tag": "td",
+          "rowspan": "1",
+          "colspan": "1"
+        },
+        {
+          "text": "78.94%",
+          "tag": "td",
+          "rowspan": "1",
+          "colspan": "1"
+        }
+      ],
+      [
+        {
+          "text": "1985",
+          "tag": "td",
+          "rowspan": "1",
+          "colspan": "1"
+        },
+        {
+          "text": "123.77",
+          "tag": "td",
+          "rowspan": "1",
+          "colspan": "1"
+        },
+        {
+          "text": "121.50",
+          "tag": "td",
+          "rowspan": "1",
+          "colspan": "1"
+        },
+        {
+          "text": "-",
+          "tag": "td",
+          "rowspan": "1",
+          "colspan": "1"
+        },
+        {
+          "text": "-",
+          "tag": "td",
+          "rowspan": "1",
+          "colspan": "1"
+        },
+        {
+          "text": "32.99",
+          "tag": "td",
+          "rowspan": "1",
+          "colspan": "1"
+        },
+        {
+          "text": "32.63",
+          "tag": "td",
+          "rowspan": "1",
+          "colspan": "1"
+        },
+        {
+          "text": "79.52%",
+          "tag": "td",
+          "rowspan": "1",
+          "colspan": "1"
+        },
+        {
+          "text": "80.63%",
+          "tag": "td",
+          "rowspan": "1",
+          "colspan": "1"
+        }
+      ],
+      [
+        {
+          "text": "1986",
+          "tag": "td",
+          "rowspan": "1",
+          "colspan": "1"
+        },
+        {
+          "text": "126.89",
+          "tag": "td",
+          "rowspan": "1",
+          "colspan": "1"
+        },
+        {
+          "text": "126.80",
+          "tag": "td",
+          "rowspan": "1",
+          "colspan": "1"
+        },
+        {
+          "text": "-",
+          "tag": "td",
+          "rowspan": "1",
+          "colspan": "1"
+        },
+        {
+          "text": "-",
+          "tag": "td",
+          "rowspan": "1",
+          "colspan": "1"
+        },
+        {
+          "text": "32.88",
+          "tag": "td",
+          "rowspan": "1",
+          "colspan": "1"
+        },
+        {
+          "text": "32.75",
+          "tag": "td",
+          "rowspan": "1",
+          "colspan": "1"
+        },
+        {
+          "text": "81.44%",
+          "tag": "td",
+          "rowspan": "1",
+          "colspan": "1"
+        },
+        {
+          "text": "82.21%",
+          "tag": "td",
+          "rowspan": "1",
+          "colspan": "1"
+        }
+      ],
+      [
+        {
+          "text": "1987",
+          "tag": "td",
+          "rowspan": "1",
+          "colspan": "1"
+        },
+        {
+          "text": "133.95",
+          "tag": "td",
+          "rowspan": "1",
+          "colspan": "1"
+        },
+        {
+          "text": "132.33",
+          "tag": "td",
+          "rowspan": "1",
+          "colspan": "1"
+        },
+        {
+          "text": "-",
+          "tag": "td",
+          "rowspan": "1",
+          "colspan": "1"
+        },
+        {
+          "text": "-",
+          "tag": "td",
+          "rowspan": "1",
+          "colspan": "1"
+        },
+        {
+          "text": "32.67",
+          "tag": "td",
+          "rowspan": "1",
+          "colspan": "1"
+        },
+        {
+          "text": "32.87",
+          "tag": "td",
+          "rowspan": "1",
+          "colspan": "1"
+        },
+        {
+          "text": "83.93%",
+          "tag": "td",
+          "rowspan": "1",
+          "colspan": "1"
+        },
+        {
+          "text": "83.66%",
+          "tag": "td",
+          "rowspan": "1",
+          "colspan": "1"
+        }
+      ],
+      [
+        {
+          "text": "1988",
+          "tag": "td",
+          "rowspan": "1",
+          "colspan": "1"
+        },
+        {
+          "text": "131.14",
+          "tag": "td",
+          "rowspan": "1",
+          "colspan": "1"
+        },
+        {
+          "text": "131.79",
+          "tag": "td",
+          "rowspan": "1",
+          "colspan": "1"
+        },
+        {
+          "text": "-",
+          "tag": "td",
+          "rowspan": "1",
+          "colspan": "1"
+        },
+        {
+          "text": "-",
+          "tag": "td",
+          "rowspan": "1",
+          "colspan": "1"
+        },
+        {
+          "text": "33.22",
+          "tag": "td",
+          "rowspan": "1",
+          "colspan": "1"
+        },
+        {
+          "text": "32.98",
+          "tag": "td",
+          "rowspan": "1",
+          "colspan": "1"
+        },
+        {
+          "text": "85.46%",
+          "tag": "td",
+          "rowspan": "1",
+          "colspan": "1"
+        },
+        {
+          "text": "85.01%",
+          "tag": "td",
+          "rowspan": "1",
+          "colspan": "1"
+        }
+      ],
+      [
+        {
+          "text": "1989",
+          "tag": "td",
+          "rowspan": "1",
+          "colspan": "1"
+        },
+        {
+          "text": "127.19",
+          "tag": "td",
+          "rowspan": "1",
+          "colspan": "1"
+        },
+        {
+          "text": "131.25",
+          "tag": "td",
+          "rowspan": "1",
+          "colspan": "1"
+        },
+        {
+          "text": "-",
+          "tag": "td",
+          "rowspan": "1",
+          "colspan": "1"
+        },
+        {
+          "text": "-",
+          "tag": "td",
+          "rowspan": "1",
+          "colspan": "1"
+        },
+        {
+          "text": "33.25",
+          "tag": "td",
+          "rowspan": "1",
+          "colspan": "1"
+        },
+        {
+          "text": "33.10",
+          "tag": "td",
+          "rowspan": "1",
+          "colspan": "1"
+        },
+        {
+          "text": "84.84%",
+          "tag": "td",
+          "rowspan": "1",
+          "colspan": "1"
+        },
+        {
+          "text": "85.35%",
+          "tag": "td",
+          "rowspan": "1",
+          "colspan": "1"
+        }
+      ],
+      [
+        {
+          "text": "1990",
+          "tag": "td",
+          "rowspan": "1",
+          "colspan": "1"
+        },
+        {
+          "text": "131.09",
+          "tag": "td",
+          "rowspan": "1",
+          "colspan": "1"
+        },
+        {
+          "text": "130.72",
+          "tag": "td",
+          "rowspan": "1",
+          "colspan": "1"
+        },
+        {
+          "text": "-",
+          "tag": "td",
+          "rowspan": "1",
+          "colspan": "1"
+        },
+        {
+          "text": "-",
+          "tag": "td",
+          "rowspan": "1",
+          "colspan": "1"
+        },
+        {
+          "text": "33.16",
+          "tag": "td",
+          "rowspan": "1",
+          "colspan": "1"
+        },
+        {
+          "text": "33.22",
+          "tag": "td",
+          "rowspan": "1",
+          "colspan": "1"
+        },
+        {
+          "text": "85.50%",
+          "tag": "td",
+          "rowspan": "1",
+          "colspan": "1"
+        },
+        {
+          "text": "85.68%",
+          "tag": "td",
+          "rowspan": "1",
+          "colspan": "1"
+        }
+      ],
+      [
+        {
+          "text": "1991",
+          "tag": "td",
+          "rowspan": "1",
+          "colspan": "1"
+        },
+        {
+          "text": "132.11",
+          "tag": "td",
+          "rowspan": "1",
+          "colspan": "1"
+        },
+        {
+          "text": "130.19",
+          "tag": "td",
+          "rowspan": "1",
+          "colspan": "1"
+        },
+        {
+          "text": "-",
+          "tag": "td",
+          "rowspan": "1",
+          "colspan": "1"
+        },
+        {
+          "text": "-",
+          "tag": "td",
+          "rowspan": "1",
+          "colspan": "1"
+        },
+        {
+          "text": "32.71",
+          "tag": "td",
+          "rowspan": "1",
+          "colspan": "1"
+        },
+        {
+          "text": "32.63",
+          "tag": "td",
+          "rowspan": "1",
+          "colspan": "1"
+        },
+        {
+          "text": "86.46%",
+          "tag": "td",
+          "rowspan": "1",
+          "colspan": "1"
+        },
+        {
+          "text": "86.01%",
+          "tag": "td",
+          "rowspan": "1",
+          "colspan": "1"
+        }
+      ],
+      [
+        {
+          "text": "1992",
+          "tag": "td",
+          "rowspan": "1",
+          "colspan": "1"
+        },
+        {
+          "text": "131.29",
+          "tag": "td",
+          "rowspan": "1",
+          "colspan": "1"
+        },
+        {
+          "text": "129.66",
+          "tag": "td",
+          "rowspan": "1",
+          "colspan": "1"
+        },
+        {
+          "text": "129.15",
+          "tag": "td",
+          "rowspan": "1",
+          "colspan": "1"
+        },
+        {
+          "text": "126.33",
+          "tag": "td",
+          "rowspan": "1",
+          "colspan": "1"
+        },
+        {
+          "text": "31.67",
+          "tag": "td",
+          "rowspan": "1",
+          "colspan": "1"
+        },
+        {
+          "text": "32.05",
+          "tag": "td",
+          "rowspan": "1",
+          "colspan": "1"
+        },
+        {
+          "text": "86.63%",
+          "tag": "td",
+          "rowspan": "1",
+          "colspan": "1"
+        },
+        {
+          "text": "86.32%",
+          "tag": "td",
+          "rowspan": "1",
+          "colspan": "1"
+        }
+      ],
+      [
+        {
+          "text": "1993",
+          "tag": "td",
+          "rowspan": "1",
+          "colspan": "1"
+        },
+        {
+          "text": "128.88",
+          "tag": "td",
+          "rowspan": "1",
+          "colspan": "1"
+        },
+        {
+          "text": "129.13",
+          "tag": "td",
+          "rowspan": "1",
+          "colspan": "1"
+        },
+        {
+          "text": "126.75",
+          "tag": "td",
+          "rowspan": "1",
+          "colspan": "1"
+        },
+        {
+          "text": "128.07",
+          "tag": "td",
+          "rowspan": "1",
+          "colspan": "1"
+        },
+        {
+          "text": "31.41",
+          "tag": "td",
+          "rowspan": "1",
+          "colspan": "1"
+        },
+        {
+          "text": "31.49",
+          "tag": "td",
+          "rowspan": "1",
+          "colspan": "1"
+        },
+        {
+          "text": "86.35%",
+          "tag": "td",
+          "rowspan": "1",
+          "colspan": "1"
+        },
+        {
+          "text": "86.63%",
+          "tag": "td",
+          "rowspan": "1",
+          "colspan": "1"
+        }
+      ],
+      [
+        {
+          "text": "1994",
+          "tag": "td",
+          "rowspan": "1",
+          "colspan": "1"
+        },
+        {
+          "text": "131.33",
+          "tag": "td",
+          "rowspan": "1",
+          "colspan": "1"
+        },
+        {
+          "text": "131.26",
+          "tag": "td",
+          "rowspan": "1",
+          "colspan": "1"
+        },
+        {
+          "text": "128.70",
+          "tag": "td",
+          "rowspan": "1",
+          "colspan": "1"
+        },
+        {
+          "text": "129.84",
+          "tag": "td",
+          "rowspan": "1",
+          "colspan": "1"
+        },
+        {
+          "text": "30.93",
+          "tag": "td",
+          "rowspan": "1",
+          "colspan": "1"
+        },
+        {
+          "text": "30.93",
+          "tag": "td",
+          "rowspan": "1",
+          "colspan": "1"
+        },
+        {
+          "text": "87.40%",
+          "tag": "td",
+          "rowspan": "1",
+          "colspan": "1"
+        },
+        {
+          "text": "86.94%",
+          "tag": "td",
+          "rowspan": "1",
+          "colspan": "1"
+        }
+      ],
+      [
+        {
+          "text": "1995",
+          "tag": "td",
+          "rowspan": "1",
+          "colspan": "1"
+        },
+        {
+          "text": "132.01",
+          "tag": "td",
+          "rowspan": "1",
+          "colspan": "1"
+        },
+        {
+          "text": "133.42",
+          "tag": "td",
+          "rowspan": "1",
+          "colspan": "1"
+        },
+        {
+          "text": "130.24",
+          "tag": "td",
+          "rowspan": "1",
+          "colspan": "1"
+        },
+        {
+          "text": "131.63",
+          "tag": "td",
+          "rowspan": "1",
+          "colspan": "1"
+        },
+        {
+          "text": "30.56",
+          "tag": "td",
+          "rowspan": "1",
+          "colspan": "1"
+        },
+        {
+          "text": "30.39",
+          "tag": "td",
+          "rowspan": "1",
+          "colspan": "1"
+        },
+        {
+          "text": "87.32%",
+          "tag": "td",
+          "rowspan": "1",
+          "colspan": "1"
+        },
+        {
+          "text": "87.23%",
+          "tag": "td",
+          "rowspan": "1",
+          "colspan": "1"
+        }
+      ],
+      [
+        {
+          "text": "1996",
+          "tag": "td",
+          "rowspan": "1",
+          "colspan": "1"
+        },
+        {
+          "text": "134.54",
+          "tag": "td",
+          "rowspan": "1",
+          "colspan": "1"
+        },
+        {
+          "text": "135.62",
+          "tag": "td",
+          "rowspan": "1",
+          "colspan": "1"
+        },
+        {
+          "text": "132.43",
+          "tag": "td",
+          "rowspan": "1",
+          "colspan": "1"
+        },
+        {
+          "text": "133.44",
+          "tag": "td",
+          "rowspan": "1",
+          "colspan": "1"
+        },
+        {
+          "text": "29.51",
+          "tag": "td",
+          "rowspan": "1",
+          "colspan": "1"
+        },
+        {
+          "text": "29.40",
+          "tag": "td",
+          "rowspan": "1",
+          "colspan": "1"
+        },
+        {
+          "text": "87.23%",
+          "tag": "td",
+          "rowspan": "1",
+          "colspan": "1"
+        },
+        {
+          "text": "88.19%",
+          "tag": "td",
+          "rowspan": "1",
+          "colspan": "1"
+        }
+      ],
+      [
+        {
+          "text": "1997",
+          "tag": "td",
+          "rowspan": "1",
+          "colspan": "1"
+        },
+        {
+          "text": "137.96",
+          "tag": "td",
+          "rowspan": "1",
+          "colspan": "1"
+        },
+        {
+          "text": "137.85",
+          "tag": "td",
+          "rowspan": "1",
+          "colspan": "1"
+        },
+        {
+          "text": "135.81",
+          "tag": "td",
+          "rowspan": "1",
+          "colspan": "1"
+        },
+        {
+          "text": "135.28",
+          "tag": "td",
+          "rowspan": "1",
+          "colspan": "1"
+        },
+        {
+          "text": "28.22",
+          "tag": "td",
+          "rowspan": "1",
+          "colspan": "1"
+        },
+        {
+          "text": "28.44",
+          "tag": "td",
+          "rowspan": "1",
+          "colspan": "1"
+        },
+        {
+          "text": "89.38%",
+          "tag": "td",
+          "rowspan": "1",
+          "colspan": "1"
+        },
+        {
+          "text": "89.08%",
+          "tag": "td",
+          "rowspan": "1",
+          "colspan": "1"
+        }
+      ],
+      [
+        {
+          "text": "1998",
+          "tag": "td",
+          "rowspan": "1",
+          "colspan": "1"
+        },
+        {
+          "text": "141.61",
+          "tag": "td",
+          "rowspan": "1",
+          "colspan": "1"
+        },
+        {
+          "text": "140.12",
+          "tag": "td",
+          "rowspan": "1",
+          "colspan": "1"
+        },
+        {
+          "text": "138.81",
+          "tag": "td",
+          "rowspan": "1",
+          "colspan": "1"
+        },
+        {
+          "text": "137.15",
+          "tag": "td",
+          "rowspan": "1",
+          "colspan": "1"
+        },
+        {
+          "text": "27.55",
+          "tag": "td",
+          "rowspan": "1",
+          "colspan": "1"
+        },
+        {
+          "text": "27.52",
+          "tag": "td",
+          "rowspan": "1",
+          "colspan": "1"
+        },
+        {
+          "text": "90.28%",
+          "tag": "td",
+          "rowspan": "1",
+          "colspan": "1"
+        },
+        {
+          "text": "89.90%",
+          "tag": "td",
+          "rowspan": "1",
+          "colspan": "1"
+        }
+      ],
+      [
+        {
+          "text": "1999",
+          "tag": "td",
+          "rowspan": "1",
+          "colspan": "1"
+        },
+        {
+          "text": "142.31",
+          "tag": "td",
+          "rowspan": "1",
+          "colspan": "1"
+        },
+        {
+          "text": "142.43",
+          "tag": "td",
+          "rowspan": "1",
+          "colspan": "1"
+        },
+        {
+          "text": "138.76",
+          "tag": "td",
+          "rowspan": "1",
+          "colspan": "1"
+        },
+        {
+          "text": "139.04",
+          "tag": "td",
+          "rowspan": "1",
+          "colspan": "1"
+        },
+        {
+          "text": "26.61",
+          "tag": "td",
+          "rowspan": "1",
+          "colspan": "1"
+        },
+        {
+          "text": "26.99",
+          "tag": "td",
+          "rowspan": "1",
+          "colspan": "1"
+        },
+        {
+          "text": "90.02%",
+          "tag": "td",
+          "rowspan": "1",
+          "colspan": "1"
+        },
+        {
+          "text": "90.09%",
+          "tag": "td",
+          "rowspan": "1",
+          "colspan": "1"
+        }
+      ],
+      [
+        {
+          "text": "2000",
+          "tag": "td",
+          "rowspan": "1",
+          "colspan": "1"
+        },
+        {
+          "text": "136.71",
+          "tag": "td",
+          "rowspan": "1",
+          "colspan": "1"
+        },
+        {
+          "text": "139.48",
+          "tag": "td",
+          "rowspan": "1",
+          "colspan": "1"
+        },
+        {
+          "text": "134.10",
+          "tag": "td",
+          "rowspan": "1",
+          "colspan": "1"
+        },
+        {
+          "text": "136.13",
+          "tag": "td",
+          "rowspan": "1",
+          "colspan": "1"
+        },
+        {
+          "text": "26.65",
+          "tag": "td",
+          "rowspan": "1",
+          "colspan": "1"
+        },
+        {
+          "text": "26.48",
+          "tag": "td",
+          "rowspan": "1",
+          "colspan": "1"
+        },
+        {
+          "text": "90.42%",
+          "tag": "td",
+          "rowspan": "1",
+          "colspan": "1"
+        },
+        {
+          "text": "90.28%",
+          "tag": "td",
+          "rowspan": "1",
+          "colspan": "1"
+        }
+      ],
+      [
+        {
+          "text": "2001",
+          "tag": "td",
+          "rowspan": "1",
+          "colspan": "1"
+        },
+        {
+          "text": "139.46",
+          "tag": "td",
+          "rowspan": "1",
+          "colspan": "1"
+        },
+        {
+          "text": "136.59",
+          "tag": "td",
+          "rowspan": "1",
+          "colspan": "1"
+        },
+        {
+          "text": "135.96",
+          "tag": "td",
+          "rowspan": "1",
+          "colspan": "1"
+        },
+        {
+          "text": "133.28",
+          "tag": "td",
+          "rowspan": "1",
+          "colspan": "1"
+        },
+        {
+          "text": "26.02",
+          "tag": "td",
+          "rowspan": "1",
+          "colspan": "1"
+        },
+        {
+          "text": "25.97",
+          "tag": "td",
+          "rowspan": "1",
+          "colspan": "1"
+        },
+        {
+          "text": "90.26%",
+          "tag": "td",
+          "rowspan": "1",
+          "colspan": "1"
+        },
+        {
+          "text": "90.47%",
+          "tag": "td",
+          "rowspan": "1",
+          "colspan": "1"
+        }
+      ],
+      [
+        {
+          "text": "2002",
+          "tag": "td",
+          "rowspan": "1",
+          "colspan": "1"
+        },
+        {
+          "text": "136.70",
+          "tag": "td",
+          "rowspan": "1",
+          "colspan": "1"
+        },
+        {
+          "text": "133.76",
+          "tag": "td",
+          "rowspan": "1",
+          "colspan": "1"
+        },
+        {
+          "text": "133.10",
+          "tag": "td",
+          "rowspan": "1",
+          "colspan": "1"
+        },
+        {
+          "text": "130.48",
+          "tag": "td",
+          "rowspan": "1",
+          "colspan": "1"
+        },
+        {
+          "text": "25.63",
+          "tag": "td",
+          "rowspan": "1",
+          "colspan": "1"
+        },
+        {
+          "text": "25.48",
+          "tag": "td",
+          "rowspan": "1",
+          "colspan": "1"
+        },
+        {
+          "text": "90.94%",
+          "tag": "td",
+          "rowspan": "1",
+          "colspan": "1"
+        },
+        {
+          "text": "90.65%",
+          "tag": "td",
+          "rowspan": "1",
+          "colspan": "1"
+        }
+      ],
+      [
+        {
+          "text": "2003",
+          "tag": "td",
+          "rowspan": "1",
+          "colspan": "1"
+        },
+        {
+          "text": "126.75",
+          "tag": "td",
+          "rowspan": "1",
+          "colspan": "1"
+        },
+        {
+          "text": "130.99",
+          "tag": "td",
+          "rowspan": "1",
+          "colspan": "1"
+        },
+        {
+          "text": "123.73",
+          "tag": "td",
+          "rowspan": "1",
+          "colspan": "1"
+        },
+        {
+          "text": "127.75",
+          "tag": "td",
+          "rowspan": "1",
+          "colspan": "1"
+        },
+        {
+          "text": "25.28",
+          "tag": "td",
+          "rowspan": "1",
+          "colspan": "1"
+        },
+        {
+          "text": "24.99",
+          "tag": "td",
+          "rowspan": "1",
+          "colspan": "1"
+        },
+        {
+          "text": "90.64%",
+          "tag": "td",
+          "rowspan": "1",
+          "colspan": "1"
+        },
+        {
+          "text": "90.83%",
+          "tag": "td",
+          "rowspan": "1",
+          "colspan": "1"
+        }
+      ],
+      [
+        {
+          "text": "2004",
+          "tag": "td",
+          "rowspan": "1",
+          "colspan": "1"
+        },
+        {
+          "text": "128.16",
+          "tag": "td",
+          "rowspan": "1",
+          "colspan": "1"
+        },
+        {
+          "text": "128.27",
+          "tag": "td",
+          "rowspan": "1",
+          "colspan": "1"
+        },
+        {
+          "text": "124.57",
+          "tag": "td",
+          "rowspan": "1",
+          "colspan": "1"
+        },
+        {
+          "text": "125.07",
+          "tag": "td",
+          "rowspan": "1",
+          "colspan": "1"
+        },
+        {
+          "text": "24.50",
+          "tag": "td",
+          "rowspan": "1",
+          "colspan": "1"
+        },
+        {
+          "text": "24.51",
+          "tag": "td",
+          "rowspan": "1",
+          "colspan": "1"
+        },
+        {
+          "text": "90.74%",
+          "tag": "td",
+          "rowspan": "1",
+          "colspan": "1"
+        },
+        {
+          "text": "91.01%",
+          "tag": "td",
+          "rowspan": "1",
+          "colspan": "1"
+        }
+      ],
+      [
+        {
+          "text": "2005",
+          "tag": "td",
+          "rowspan": "1",
+          "colspan": "1"
+        },
+        {
+          "text": "127.09",
+          "tag": "td",
+          "rowspan": "1",
+          "colspan": "1"
+        },
+        {
+          "text": "125.61",
+          "tag": "td",
+          "rowspan": "1",
+          "colspan": "1"
+        },
+        {
+          "text": "124.56",
+          "tag": "td",
+          "rowspan": "1",
+          "colspan": "1"
+        },
+        {
+          "text": "122.45",
+          "tag": "td",
+          "rowspan": "1",
+          "colspan": "1"
+        },
+        {
+          "text": "24.15",
+          "tag": "td",
+          "rowspan": "1",
+          "colspan": "1"
+        },
+        {
+          "text": "24.04",
+          "tag": "td",
+          "rowspan": "1",
+          "colspan": "1"
+        },
+        {
+          "text": "91.33%",
+          "tag": "td",
+          "rowspan": "1",
+          "colspan": "1"
+        },
+        {
+          "text": "91.19%",
+          "tag": "td",
+          "rowspan": "1",
+          "colspan": "1"
+        }
+      ],
+      [
+        {
+          "text": "2006",
+          "tag": "td",
+          "rowspan": "1",
+          "colspan": "1"
+        },
+        {
+          "text": "126.39",
+          "tag": "td",
+          "rowspan": "1",
+          "colspan": "1"
+        },
+        {
+          "text": "126.43",
+          "tag": "td",
+          "rowspan": "1",
+          "colspan": "1"
+        },
+        {
+          "text": "122.56",
+          "tag": "td",
+          "rowspan": "1",
+          "colspan": "1"
+        },
+        {
+          "text": "123.22",
+          "tag": "td",
+          "rowspan": "1",
+          "colspan": "1"
+        },
+        {
+          "text": "23.56",
+          "tag": "td",
+          "rowspan": "1",
+          "colspan": "1"
+        },
+        {
+          "text": "23.59",
+          "tag": "td",
+          "rowspan": "1",
+          "colspan": "1"
+        },
+        {
+          "text": "91.77%",
+          "tag": "td",
+          "rowspan": "1",
+          "colspan": "1"
+        },
+        {
+          "text": "91.36%",
+          "tag": "td",
+          "rowspan": "1",
+          "colspan": "1"
+        }
+      ],
+      [
+        {
+          "text": "2007",
+          "tag": "td",
+          "rowspan": "1",
+          "colspan": "1"
+        },
+        {
+          "text": "128.75",
+          "tag": "td",
+          "rowspan": "1",
+          "colspan": "1"
+        },
+        {
+          "text": "127.26",
+          "tag": "td",
+          "rowspan": "1",
+          "colspan": "1"
+        },
+        {
+          "text": "126.26",
+          "tag": "td",
+          "rowspan": "1",
+          "colspan": "1"
+        },
+        {
+          "text": "123.98",
+          "tag": "td",
+          "rowspan": "1",
+          "colspan": "1"
+        },
+        {
+          "text": "22.97",
+          "tag": "td",
+          "rowspan": "1",
+          "colspan": "1"
+        },
+        {
+          "text": "23.14",
+          "tag": "td",
+          "rowspan": "1",
+          "colspan": "1"
+        },
+        {
+          "text": "91.72%",
+          "tag": "td",
+          "rowspan": "1",
+          "colspan": "1"
+        },
+        {
+          "text": "91.52%",
+          "tag": "td",
+          "rowspan": "1",
+          "colspan": "1"
+        }
+      ],
+      [
+        {
+          "text": "2008",
+          "tag": "td",
+          "rowspan": "1",
+          "colspan": "1"
+        },
+        {
+          "text": "129.47",
+          "tag": "td",
+          "rowspan": "1",
+          "colspan": "1"
+        },
+        {
+          "text": "128.09",
+          "tag": "td",
+          "rowspan": "1",
+          "colspan": "1"
+        },
+        {
+          "text": "126.82",
+          "tag": "td",
+          "rowspan": "1",
+          "colspan": "1"
+        },
+        {
+          "text": "124.76",
+          "tag": "td",
+          "rowspan": "1",
+          "colspan": "1"
+        },
+        {
+          "text": "22.56",
+          "tag": "td",
+          "rowspan": "1",
+          "colspan": "1"
+        },
+        {
+          "text": "22.69",
+          "tag": "td",
+          "rowspan": "1",
+          "colspan": "1"
+        },
+        {
+          "text": "91.59%",
+          "tag": "td",
+          "rowspan": "1",
+          "colspan": "1"
+        },
+        {
+          "text": "91.69%",
+          "tag": "td",
+          "rowspan": "1",
+          "colspan": "1"
+        }
+      ],
+      [
+        {
+          "text": "2009",
+          "tag": "td",
+          "rowspan": "1",
+          "colspan": "1"
+        },
+        {
+          "text": "130.67",
+          "tag": "td",
+          "rowspan": "1",
+          "colspan": "1"
+        },
+        {
+          "text": "128.92",
+          "tag": "td",
+          "rowspan": "1",
+          "colspan": "1"
+        },
+        {
+          "text": "127.35",
+          "tag": "td",
+          "rowspan": "1",
+          "colspan": "1"
+        },
+        {
+          "text": "125.53",
+          "tag": "td",
+          "rowspan": "1",
+          "colspan": "1"
+        },
+        {
+          "text": "22.25",
+          "tag": "td",
+          "rowspan": "1",
+          "colspan": "1"
+        },
+        {
+          "text": "22.26",
+          "tag": "td",
+          "rowspan": "1",
+          "colspan": "1"
+        },
+        {
+          "text": "92.09%",
+          "tag": "td",
+          "rowspan": "1",
+          "colspan": "1"
+        },
+        {
+          "text": "91.85%",
+          "tag": "td",
+          "rowspan": "1",
+          "colspan": "1"
+        }
+      ],
+      [
+        {
+          "text": "2010",
+          "tag": "td",
+          "rowspan": "1",
+          "colspan": "1"
+        },
+        {
+          "text": "127.84",
+          "tag": "td",
+          "rowspan": "1",
+          "colspan": "1"
+        },
+        {
+          "text": "129.76",
+          "tag": "td",
+          "rowspan": "1",
+          "colspan": "1"
+        },
+        {
+          "text": "123.93",
+          "tag": "td",
+          "rowspan": "1",
+          "colspan": "1"
+        },
+        {
+          "text": "126.32",
+          "tag": "td",
+          "rowspan": "1",
+          "colspan": "1"
+        },
+        {
+          "text": "21.94",
+          "tag": "td",
+          "rowspan": "1",
+          "colspan": "1"
+        },
+        {
+          "text": "21.84",
+          "tag": "td",
+          "rowspan": "1",
+          "colspan": "1"
+        },
+        {
+          "text": "91.75%",
+          "tag": "td",
+          "rowspan": "1",
+          "colspan": "1"
+        },
+        {
+          "text": "92.01%",
+          "tag": "td",
+          "rowspan": "1",
+          "colspan": "1"
+        }
+      ],
+      [
+        {
+          "text": "2011",
+          "tag": "td",
+          "rowspan": "1",
+          "colspan": "1"
+        },
+        {
+          "text": "131.04",
+          "tag": "td",
+          "rowspan": "1",
+          "colspan": "1"
+        },
+        {
+          "text": "130.60",
+          "tag": "td",
+          "rowspan": "1",
+          "colspan": "1"
+        },
+        {
+          "text": "127.38",
+          "tag": "td",
+          "rowspan": "1",
+          "colspan": "1"
+        },
+        {
+          "text": "127.10",
+          "tag": "td",
+          "rowspan": "1",
+          "colspan": "1"
+        },
+        {
+          "text": "21.60",
+          "tag": "td",
+          "rowspan": "1",
+          "colspan": "1"
+        },
+        {
+          "text": "21.58",
+          "tag": "td",
+          "rowspan": "1",
+          "colspan": "1"
+        },
+        {
+          "text": "92.41%",
+          "tag": "td",
+          "rowspan": "1",
+          "colspan": "1"
+        },
+        {
+          "text": "92.16%",
+          "tag": "td",
+          "rowspan": "1",
+          "colspan": "1"
+        }
+      ],
+      [
+        {
+          "text": "2012",
+          "tag": "td",
+          "rowspan": "1",
+          "colspan": "1"
+        },
+        {
+          "text": "130.21",
+          "tag": "td",
+          "rowspan": "1",
+          "colspan": "1"
+        },
+        {
+          "text": "131.46",
+          "tag": "td",
+          "rowspan": "1",
+          "colspan": "1"
+        },
+        {
+          "text": "126.76",
+          "tag": "td",
+          "rowspan": "1",
+          "colspan": "1"
+        },
+        {
+          "text": "127.90",
+          "tag": "td",
+          "rowspan": "1",
+          "colspan": "1"
+        },
+        {
+          "text": "21.37",
+          "tag": "td",
+          "rowspan": "1",
+          "colspan": "1"
+        },
+        {
+          "text": "21.33",
+          "tag": "td",
+          "rowspan": "1",
+          "colspan": "1"
+        },
+        {
+          "text": "91.94%",
+          "tag": "td",
+          "rowspan": "1",
+          "colspan": "1"
+        },
+        {
+          "text": "92.31%",
+          "tag": "td",
+          "rowspan": "1",
+          "colspan": "1"
+        }
+      ],
+      [
+        {
+          "text": "2013",
+          "tag": "td",
+          "rowspan": "1",
+          "colspan": "1"
+        },
+        {
+          "text": "131.36",
+          "tag": "td",
+          "rowspan": "1",
+          "colspan": "1"
+        },
+        {
+          "text": "132.31",
+          "tag": "td",
+          "rowspan": "1",
+          "colspan": "1"
+        },
+        {
+          "text": "127.49",
+          "tag": "td",
+          "rowspan": "1",
+          "colspan": "1"
+        },
+        {
+          "text": "128.69",
+          "tag": "td",
+          "rowspan": "1",
+          "colspan": "1"
+        },
+        {
+          "text": "20.89",
+          "tag": "td",
+          "rowspan": "1",
+          "colspan": "1"
+        },
+        {
+          "text": "21.08",
+          "tag": "td",
+          "rowspan": "1",
+          "colspan": "1"
+        },
+        {
+          "text": "92.31%",
+          "tag": "td",
+          "rowspan": "1",
+          "colspan": "1"
+        },
+        {
+          "text": "92.46%",
+          "tag": "td",
+          "rowspan": "1",
+          "colspan": "1"
+        }
+      ],
+      [
+        {
+          "text": "2014",
+          "tag": "td",
+          "rowspan": "1",
+          "colspan": "1"
+        },
+        {
+          "text": "132.52",
+          "tag": "td",
+          "rowspan": "1",
+          "colspan": "1"
+        },
+        {
+          "text": "133.17",
+          "tag": "td",
+          "rowspan": "1",
+          "colspan": "1"
+        },
+        {
+          "text": "127.01",
+          "tag": "td",
+          "rowspan": "1",
+          "colspan": "1"
+        },
+        {
+          "text": "129.49",
+          "tag": "td",
+          "rowspan": "1",
+          "colspan": "1"
+        },
+        {
+          "text": "20.74",
+          "tag": "td",
+          "rowspan": "1",
+          "colspan": "1"
+        },
+        {
+          "text": "20.83",
+          "tag": "td",
+          "rowspan": "1",
+          "colspan": "1"
+        },
+        {
+          "text": "92.18%",
+          "tag": "td",
+          "rowspan": "1",
+          "colspan": "1"
+        },
+        {
+          "text": "92.61%",
+          "tag": "td",
+          "rowspan": "1",
+          "colspan": "1"
+        }
+      ],
+      [
+        {
+          "text": "2015",
+          "tag": "td",
+          "rowspan": "1",
+          "colspan": "1"
+        },
+        {
+          "text": "132.80",
+          "tag": "td",
+          "rowspan": "1",
+          "colspan": "1"
+        },
+        {
+          "text": "134.04",
+          "tag": "td",
+          "rowspan": "1",
+          "colspan": "1"
+        },
+        {
+          "text": "129.20",
+          "tag": "td",
+          "rowspan": "1",
+          "colspan": "1"
+        },
+        {
+          "text": "130.30",
+          "tag": "td",
+          "rowspan": "1",
+          "colspan": "1"
+        },
+        {
+          "text": "20.54",
+          "tag": "td",
+          "rowspan": "1",
+          "colspan": "1"
+        },
+        {
+          "text": "20.59",
+          "tag": "td",
+          "rowspan": "1",
+          "colspan": "1"
+        },
+        {
+          "text": "92.94%",
+          "tag": "td",
+          "rowspan": "1",
+          "colspan": "1"
+        },
+        {
+          "text": "92.76%",
+          "tag": "td",
+          "rowspan": "1",
+          "colspan": "1"
+        }
+      ],
+      [
+        {
+          "text": "2016",
+          "tag": "td",
+          "rowspan": "1",
+          "colspan": "1"
+        },
+        {
+          "text": "132.66",
+          "tag": "td",
+          "rowspan": "1",
+          "colspan": "1"
+        },
+        {
+          "text": "134.91",
+          "tag": "td",
+          "rowspan": "1",
+          "colspan": "1"
+        },
+        {
+          "text": "129.02",
+          "tag": "td",
+          "rowspan": "1",
+          "colspan": "1"
+        },
+        {
+          "text": "131.11",
+          "tag": "td",
+          "rowspan": "1",
+          "colspan": "1"
+        },
+        {
+          "text": "20.31",
+          "tag": "td",
+          "rowspan": "1",
+          "colspan": "1"
+        },
+        {
+          "text": "20.35",
+          "tag": "td",
+          "rowspan": "1",
+          "colspan": "1"
+        },
+        {
+          "text": "93.09%",
+          "tag": "td",
+          "rowspan": "1",
+          "colspan": "1"
+        },
+        {
+          "text": "92.90%",
+          "tag": "td",
+          "rowspan": "1",
+          "colspan": "1"
+        }
+      ],
+      [
+        {
+          "text": "2017",
+          "tag": "td",
+          "rowspan": "1",
+          "colspan": "1"
+        },
+        {
+          "text": "133.96",
+          "tag": "td",
+          "rowspan": "1",
+          "colspan": "1"
+        },
+        {
+          "text": "135.79",
+          "tag": "td",
+          "rowspan": "1",
+          "colspan": "1"
+        },
+        {
+          "text": "130.34",
+          "tag": "td",
+          "rowspan": "1",
+          "colspan": "1"
+        },
+        {
+          "text": "131.93",
+          "tag": "td",
+          "rowspan": "1",
+          "colspan": "1"
+        },
+        {
+          "text": "20.18",
+          "tag": "td",
+          "rowspan": "1",
+          "colspan": "1"
+        },
+        {
+          "text": "20.11",
+          "tag": "td",
+          "rowspan": "1",
+          "colspan": "1"
+        },
+        {
+          "text": "93.20%",
+          "tag": "td",
+          "rowspan": "1",
+          "colspan": "1"
+        },
+        {
+          "text": "93.04%",
+          "tag": "td",
+          "rowspan": "1",
+          "colspan": "1"
+        }
+      ],
+      [
+        {
+          "text": "2018",
+          "tag": "td",
+          "rowspan": "1",
+          "colspan": "1"
+        },
+        {
+          "text": "135.81",
+          "tag": "td",
+          "rowspan": "1",
+          "colspan": "1"
+        },
+        {
+          "text": "136.68",
+          "tag": "td",
+          "rowspan": "1",
+          "colspan": "1"
+        },
+        {
+          "text": "132.15",
+          "tag": "td",
+          "rowspan": "1",
+          "colspan": "1"
+        },
+        {
+          "text": "132.75",
+          "tag": "td",
+          "rowspan": "1",
+          "colspan": "1"
+        },
+        {
+          "text": "20.09",
+          "tag": "td",
+          "rowspan": "1",
+          "colspan": "1"
+        },
+        {
+          "text": "19.87",
+          "tag": "td",
+          "rowspan": "1",
+          "colspan": "1"
+        },
+        {
+          "text": "93.86%",
+          "tag": "td",
+          "rowspan": "1",
+          "colspan": "1"
+        },
+        {
+          "text": "93.17%",
+          "tag": "td",
+          "rowspan": "1",
+          "colspan": "1"
+        }
+      ],
+      [
+        {
+          "text": "2019",
+          "tag": "td",
+          "rowspan": "1",
+          "colspan": "1"
+        },
+        {
+          "text": "139.07",
+          "tag": "td",
+          "rowspan": "1",
+          "colspan": "1"
+        },
+        {
+          "text": "137.57",
+          "tag": "td",
+          "rowspan": "1",
+          "colspan": "1"
+        },
+        {
+          "text": "135.69",
+          "tag": "td",
+          "rowspan": "1",
+          "colspan": "1"
+        },
+        {
+          "text": "133.58",
+          "tag": "td",
+          "rowspan": "1",
+          "colspan": "1"
+        },
+        {
+          "text": "19.75",
+          "tag": "td",
+          "rowspan": "1",
+          "colspan": "1"
+        },
+        {
+          "text": "19.64",
+          "tag": "td",
+          "rowspan": "1",
+          "colspan": "1"
+        },
+        {
+          "text": "-",
+          "tag": "td",
+          "rowspan": "1",
+          "colspan": "1"
+        },
+        {
+          "text": "93.30%",
+          "tag": "td",
+          "rowspan": "1",
+          "colspan": "1"
+        }
+      ],
+      [
+        {
+          "text": "2020",
+          "tag": "td",
+          "rowspan": "1",
+          "colspan": "1"
+        },
+        {
+          "text": "125.98",
+          "tag": "td",
+          "rowspan": "1",
+          "colspan": "1"
+        },
+        {
+          "text": "138.46",
+          "tag": "td",
+          "rowspan": "1",
+          "colspan": "1"
+        },
+        {
+          "text": "122.10",
+          "tag": "td",
+          "rowspan": "1",
+          "colspan": "1"
+        },
+        {
+          "text": "134.41",
+          "tag": "td",
+          "rowspan": "1",
+          "colspan": "1"
+        },
+        {
+          "text": "19.45",
+          "tag": "td",
+          "rowspan": "1",
+          "colspan": "1"
+        },
+        {
+          "text": "19.41",
+          "tag": "td",
+          "rowspan": "1",
+          "colspan": "1"
+        },
+        {
+          "text": "-",
+          "tag": "td",
+          "rowspan": "1",
+          "colspan": "1"
+        },
+        {
+          "text": "93.44%",
+          "tag": "td",
+          "rowspan": "1",
+          "colspan": "1"
+        }
+      ],
+      [
+        {
+          "text": "2021",
+          "tag": "td",
+          "rowspan": "1",
+          "colspan": "1"
+        },
+        {
+          "text": "144.23",
+          "tag": "td",
+          "rowspan": "1",
+          "colspan": "1"
+        },
+        {
+          "text": "139.37",
+          "tag": "td",
+          "rowspan": "1",
+          "colspan": "1"
+        },
+        {
+          "text": "139.39",
+          "tag": "td",
+          "rowspan": "1",
+          "colspan": "1"
+        },
+        {
+          "text": "135.25",
+          "tag": "td",
+          "rowspan": "1",
+          "colspan": "1"
+        },
+        {
+          "text": "19.22",
+          "tag": "td",
+          "rowspan": "1",
+          "colspan": "1"
+        },
+        {
+          "text": "19.19",
+          "tag": "td",
+          "rowspan": "1",
+          "colspan": "1"
+        },
+        {
+          "text": "-",
+          "tag": "td",
+          "rowspan": "1",
+          "colspan": "1"
+        },
+        {
+          "text": "93.56%",
+          "tag": "td",
+          "rowspan": "1",
+          "colspan": "1"
+        }
+      ],
+      [
+        {
+          "text": "2022",
+          "tag": "td",
+          "rowspan": "1",
+          "colspan": "1"
+        },
+        {
+          "text": "139.51",
+          "tag": "td",
+          "rowspan": "1",
+          "colspan": "1"
+        },
+        {
+          "text": "140.27",
+          "tag": "td",
+          "rowspan": "1",
+          "colspan": "1"
+        },
+        {
+          "text": "136.08",
+          "tag": "td",
+          "rowspan": "1",
+          "colspan": "1"
+        },
+        {
+          "text": "136.09",
+          "tag": "td",
+          "rowspan": "1",
+          "colspan": "1"
+        },
+        {
+          "text": "18.86",
+          "tag": "td",
+          "rowspan": "1",
+          "colspan": "1"
+        },
+        {
+          "text": "18.96",
+          "tag": "td",
+          "rowspan": "1",
+          "colspan": "1"
+        },
+        {
+          "text": "-",
+          "tag": "td",
+          "rowspan": "1",
+          "colspan": "1"
+        },
+        {
+          "text": "93.69%",
+          "tag": "td",
+          "rowspan": "1",
+          "colspan": "1"
+        }
+      ],
+      [
+        {
+          "text": "2023",
+          "tag": "td",
+          "rowspan": "1",
+          "colspan": "1"
+        },
+        {
+          "text": "140.87",
+          "tag": "td",
+          "rowspan": "1",
+          "colspan": "1"
+        },
+        {
+          "text": "141.19",
+          "tag": "td",
+          "rowspan": "1",
+          "colspan": "1"
+        },
+        {
+          "text": "136.50",
+          "tag": "td",
+          "rowspan": "1",
+          "colspan": "1"
+        },
+        {
+          "text": "136.94",
+          "tag": "td",
+          "rowspan": "1",
+          "colspan": "1"
+        },
+        {
+          "text": "18.50",
+          "tag": "td",
+          "rowspan": "1",
+          "colspan": "1"
+        },
+        {
+          "text": "18.74",
+          "tag": "td",
+          "rowspan": "1",
+          "colspan": "1"
+        },
+        {
+          "text": "-",
+          "tag": "td",
+          "rowspan": "1",
+          "colspan": "1"
+        },
+        {
+          "text": "93.81%",
+          "tag": "td",
+          "rowspan": "1",
+          "colspan": "1"
+        }
+      ],
+      [
+        {
+          "text": "2024",
+          "tag": "td",
+          "rowspan": "1",
+          "colspan": "1"
+        },
+        {
+          "text": "-",
+          "tag": "td",
+          "rowspan": "1",
+          "colspan": "1"
+        },
+        {
+          "text": "-",
+          "tag": "td",
+          "rowspan": "1",
+          "colspan": "1"
+        },
+        {
+          "text": "-",
+          "tag": "td",
+          "rowspan": "1",
+          "colspan": "1"
+        },
+        {
+          "text": "-",
+          "tag": "td",
+          "rowspan": "1",
+          "colspan": "1"
+        },
+        {
+          "text": "18.65",
+          "tag": "td",
+          "rowspan": "1",
+          "colspan": "1"
+        },
+        {
+          "text": "18.52",
+          "tag": "td",
+          "rowspan": "1",
+          "colspan": "1"
+        },
+        {
+          "text": "-",
+          "tag": "td",
+          "rowspan": "1",
+          "colspan": "1"
+        },
+        {
+          "text": "-",
+          "tag": "td",
+          "rowspan": "1",
+          "colspan": "1"
+        }
+      ]
+    ]
+  },
+  {
+    "id": "scrapeTable_02",
+    "caption": "",
+    "rows": [
+      [
+        {
+          "text": "Stage",
+          "tag": "th",
+          "rowspan": "1",
+          "colspan": "1"
+        },
+        {
+          "text": "Percent of Cases",
+          "tag": "th",
+          "rowspan": "1",
+          "colspan": "1"
+        },
+        {
+          "text": "5-Year Relative Survival",
+          "tag": "th",
+          "rowspan": "1",
+          "colspan": "1"
+        }
+      ],
+      [
+        {
+          "text": "Localized Confined to Primary Site",
+          "tag": "th",
+          "rowspan": "1",
+          "colspan": "1"
+        },
+        {
+          "text": "64%",
+          "tag": "td",
+          "rowspan": "1",
+          "colspan": "1"
+        },
+        {
+          "text": "100.0%",
+          "tag": "td",
+          "rowspan": "1",
+          "colspan": "1"
+        }
+      ],
+      [
+        {
+          "text": "Regional Spread to Regional Lymph Nodes",
+          "tag": "th",
+          "rowspan": "1",
+          "colspan": "1"
+        },
+        {
+          "text": "27%",
+          "tag": "td",
+          "rowspan": "1",
+          "colspan": "1"
+        },
+        {
+          "text": "87.5%",
+          "tag": "td",
+          "rowspan": "1",
+          "colspan": "1"
+        }
+      ],
+      [
+        {
+          "text": "Distant Cancer Has Metastasized",
+          "tag": "th",
+          "rowspan": "1",
+          "colspan": "1"
+        },
+        {
+          "text": "6%",
+          "tag": "td",
+          "rowspan": "1",
+          "colspan": "1"
+        },
+        {
+          "text": "33.8%",
+          "tag": "td",
+          "rowspan": "1",
+          "colspan": "1"
+        }
+      ],
+      [
+        {
+          "text": "Unknown Unstaged",
+          "tag": "th",
+          "rowspan": "1",
+          "colspan": "1"
+        },
+        {
+          "text": "2%",
+          "tag": "td",
+          "rowspan": "1",
+          "colspan": "1"
+        },
+        {
+          "text": "70.6%",
+          "tag": "td",
+          "rowspan": "1",
+          "colspan": "1"
+        }
+      ]
+    ]
+  },
+  {
+    "id": "",
+    "caption": "",
+    "rows": [
+      [
+        {
+          "text": "Rank",
+          "tag": "th",
+          "rowspan": "1",
+          "colspan": "1"
+        },
+        {
+          "text": "Common Types of Cancer",
+          "tag": "th",
+          "rowspan": "1",
+          "colspan": "1"
+        },
+        {
+          "text": "Estimated New Cases 2026",
+          "tag": "th",
+          "rowspan": "1",
+          "colspan": "1"
+        },
+        {
+          "text": "Estimated Deaths 2026",
+          "tag": "th",
+          "rowspan": "1",
+          "colspan": "1"
+        }
+      ],
+      [
+        {
+          "text": "1.",
+          "tag": "td",
+          "rowspan": "1",
+          "colspan": "1"
+        },
+        {
+          "text": "Prostate Cancer",
+          "tag": "td",
+          "rowspan": "1",
+          "colspan": "1"
+        },
+        {
+          "text": "333,830",
+          "tag": "td",
+          "rowspan": "1",
+          "colspan": "1"
+        },
+        {
+          "text": "36,320",
+          "tag": "td",
+          "rowspan": "1",
+          "colspan": "1"
+        }
+      ],
+      [
+        {
+          "text": "2.",
+          "tag": "td",
+          "rowspan": "1",
+          "colspan": "1"
+        },
+        {
+          "text": "Breast Cancer (Female)",
+          "tag": "td",
+          "rowspan": "1",
+          "colspan": "1"
+        },
+        {
+          "text": "321,910",
+          "tag": "td",
+          "rowspan": "1",
+          "colspan": "1"
+        },
+        {
+          "text": "42,140",
+          "tag": "td",
+          "rowspan": "1",
+          "colspan": "1"
+        }
+      ],
+      [
+        {
+          "text": "3.",
+          "tag": "td",
+          "rowspan": "1",
+          "colspan": "1"
+        },
+        {
+          "text": "Lung and Bronchus Cancer",
+          "tag": "td",
+          "rowspan": "1",
+          "colspan": "1"
+        },
+        {
+          "text": "229,410",
+          "tag": "td",
+          "rowspan": "1",
+          "colspan": "1"
+        },
+        {
+          "text": "124,990",
+          "tag": "td",
+          "rowspan": "1",
+          "colspan": "1"
+        }
+      ],
+      [
+        {
+          "text": "4.",
+          "tag": "td",
+          "rowspan": "1",
+          "colspan": "1"
+        },
+        {
+          "text": "Colorectal Cancer",
+          "tag": "td",
+          "rowspan": "1",
+          "colspan": "1"
+        },
+        {
+          "text": "158,850",
+          "tag": "td",
+          "rowspan": "1",
+          "colspan": "1"
+        },
+        {
+          "text": "55,230",
+          "tag": "td",
+          "rowspan": "1",
+          "colspan": "1"
+        }
+      ],
+      [
+        {
+          "text": "5.",
+          "tag": "td",
+          "rowspan": "1",
+          "colspan": "1"
+        },
+        {
+          "text": "Melanoma of the Skin",
+          "tag": "td",
+          "rowspan": "1",
+          "colspan": "1"
+        },
+        {
+          "text": "112,000",
+          "tag": "td",
+          "rowspan": "1",
+          "colspan": "1"
+        },
+        {
+          "text": "8,510",
+          "tag": "td",
+          "rowspan": "1",
+          "colspan": "1"
+        }
+      ],
+      [
+        {
+          "text": "6.",
+          "tag": "td",
+          "rowspan": "1",
+          "colspan": "1"
+        },
+        {
+          "text": "Bladder Cancer",
+          "tag": "td",
+          "rowspan": "1",
+          "colspan": "1"
+        },
+        {
+          "text": "84,530",
+          "tag": "td",
+          "rowspan": "1",
+          "colspan": "1"
+        },
+        {
+          "text": "17,870",
+          "tag": "td",
+          "rowspan": "1",
+          "colspan": "1"
+        }
+      ],
+      [
+        {
+          "text": "7.",
+          "tag": "td",
+          "rowspan": "1",
+          "colspan": "1"
+        },
+        {
+          "text": "Kidney and Renal Pelvis Cancer",
+          "tag": "td",
+          "rowspan": "1",
+          "colspan": "1"
+        },
+        {
+          "text": "80,450",
+          "tag": "td",
+          "rowspan": "1",
+          "colspan": "1"
+        },
+        {
+          "text": "15,160",
+          "tag": "td",
+          "rowspan": "1",
+          "colspan": "1"
+        }
+      ],
+      [
+        {
+          "text": "8.",
+          "tag": "td",
+          "rowspan": "1",
+          "colspan": "1"
+        },
+        {
+          "text": "Non-Hodgkin Lymphoma",
+          "tag": "td",
+          "rowspan": "1",
+          "colspan": "1"
+        },
+        {
+          "text": "79,320",
+          "tag": "td",
+          "rowspan": "1",
+          "colspan": "1"
+        },
+        {
+          "text": "19,970",
+          "tag": "td",
+          "rowspan": "1",
+          "colspan": "1"
+        }
+      ],
+      [
+        {
+          "text": "9.",
+          "tag": "td",
+          "rowspan": "1",
+          "colspan": "1"
+        },
+        {
+          "text": "Uterine Cancer",
+          "tag": "td",
+          "rowspan": "1",
+          "colspan": "1"
+        },
+        {
+          "text": "68,270",
+          "tag": "td",
+          "rowspan": "1",
+          "colspan": "1"
+        },
+        {
+          "text": "14,450",
+          "tag": "td",
+          "rowspan": "1",
+          "colspan": "1"
+        }
+      ],
+      [
+        {
+          "text": "10.",
+          "tag": "td",
+          "rowspan": "1",
+          "colspan": "1"
+        },
+        {
+          "text": "Leukemia",
+          "tag": "td",
+          "rowspan": "1",
+          "colspan": "1"
+        },
+        {
+          "text": "67,790",
+          "tag": "td",
+          "rowspan": "1",
+          "colspan": "1"
+        },
+        {
+          "text": "23,910",
+          "tag": "td",
+          "rowspan": "1",
+          "colspan": "1"
+        }
+      ]
+    ]
+  },
+  {
+    "id": "scrapeTable_04",
+    "caption": "",
+    "rows": [
+      [
+        {
+          "text": "All Races",
+          "tag": "th",
+          "rowspan": "1",
+          "colspan": "1"
+        },
+        {
+          "text": "Sex-specific cancer type",
+          "tag": "td",
+          "rowspan": "1",
+          "colspan": "1"
+        }
+      ],
+      [
+        {
+          "text": "Hispanic",
+          "tag": "th",
+          "rowspan": "1",
+          "colspan": "1"
+        },
+        {
+          "text": "",
+          "tag": "td",
+          "rowspan": "1",
+          "colspan": "1"
+        }
+      ],
+      [
+        {
+          "text": "Non-Hispanic American Indian/Alaska Native",
+          "tag": "th",
+          "rowspan": "1",
+          "colspan": "1"
+        },
+        {
+          "text": "",
+          "tag": "td",
+          "rowspan": "1",
+          "colspan": "1"
+        }
+      ],
+      [
+        {
+          "text": "Non-Hispanic Asian/Pacific Islander",
+          "tag": "th",
+          "rowspan": "1",
+          "colspan": "1"
+        },
+        {
+          "text": "",
+          "tag": "td",
+          "rowspan": "1",
+          "colspan": "1"
+        }
+      ],
+      [
+        {
+          "text": "Non-Hispanic Black",
+          "tag": "th",
+          "rowspan": "1",
+          "colspan": "1"
+        },
+        {
+          "text": "",
+          "tag": "td",
+          "rowspan": "1",
+          "colspan": "1"
+        }
+      ],
+      [
+        {
+          "text": "Non-Hispanic White",
+          "tag": "th",
+          "rowspan": "1",
+          "colspan": "1"
+        },
+        {
+          "text": "",
+          "tag": "td",
+          "rowspan": "1",
+          "colspan": "1"
+        }
+      ]
+    ]
+  },
+  {
+    "id": "scrapeTable_05",
+    "caption": "",
+    "rows": [
+      [
+        {
+          "text": "All Races",
+          "tag": "th",
+          "rowspan": "1",
+          "colspan": "1"
+        },
+        {
+          "text": "132.5",
+          "tag": "td",
+          "rowspan": "1",
+          "colspan": "1"
+        }
+      ],
+      [
+        {
+          "text": "Hispanic",
+          "tag": "th",
+          "rowspan": "1",
+          "colspan": "1"
+        },
+        {
+          "text": "107.9",
+          "tag": "td",
+          "rowspan": "1",
+          "colspan": "1"
+        }
+      ],
+      [
+        {
+          "text": "Non-Hispanic American Indian/Alaska Native",
+          "tag": "th",
+          "rowspan": "1",
+          "colspan": "1"
+        },
+        {
+          "text": "119.4",
+          "tag": "td",
+          "rowspan": "1",
+          "colspan": "1"
+        }
+      ],
+      [
+        {
+          "text": "Non-Hispanic Asian/Pacific Islander",
+          "tag": "th",
+          "rowspan": "1",
+          "colspan": "1"
+        },
+        {
+          "text": "116.5",
+          "tag": "td",
+          "rowspan": "1",
+          "colspan": "1"
+        }
+      ],
+      [
+        {
+          "text": "Non-Hispanic Black",
+          "tag": "th",
+          "rowspan": "1",
+          "colspan": "1"
+        },
+        {
+          "text": "132.4",
+          "tag": "td",
+          "rowspan": "1",
+          "colspan": "1"
+        }
+      ],
+      [
+        {
+          "text": "Non-Hispanic White",
+          "tag": "th",
+          "rowspan": "1",
+          "colspan": "1"
+        },
+        {
+          "text": "141.3",
+          "tag": "td",
+          "rowspan": "1",
+          "colspan": "1"
+        }
+      ]
+    ]
+  },
+  {
+    "id": "scrapeTable_03",
+    "caption": "",
+    "rows": [
+      [
+        {
+          "text": "Age Range",
+          "tag": "th",
+          "rowspan": "1",
+          "colspan": "1"
+        },
+        {
+          "text": "Percent of New Cases",
+          "tag": "th",
+          "rowspan": "1",
+          "colspan": "1"
+        }
+      ],
+      [
+        {
+          "text": "<20",
+          "tag": "td",
+          "rowspan": "1",
+          "colspan": "1"
+        },
+        {
+          "text": "0.0%",
+          "tag": "td",
+          "rowspan": "1",
+          "colspan": "1"
+        }
+      ],
+      [
+        {
+          "text": "20–34",
+          "tag": "td",
+          "rowspan": "1",
+          "colspan": "1"
+        },
+        {
+          "text": "2.0%",
+          "tag": "td",
+          "rowspan": "1",
+          "colspan": "1"
+        }
+      ],
+      [
+        {
+          "text": "35–44",
+          "tag": "td",
+          "rowspan": "1",
+          "colspan": "1"
+        },
+        {
+          "text": "8.6%",
+          "tag": "td",
+          "rowspan": "1",
+          "colspan": "1"
+        }
+      ],
+      [
+        {
+          "text": "45–54",
+          "tag": "td",
+          "rowspan": "1",
+          "colspan": "1"
+        },
+        {
+          "text": "17.7%",
+          "tag": "td",
+          "rowspan": "1",
+          "colspan": "1"
+        }
+      ],
+      [
+        {
+          "text": "55–64",
+          "tag": "td",
+          "rowspan": "1",
+          "colspan": "1"
+        },
+        {
+          "text": "24.3%",
+          "tag": "td",
+          "rowspan": "1",
+          "colspan": "1"
+        }
+      ],
+      [
+        {
+          "text": "65–74",
+          "tag": "td",
+          "rowspan": "1",
+          "colspan": "1"
+        },
+        {
+          "text": "27.5%",
+          "tag": "td",
+          "rowspan": "1",
+          "colspan": "1"
+        }
+      ],
+      [
+        {
+          "text": "75–84",
+          "tag": "td",
+          "rowspan": "1",
+          "colspan": "1"
+        },
+        {
+          "text": "15.1%",
+          "tag": "td",
+          "rowspan": "1",
+          "colspan": "1"
+        }
+      ],
+      [
+        {
+          "text": ">84",
+          "tag": "td",
+          "rowspan": "1",
+          "colspan": "1"
+        },
+        {
+          "text": "4.9%",
+          "tag": "td",
+          "rowspan": "1",
+          "colspan": "1"
+        }
+      ]
+    ]
+  },
+  {
+    "id": "scrapeTable_07",
+    "caption": "",
+    "rows": [
+      [
+        {
+          "text": "All Races",
+          "tag": "th",
+          "rowspan": "1",
+          "colspan": "1"
+        },
+        {
+          "text": "Sex-specific cancer type",
+          "tag": "td",
+          "rowspan": "1",
+          "colspan": "1"
+        }
+      ],
+      [
+        {
+          "text": "Hispanic",
+          "tag": "th",
+          "rowspan": "1",
+          "colspan": "1"
+        },
+        {
+          "text": "",
+          "tag": "td",
+          "rowspan": "1",
+          "colspan": "1"
+        }
+      ],
+      [
+        {
+          "text": "Non-Hispanic American Indian/Alaska Native",
+          "tag": "th",
+          "rowspan": "1",
+          "colspan": "1"
+        },
+        {
+          "text": "",
+          "tag": "td",
+          "rowspan": "1",
+          "colspan": "1"
+        }
+      ],
+      [
+        {
+          "text": "Non-Hispanic Asian/Pacific Islander",
+          "tag": "th",
+          "rowspan": "1",
+          "colspan": "1"
+        },
+        {
+          "text": "",
+          "tag": "td",
+          "rowspan": "1",
+          "colspan": "1"
+        }
+      ],
+      [
+        {
+          "text": "Non-Hispanic Black",
+          "tag": "th",
+          "rowspan": "1",
+          "colspan": "1"
+        },
+        {
+          "text": "",
+          "tag": "td",
+          "rowspan": "1",
+          "colspan": "1"
+        }
+      ],
+      [
+        {
+          "text": "Non-Hispanic White",
+          "tag": "th",
+          "rowspan": "1",
+          "colspan": "1"
+        },
+        {
+          "text": "",
+          "tag": "td",
+          "rowspan": "1",
+          "colspan": "1"
+        }
+      ]
+    ]
+  },
+  {
+    "id": "scrapeTable_08",
+    "caption": "",
+    "rows": [
+      [
+        {
+          "text": "All Races",
+          "tag": "th",
+          "rowspan": "1",
+          "colspan": "1"
+        },
+        {
+          "text": "18.9",
+          "tag": "td",
+          "rowspan": "1",
+          "colspan": "1"
+        }
+      ],
+      [
+        {
+          "text": "Hispanic",
+          "tag": "th",
+          "rowspan": "1",
+          "colspan": "1"
+        },
+        {
+          "text": "13.4",
+          "tag": "td",
+          "rowspan": "1",
+          "colspan": "1"
+        }
+      ],
+      [
+        {
+          "text": "Non-Hispanic American Indian/Alaska Native",
+          "tag": "th",
+          "rowspan": "1",
+          "colspan": "1"
+        },
+        {
+          "text": "16.9",
+          "tag": "td",
+          "rowspan": "1",
+          "colspan": "1"
+        }
+      ],
+      [
+        {
+          "text": "Non-Hispanic Asian/Pacific Islander",
+          "tag": "th",
+          "rowspan": "1",
+          "colspan": "1"
+        },
+        {
+          "text": "11.8",
+          "tag": "td",
+          "rowspan": "1",
+          "colspan": "1"
+        }
+      ],
+      [
+        {
+          "text": "Non-Hispanic Black",
+          "tag": "th",
+          "rowspan": "1",
+          "colspan": "1"
+        },
+        {
+          "text": "25.9",
+          "tag": "td",
+          "rowspan": "1",
+          "colspan": "1"
+        }
+      ],
+      [
+        {
+          "text": "Non-Hispanic White",
+          "tag": "th",
+          "rowspan": "1",
+          "colspan": "1"
+        },
+        {
+          "text": "19.1",
+          "tag": "td",
+          "rowspan": "1",
+          "colspan": "1"
+        }
+      ]
+    ]
+  },
+  {
+    "id": "scrapeTable_06",
+    "caption": "",
+    "rows": [
+      [
+        {
+          "text": "Age Range",
+          "tag": "th",
+          "rowspan": "1",
+          "colspan": "1"
+        },
+        {
+          "text": "Percent of Deaths",
+          "tag": "th",
+          "rowspan": "1",
+          "colspan": "1"
+        }
+      ],
+      [
+        {
+          "text": "<20",
+          "tag": "td",
+          "rowspan": "1",
+          "colspan": "1"
+        },
+        {
+          "text": "0.0%",
+          "tag": "td",
+          "rowspan": "1",
+          "colspan": "1"
+        }
+      ],
+      [
+        {
+          "text": "20–34",
+          "tag": "td",
+          "rowspan": "1",
+          "colspan": "1"
+        },
+        {
+          "text": "0.9%",
+          "tag": "td",
+          "rowspan": "1",
+          "colspan": "1"
+        }
+      ],
+      [
+        {
+          "text": "35–44",
+          "tag": "td",
+          "rowspan": "1",
+          "colspan": "1"
+        },
+        {
+          "text": "4.3%",
+          "tag": "td",
+          "rowspan": "1",
+          "colspan": "1"
+        }
+      ],
+      [
+        {
+          "text": "45–54",
+          "tag": "td",
+          "rowspan": "1",
+          "colspan": "1"
+        },
+        {
+          "text": "9.7%",
+          "tag": "td",
+          "rowspan": "1",
+          "colspan": "1"
+        }
+      ],
+      [
+        {
+          "text": "55–64",
+          "tag": "td",
+          "rowspan": "1",
+          "colspan": "1"
+        },
+        {
+          "text": "19.1%",
+          "tag": "td",
+          "rowspan": "1",
+          "colspan": "1"
+        }
+      ],
+      [
+        {
+          "text": "65–74",
+          "tag": "td",
+          "rowspan": "1",
+          "colspan": "1"
+        },
+        {
+          "text": "25.0%",
+          "tag": "td",
+          "rowspan": "1",
+          "colspan": "1"
+        }
+      ],
+      [
+        {
+          "text": "75–84",
+          "tag": "td",
+          "rowspan": "1",
+          "colspan": "1"
+        },
+        {
+          "text": "23.1%",
+          "tag": "td",
+          "rowspan": "1",
+          "colspan": "1"
+        }
+      ],
+      [
+        {
+          "text": ">84",
+          "tag": "td",
+          "rowspan": "1",
+          "colspan": "1"
+        },
+        {
+          "text": "17.8%",
+          "tag": "td",
+          "rowspan": "1",
+          "colspan": "1"
+        }
+      ]
+    ]
+  }
+]
