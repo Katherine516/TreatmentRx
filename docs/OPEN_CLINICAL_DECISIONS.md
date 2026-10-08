@@ -8,7 +8,7 @@ reuses the actual decision rule. See `docs/P0_REMEDIATION_RESULTS.md` for curren
 evidence; the clinical questions remain unresolved. The professor email is a
 separate pre-existing draft and has not been rewritten as part of this fix.
 
-Four questions this codebase cannot answer from data, each blocking something
+Five questions this codebase cannot answer from data, each blocking something
 specific. They are written with the measurement that makes them concrete,
 because the abstract form of each ("what is the right threshold?") has no
 answer and the concrete form usually does.
@@ -199,6 +199,48 @@ and not a measurement.
 
 ---
 
+## 5. When a patient leaves care, has their benefit ended or is it unobserved?
+
+**The decision.** The simulator lets a patient leave after any non-terminal
+visit, more often when the current treatment is not working and more often
+still on a burdensome infusion arm that is not working. There are two
+defensible targets for "the value of choosing this arm now":
+
+* **complete follow-up**: the value had the patient stayed in care. Dropout
+  is missing information. This is what the serving Q-learning model estimates,
+  because it is fitted with inverse-probability-of-censoring weights.
+* **retained**: the value the patient actually accrues, with benefit ending at
+  dropout. This is what the legacy reference `oracle_action_value`, and
+  `rollout_value`, describe.
+
+**What it changes, measured.** `feedback/qualified_reference.py` computes both
+targets with the outcome and transition noise integrated (exact at the final
+visit, paired Monte Carlo one visit back, Monte Carlo error at most 0.0009).
+Scored against the same served intervals (`feedback.pipeline_validation`, 20
+fresh fits, 800 patients, base seed 202710071, 2026-10-08):
+
+| patients where every arm-pair interval holds the reference | legacy (retained, mean path) | retained, integrated | complete follow-up, integrated |
+| --- | --- | --- | --- |
+| stage 1 (169 patients) | 27.8% | 29.6% | 46.2% |
+| final stage (631) | 86.4% | 85.9% | 85.9% |
+| all patients | 74.0% | 74.0% | 77.5% |
+
+Integrating the noise barely moves either target, so the legacy mean-path
+shortcut was not the problem. The dropout target matters only before the
+final visit, and only partly. Even against the target the model estimates,
+the intervals hold for under half of stage-1 patients against a nominal 95%
+for the family. The two targets disagree most on contrasts involving
+rituximab, whose response, and therefore retention, varies most across
+patients.
+
+**The question.** Which target is the estimand? The answer is a clinical and
+statistical judgement, not a measurement. It cannot be chosen by which one
+makes coverage look better. Until it is answered, `pipeline_validation`
+keeps the legacy reference as its headline and reports both integrated
+targets beside it.
+
+---
+
 ## Where these bind
 
 | question | blocks |
@@ -207,6 +249,7 @@ and not a measurement.
 | 2 lab freshness | enforcing a safety gate rather than reporting it |
 | 3 endpoint | any use of measured outcomes; forces a full re-baseline |
 | 4 error target / option set | the deployment contract in `docs/INPUT_DATA.md` §4 |
+| 5 dropout target | which reference coverage is judged against; the stage-1 interval repair it implies |
 
 None of them blocks the validation ladder, which is held shut by three
 statistical blockers and `live_data` regardless of how they are answered.
