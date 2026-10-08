@@ -93,12 +93,19 @@ is in `docs/INVARIANTS.md`.
   rate or a measurement of clinician fallback.
 - **Six decisions block the next study**, including what dropout means and what
   to do with comorbid problem lists: `docs/OPEN_CLINICAL_DECISIONS.md`.
-- **Matched-policy research does not clear the inference gate.** The independent
+- **Prior matched-policy research did not clear the inference gate.** The independent
   20-fit study completed 8,000 bootstrap refits. Bounded terminal regression
   reduced high-clamp RMSE by 38.4%, but complete-follow-up stage-1 family coverage
   remained 81.5%. See `docs/MATCHED_CONTINUATION_RESULTS_20261008.md`. The next
-  focus is conditional continuation regression; serving is unchanged and
+  focus at that checkpoint was conditional continuation regression; serving is unchanged and
   confirmation remains on hold. Professor email sending remains on hold too.
+- **Conditional integration improves accuracy, with incomplete inference.** The
+  new 20-fit screen reduced stage-1 RMSE by 63.7% / 66.2% for complete / retained
+  targets, but operational family coverage was 85.5% / 82.5%. See
+  `docs/AGENT_LAYER_STATE_CONDITIONAL_INTEGRATION_20261008.md`. Next: shared
+  terminal EM convergence, action-history support and fresh calibration. Serving
+  and clinical gates are unchanged; available-interval coverage is not the
+  operational denominator.
 - **Figures in `docs/INVARIANTS.md` are historical**: each describes the rules
   when it was measured. Check its recorded protocol and artifact before quoting
   it; do not repeat completed experiments solely to recover their results.

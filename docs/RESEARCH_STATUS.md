@@ -12,6 +12,21 @@ experiments merely to recover their results.
 
 ## Continuation checkpoint, 2026-10-08
 
+### Conditional integration follow-up
+
+`docs/AGENT_LAYER_STATE_CONDITIONAL_INTEGRATION_20261008.md` contains the new
+conditional integration results and a current six-layer evaluation. The fresh
+20-dataset-triple study (seed 202920081) reduced stage-1 contrast RMSE by 63.7%
+for complete follow-up and 66.2% for retained benefit. Operational family coverage
+was 85.5% and 82.5%; the complete target's 95% among available intervals must not
+replace its operational denominator. Of 6,400 requested bootstrap fits, 6,388
+completed. Sparse action-history cells and a shared terminal EM convergence issue
+explain the recorded failures. All references met the numerical budget; one
+complete-follow-up profile missed the separate quadrature-resolution budget.
+The fixed source snapshot passed 1,174 tests, with additional current-checkout
+compatibility checks for Claude's independently completed ALT-history changes.
+No serving candidate or clinical gate changed. Confirmation remains unstarted.
+
 ### Latest matched-policy development screen
 
 The next priorities are implemented and evaluated in

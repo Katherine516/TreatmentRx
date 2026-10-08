@@ -19,6 +19,20 @@ service; its intermediate-stage reference containment remains inadequate.
 
 ## Current diagnostic priority
 
+The new [conditional integration study and six-layer state report](docs/AGENT_LAYER_STATE_CONDITIONAL_INTEGRATION_20261008.md)
+evaluates learned reward and successor distributions under the same frozen policy.
+Stage-1 contrast RMSE fell 63.7% (complete follow-up) and 66.2% (retained benefit),
+but operational family coverage was 85.5% and 82.5%. Sparse history cells and
+shared terminal-fit convergence failures remain explicit inference blockers.
+See the [prospective protocol](docs/CONDITIONAL_INTEGRATION_PROTOCOL_20261008.md).
+
+```bash
+PYTHONPATH=src python3 -m treatmentrx.feedback.integrated_continuation_study --output-dir artifacts/conditional-integration-new-run
+```
+
+Completed results are already saved; a new run is development and is not a
+replacement for the archived source snapshot or reserved confirmation study.
+
 The [matched-continuation protocol](docs/MATCHED_CONTINUATION_PROTOCOL_20261008.md)
 evaluates conditional treatment contrasts under a Q policy learned on a separate
 cohort and frozen by fingerprint. It compares linear and bounded terminal

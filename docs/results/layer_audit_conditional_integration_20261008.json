@@ -1,0 +1,410 @@
+{
+  "sections": [
+    {
+      "layer": "1 data",
+      "metrics": {
+        "patients_ingested": "40/40",
+        "stage_count_exact": 1.0,
+        "visit_interval_exact": 1.0,
+        "stages_flagged_switched": "92/153",
+        "arm_change_always_flagged": 1.0,
+        "switches_beyond_arm_change": 0.1087,
+        "stages_where_realized_differs": 0,
+        "distinct_adherence_values": 1,
+        "identification_matches_the_features": {
+          "cases": 6,
+          "records_the_estimators_cannot_read": 4,
+          "identification_recall": 1.0,
+          "records_the_estimators_can_read": 2,
+          "identification_precision": 1.0,
+          "reason_names_the_adjuster": 1.0,
+          "unreadable_but_certified": {},
+          "refused_a_readable_record": {},
+          "cases_the_data_contract_warned_about": 1
+        },
+        "stage_reconstruction_refuses_corruption": {
+          "cases": 5,
+          "corrupt_records": 2,
+          "refusal_recall": 1.0,
+          "legitimate_records": 3,
+          "refusal_precision": 1.0,
+          "accepted_but_corrupt": {},
+          "refused_but_legitimate": {},
+          "note": "The companion to `stage_count_exact`, which is a round-trip identity on a correct record and so can only report that the fixture is correct. This asks the other direction. Before the contract gained these checks, recall here was 0.0 and a duplicated resource reconstructed as a fourth stage, moving `stage_index` and the horizon that `q_values` divides by. Overlapping treatment lines are a warning rather than a refusal and are deliberately absent from the corrupt set."
+        },
+        "leakage_assertions": {
+          "patients": 40,
+          "temporal_firewall": 0,
+          "immortal_time": 0,
+          "timestamp_monotonic": 0,
+          "note": "structural assertions, not detectors: each re-verifies a property something upstream already enforces, so zero is the expected reading and the number that matters is that they are run at all. A violation raises out of `build_patient_state` \u2014 all three of them now, where only the firewall used to."
+        }
+      },
+      "notes": [
+        "Timing and stage structure are reconstructed from dates and drug names, not read back from the generator.",
+        "`arm_change_always_flagged` is 1.0 by construction and is a wiring check, not an accuracy figure: `SwitchingCapture`'s third condition is the same predicate this uses as truth. It replaced a `switch_detection_recall` that read 1.0 for the same reason without saying so. Of 92 flagged stages, 10 rest on conditions the simulator carries no ground truth for.",
+        "The leakage suite is three assertions on guarantees held elsewhere \u2014 `_features_until` for the firewall, the adapter's medication sort for the other two \u2014 so they cannot fire from this pipeline and their zeros say the guarantees held, not that a detector looked. A fourth check was removed rather than repaired: it flagged features whose *name* contained `outcome`, which `_features_until` has already filtered to pre-decision values, so the only thing it could catch was legitimate history.",
+        "`identification_matches_the_features` asks whether the certificate refuses exactly the records the estimators must run on a default. Truth is `model_features` rather than the map the check itself uses, which is what lets it fail: the old check accepted a HAQ-DI for `baseline_disease_activity` and certified a defaulted DAS28. Recall and precision are separate because a certificate that refused every record would score perfect recall. 1 of 6 of these records draw an observation-contract diagnostic \u2014 diagnosis verification warnings are outside this metric. The family check accepts an ESR for a CRP and a rheumatoid factor for an anti-CCP, so the covariate is missing and Layer 1 says nothing.",
+        "No stage has a dispensed name differing from the order, so `SwitchingRecord.realized` only echoes `assigned` and the ITT / per-protocol / as-treated distinction has no input from this field on this fixture. A bundle carrying MedicationDispense resources would supply one.",
+        "`adherence` takes 1 distinct value(s) across 153 stages, so the days-covered path never runs and the default is the only thing being read."
+      ]
+    },
+    {
+      "layer": "2 estimation",
+      "metrics": {
+        "worst_blip_parameter_error": 0.0251,
+        "per_arm_worst_error": {
+          "methotrexate-optimization": 0.0164,
+          "TNF-inhibitor": 0.0212,
+          "IL-6 inhibitor": 0.0116,
+          "JAK-inhibitor": 0.0251,
+          "rituximab": 0.0236
+        },
+        "held_out_ipw_policy_value": {
+          "Q-Shared + Penalized": [
+            0.7594,
+            [
+              0.7131778620455168,
+              0.8054426958638974
+            ]
+          ],
+          "Stage-Specific Q-learning": [
+            0.742,
+            [
+              0.7062209907834603,
+              0.7800174918724596
+            ]
+          ],
+          "Q-Pooled": [
+            0.7395,
+            [
+              0.7039997189860295,
+              0.7797286631829676
+            ]
+          ],
+          "dWOLS-Shared": [
+            0.7405,
+            [
+              0.7081302438684112,
+              0.7793475901573957
+            ]
+          ]
+        },
+        "behaviour_policy_value": 0.6741,
+        "improvement_over_behaviour": {
+          "Q-Shared + Penalized": [
+            0.04804910372128447,
+            0.12266286487847303
+          ],
+          "Stage-Specific Q-learning": [
+            0.03844600433289445,
+            0.0979747704518593
+          ],
+          "Q-Pooled": [
+            0.03579504662922999,
+            0.09599170183038513
+          ],
+          "dWOLS-Shared": [
+            0.037806407300279884,
+            0.09578442625743439
+          ]
+        },
+        "blip_basis_flagged": [],
+        "blip_basis_max_z": {
+          "crp_std": 2.302,
+          "egfr_std": 2.726,
+          "das28_squared": 3.367
+        },
+        "estimator_ranking_resolved": false,
+        "selected_estimator": "dWOLS-Shared",
+        "expected_calibration_error": 0.011,
+        "calibration_passed": true
+      },
+      "notes": [
+        "Recovery is asserted at the terminal stage, the only block whose estimand is the single-visit blip; earlier stages legitimately absorb delayed effects.",
+        "Every estimator's gain over the behaviour policy excludes zero, so the improvement estimate is positive in this synthetic experiment, not independently validated. Their values overlap each other, so the *ordering* is not \u2014 `selected_estimator` is then an interpretability tie-break, not a measurement, and `estimator_ranking_resolved` says which of the two happened."
+      ]
+    },
+    {
+      "layer": "3 decision",
+      "metrics": {
+        "reference_qualification": "legacy_mean_path_noise_free_clamp_not_exact_stochastic_truth",
+        "clinical_accuracy_claim_authorized": false,
+        "full_system_fallback_value_identified": false,
+        "status_distribution": {
+          "equipoise": 110,
+          "recommend": 10
+        },
+        "when_it_commits": {
+          "patients": 10,
+          "oracle_arm_rate": 1.0,
+          "mean_regret": 0.0,
+          "max_regret": 0.0
+        },
+        "if_forced_to_commit": {
+          "patients": 120,
+          "oracle_arm_rate": 0.9167,
+          "mean_regret": 0.0004,
+          "max_regret": 0.0101
+        },
+        "myopic_oracle_agreement_rate": 0.925,
+        "mean_single_visit_blip_regret": 0.0005,
+        "abstention_price": {
+          "declined_patients": 110,
+          "clinician_takes_the_models_top_arm": {
+            "mean": 0.0004,
+            "max": 0.0101
+          },
+          "clinician_takes_the_worst_arm_in_the_candidate_set": {
+            "mean": 0.0494,
+            "max": 0.2142
+          },
+          "clinician_takes_the_worst_arm_on_the_menu": {
+            "mean": 0.2204,
+            "max": 0.5297
+          }
+        },
+        "mean_true_gap_by_status": {
+          "equipoise": 0.0393,
+          "recommend": 0.0979
+        },
+        "abstention_is_earned": true
+      },
+      "notes": [
+        "Patients the agent declined to separate had a true top-two gap of 0.0393 against 0.0979 for those it recommended.",
+        "Two denominators. Over the 10 patients it committed to, the agent picks the oracle arm 100% of the time \u2014 trivially high, because it commits only when the gap is large. Over all 120, its top-scored arm is the oracle arm 92% of the time at mean regret 0.0004. The second is the ranking; the first is the ranking after selection, and reporting only the first once made this section read as a flawless decision layer.",
+        "Regret uses the legacy mean-transition, noise-free-clamped, retention-weighted reference, NOT exact stochastic optimal value. The oracle-named metric keys are retained for compatibility, not a clinical accuracy claim. Abstention prices are hypothetical fallback sensitivities; actual clinician actions are unavailable, so complete human-agent value is not identified."
+      ]
+    },
+    {
+      "layer": "4 safety",
+      "metrics": {
+        "cases": 20,
+        "labelled_removals_expected": 12,
+        "contraindication_recall": 1.0,
+        "removal_precision": 1.0,
+        "removal_reason_names_the_condition": {
+          "removals_checked": 12,
+          "rate": 1.0,
+          "misnamed": {}
+        },
+        "safety_guarantee_violations": {
+          "cases_scored": 20,
+          "cases_where_something_was_removed": 8,
+          "cases_where_the_leading_arm_was_removed": 1,
+          "violations": 0,
+          "detail": {},
+          "fixture_note": "the second denominator is the one to read, and on this case set it is 1: only an allergy to the leader itself removes it. The physiological paths (ALT, eGFR, pregnancy) all contraindicate JAK-inhibitor and methotrexate-optimization, which are never this record's leader, so they put the guarantee under no load at all. That is a property of the fixture; `tests/test_safety_review.py` injects the promotion rather than waiting for a case set to produce it. Under that injection this denominator itself reads 0, because it comes from the field the defect corrupts \u2014 read `violations`.",
+          "note": "invariant 2's guarantee, measured over the labelled cases: a published arm that safety removed, a name on a non-RECOMMEND status, or a RECOMMEND beside a block flag. NOT the SHADOW gate's `safety_events`, which means observed clinical harm and which no simulation can supply."
+        },
+        "allergen_composites_surviving": {},
+        "missed": {},
+        "over_removed": {},
+        "spurious_removals": 0,
+        "formulary_breadth": {
+          "version": "ra-illustrative-2026Q1",
+          "arms": {
+            "methotrexate-optimization": {
+              "declared_molecules": [
+                "methotrexate",
+                "leflunomide"
+              ],
+              "offerable_molecules": [
+                "methotrexate"
+              ],
+              "composites": 2,
+              "survives_a_single_molecule_allergy": false,
+              "named_after_its_molecule": true,
+              "widening_is_possible": false
+            },
+            "TNF-inhibitor": {
+              "declared_molecules": [
+                "adalimumab",
+                "etanercept"
+              ],
+              "offerable_molecules": [
+                "adalimumab",
+                "etanercept"
+              ],
+              "composites": 4,
+              "survives_a_single_molecule_allergy": true,
+              "named_after_its_molecule": false,
+              "widening_is_possible": true
+            },
+            "IL-6 inhibitor": {
+              "declared_molecules": [
+                "tocilizumab",
+                "sarilumab"
+              ],
+              "offerable_molecules": [
+                "tocilizumab",
+                "sarilumab"
+              ],
+              "composites": 3,
+              "survives_a_single_molecule_allergy": true,
+              "named_after_its_molecule": false,
+              "widening_is_possible": true
+            },
+            "JAK-inhibitor": {
+              "declared_molecules": [
+                "upadacitinib",
+                "tofacitinib",
+                "baricitinib"
+              ],
+              "offerable_molecules": [
+                "upadacitinib",
+                "tofacitinib",
+                "baricitinib"
+              ],
+              "composites": 3,
+              "survives_a_single_molecule_allergy": true,
+              "named_after_its_molecule": false,
+              "widening_is_possible": true
+            },
+            "rituximab": {
+              "declared_molecules": [
+                "rituximab"
+              ],
+              "offerable_molecules": [
+                "rituximab"
+              ],
+              "composites": 2,
+              "survives_a_single_molecule_allergy": false,
+              "named_after_its_molecule": true,
+              "widening_is_possible": false
+            }
+          },
+          "widenable_arms_surviving_a_single_molecule_allergy": 3,
+          "widenable_arms": 3,
+          "arms_named_after_their_only_molecule": [
+            "methotrexate-optimization",
+            "rituximab"
+          ],
+          "declared_but_never_offered": [
+            "leflunomide"
+          ]
+        },
+        "contraindication_routing": {
+          "leader_feasible": 51,
+          "recommended_arm_infeasible_blocked": 0,
+          "undecided_contraindication_reviewed": 7,
+          "undecided_contraindication_blocked": 2
+        },
+        "healthy_patient_removals": 0
+      },
+      "notes": [
+        "20 labelled cases spanning organ function, pregnancy, drug- and class-level allergies, and records that must remove nothing. Recall and precision are reported separately because a filter that removes every arm scores perfect recall.",
+        "`removal_reason_names_the_condition` is the half recall and precision cannot see: all three physiological conditions contraindicate the same two arms, so the counts stay perfect under a filter that fires the right branch and names the wrong organ. The reason is what reaches the clinician card.",
+        "A drug-level allergy is expected to remove the molecule's composites and leave the arm, which survives on another molecule; the arm-level count would call that a miss, so the allergen is also checked against the surviving composite set, where it must not appear at all."
+      ]
+    },
+    {
+      "layer": "5 agent",
+      "metrics": {
+        "attribution_parts_sum_to_total": {
+          "rate": 1.0,
+          "worst_residual": 2.78e-17,
+          "note": "wiring check, not an accuracy figure: both sides are rounded to 4dp"
+        },
+        "attribution_matches_its_source_model": {
+          "patients": 30,
+          "rate": 1.0,
+          "worst_residual": 0.00011,
+          "sources": [
+            "Policy Score Ensemble"
+          ]
+        },
+        "phi_leaks_into_narrative": {
+          "cards_scanned": 31,
+          "cards_carrying_episodic_text": 1,
+          "leaks": 0,
+          "note": "0 of 30 cohort cards carry an episodic section: the channel is empty for a patient with no recorded history, so the guard is also scored on 1 card built to carry it."
+        },
+        "memory_changed_recommendation": false,
+        "memory_changed_q_values": false,
+        "memory_changed_narrative": true
+      },
+      "notes": [
+        "Memory is expected to change the narrative and nothing else; that asymmetry is the whole boundary.",
+        "`attribution_matches_its_source_model` is the faithfulness figure: the card's decomposition recomputed from the fitted models rather than read back from the coefficients the estimate carries. psi is on one scale across members since the horizon division, so the card decomposes the BMA-weighted blip \u2014 the same weighting the gap beside it is built from \u2014 and `sources` says so."
+      ]
+    },
+    {
+      "layer": "6 feedback",
+      "metrics": {
+        "estimands": {
+          "per_decision_policy_hajek": 0.7405,
+          "no_arm_change_subset_hajek": 0.7593,
+          "observed_outcome_mean": 0.6741
+        },
+        "estimands_are_model_level": {
+          "patients": 60,
+          "distinct_value_sets": 1,
+          "model_level": true
+        },
+        "retrospective_concordance": {
+          "decisions_rescored": 70,
+          "concordance": 0.1286,
+          "concordance_when_it_commits": 0.0,
+          "decisions_it_committed_on": 5,
+          "what_was_prescribed": {
+            "IL-6 inhibitor": 14,
+            "JAK-inhibitor": 11,
+            "TNF-inhibitor": 6,
+            "continue-current": 18,
+            "methotrexate-optimization": 10,
+            "rituximab": 11
+          },
+          "what_the_agent_would_choose": {
+            "IL-6 inhibitor": 26,
+            "TNF-inhibitor": 1,
+            "methotrexate-optimization": 6,
+            "rituximab": 37
+          },
+          "agent_never_chose": {
+            "JAK-inhibitor": 11,
+            "continue-current": 18
+          },
+          "note": "NOT the SHADOW gate's `concordance`. The reference is the simulator's behaviour policy, which the agent is built to beat (rollout 2.156 against 1.770), so low agreement is the design working. A >= 0.5 bar against it would block a correct system."
+        },
+        "track_separation": {
+          "patients": 60,
+          "recommendations": 4,
+          "abstentions": 56,
+          "observational_rows": 60,
+          "ope_rows": 4,
+          "full_system_rows": 60,
+          "ope_rows_not_the_published_arm": 0,
+          "abstentions_carrying_the_top_scored_arm": 0
+        },
+        "validation_rung": "silent",
+        "validation_gate_passed": false,
+        "validation_blockers": [
+          "the regime's value is not identified without leaning on the outcome model: sequential IPW effective sample size 15 is below 30; 3 of the holdout's trajectories follow the regime to the end. The doubly-robust estimate is 2.274 (2.126 to 2.423) over 120 trajectories, so the estimate relies on the outcome model being correct \u2014 and the assumption-light check has no power to falsify that model.",
+          "no independent final test: the current evaluation split also informed model selection and calibration",
+          "no live data: the held-out estimate comes from the same generating process the model was fit on, so it cannot establish stability on live data"
+        ],
+        "retraining_allowed": false,
+        "regression_tripwires": {
+          "estimands_are_distinct": true,
+          "ope_is_patient_level": true,
+          "ope_is_descriptive_only": true,
+          "note": "structural assertions, not measurements: each guards a defect that was fixed and could silently return, and none has a denominator because a structural assertion does not have one"
+        }
+      },
+      "notes": [
+        "Estimands describe the policy and must not vary by patient; the OPE summarises the patient and must not be averaged into them.",
+        "Track B is the off-policy evaluation cohort and takes recommendations only. An abstention is a referral to clinician-led usual care, not the top-scored arm \u2014 `abstentions_carrying_the_top_scored_arm` is the count that would show the diagnostic argmax being promoted into a policy action, and it is the abstentions that form its denominator."
+      ]
+    },
+    {
+      "layer": "cross-cutting",
+      "metrics": {
+        "warm_inference_ms": 11.1,
+        "deterministic_across_runs": true
+      },
+      "notes": []
+    }
+  ],
+  "note": "Measured against the generating process. This says whether the machinery does what it claims, not whether the recommendations are clinically correct."
+}

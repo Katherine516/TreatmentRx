@@ -1,0 +1,391 @@
+{
+  "scope": "posthoc_saved_worker_diagnostics",
+  "summary_sha256": "5ec83d2f1b983320e582f7b88d71555dd5eb39afb88ae62ba99e3f8bc7fadfad",
+  "source_sha256": "9d75911a5fa4ff425077fba37ba92a6501fd7426cd258090a78dbcb3159e54f2",
+  "workers_requested": 20,
+  "workers_completed": 20,
+  "methods": {
+    "bounded_complete": {
+      "1": {
+        "assessment_completed": 200,
+        "interval_available": 190,
+        "coverage_conditional_on_available": 0.8263157894736842,
+        "median_interval_halfwidth_available": 0.07641468970871695,
+        "recommendations": 11,
+        "below_margin_recommendations": 0,
+        "maximum_reference_halfwidth": 0.0013892130571368246,
+        "mean_signed_error_by_pair": {
+          "IL-6 inhibitor vs JAK-inhibitor": 0.004210295039256833,
+          "IL-6 inhibitor vs TNF-inhibitor": 0.005820552368672144,
+          "IL-6 inhibitor vs continue-current": 0.002628647611650895,
+          "IL-6 inhibitor vs methotrexate-optimization": 0.008675362085832987,
+          "IL-6 inhibitor vs rituximab": -0.0024189805208286357,
+          "JAK-inhibitor vs TNF-inhibitor": 0.0016102573294154508,
+          "JAK-inhibitor vs continue-current": -0.001581647427606198,
+          "JAK-inhibitor vs methotrexate-optimization": 0.004465067046576087,
+          "JAK-inhibitor vs rituximab": -0.00662927556008557,
+          "TNF-inhibitor vs continue-current": -0.0031919047570215624,
+          "TNF-inhibitor vs methotrexate-optimization": 0.002854809717160489,
+          "TNF-inhibitor vs rituximab": -0.008239532889501045,
+          "continue-current vs methotrexate-optimization": 0.006046714474182087,
+          "continue-current vs rituximab": -0.005047628132479372,
+          "methotrexate-optimization vs rituximab": -0.011094342606661322
+        },
+        "exploratory_alt_diagnostic": {
+          "hepatotoxic_vs_other_pairs": 1600,
+          "correlation": 0.21500061041672947,
+          "control_pairs": 1400,
+          "control_correlation": 0.0239853806386997
+        }
+      },
+      "2": {
+        "assessment_completed": 200,
+        "interval_available": 190,
+        "coverage_conditional_on_available": 0.9578947368421052,
+        "median_interval_halfwidth_available": 0.0665871797761719,
+        "recommendations": 32,
+        "below_margin_recommendations": 0,
+        "maximum_reference_halfwidth": 0.0,
+        "mean_signed_error_by_pair": {
+          "IL-6 inhibitor vs JAK-inhibitor": 0.002132330157863316,
+          "IL-6 inhibitor vs TNF-inhibitor": 0.0011100044567039374,
+          "IL-6 inhibitor vs continue-current": 0.004257411956766926,
+          "IL-6 inhibitor vs methotrexate-optimization": 0.0009370866016770715,
+          "IL-6 inhibitor vs rituximab": 0.004589384937131747,
+          "JAK-inhibitor vs TNF-inhibitor": -0.001022325701159378,
+          "JAK-inhibitor vs continue-current": 0.002125081798903611,
+          "JAK-inhibitor vs methotrexate-optimization": -0.0011952435561862458,
+          "JAK-inhibitor vs rituximab": 0.0024570547792684303,
+          "TNF-inhibitor vs continue-current": 0.003147407500062987,
+          "TNF-inhibitor vs methotrexate-optimization": -0.0001729178550268671,
+          "TNF-inhibitor vs rituximab": 0.0034793804804278054,
+          "continue-current vs methotrexate-optimization": -0.003320325355089856,
+          "continue-current vs rituximab": 0.0003319729803648196,
+          "methotrexate-optimization vs rituximab": 0.0036522983354546758
+        },
+        "exploratory_alt_diagnostic": {
+          "hepatotoxic_vs_other_pairs": 1600,
+          "correlation": -0.07071831163464201,
+          "control_pairs": 1400,
+          "control_correlation": -0.006611122785457219
+        }
+      }
+    },
+    "bounded_retained": {
+      "1": {
+        "assessment_completed": 200,
+        "interval_available": 190,
+        "coverage_conditional_on_available": 0.9578947368421052,
+        "median_interval_halfwidth_available": 0.20552322890755717,
+        "recommendations": 0,
+        "below_margin_recommendations": 0,
+        "maximum_reference_halfwidth": 0.0015705569644587482,
+        "mean_signed_error_by_pair": {
+          "IL-6 inhibitor vs JAK-inhibitor": 0.010522193553894279,
+          "IL-6 inhibitor vs TNF-inhibitor": 0.010989268137223764,
+          "IL-6 inhibitor vs continue-current": 0.0004059928117545425,
+          "IL-6 inhibitor vs methotrexate-optimization": 0.016978015852229904,
+          "IL-6 inhibitor vs rituximab": -0.0048623321681583445,
+          "JAK-inhibitor vs TNF-inhibitor": 0.00046707458332947955,
+          "JAK-inhibitor vs continue-current": -0.01011620074213974,
+          "JAK-inhibitor vs methotrexate-optimization": 0.006455822298335638,
+          "JAK-inhibitor vs rituximab": -0.015384525722052622,
+          "TNF-inhibitor vs continue-current": -0.010583275325469209,
+          "TNF-inhibitor vs methotrexate-optimization": 0.005988747715006161,
+          "TNF-inhibitor vs rituximab": -0.01585160030538211,
+          "continue-current vs methotrexate-optimization": 0.016572023040475368,
+          "continue-current vs rituximab": -0.005268324979912876,
+          "methotrexate-optimization vs rituximab": -0.021840348020388207
+        },
+        "exploratory_alt_diagnostic": {
+          "hepatotoxic_vs_other_pairs": 1600,
+          "correlation": 0.10992131284558675,
+          "control_pairs": 1400,
+          "control_correlation": -0.015439857155242813
+        }
+      },
+      "2": {
+        "assessment_completed": 200,
+        "interval_available": 190,
+        "coverage_conditional_on_available": 0.9578947368421052,
+        "median_interval_halfwidth_available": 0.0665871797761719,
+        "recommendations": 32,
+        "below_margin_recommendations": 0,
+        "maximum_reference_halfwidth": 0.0,
+        "mean_signed_error_by_pair": {
+          "IL-6 inhibitor vs JAK-inhibitor": 0.002132330157863316,
+          "IL-6 inhibitor vs TNF-inhibitor": 0.0011100044567039374,
+          "IL-6 inhibitor vs continue-current": 0.004257411956766926,
+          "IL-6 inhibitor vs methotrexate-optimization": 0.0009370866016770715,
+          "IL-6 inhibitor vs rituximab": 0.004589384937131747,
+          "JAK-inhibitor vs TNF-inhibitor": -0.001022325701159378,
+          "JAK-inhibitor vs continue-current": 0.002125081798903611,
+          "JAK-inhibitor vs methotrexate-optimization": -0.0011952435561862458,
+          "JAK-inhibitor vs rituximab": 0.0024570547792684303,
+          "TNF-inhibitor vs continue-current": 0.003147407500062987,
+          "TNF-inhibitor vs methotrexate-optimization": -0.0001729178550268671,
+          "TNF-inhibitor vs rituximab": 0.0034793804804278054,
+          "continue-current vs methotrexate-optimization": -0.003320325355089856,
+          "continue-current vs rituximab": 0.0003319729803648196,
+          "methotrexate-optimization vs rituximab": 0.0036522983354546758
+        },
+        "exploratory_alt_diagnostic": {
+          "hepatotoxic_vs_other_pairs": 1600,
+          "correlation": -0.07071831163464201,
+          "control_pairs": 1400,
+          "control_correlation": -0.006611122785457219
+        }
+      }
+    },
+    "integrated_complete": {
+      "1": {
+        "assessment_completed": 200,
+        "interval_available": 180,
+        "coverage_conditional_on_available": 0.95,
+        "median_interval_halfwidth_available": 0.03759599236292363,
+        "recommendations": 39,
+        "below_margin_recommendations": 0,
+        "maximum_reference_halfwidth": 0.0013892130571368246,
+        "mean_signed_error_by_pair": {
+          "IL-6 inhibitor vs JAK-inhibitor": 0.002167183742670663,
+          "IL-6 inhibitor vs TNF-inhibitor": 0.0023960315937413042,
+          "IL-6 inhibitor vs continue-current": 0.0007924095691064517,
+          "IL-6 inhibitor vs methotrexate-optimization": 0.0023926534245449094,
+          "IL-6 inhibitor vs rituximab": 0.0005713387754130981,
+          "JAK-inhibitor vs TNF-inhibitor": 0.00022884785107078073,
+          "JAK-inhibitor vs continue-current": -0.0013747741735644697,
+          "JAK-inhibitor vs methotrexate-optimization": 0.00022546968187417467,
+          "JAK-inhibitor vs rituximab": -0.001595844967257669,
+          "TNF-inhibitor vs continue-current": -0.0016036220246351672,
+          "TNF-inhibitor vs methotrexate-optimization": -3.378169196753579e-06,
+          "TNF-inhibitor vs rituximab": -0.0018246928183284715,
+          "continue-current vs methotrexate-optimization": 0.0016002438554384513,
+          "continue-current vs rituximab": -0.00022107079369319404,
+          "methotrexate-optimization vs rituximab": -0.0018213146491315036
+        },
+        "exploratory_alt_diagnostic": {
+          "hepatotoxic_vs_other_pairs": 1600,
+          "correlation": -0.05472927907282385,
+          "control_pairs": 1400,
+          "control_correlation": 0.024052122114960647
+        }
+      },
+      "2": {
+        "assessment_completed": 200,
+        "interval_available": 180,
+        "coverage_conditional_on_available": 0.9555555555555556,
+        "median_interval_halfwidth_available": 0.06639958103383355,
+        "recommendations": 30,
+        "below_margin_recommendations": 0,
+        "maximum_reference_halfwidth": 0.0,
+        "mean_signed_error_by_pair": {
+          "IL-6 inhibitor vs JAK-inhibitor": 0.002132330157863316,
+          "IL-6 inhibitor vs TNF-inhibitor": 0.0011100044567039374,
+          "IL-6 inhibitor vs continue-current": 0.004257411956766926,
+          "IL-6 inhibitor vs methotrexate-optimization": 0.0009370866016770715,
+          "IL-6 inhibitor vs rituximab": 0.004589384937131747,
+          "JAK-inhibitor vs TNF-inhibitor": -0.001022325701159378,
+          "JAK-inhibitor vs continue-current": 0.002125081798903611,
+          "JAK-inhibitor vs methotrexate-optimization": -0.0011952435561862458,
+          "JAK-inhibitor vs rituximab": 0.0024570547792684303,
+          "TNF-inhibitor vs continue-current": 0.003147407500062987,
+          "TNF-inhibitor vs methotrexate-optimization": -0.0001729178550268671,
+          "TNF-inhibitor vs rituximab": 0.0034793804804278054,
+          "continue-current vs methotrexate-optimization": -0.003320325355089856,
+          "continue-current vs rituximab": 0.0003319729803648196,
+          "methotrexate-optimization vs rituximab": 0.0036522983354546758
+        },
+        "exploratory_alt_diagnostic": {
+          "hepatotoxic_vs_other_pairs": 1600,
+          "correlation": -0.07071831163464201,
+          "control_pairs": 1400,
+          "control_correlation": -0.006611122785457219
+        }
+      }
+    },
+    "integrated_retained": {
+      "1": {
+        "assessment_completed": 200,
+        "interval_available": 180,
+        "coverage_conditional_on_available": 0.9166666666666666,
+        "median_interval_halfwidth_available": 0.07124569692584445,
+        "recommendations": 13,
+        "below_margin_recommendations": 0,
+        "maximum_reference_halfwidth": 0.0015705569644587482,
+        "mean_signed_error_by_pair": {
+          "IL-6 inhibitor vs JAK-inhibitor": 0.0037783032450305087,
+          "IL-6 inhibitor vs TNF-inhibitor": 0.00194413086531654,
+          "IL-6 inhibitor vs continue-current": -0.0019225945152004868,
+          "IL-6 inhibitor vs methotrexate-optimization": 0.004700618824619989,
+          "IL-6 inhibitor vs rituximab": 0.003544649680355702,
+          "JAK-inhibitor vs TNF-inhibitor": -0.001834172379713975,
+          "JAK-inhibitor vs continue-current": -0.005700897760231007,
+          "JAK-inhibitor vs methotrexate-optimization": 0.0009223155795894889,
+          "JAK-inhibitor vs rituximab": -0.00023365356467480844,
+          "TNF-inhibitor vs continue-current": -0.0038667253805170086,
+          "TNF-inhibitor vs methotrexate-optimization": 0.0027564879593034598,
+          "TNF-inhibitor vs rituximab": 0.0016005188150391594,
+          "continue-current vs methotrexate-optimization": 0.00662321333982049,
+          "continue-current vs rituximab": 0.0054672441955562045,
+          "methotrexate-optimization vs rituximab": -0.0011559691442642487
+        },
+        "exploratory_alt_diagnostic": {
+          "hepatotoxic_vs_other_pairs": 1600,
+          "correlation": -0.10006877045136102,
+          "control_pairs": 1400,
+          "control_correlation": -0.044933174163677946
+        }
+      },
+      "2": {
+        "assessment_completed": 200,
+        "interval_available": 180,
+        "coverage_conditional_on_available": 0.9555555555555556,
+        "median_interval_halfwidth_available": 0.06639958103383355,
+        "recommendations": 30,
+        "below_margin_recommendations": 0,
+        "maximum_reference_halfwidth": 0.0,
+        "mean_signed_error_by_pair": {
+          "IL-6 inhibitor vs JAK-inhibitor": 0.002132330157863316,
+          "IL-6 inhibitor vs TNF-inhibitor": 0.0011100044567039374,
+          "IL-6 inhibitor vs continue-current": 0.004257411956766926,
+          "IL-6 inhibitor vs methotrexate-optimization": 0.0009370866016770715,
+          "IL-6 inhibitor vs rituximab": 0.004589384937131747,
+          "JAK-inhibitor vs TNF-inhibitor": -0.001022325701159378,
+          "JAK-inhibitor vs continue-current": 0.002125081798903611,
+          "JAK-inhibitor vs methotrexate-optimization": -0.0011952435561862458,
+          "JAK-inhibitor vs rituximab": 0.0024570547792684303,
+          "TNF-inhibitor vs continue-current": 0.003147407500062987,
+          "TNF-inhibitor vs methotrexate-optimization": -0.0001729178550268671,
+          "TNF-inhibitor vs rituximab": 0.0034793804804278054,
+          "continue-current vs methotrexate-optimization": -0.003320325355089856,
+          "continue-current vs rituximab": 0.0003319729803648196,
+          "methotrexate-optimization vs rituximab": 0.0036522983354546758
+        },
+        "exploratory_alt_diagnostic": {
+          "hepatotoxic_vs_other_pairs": 1600,
+          "correlation": -0.07071831163464201,
+          "control_pairs": 1400,
+          "control_correlation": -0.006611122785457219
+        }
+      }
+    }
+  },
+  "paired_rmse": {
+    "complete": {
+      "completed_paired_fits": 20,
+      "stage1_reduction": 0.6365462478244113,
+      "jackknife_se": 0.033516493069243175,
+      "approximate_95pct_interval": [
+        0.5708539214086946,
+        0.7022385742401279
+      ]
+    },
+    "retained": {
+      "completed_paired_fits": 20,
+      "stage1_reduction": 0.6624842152838782,
+      "jackknife_se": 0.021199954234808048,
+      "approximate_95pct_interval": [
+        0.6209323049836545,
+        0.704036125584102
+      ]
+    }
+  },
+  "failed_draws": [
+    {
+      "seed": 202920171,
+      "method": "bounded_complete",
+      "error": "Censored-normal EM did not converge within the prespecified iteration budget",
+      "kind": "bootstrap",
+      "replicate": 8,
+      "type": "ValueError"
+    },
+    {
+      "seed": 202920171,
+      "method": "bounded_complete",
+      "error": "Censored-normal EM did not converge within the prespecified iteration budget",
+      "kind": "bootstrap",
+      "replicate": 10,
+      "type": "ValueError"
+    },
+    {
+      "seed": 202920171,
+      "method": "bounded_retained",
+      "error": "Censored-normal EM did not converge within the prespecified iteration budget",
+      "kind": "bootstrap",
+      "replicate": 8,
+      "type": "ValueError"
+    },
+    {
+      "seed": 202920171,
+      "method": "bounded_retained",
+      "error": "Censored-normal EM did not converge within the prespecified iteration budget",
+      "kind": "bootstrap",
+      "replicate": 10,
+      "type": "ValueError"
+    },
+    {
+      "seed": 202920101,
+      "method": "integrated_complete",
+      "error": "Unobserved action/prior-TNF transition cell",
+      "kind": "bootstrap",
+      "replicate": 4,
+      "type": "ValueError"
+    },
+    {
+      "seed": 202920101,
+      "method": "integrated_complete",
+      "error": "Unobserved action/prior-TNF transition cell",
+      "kind": "bootstrap",
+      "replicate": 30,
+      "type": "ValueError"
+    },
+    {
+      "seed": 202920171,
+      "method": "integrated_complete",
+      "error": "Censored-normal EM did not converge within the prespecified iteration budget",
+      "kind": "bootstrap",
+      "replicate": 8,
+      "type": "ValueError"
+    },
+    {
+      "seed": 202920171,
+      "method": "integrated_complete",
+      "error": "Censored-normal EM did not converge within the prespecified iteration budget",
+      "kind": "bootstrap",
+      "replicate": 10,
+      "type": "ValueError"
+    },
+    {
+      "seed": 202920101,
+      "method": "integrated_retained",
+      "error": "Unobserved action/prior-TNF transition cell",
+      "kind": "bootstrap",
+      "replicate": 4,
+      "type": "ValueError"
+    },
+    {
+      "seed": 202920101,
+      "method": "integrated_retained",
+      "error": "Unobserved action/prior-TNF transition cell",
+      "kind": "bootstrap",
+      "replicate": 30,
+      "type": "ValueError"
+    },
+    {
+      "seed": 202920171,
+      "method": "integrated_retained",
+      "error": "Censored-normal EM did not converge within the prespecified iteration budget",
+      "kind": "bootstrap",
+      "replicate": 8,
+      "type": "ValueError"
+    },
+    {
+      "seed": 202920171,
+      "method": "integrated_retained",
+      "error": "Censored-normal EM did not converge within the prespecified iteration budget",
+      "kind": "bootstrap",
+      "replicate": 10,
+      "type": "ValueError"
+    }
+  ]
+}
