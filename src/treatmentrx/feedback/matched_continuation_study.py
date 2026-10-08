@@ -29,26 +29,38 @@ from treatmentrx.simulation.ra_cohort import generate_ra_cohort, TREATMENT_ARMS
 
 BASE_SEED = 202910081
 METHODS = ("q_fixed_complete", "linear_complete", "bounded_complete", "linear_retained", "bounded_retained")
+# Protocol v2 adds paired candidates whose earlier-stage blip also carries
+# current ALT (see `bounded_continuation._basis`). The v1 candidates are run
+# unchanged beside them, on the same resamples, so every comparison is paired.
+ALT_METHODS = ("linear_complete_alt", "bounded_complete_alt")
+PROTOCOL_METHODS = {"v1": METHODS, "v2": METHODS + ALT_METHODS}
+ALT_BASE_SEED = 203110081
 STAGES = (1, 2)
 PAIRS = tuple(combinations(sorted(TREATMENT_ARMS), 2))
 
 
 def protocol(replications=20, cohort_size=400, patients=10, bootstrap_replicates=80,
-             reference_draws=1600, base_seed=BASE_SEED):
+             reference_draws=1600, base_seed=BASE_SEED, version="v1"):
     for key, value in (("replications", replications), ("cohort_size", cohort_size), ("patients", patients),
                        ("bootstrap_replicates", bootstrap_replicates), ("reference_draws", reference_draws)):
         if type(value) is not int or value < (2 if key in ("bootstrap_replicates", "reference_draws") else 1):
             raise ValueError(f"{key} must be a valid positive integer")
     if type(base_seed) is not int or base_seed < 0:
         raise ValueError("base_seed must be a nonnegative integer")
-    return {"version": "matched-continuation-development-v1", "replications": replications,
+    if version not in PROTOCOL_METHODS:
+        raise ValueError(f"version must be one of {sorted(PROTOCOL_METHODS)}")
+    config = {"version": f"matched-continuation-development-{version}", "replications": replications,
             "cohort_size": cohort_size, "patients": patients, "bootstrap_replicates": bootstrap_replicates,
-            "reference_draws": reference_draws, "base_seed": base_seed, "methods": list(METHODS),
+            "reference_draws": reference_draws, "base_seed": base_seed, "methods": list(PROTOCOL_METHODS[version]),
             "stages": list(STAGES), "policy": "independent_Q_pooled_greedy_snapshot",
             "interval": "normal_interval_from_full_patient_bootstrap_sd",
             "alpha": .05, "family": "15_unordered_pairs_per_patient_stage",
             "minimum_benefit": .02, "reference_error_budget": .002,
             "reference_halfwidth_multiplier": 3.5, "bootstrap_failure_rule": "any_failed_draw_makes_interval_unavailable"}
+    if version == "v2":
+        # Recorded only for v2, so a v1 configuration is byte-identical to before.
+        config["history_terms"] = "raw current ALT in the earlier-stage blip for *_alt candidates"
+    return config
 
 
 def _fit(method, cohort, policy):
@@ -62,12 +74,14 @@ def _fit(method, cohort, policy):
                               compute_covariance=False)
         model.support = support
         return model
-    if method not in METHODS:
+    if method not in METHODS + ALT_METHODS:
         raise ValueError("Unknown prespecified candidate")
-    terminal, target = method.split("_")
+    alt_history = method.endswith("_alt")
+    terminal, target = (method[:-len("_alt")] if alt_history else method).split("_")
     return FixedContinuationModel(cohort, policy, policy.policy_id,
                                   target="complete_followup" if target == "complete" else "retained",
-                                  terminal_method="linear" if terminal == "linear" else "censored_normal")
+                                  terminal_method="linear" if terminal == "linear" else "censored_normal",
+                                  alt_history=alt_history)
 
 
 def _target(method):
@@ -118,7 +132,7 @@ def worker(seed, config):
                    qr.substream_seed(seed+2,"matched-reference",i,j), config["reference_draws"])
                   for i,j,f in profiles for target in qr.TARGETS}
     models, points, fit_failures, draws, bootstrap_failures = {}, {}, {}, {}, {}
-    for method in METHODS:
+    for method in config["methods"]:
         draws[method], bootstrap_failures[method] = [], []
         try:
             candidate = _fit(method, estimation, policy)
@@ -178,6 +192,7 @@ def worker(seed, config):
             score = (model.score_target(stage) if hasattr(model,"score_target") else
                      legacy_score_target(stage,3,TREATMENT_ARMS,True,policy.policy_id,frozen_continuation=True))
             rows.append({"method":method,"target":target,"patient":patient,"stage":stage,
+                         "features":dict(features),
                          "policy_id":policy.policy_id,"score_target":asdict(score),"target_fingerprint":score.fingerprint,
                          "interval_available":usable,
                          "all_pairs_point_covered":all(p["covered_point_reference"] for p in pair_rows),
@@ -192,7 +207,7 @@ def worker(seed, config):
             "bootstrap_accounting":{m:{"requested":config["bootstrap_replicates"],
                                       "attempted":config["bootstrap_replicates"] if m in models else 0,
                                       "completed":len(draws[m]),"failed":len(bootstrap_failures[m]),
-                                      "not_attempted":config["bootstrap_replicates"] if m not in models else 0} for m in METHODS},
+                                      "not_attempted":config["bootstrap_replicates"] if m not in models else 0} for m in config["methods"]},
             "bootstrap_draws":draws,"fit_metadata":{m:{"support":getattr(v,"support",None),
                     "terminal_sd":v.terminal.sd if hasattr(v,"terminal") else None,
                     "terminal_iterations":v.terminal.iterations if hasattr(v,"terminal") else None} for m,v in models.items()},
@@ -204,7 +219,7 @@ def summarise(results, failures, config):
     report = {"protocol":config,"scope":"conditional_frozen_policy_development",
               "clinical_release":False,"confirmatory":False,"workers_requested":config["replications"],
               "workers_completed":len(results),"worker_failures":failures,"methods":{}}
-    for method in METHODS:
+    for method in config["methods"]:
         rows = [r for result in results for r in result["rows"] if r["method"] == method]
         cells = {}
         for stage in STAGES:
@@ -236,16 +251,62 @@ def summarise(results, failures, config):
             "bootstrap_requested_in_failed_workers":len(failures)*config["bootstrap_replicates"],
             "recommendations":sum(r["recommended"] for r in rows),
             "below_margin_recommendations":sum(r["below_margin_recommendation"] for r in rows),
-            "abstention_or_unavailable_share_operational":1-sum(r["recommended"] for r in rows)/requested}
+            "abstention_or_unavailable_share_operational":1-sum(r["recommended"] for r in rows)/requested,
+            "history_diagnostics":{str(stage):alt_history_diagnostic(rows,stage) for stage in STAGES}}
         report["methods"][method]["bootstrap_counts"]["requested"] = config["replications"]*config["bootstrap_replicates"]
         report["methods"][method]["bootstrap_counts"]["not_attempted"] += len(failures)*config["bootstrap_replicates"]
     return report
 
 
+def _correlation(xs, ys):
+    if len(xs) < 3:
+        return None
+    mx, my = sum(xs)/len(xs), sum(ys)/len(ys)
+    sx = math.sqrt(sum((x-mx)**2 for x in xs))
+    sy = math.sqrt(sum((y-my)**2 for y in ys))
+    return sum((x-mx)*(y-my) for x, y in zip(xs, ys))/(sx*sy) if sx and sy else None
+
+
+def alt_history_diagnostic(rows, stage):
+    """Does a contrast's error move with the patient's current ALT?
+
+    A hepatotoxic arm's delayed cost depends on current ALT, so if a candidate
+    cannot represent that, the error of every hepatotoxic-versus-other contrast
+    tracks ALT. Errors are oriented as (hepatotoxic arm minus the other) and
+    correlated with current ALT. Pairs where both or neither arm is hepatotoxic
+    are the control: their delayed costs cancel or are absent. Rows from a v1
+    run carry no features and return None.
+    """
+    from treatmentrx.simulation.ra_cohort import HEPATOTOXIC_ARMS
+
+    exposed, control = ([], []), ([], [])
+    for row in rows:
+        if row["stage"] != stage or "features" not in row:
+            continue
+        alt = row["features"]["alt"]
+        for pair in row["pairs"]:
+            a_hep, b_hep = pair["arm"] in HEPATOTOXIC_ARMS, pair["comparator"] in HEPATOTOXIC_ARMS
+            error = pair["estimation_error"]
+            if a_hep != b_hep:
+                exposed[0].append(alt)
+                exposed[1].append(error if a_hep else -error)
+            else:
+                control[0].append(alt)
+                control[1].append(error)
+    if not exposed[0]:
+        return None
+    return {"hepatotoxic_vs_other_pairs": len(exposed[0]),
+            "corr_error_with_current_alt": _correlation(*exposed),
+            "control_pairs": len(control[0]),
+            "control_corr_error_with_current_alt": _correlation(*control),
+            "mean_oriented_error": sum(exposed[1])/len(exposed[1])}
+
+
 def _run_one(seed,config):
     args = [sys.executable,"-m","treatmentrx.feedback.matched_continuation_study","--worker","--base-seed",str(seed),
             "--cohort-size",str(config["cohort_size"]),"--patients",str(config["patients"]),
-            "--bootstrap-replicates",str(config["bootstrap_replicates"]),"--reference-draws",str(config["reference_draws"])]
+            "--bootstrap-replicates",str(config["bootstrap_replicates"]),"--reference-draws",str(config["reference_draws"]),
+            "--protocol-version",config["version"].rsplit("-",1)[-1]]
     try:
         completed = subprocess.run(args,capture_output=True,text=True,check=True,timeout=3600)
         return {"result":json.loads(completed.stdout),"failure":None}
@@ -284,10 +345,12 @@ def main():
     for name, default in (("replications",20),("cohort-size",400),("patients",10),("bootstrap-replicates",80),
                           ("reference-draws",1600),("base-seed",BASE_SEED),("jobs",4)):
         parser.add_argument("--"+name,type=int,default=default)
+    parser.add_argument("--protocol-version", choices=sorted(PROTOCOL_METHODS), default="v1")
     parser.add_argument("--output-dir")
     parser.add_argument("--worker",action="store_true",help=argparse.SUPPRESS)
     args = parser.parse_args()
-    config = protocol(args.replications,args.cohort_size,args.patients,args.bootstrap_replicates,args.reference_draws,args.base_seed)
+    config = protocol(args.replications,args.cohort_size,args.patients,args.bootstrap_replicates,args.reference_draws,
+                      args.base_seed,args.protocol_version)
     if args.worker:
         result = worker(args.base_seed,config)
     else:

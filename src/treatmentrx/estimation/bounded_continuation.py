@@ -100,20 +100,30 @@ class BoundedNormalRegression:
         return bounded_normal_mean(linalg.dot(row, self.beta), self.sd)
 
 
-def _basis(features, rich=False):
+def _basis(features, rich=False, alt_history=False):
     free, blip = treatment_free_basis(features), blip_basis(features)
     if rich:
         severity, crp, alt = free[1], free[2], free[5]
         ccp, prior = free[3], free[4]
         free += [severity**2, crp**2, severity*ccp, severity*prior, crp*ccp, alt*severity]
         blip += [severity**2, crp, alt, ccp*prior]
+    if alt_history:
+        # Current ALT on its raw scale, as an earlier-stage effect modifier. The
+        # rich term above is `alt_excess`, max(ALT - 40, 0), which is constant
+        # for every patient under 40. But a hepatotoxic arm's delayed cost lands
+        # on the *next* visit's ALT, roughly the current value plus 30, so how
+        # much it costs varies over current ALT from about 10 upward, the range
+        # where the hinge at 40 cannot see it. ALT is recorded before the
+        # decision, so it is legitimate history for that decision; this is not
+        # the mediator the terminal specification test excludes.
+        blip += [(features["alt"] - 30.0) / 25.0]
     return free, blip
 
 
-def action_row(features, arm, rich=False, arms=TREATMENT_ARMS):
+def action_row(features, arm, rich=False, arms=TREATMENT_ARMS, alt_history=False):
     if arm not in arms:
         raise ValueError("Unknown action in conditional value regression")
-    free, blip = _basis(features, rich)
+    free, blip = _basis(features, rich, alt_history)
     return free + [value if arm == candidate else 0.0
                    for candidate in arms if candidate != REFERENCE_ARM for value in blip]
 
@@ -128,7 +138,7 @@ class FixedContinuationModel:
     """
 
     def __init__(self, cohort, policy, policy_id, target="complete_followup",
-                 terminal_method="censored_normal", n_stages=3, min_arm_count=5):
+                 terminal_method="censored_normal", n_stages=3, min_arm_count=5, alt_history=False):
         if (not cohort or not callable(policy) or not isinstance(policy_id, str) or not policy_id
                 or target not in ("complete_followup", "retained")
                 or terminal_method not in ("linear", "censored_normal")
@@ -136,6 +146,8 @@ class FixedContinuationModel:
             raise ValueError("Explicit fixed policy, outcome target and terminal method are required")
         self.policy, self.policy_id, self.target = policy, policy_id, target
         self.terminal_method, self.n_stages, self.arms = terminal_method, n_stages, TREATMENT_ARMS
+        # Earlier stages only: the terminal block has no future cost to modify.
+        self.alt_history = bool(alt_history)
         censoring = CensoringModel(cohort)
         self.coefficients, self.support = {}, {}
         for j in reversed(range(n_stages)):
@@ -156,7 +168,8 @@ class FixedContinuationModel:
                     if chosen not in self.arms:
                         raise ValueError("Frozen policy chose an unknown continuation action")
                     value += self.raw_q(following.features, chosen, j+1)
-                rows.append(action_row(record.features, record.arm, rich=j < n_stages-1))
+                rows.append(action_row(record.features, record.arm, rich=j < n_stages-1,
+                                       alt_history=self.alt_history and j < n_stages-1))
                 values.append(value)
                 weights.append(censoring.row_weight(trajectory, j, needs_next))
                 counts[record.arm] += 1
@@ -171,7 +184,8 @@ class FixedContinuationModel:
     def raw_q(self, features, arm, stage):
         if type(stage) is not int or not 0 <= stage < self.n_stages:
             raise ValueError("Conditional score stage lies outside its horizon")
-        row = action_row(features, arm, rich=stage < self.n_stages-1)
+        row = action_row(features, arm, rich=stage < self.n_stages-1,
+                         alt_history=self.alt_history and stage < self.n_stages-1)
         if stage == self.n_stages-1 and self.terminal_method == "censored_normal":
             return self.terminal.predict(row)
         return linalg.dot(row, self.coefficients[stage])
