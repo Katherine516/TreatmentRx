@@ -68,6 +68,11 @@ def _worker(seed: int, cohort_size: int, patients: int, assessment_seed: int,
                 pairs.append({"arm": arm, "comparator": comparator, "truth": truth,
                               "lower": interval.lower if interval else None,
                               "upper": interval.upper if interval else None,
+                              # Centre and width separately, so a miss can be read as
+                              # bias or as an interval that is too narrow.
+                              "difference": interval.difference if interval else None,
+                              "standard_error": interval.standard_error if interval else None,
+                              "conservative": interval.conservative if interval else None,
                               "covered": interval is not None and interval.lower <= truth <= interval.upper,
                               "references": references,
                               "reference_monte_carlo_se": {
@@ -89,6 +94,7 @@ def _worker(seed: int, cohort_size: int, patients: int, assessment_seed: int,
             best = max(true_values.values()) if true_values else None
             rows.append({
                 "patient_index": index, "stage_index": stage, "status": card.status.value,
+                "features": dict(features),
                 "recommended_arm": recommended, "weights": decision.model_weights,
                 "minimum_benefit": decision.goal_decision.threshold,
                 "minimum_true_gain": minimum_true_gain,
