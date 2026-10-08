@@ -1,5 +1,13 @@
 # Open clinical decisions
 
+October review update: the numerical tables below describe historical runs,
+not the corrected-horizon assessment. The previous subgroup pooled-SE
+counterfactual did not reproduce the full decision rule and must not be used
+to attribute abstention to precision versus signal. The corrected routine now
+reuses the actual decision rule. See `docs/P0_REMEDIATION_RESULTS.md` for current
+evidence; the clinical questions remain unresolved. The professor email is a
+separate pre-existing draft and has not been rewritten as part of this fix.
+
 Four questions this codebase cannot answer from data, each blocking something
 specific. They are written with the measurement that makes them concrete,
 because the abstract form of each ("what is the right threshold?") has no
@@ -60,8 +68,9 @@ family.
 | anti-CCP negative | 90 | 37% | **100.0%** |
 | das28 >= 5.89 | 80 | 33% | **100.0%** |
 
-`abstain_rate_at_pooled_se` for TNF-naive is 0.981, so this is not a precision
-artefact that more data fixes quickly — it is where the bar sits.
+The previously quoted TNF-naive pooled-SE counterfactual (0.981) came from the
+superseded routine. It does not support an attribution of this abstention rate
+or a claim about how quickly more data would change it.
 
 **The question.** Three separable sub-questions, in the order they bind:
 

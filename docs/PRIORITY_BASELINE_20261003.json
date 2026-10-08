@@ -1,0 +1,24 @@
+{
+  "scope": "Local pre-diagnostic source checkpoint, including pre-existing uncommitted changes",
+  "date": "2026-10-03",
+  "git_head": "87ad5be060cb1f58097b1b87221798ef8d17cbf9",
+  "archive": "../artifacts/priority_baseline_20261003.tar.gz",
+  "archive_sha256": "fcfa8a8e70a012899ab5c2f6c7b99e5b4fbc14937abc36a5ab9e7cf932a0d882",
+  "included": ["src", "tests", "docs", "examples", "README.md", "CLAUDE.md", "pyproject.toml", ".gitignore"],
+  "excluded": ["generated artifacts", "Python bytecode", "Git metadata"],
+  "prior_verification": {"tests_passed": 949, "log": "../artifacts/p0_verification_complete.log"},
+  "current_serving_evaluation": "../artifacts/p0_pipeline_validation_corrected_horizon.json",
+  "historical_fixed_probe_evaluation": "../artifacts/review_20261003_coverage.json",
+  "separate_dose_research_evaluation": "../artifacts/contrast_selection_development.json",
+  "workflows": {
+    "ra_serving": "Three-stage synthetic RA workflow, Q-Pooled plus dWOLS-Shared, per-remaining-stage display scale; nonterminal target compatibility unresolved",
+    "dose_research": "Separate explicit StudyBundle with regimen/dose actions and sequential contrast selection; not installed into the RA serving workflow",
+    "oncology": "Draft feasibility schemas only; no enabled recommendation workflow"
+  },
+  "clinical_release": false,
+  "limitations": [
+    "This is not a clean Git commit or a clinical validation certificate.",
+    "Archive includes the user's pre-existing professor email edits without changing them.",
+    "Legacy sequential reference values use mean transitions and retention weighting; they are not exact stochastic optimal values."
+  ]
+}

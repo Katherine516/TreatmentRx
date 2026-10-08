@@ -1,5 +1,69 @@
 # TreatmentRx
 
+## Estimand containment and exact-reference laboratory
+
+The current RA path excludes immediate dWOLS from intermediate sequential Q
+scores and intervals. Estimator-owned score targets now guard outcome, horizon,
+information, actions and continuation; matching request metadata is insufficient.
+`PolicyScoreEnsemble` uses heuristic weights, not Bayesian model probabilities.
+The [exact-target protocol](docs/EXACT_TARGET_VALIDATION_PROTOCOL.md) adds a
+two-stage rational reference, compatible observed-data baselines, locked
+independent evaluation, failed-fit accounting and explicit fallback value.
+It does not validate the legacy RA/survival references or open a clinical gate.
+See the [real-data feasibility protocol](docs/REAL_DATA_FEASIBILITY_PROTOCOL.md)
+for required human reviews before clinical expansion.
+The [completed revision evaluation](docs/ESTIMAND_REVISION_EVALUATION_20261007.md)
+reports 1,055 passing tests, 300 independent finite-world datasets and a fresh
+800-patient RA diagnostic. Exact-world results do not validate the legacy RA
+service; its intermediate-stage reference containment remains inadequate.
+
+## Current diagnostic priority
+
+The [priority bridge protocol](docs/PRIORITY_BRIDGE_PROTOCOL_20261007.md)
+adds an explicit frozen-continuation mode to the actual Q engine, a finite-world
+Q/dWOLS bridge, paired one-SE selection, optional switching-boundary continuation
+terms, and new support/missingness stress screens. These options are research
+experiments, not promoted serving defaults. The executable precision planner
+separates small screens from a powered independent confirmation study.
+The [completed priority evaluation](docs/PRIORITY_IMPLEMENTATION_RESULTS_20261008.md)
+reports 1,084 passing tests, the actual-model bridge, and the independent
+support/precision screen. One-SE selection reduced abstention costs in supported
+worlds but did not repair informative-loss undercoverage; boundary augmentation
+showed only tiny first-stage changes. Neither was promoted to a serving default.
+
+The corrected full-pipeline development assessment found 74% all-pair coverage,
+not validated 95% inference. The [stage-specific target diagnostic](docs/TARGET_ALIGNMENT_DIAGNOSTIC.md)
+compares individual members, fixed/learned weights, and a conditional frozen
+continuation control without changing clinical gates. Historical fixed-probe
+figures below are not full-pipeline coverage claims. See the
+[baseline manifest](docs/PRIORITY_BASELINE_20261003.json) and
+[oncology review decision sheet](docs/ONCOLOGY_REVIEW_DECISION_SHEET.md).
+The [completed diagnostic results](docs/TARGET_ALIGNMENT_RESULTS.md) show nearly
+identical equal/learned-weight decisions and persistent nonterminal reference
+bias at both cohort sizes.
+
+The user has now selected total patient benefit as the direction for a separate
+synthetic research profile. The [patient benefit protocol](docs/PATIENT_BENEFIT_PROTOCOL.md)
+implements a three-stage target, separate clinical and observation processes,
+frozen feasible continuation, aligned outcome models, observed-data contrast
+selection, and stochastic reference evaluation. This is not clinical approval
+or a replacement for the RA service. Clinical release remains disabled.
+The [completed development results](docs/PATIENT_BENEFIT_RESULTS.md) retain
+observational support failures and show persistent first-stage error. Target
+alignment is implemented; calibrated treatment-effect inference is not claimed.
+
+The [assignment and continuation revision](docs/BENEFIT_STABILITY_PROTOCOL.md)
+adds observed-label development selection of assignment features and ridge,
+an independent calibration audit, and cross-fitted augmentation of missing
+continuation values. Run
+`PYTHONPATH=src python3 -m treatmentrx.feedback.benefit_stability` for the paired
+three-method development screen. Neither this experiment nor its bootstrap
+intervals authorize clinical recommendations.
+The [paired revision results](docs/BENEFIT_STABILITY_RESULTS.md) show lower
+first-stage error with augmentation, but observational assignment/bootstrap
+stability remains unresolved. A favorable independent probability audit is
+not a certificate of support for later refits.
+
 ## Dose-aware research profile
 
 The opt-in dose workflow now includes 16 algorithm/feature specifications,
@@ -102,7 +166,8 @@ feasible alternative to exceed the care-goal minimum-benefit threshold. It does
 not silently replace an infeasible top-scored arm. Missing contrasts, failed
 outcome calibration, and the current out-of-support screen route to review;
 hard safety failures block. On the baseline simulated site this stricter rule
-abstains for 87.5% of cases (107/120 in `cli audit`). The thresholds and the
+abstains for 90% of cases (108/120 in `cli audit`, after correcting synthetic
+requests to use observed decision points within the fitted horizon). The thresholds and the
 support screen are not clinically validated. Historical experiments below
 describe the decision rule in force when each was measured; rerun their CLI
 commands before treating any older rate as current.
@@ -208,7 +273,7 @@ FHIR bundle
 | **3 Decision** | Bayesian model averaging, four-type uncertainty, held-out calibration, competing-risk and belief adjustment, goal-conditioned thresholds, blip explainability, contrast testing | `decision/`, `estimation/inference.py` |
 | **4 Safety** | Composite-action feasible set, hard clinical rules, delayed-toxicity detection | `safety/` |
 | **5 Agent** | PHI-minimised context, episodic memory + guideline RAG, three explanation agents | `agent/` |
-| **6 Feedback** | ITT/per-protocol/as-treated estimands, switching-aware OPE, validation ladder, override governance | `feedback/` |
+| **6 Feedback** | Policy-matching Hajek and descriptive holdout summaries, switching-aware OPE, validation ladder, override governance | `feedback/` |
 
 The six-layer sequence is reusable across diseases, but its clinical contents are
 not. `diseases.py` binds one disease to its contract, treatment vocabulary,
@@ -1201,9 +1266,8 @@ loopback and warns if told not to — an unauthenticated decision-support endpoi
 on `0.0.0.0` is a different class of mistake from a wrong standard error.
 
 `GET /model` is the route that matters. A consumer holding one `equipoise`
-response cannot see that the agent abstains on ~88% of patients at the baseline
-simulated transfer site by
-design, so the card says it, alongside the measured interval coverage, the four
+response cannot see that the agent abstains on ~90% of patients in the current
+240-patient subgroup diagnostic, so the card says it, alongside interval-coverage limitations, the four
 confounders nothing adjusts for, that six covariates reach the estimators at all,
 that there is no held-back final test partition, and that the selection between
 the two serving estimators is a tie-break rather than a measurement

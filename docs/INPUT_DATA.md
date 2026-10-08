@@ -32,22 +32,31 @@ A FHIR R4-style `Bundle` dictionary, passed to
 `TreatmentRxOrchestrator.run(bundle)`. `data/fhir.py` reads a deliberate subset
 and ignores everything else, so extra resources are harmless.
 
-**Time is integer days from that patient's baseline, never a date.** The adapter
-reads `effectiveDay`, `authoredOnDay`, `startDay`, `stopDay`, `day`, and
-`period.startDay`. This is a prototype simplification: a real adapter has to
-convert real timestamps to a per-patient day offset before this layer sees them,
-and that conversion is where timezone and partial-date bugs will live.
-`Patient.birthDate` is the one real date read, and nothing numeric uses it.
+Time remains integer days internally. Observations require explicit
+`effectiveDay`/`day`, or a full timezone-aware `effectiveDateTime`,
+`effectiveInstant`, or bounded `effectivePeriod`. Standard observation times
+require a bundle-level `baselineDateTime` and `issued` or an explicit
+`availableDay`. Missing dates never become day 0. Measurement offsets are
+floored; availability offsets are rounded upward to the next day boundary,
+because decisions are represented at the beginning of a day. This conservative
+convention may withhold same-day results; finer time resolution needs a new
+adapter. Partial dates, naive timestamps and contradictory dates are rejected.
+
+The custom integer-day research format assumes same-day availability unless
+`availableDay` is supplied. Medication and encounter dates still use the custom
+day fields; this is not a general FHIR importer. Observation timing follows the
+distinction between effective time and result availability in the
+[FHIR R4 Observation specification](https://hl7.org/fhir/R4/observation.html).
 
 ### 1.2 Resources read
 
 | Resource | Cardinality | Fields read |
 | --- | --- | --- |
 | `Patient` | exactly 1, required | `id`, `gender`, `birthDate` |
-| `Condition` | ≥ 1, required | `code.text` or `code.coding[0].display` |
+| `Condition` | ≥ 1, required | display, coding system/code, verificationStatus, clinicalStatus, recordedDate |
 | `MedicationRequest` / `MedicationStatement` | ≥ 1, required | `medicationCodeableConcept.text`, `authoredOnDay`\|`startDay`, `dose`, `stopDay`, `response`, `discontinuationReason` |
 | `MedicationDispense` / `MedicationAdministration` | 0+ | `medicationCodeableConcept.text`, `whenHandedOverDay`\|`effectiveDay`\|`day`, `daysSupply` |
-| `Observation` | 0+ | `code.text`, one of `valueQuantity.value` / `valueString` / `valueBoolean`, `valueQuantity.unit`, `effectiveDay`\|`day` |
+| `Observation` | 0+ | code, valueQuantity/valueString/valueBoolean/valueInteger, unit, dataAbsentReason, status, measurement and availability times |
 | `Encounter` | 0+ (≥ 2 to avoid a warning) | `period.startDay` \| `day` |
 | `AllergyIntolerance` | 0+ | `code.text` |
 
@@ -57,6 +66,15 @@ and that conversion is where timezone and partial-date bugs will live.
 The adapter enforces exactly one `Patient`. If a supported resource carries a
 `subject` or `patient` reference, that reference must identify the same Patient;
 a mixed-patient Bundle is rejected rather than merged.
+
+Routing uses an exact normalized diagnosis allowlist, not substring NLP.
+Explicitly refuted, entered-in-error, provisional, differential, unconfirmed or
+unknown verification statuses cannot route a workflow. All Condition metadata
+is retained, including excluded assertions. A missing verification status is
+accepted with a warning only for legacy research compatibility; it is not
+clinical confirmation. Inactive status alone is not a diagnosis negation.
+Code-system mappings and mixed-disease request intent still require a future
+clinical adapter. See [FHIR R4 Condition](https://hl7.org/fhir/R4/condition.html).
 
 ### 1.3 Line events versus concomitant medications
 
@@ -118,6 +136,13 @@ record, and quietly modelling it moves the recommendation with nothing to show.
 **A measured zero is a value, not a missing one.** An eGFR of 0 is the most
 extreme patient the range admits and is handled as such throughout.
 
+Missing/null values and `dataAbsentReason` remain missing. A ranged numeric
+observation with a missing or boolean value fails the data contract. A value
+cannot coexist with `dataAbsentReason`. Explicit preliminary, registered,
+cancelled or entered-in-error observations are not usable numeric results.
+Nonfinite numeric values fail the plausible-range check. No missing ALT is
+converted to a normal-looking zero.
+
 **ALT and eGFR values must be available in the latest stage to show feasible treatment options.**
 If either is missing, non-numeric, or non-finite in that stage, the
 safety layer blocks the recommendation and reports the missing lab. Historical
@@ -175,7 +200,9 @@ claim.
 
 | Severity | Condition | Effect |
 | --- | --- | --- |
-| **error** | `Condition` does not contain "rheumatoid" | `DataContractError` |
+| **error** | no eligible exact RA diagnosis label | unsupported workflow or `DataContractError` |
+| **error** | unknown observation time or unresolved standard timestamp | rejected before the data contract |
+| **error** | missing/null/boolean ranged numeric observation | `DataContractError` |
 | **error** | zero medication events | `DataContractError` |
 | **error** | no completed treatment line followed by an explicit open current-decision event | `DataContractError` |
 | **error** | multiple Patient resources or a resource referencing another patient | rejected before the data contract |
@@ -192,7 +219,7 @@ claim.
 
 ```text
 1 Patient           id
-1 Condition         text containing "rheumatoid"
+1 Condition         eligible exact RA label and diagnosis verification metadata
 2 MedicationRequest the prior line, plus the open decision point
 2 Encounter         to avoid the visit-intensity warning
 1 Observation       das28 at or before the decision day
@@ -300,8 +327,9 @@ above now.
    `MedicationAdministration` are now read (`whenHandedOverDay` / `effectiveDay`,
    `daysSupply`), and they are what make `realized` differ from `assigned` and
    adherence a measured proportion of days covered rather than a default of 1.0.
-   Without them the ITT / per-protocol / as-treated split has no input and
-   adherence is an assumption. A cross-arm substitution is flagged as a switch; a
+   Without them adherence is an assumption. Their presence alone does not
+   identify ITT, per-protocol or as-treated effects. Current holdout outputs are
+   policy-matching Hajek and descriptive summaries. A cross-arm substitution is flagged as a switch; a
    within-class one (etanercept against an adalimumab order) is not, because the
    arm is what the model reasons about.
 3. **Four confounders are unadjusted.** `data/dag.py` derives the adjustment
@@ -402,8 +430,8 @@ satisfy the backdoor criterion until these are both *ingested* and *placed in a
 basis* — ingesting them alone changes nothing. Demographics are also what a
 fairness assessment would slice on, and nothing in this package computes one.
 
-Dispensing records (§3.2) are the other structural gap: without them adherence
-is an assumption and the ITT / per-protocol / as-treated split has no input.
+Dispensing records (§3.2) are another structural gap: without them adherence
+is an assumption; causal adherence estimands require a separate protocol.
 
 ### 4.6 Every observation needs a date, and the simulator hides why
 
@@ -450,4 +478,3 @@ be accepted silently (invariant 85):
 Order does not matter — the adapter sorts — and a completed line with no stop
 day is legitimate, since the builder derives the end from the next start. Both
 are scored as controls so the refusal figures mean something.
-
