@@ -30,6 +30,13 @@ complete-follow-up coverage from 90.1% to 95.2%, but stage 1 only from 49.7% to
 50.3%. These are development results, not confirmation. At stage 1, we must also
 separate fitted-policy evaluation from the optimal-continuation reference.
 
+A pre-registered follow-up found one specific cause at stage 1. A hepatotoxic
+treatment's delayed cost depends on the patient's current ALT, which the served
+stage-1 model cannot represent, and its error tracks ALT (correlation 0.77).
+Adding ALT as a stage-1 tailoring variable removed that error and raised stage-1
+coverage by 6 to 7 points, to 89-94%, in a development screen. It is one
+cause, not the whole gap, and the served model is unchanged.
+
 Could you advise on three decisions?
 
 1. Does dropout represent **missing follow-up** while benefit continues, or
@@ -61,5 +68,7 @@ Best regards,
   refits per variant, 177 stage-1 and 623 final-stage assessments per variant.
 - The studies use different seeds and stage mixes; do not treat their difference
   as a paired intervention effect. Both are synthetic development studies.
+- Stage-1 ALT mechanism: `ALT_HISTORY_TEST_20261008.md` and invariant 89;
+  fresh block 203110081, predictions committed before the run (`645eaaf`).
 - Detailed checklist: `PROFESSOR_EMAIL.md`. Current open decisions, including
   comorbidity routing: `OPEN_CLINICAL_DECISIONS.md`.

@@ -3470,6 +3470,42 @@ are prerequisites for interpreting coverage; accounting does not calibrate an
 interval. The historical 20261008 diagnosis cannot acquire missing draw counts
 retroactively. See `docs/MATCHED_CONTINUATION_PROTOCOL_20261008.md`.
 
+89. **The serving blip basis cannot represent how a hepatotoxic arm's delayed
+cost depends on current ALT, and that is most of its stage-1 error.** The
+coverage diagnosis left stage 1 unexplained: no variant fixed it, and the
+standardised error had mean near zero but spread 1.70, which points at a bias
+that differs between patients. Reading the baseline's rows afterwards, the error
+of every hepatotoxic-versus-other stage-1 contrast correlated **+0.717** with the
+patient's current ALT (1,416 pairs), against +0.014 for control pairs and -0.066
+at the final stage, where no delayed cost remains.
+
+The mechanism is the generator's delayed toxicity. A hepatotoxic arm is charged
+on next-visit ALT, about the current value plus 30, so its stage-1 contrast
+against any other arm varies with current ALT from about 10 upward. `BLIP_BASIS`
+has no ALT term. The rich research basis has only `alt_excess`, which is
+`max(ALT - 40, 0)` and so constant below 40; the stage-1 median was 33.7.
+
+Found by looking, so tested before believing it
+(`docs/ALT_HISTORY_TEST_20261008.md`, fresh block 203110081, predictions
+committed first). The serving-style Q-Pooled basis read **+0.765**, so the
+finding replicates where it matters. The rich designs read +0.30 and +0.25,
+under the prespecified 0.3 line: they already absorb part of it, and that
+prediction is recorded as refuted rather than reworded. A raw-ALT earlier-stage
+term took the correlation to about zero, cut stage-1 RMSE by about 10% and
+raised stage-1 family coverage by 6 to 7 points (paired SE 2.6 to 3.9), to
+89-93.5%. That is still under 95%, so it is one cause, not the whole gap.
+
+Recorded, not repaired. `BLIP_BASIS` is unchanged: adding a tailoring variable to
+the serving model changes what is recommended and needs its own protocol,
+measured on coverage and abstention alike. ALT here is history for the stage-1
+decision, not the mediator the terminal specification test excludes, which
+concerns the effect of the previous arm.
+
+One correction this record owes. The first explanation offered for the stage-1
+misses was the infusion arms' dropout burden. The qualified reference's tests
+refuted it: retention follows response, and the misses were rituximab-heavy only
+when scored against the retained-benefit target.
+
 ## What is real vs. still a placeholder
 
 Real: the four estimators, the cohort and its known blips, informative-dropout

@@ -85,7 +85,8 @@ is in `docs/INVARIANTS.md`.
   the whole workflow 20 times, the share of patients whose every arm-pair
   interval holds the reference is far below the nominal 95% for the family,
   at stage 1 especially, against either dropout target (invariant 87,
-  `docs/COVERAGE_DIAGNOSIS.md`).
+  `docs/COVERAGE_DIAGNOSIS.md`). Most of the serving model's stage-1 error
+  tracks current ALT, which its blip basis cannot represent (invariant 89).
 - **Abstention is high, not proof of safety**: the fresh 202810081 diagnostic
   block gives 117 recommendations among 800 assessments; 12 fail the legacy
   reference's minimum-benefit margin. This is not an integrated-target error
@@ -200,10 +201,10 @@ has already gone wrong on it. Read the row before the diff, not after.
 | Layer 1 ingestion and the contract | 6, 13, 51, 64, 85 |
 | policy value and off-policy evaluation | 30, 39, 41, 42, 43, 83, 86 |
 | the validation gate | 14, 25, 41, 79, 80 |
-| the blip basis | 57, 68, 72 |
+| the blip basis | 57, 68, 72, 89 |
 | the safety layer | 1, 35, 54, 61, 70, 81 |
 | `cli audit` and the layer sections | 2, 33, 36, 62, 65, 66, 69 |
-It reaches **63 of 88**. The rest are one-offs — a single
+It reaches **64 of 89**. The rest are one-offs — a single
 component, found once, unlikely to be what you are holding — and they are not
 listed here because a row of one is not an index, it is a search result.
 `tests/test_docs.py` derives this table from the invariant bodies and fails when
