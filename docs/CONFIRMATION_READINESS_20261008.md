@@ -8,6 +8,9 @@ The later retention robustness and stage-zero numerical screen is specified in
 `RETENTION_ROBUSTNESS_PROTOCOL_20261008.md`. It is development work, not a change
 to the confirmation hold. The reviewer decision sheet is in
 `RETENTION_DATA_REQUIREMENTS_20261008.md`.
+The 2026-10-09 stage-aware retention/target-calibration follow-up is specified in
+`STAGE_RETENTION_PROTOCOL_20261009.md`. It uses new development blocks only;
+adding stage terms or calibration does not lift any confirmation requirement.
 
 ## What must be fixed before confirmation
 

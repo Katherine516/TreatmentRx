@@ -237,3 +237,12 @@ missing metrics and reference-margin orientation.
 
 All new blocks are now consumed development data, not future confirmation.
 Original artifacts, reports, drafts and files are retained.
+
+## Follow-up checkpoint (2026-10-09)
+
+The recommended stage-awareness and target-calibration comparisons are completed
+in `STAGE_RETENTION_RESULTS_20261009.md`. Calibration helps under the declared
+auxiliary log-odds shift; adding stage terms to the main cohort misses its
+value-accuracy prediction. Terminal interval calibration remains unresolved.
+The newer report defines the next priorities without replacing this study's
+original results, predictions or provenance.

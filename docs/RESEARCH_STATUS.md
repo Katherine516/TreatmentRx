@@ -10,6 +10,40 @@ Figures here describe each study as it was last run. Check the recorded protocol
 code snapshot and saved output before quoting a number; do not rerun completed
 experiments merely to recover their results.
 
+## Continuation checkpoint, 2026-10-09
+
+### Stage-aware retention and target calibration
+
+`STAGE_RETENTION_RESULTS_20261009.md` records the completed v6 follow-up:
+24 fresh dataset sets, 192 point fits and 7,680 candidate bootstrap evaluations,
+all completed. Explicit stage models, target-stage logit-offset calibration,
+joint nested patient resampling and a separate stage-weight ablation are now
+available in research modules. Source and target calibration are refitted on
+every bootstrap draw. No hard grouping, clinical target choice or promotion.
+
+In changed auxiliary follow-up, target N=800 calibration reduces stage-1 value
+RMSE 32.4% and probe RMSE 73.6%; observed family coverage improves from 66.7%
+to 95.8%. In stage shift, the main stage-intercept model instead worsens value
+RMSE 9.3%; its 100% observed coverage accompanies wider intervals. The predicted
+>=10% width penalty for calibration N=200 also fails (observed +0.47%), although
+probability accuracy deteriorates. Both failed predictions are preserved.
+
+The seven common-backbone candidates have identical terminal bootstrap values,
+but terminal family coverage is only 83.3%, 91.7%, and 87.5% across worlds.
+Next: terminal interval-tail/bootstrap stability diagnosis; event-aware retention
+sizing and non-intercept transport stress; then stage-0 whole-horizon inference.
+The inference gate remains unresolved. Scientific/clinical decisions and the
+confirmation block remain pending; no email was sent.
+
+The source/protocol was frozen at `32b6e13`. Post-run review corrected a
+misleading `equally_spaced` window identifier: actual synthetic visit intervals
+vary, and the targets remain stage-based. Original manifests are preserved,
+the protocol has an erratum, and 96 unit-fixture action values agree exactly
+across the metadata correction. No new numerical procedure was substituted into
+the completed experiment. The earlier sections below are historical checkpoints.
+All 1,243 tests pass on both the frozen implementation and the metadata-corrected
+code; all six serving audit sections remain unchanged.
+
 ## Continuation checkpoint, 2026-10-08
 
 ### Retention robustness and stage-zero numerics

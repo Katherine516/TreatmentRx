@@ -140,6 +140,19 @@ is in `docs/INVARIANTS.md`.
   `docs/RETENTION_ROBUSTNESS_RESULTS_20261008.md`. Next: stage conditioning and
   target-population auxiliary calibration; no hard-group promotion, serving
   change or confirmation. Clinical decisions and email remain on hold.
+- **2026-10-09 stage/transport follow-up is complete.** New stage-aware models,
+  target-logit calibration and separate observation-weight ablation complete
+  24 datasets and 7,680 candidate bootstrap evaluations without failures. In
+  changed auxiliary follow-up, target N=800 calibration reduces value RMSE
+  32.4% and improves observed coverage from 66.7% to 95.8%. The stage model's
+  accuracy prediction fails: stage-shift value RMSE worsens 9.3% despite wider
+  intervals and greater coverage. Small-calibration width prediction also
+  fails. Terminal family coverage remains 83.3–91.7% across worlds with the
+  shared backbone. See `docs/STAGE_RETENTION_RESULTS_20261009.md`. Next:
+  terminal interval-tail/bootstrap diagnosis, retention event-support and
+  transport validation, then whole-horizon inference. No promotion. The frozen
+  run's misleading equal-spacing identifier has a documented metadata erratum;
+  the current identifier correctly states variable visit intervals.
 
 ## Hard constraints
 

@@ -13,7 +13,9 @@ of a visit does not establish death or discontinuation. Define the time window
 and ascertainment process before fitting a probability. A clinical decision
 must separate observation loss from end of benefit and competing events.
 
-The synthetic model pools risk records over stages and conditions retention on
+The original synthetic retention model pools risk records over stages. The
+2026-10-09 opt-in research candidates add explicit stage intercepts and an
+optional stage-by-response deviation; serving is unchanged. All condition on
 current history, action and realized response. At prediction, that response is
 integrated over a fitted distribution; it is not supplied as known future patient
 information. Changing this information set changes the scientific model.
@@ -103,3 +105,32 @@ completed synthetic robustness screen (`RETENTION_ROBUSTNESS_RESULTS_20261008.md
 finds severe undercoverage when hard grouping is wrong. Require within-group
 heterogeneity and transport checks as well as review; do not promote the current
 hard-grouped research candidate from its favorable-world precision gain.
+
+## Target calibration requirements (2026-10-09 implementation)
+
+`STAGE_RETENTION_PROTOCOL_20261009.md` compares source stage-aware models with
+target-stage intercept calibration. This requires observed target follow-up
+labels, not just target age/sex distributions. Target records need the same
+action, covariate, response and stage definitions used by the source model.
+
+The implementation checks declared horizon and observation-window identity,
+contiguous stage ordering, independent patient support, and observed returns
+and losses in each risk stage. A matching identifier cannot verify that actual
+measurement practices are equivalent. Review missing visits, outside contacts,
+administrative endings, and death before declaring the identifiers compatible.
+
+Calibration estimates one log-odds correction per nonterminal stage using the
+source's unfloored latent predictions. It does not repair arbitrary source/target
+differences in treatment-response effects, missing predictors, window duration,
+or unmeasured selection. Such incompatibility requires re-specification or a
+new target, not merely a larger calibration sample.
+
+For this synthetic comparison, calibration patients are nested in the main
+outcome cohort. They are jointly resampled with that cohort; source patients
+are independently resampled. Both the source fit and target calibration are
+refitted every draw. A real source with overlapping patients or clustered sites
+needs a corresponding joint/cluster resampling plan before using this procedure.
+N=200 and N=800 are research comparisons, not approved clinical sample sizes.
+Probability recalibration is not interval calibration: estimating these target
+intercepts does not establish 95% family coverage. That requires independent
+repeated-dataset evaluation of the entire stated inference procedure.
