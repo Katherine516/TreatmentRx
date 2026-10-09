@@ -12,6 +12,24 @@ experiments merely to recover their results.
 
 ## Continuation checkpoint, 2026-10-09
 
+### Terminal-stage interval diagnosis
+
+`TERMINAL_INFERENCE_RESULTS_20261009.md` (protocol `TERMINAL_INFERENCE_PROTOCOL_20261009.md`)
+isolates the correctly specified terminal regression: 400 datasets x B=400,
+2,000 independent oracle fits, exact references, one failed draw in 160,000.
+At N=800 the estimator is unbiased and normal (oracle-SD coverage 95.9%), and
+the B=400 bootstrap SE matches the true spread (ratio 0.993, coverage 95.3%).
+The v5/v6 rule (B=40, z) covers 92.5%, and t(39) restores 95.5%: **terminal
+undercoverage at N=800 is bootstrap Monte Carlo noise.** At N=400 the SE is
+right on average but varies across datasets (post-hoc CV 0.18), so B=400
+covers 92.1% and t(39) 93.1%. That is a support/sample-size limit, not a B
+problem. The fixed-weight sandwich undercovers at both sizes (93.7% / 87.5%).
+Predictions: P1 and P3 met at both sizes; P2 and P4 met at N=800 only; P5
+failed at both. B=40 noise also deflates every v5/v6 non-terminal coverage
+figure by roughly 2-3 points; the larger stage-1 gaps remain unexplained.
+Next whole-horizon study: prespecify t(B-1) with B >= 200 so that bootstrap
+noise is removed before attributing stage-1 error. Nothing promoted.
+
 ### Stage-aware retention and target calibration
 
 `STAGE_RETENTION_RESULTS_20261009.md` records the completed v6 follow-up:

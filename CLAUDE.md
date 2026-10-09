@@ -15,7 +15,7 @@ translating prose; do not translate raw data or quoted source material in place.
 ## Commands
 
 ```bash
-PYTHONPATH=src python3 -m unittest discover -s tests    # 1243 tests, runtime depends on concurrent studies
+PYTHONPATH=src python3 -m unittest discover -s tests    # 1250 tests, runtime depends on concurrent studies
 PYTHONPATH=src python3 -m treatmentrx.cli demo          # one patient end to end
 PYTHONPATH=src python3 -m treatmentrx.cli evaluate      # estimator scorecard
 PYTHONPATH=src python3 -m treatmentrx.cli regimens      # synthetic dose-aware study + HTML case; research-only
@@ -53,6 +53,8 @@ PYTHONPATH=src python3 -m treatmentrx.feedback.pipeline_validation     # refit t
 PYTHONPATH=src python3 -m treatmentrx.feedback.coverage_diagnosis      # one suspected cause of undercoverage per variant (~25m with 8 jobs)
 PYTHONPATH=src python3 -m treatmentrx.feedback.matched_continuation_study --output-dir artifacts/matched-continuation-v1
 # independent frozen-policy targets, bounded terminal models and durable bootstrap records
+PYTHONPATH=src python3 -m treatmentrx.feedback.terminal_inference --output-dir artifacts/terminal-inference-v1
+# terminal-stage interval diagnosis: oracle SD, B=40/80/400, t(B-1), sandwich (~25m with 12 jobs)
 PYTHONPATH=src python3 -m treatmentrx.feedback.target_alignment        # stage-specific target diagnostics; feedback only
 PYTHONPATH=src python3 -m treatmentrx.feedback.priority_study          # reference bridges, paired selection, support stress worlds, sizing
 PYTHONPATH=src python3 -m treatmentrx.feedback.benefit_stability       # assignment stabilisation and augmented continuation
@@ -153,6 +155,12 @@ is in `docs/INVARIANTS.md`.
   transport validation, then whole-horizon inference. No promotion. The frozen
   run's misleading equal-spacing identifier has a documented metadata erratum;
   the current identifier correctly states variable visit intervals.
+- **Terminal undercoverage is diagnosed** (`docs/TERMINAL_INFERENCE_RESULTS_20261009.md`).
+  At N=800 the terminal fit is unbiased and its B=400 bootstrap covers 95.3%;
+  B=40 with z covers 92.5%, so the v5/v6 terminal gap is bootstrap Monte Carlo
+  noise, fixed by t(B-1) (95.5%). At N=400 the SE itself varies too much
+  (B=400 92.1%), plausibly thin stage-2 arm support (untested). Next: t(B-1), B >= 200 for
+  whole-horizon inference before attributing stage-1 error. No promotion.
 
 ## Hard constraints
 

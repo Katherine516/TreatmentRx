@@ -118,6 +118,30 @@ class ConditionalTransition:
         return future
 
 
+def reward_regression(cohort, stage, censoring, arms=TREATMENT_ARMS, min_arm_count=5, bounded_solver="em"):
+    """One stage's weighted bounded reward fit, exactly as the integrated model makes it.
+
+    Exposed so `feedback/terminal_inference.py` can refit only the terminal
+    regression; sharing this code is what makes that study's intervals the
+    integrated model's terminal intervals rather than a reimplementation's.
+    Returns the fit, its independent per-arm support and the weighted design.
+    """
+    rows, values, weights = [], [], []
+    ids = {a: set() for a in arms}
+    for patient in cohort:
+        if len(patient.stages) <= stage:
+            continue
+        record = patient.stages[stage]
+        rows.append(action_row(record.features, record.arm))
+        values.append(record.outcome)
+        weights.append(censoring.row_weight(patient, stage, False))
+        ids[record.arm].add(patient.patient_index)
+    counts = {a: len(group) for a, group in ids.items()}
+    if min(counts.values()) < min_arm_count:
+        raise ValueError(f"Insufficient independent reward support at stage {stage}: {counts}")
+    return BoundedNormalRegression(rows, values, weights, solver=bounded_solver), counts, (rows, values, weights)
+
+
 class IntegratedContinuationModel:
     """Parametric g-computation, conditional on a separately learned policy.
 
@@ -179,21 +203,8 @@ class IntegratedContinuationModel:
             self.retention, retention_name = (self.censoring if censoring_model is None
                                              else CensoringModel(cohort)), "linear"
         for j in range(n_stages):
-            rows, values, weights = [], [], []
-            ids = {a: set() for a in self.arms}
-            for patient in cohort:
-                if len(patient.stages) <= j:
-                    continue
-                record = patient.stages[j]
-                rows.append(action_row(record.features, record.arm))
-                values.append(record.outcome)
-                weights.append(self.censoring.row_weight(patient, j, False))
-                ids[record.arm].add(patient.patient_index)
-            counts = {a: len(group) for a, group in ids.items()}
-            if min(counts.values()) < min_arm_count:
-                raise ValueError(f"Insufficient independent reward support at stage {j}: {counts}")
-            self.support[str(j)] = counts
-            self.rewards[j] = BoundedNormalRegression(rows, values, weights, solver=bounded_solver)
+            self.rewards[j], self.support[str(j)], _ = reward_regression(
+                cohort, j, self.censoring, self.arms, min_arm_count, bounded_solver)
             if j < n_stages-1:
                 self.transitions[j] = ConditionalTransition(cohort, j, self.censoring, min_arm_count, bounded_solver)
         self.terminal = self.rewards[n_stages-1]

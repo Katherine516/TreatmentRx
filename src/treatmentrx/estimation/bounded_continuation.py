@@ -188,6 +188,66 @@ class BoundedNormalRegression:
         return bounded_normal_mean(linalg.dot(row, self.beta), self.sd)
 
 
+def bounded_row_scores(parameters, design, outcomes, weights):
+    """Per-row gradients of `_bounded_objective` without its ridge term.
+
+    Mirrors that objective's three cases term by term; `tests/test_terminal_inference.py`
+    checks their sum against its gradient so the two cannot drift apart.
+    """
+    theta, precision = parameters[:-1], parameters[-1]
+    scores = []
+    for x, y, w in zip(design, outcomes, weights):
+        linear = linalg.dot(x, theta)
+        if y in (0, 1):
+            vector = [-v for v in x]+[0.] if y == 0 else list(x)+[-1.]
+            _, mills = _log_cdf_mills(-linear if y == 0 else linear-precision)
+            scores.append([-w*mills*v for v in vector])
+        else:
+            residual = precision*y-linear
+            score = [w*residual*v for v in [-v for v in x]+[y]]
+            score[-1] -= w/precision
+            scores.append(score)
+    return scores
+
+
+def bounded_sandwich_covariance(model, design, outcomes, weights, ridge=1e-6):
+    """Robust covariance of (theta=beta/sd, precision=1/sd) with weights held fixed.
+
+    The bootstrap refits the observation weights; this does not, so any gap
+    between the two measures what estimating the weights costs (or saves).
+    Rows must be independent patients, as at the terminal stage. The
+    n/(n-1) factor matches `inference.sandwich_covariance`. No Monte Carlo
+    noise, which is the point: it is the bootstrap's B=infinity comparator
+    under the model, not a replacement for it.
+    """
+    parameters = [b/model.sd for b in model.beta]+[1/model.sd]
+    _, _, hessian = _bounded_objective(parameters, design, outcomes, weights, ridge)
+    width = len(parameters)
+    meat = [[0.]*width for _ in range(width)]
+    for score in bounded_row_scores(parameters, design, outcomes, weights):
+        active = [(i, v) for i, v in enumerate(score) if v]
+        for i, a in active:
+            for j, b in active:
+                meat[i][j] += a*b
+    scale = len(design)/max(len(design)-1, 1)
+    return [[v*scale for v in row] for row in linalg.sandwich_product(linalg.inverse(hessian), meat)]
+
+
+def bounded_mean_gradient(model, row):
+    """d E[clamp(x beta + sd Z)] / d(theta, precision), for the delta method.
+
+    dm/dmu is the interior probability and dm/dsd is phi(a)-phi(b); the chain
+    rule then maps (mu, sd) onto the convex parameterization the fit uses.
+    """
+    mu, sd = linalg.dot(row, model.beta), model.sd
+    precision = 1/sd
+    a, b = -mu/sd, (1.0-mu)/sd
+    cdf = lambda z: 0.5*math.erfc(-z/math.sqrt(2.0))
+    pdf = lambda z: math.exp(-z*z/2.0)/math.sqrt(2.0*math.pi)
+    d_mu, d_sd = cdf(b)-cdf(a), pdf(a)-pdf(b)
+    return [d_mu*v*sd for v in row]+[-d_mu*mu/precision-d_sd/(precision*precision)]
+
+
 def _basis(features, rich=False, alt_history=False):
     free, blip = treatment_free_basis(features), blip_basis(features)
     if rich:
