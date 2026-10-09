@@ -1,5 +1,13 @@
 # Continuation stability: implementation, paired evaluation and next decision
 
+Later same-day work: [the retention diagnosis](RETENTION_DIAGNOSIS_20261008.md)
+completed the first diagnostic priority below. It implicates probability
+estimation but does not isolate variance from bias. The subsequent
+[retention-precision protocol](RETENTION_PRECISION_PROTOCOL_20261008.md) compares
+shrinkage, explicit synthetic grouping and independent retention-cohort sizes.
+This document remains the original stability study's record; its numbers and
+failed numerical checks are not replaced by later experiments.
+
 Research-only checkpoint, 2026-10-08. Implementation/protocol commit: `fc218aa`.
 The previous conditional-integration and ALT-history studies are retained;
 this study neither replaces their failures nor compares unpaired seeds as if

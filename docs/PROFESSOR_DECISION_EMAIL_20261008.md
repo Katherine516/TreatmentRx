@@ -38,10 +38,13 @@ coverage by 6 to 7 points, to 89-94%, in a development screen. It is one
 cause, not the whole gap, and the served model is unchanged.
 
 Question 1 below now has a measured price. If dropout ends benefit, the model
-must also estimate the probability of staying in care. In our simulation that
-estimate roughly doubles interval width and halves how often the agent can
-recommend; with the true probability substituted, the two targets perform
-almost identically.
+must also estimate the probability of staying in care. In our N=800 simulation,
+the fitted linear-retention analysis had median interval half-width 0.051 and
+15 recommendations per 100 stage-1 assessments, versus 0.026 and 32 for the
+complete-follow-up target. The true-retention diagnostic gave 0.032 and 32.
+These are synthetic development findings, not clinical costs; the targets also
+have different true treatment contrasts. The diagnostic removes both retention
+bias and sampling error and does not establish that model shape is irrelevant.
 
 Could you advise on three decisions?
 

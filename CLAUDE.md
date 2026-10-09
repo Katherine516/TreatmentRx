@@ -113,11 +113,12 @@ is in `docs/INVARIANTS.md`.
   and 81.7% retained. Coarse stage-0 stress integration misses its precision
   budget. See `docs/CONTINUATION_STABILITY_RESULTS_20261008.md`; next priority is
   retained-benefit inference and local identification, not serving promotion.
-- **Retained-benefit cost is retention estimation.** A pre-registered fresh
+- **Retention estimation contributes to retained-benefit error.** A pre-registered fresh
   20-triple test: substituting true P(return) cuts retained stage-1 RMSE 45%,
   half-width 0.051 to 0.032, and doubles recommendations (15 to 32/100); a
-  logistic link changes accuracy by only 7% and raises coverage by widening.
-  Next: retention precision, judged on RMSE and width as well as coverage. See
+  logistic link modestly improves accuracy and raises coverage with wider
+  intervals. Oracle substitution removes bias and sampling error together; it
+  does not isolate precision. Next: retention precision, judged on RMSE and width as well as coverage. See
   `docs/RETENTION_DIAGNOSIS_20261008.md`.
 - **Figures in `docs/INVARIANTS.md` are historical**: each describes the rules
   when it was measured. Check its recorded protocol and artifact before quoting

@@ -4,9 +4,17 @@ Protocol committed 2026-10-08, before the run. Results are added below in a
 later commit. Research only: no serving change, no clinical gate opened, and the
 oracle candidate is a feedback diagnostic that no estimator may use.
 
+Review update after `d9741a0`: the numerical results and original predictions
+below are retained. Interpretation has been qualified: oracle substitution
+removes both probability-model bias and sampling error, so it does not isolate
+variance alone. The follow-up is prespecified in
+[RETENTION_PRECISION_PROTOCOL_20261008.md](RETENTION_PRECISION_PROTOCOL_20261008.md).
+The insufficient-data fallback in the research logistic class now raises rather
+than asserting certain return; no saved v3 attempt was replaced.
+
 ## Review of the proposed next step
 
-`CONTINUATION_STABILITY_RESULTS_20261008.md` found that integration fixes the
+`CONTINUATION_STABILITY_RESULTS_20261008.md` found promising calibration for the
 complete-follow-up target (stage-1 RMSE 0.0092, family coverage 95.0%) but not
 the retained-benefit target (RMSE 0.0208, coverage 81.7%). Its first next
 priority is to separate fitted-retention bias from reward and transition bias.
@@ -20,8 +28,8 @@ That is the right next step, for three reasons:
    right, the multiplier is the first suspect.
 2. **That multiplier comes from a model built for a different job.**
    `CensoringModel` is a linear probability model clamped to [0.05, 1], fitted
-   to form stabilised, clipped weights. As weights it is adequate: the coverage
-   diagnosis replaced them with the generator's and nothing changed at stage 1.
+   to form stabilised, clipped weights. A prior diagnosis found little benefit
+   from substituting true weights; that does not establish adequacy elsewhere.
    As a multiplier its errors enter the value directly. The generator's dropout
    is logistic in response, with a steeper slope on the infusion arms (-8
    against -3).
@@ -138,47 +146,52 @@ ratios were computed after the run from the saved worker records.
   the 1.10 refutation line and the predicted 1.15; coverage is 89.0%, against
   81.7% on the earlier 12-triple block. The problem is real but smaller than the
   first screen suggested, as a 12-triple estimate might be.
-- **R1: retention is the cause, the coverage gain short of prediction.** True
+- **R1: retention is a major contributor, the coverage gain short of prediction.** True
   retention brings SD to 1.04, as predicted, but the paired coverage gain is
   6.0 points, short of the 8 predicted and clear of the 3-point refutation
   line. The decisive numbers are the others: stage-1 RMSE falls 45%, the
   median half-width falls from 0.051 to 0.032, and recommendations double from
-  15 to 32. These match the complete-follow-up target almost exactly. With
-  retention known, the retained target is about as estimable as the complete
-  one.
-- **R2: refuted as written on coverage, supported on accuracy.** Logistic
+  15 to 32. These approach the complete-follow-up anchor in this world.
+  Oracle substitution removes sampling and specification error together;
+  it does not establish equivalence of the targets' difficulty more generally.
+- **R2: refuted as written on coverage; accuracy is a post hoc comparison.** Logistic
   retention raises coverage by 8 points, more than the oracle's 6. But it
   reduces RMSE by only 7%, within one jackknife SE of nothing, and widens the
-  intervals slightly (SD 0.95). It covers by being wider, not by being right.
-  This is the case where coverage alone would have picked the wrong repair.
+  intervals slightly (SD 0.95). The coverage gain accompanies modestly improved
+  accuracy and wider intervals. It does not prove that logistic regression is
+  the wrong model. Accuracy was not R2's prespecified endpoint; coverage alone
+  cannot rank the candidates' accuracy/precision tradeoff.
 - **R3: confirmed.** Final-stage results are identical across retained
   candidates; the complete-follow-up SD is 1.03.
 - **R4: confirmed.** Every stage-1 mean lies within ±0.05.
 
 ### What this establishes
 
-The retained target's extra cost is retention *estimation*, not the reward and
-transition fits and not the link. Knowing P(return) removes almost all of the
-gap to the complete target: in error, in interval width and in how often the
-agent can recommend. The logistic link changes almost nothing, because at the
-responses that matter the linear and logistic fits err by similar amounts.
-That points at the precision of the retention estimate, not its shape: with
-800 patients the per-arm design (five indicators and five arm-by-response
-interactions) is estimated from a limited number of dropout events.
+The experiment identifies retention estimation as a major contributor to
+retained-value error in this world. Reward and transition error still remain
+under the oracle multiplier. The logistic link modestly reduces RMSE and changes
+coverage/width; it is too strong to conclude that shape is irrelevant. Precision
+is a plausible next target because the 800-patient per-arm design estimates five
+indicators and five response interactions from limited dropout events. More-data
+and pooling comparisons are needed to distinguish this explanation from residual
+bias or misspecification.
 
 Two consequences:
 
 1. **Decision §5 now has a measured price.** In this world, defining dropout as
    the end of benefit costs about twice the interval width and half the
-   recommendations, unless retention can be estimated much better. That is a
+   recommendations for the fitted linear multiplier at N=800. The targets also
+   have different true treatment contrasts, so this is not a pure intervention
+   on precision. The within-retained oracle comparison is a separate,
+   simulation-only benchmark. That is a
    reason to make the decision deliberately, not a reason to choose either
    answer.
 2. **The next modelling question is retention precision.** Candidates include
    a more parsimonious design (for example, response slopes shared within
-   clinically defined route classes rather than per arm, which is a reviewable
+   explicitly reviewed burden/route categories rather than per arm, which is a reviewable
    assumption), more patients, or auxiliary information about why patients
    leave. Each must be pre-registered and judged on RMSE and width as well as
-   coverage, which this study showed can reward the wrong fix.
+   coverage; no one metric is a sufficient selection rule.
 
 This block (203210081) is now consumed development data. The confirmation
 block (203010081) stays uninspected. No serving model changed.
