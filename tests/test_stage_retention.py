@@ -163,6 +163,7 @@ class StageStudyTests(unittest.TestCase):
         self.assertEqual(config["target_calibration_small_patients"],200)
         self.assertEqual(config["auxiliary_retention_patients"],3200)
         self.assertEqual(config["retention_probability_audit_stages"],[0,1])
+        self.assertEqual(config["observation_window_id"],"synthetic_ra_next_decision_variable_intervals_v1")
         self.assertNotIn("integrated_retained_grouped",config["methods"])
         with self.assertRaises(ValueError):
             study.protocol(base_seed=1000,version="v6",scenario="group_violation")

@@ -118,3 +118,16 @@ Next decisions must follow the observed errors. A favorable screen justifies
 larger development validation, not promotion. Whole-horizon inference, sparse
 treatment-history support, real-data measurement feasibility and clinical
 dropout semantics remain separate requirements. Confirmation is still locked.
+
+## Post-run metadata erratum (no change to scientific predictions)
+
+Review found that the frozen identifier above misleadingly said
+`equally_spaced`: the existing RA generator actually varies visit intervals
+with disease activity and noise. All fitted and reference targets in this study
+are next-decision/stage targets; none uses a fixed calendar-time horizon.
+After the frozen runs completed, the current identifier was corrected to
+`synthetic_ra_next_decision_variable_intervals_v1`, and the batch now propagates
+the protocol's declared identifier. The archived source, original manifests,
+draws and hypotheses are retained unchanged. This is a metadata clarification,
+not an outcome-driven model change or a duration-aware estimator. Numerical
+compatibility is checked on an independent unit fixture; see the results report.

@@ -11,7 +11,9 @@ METHODS = ("integrated_complete","integrated_retained_full","integrated_retained
            "integrated_retained_stage_response","integrated_retained_stage_weights",
            "integrated_retained_aux_stage","integrated_retained_aux_calibrated",
            "integrated_retained_aux_calibrated_small")
-WINDOW_ID = "synthetic_ra_three_equally_spaced_decision_windows_v1"
+# Visit intervals vary with disease activity and noise. This identifies a
+# next-decision event, not an equal calendar-time window or fixed-time estimand.
+WINDOW_ID = "synthetic_ra_next_decision_variable_intervals_v1"
 
 
 def joint_resample(cohort, small_size, rng):
@@ -36,7 +38,8 @@ def batch(cohort, auxiliary, policy, config):
             raise ValueError(fit_errors[name])
         if name not in fits:
             try:
-                kwargs = {"probability_floor":config["retention_probability_floor"],"window_id":WINDOW_ID}
+                kwargs = {"probability_floor":config["retention_probability_floor"],
+                          "window_id":config["observation_window_id"]}
                 if name=="full":
                     value = PrecisionRetentionModel(cohort,**kwargs)
                 elif name in ("stage","response","aux"):
@@ -45,7 +48,7 @@ def batch(cohort, auxiliary, policy, config):
                         stage_penalty=config["retention_stage_response_penalty"],**kwargs)
                 else:
                     sample = cohort[:config["target_calibration_small_patients"]] if name=="cal_small" else cohort
-                    value = TargetCalibratedRetentionModel(fit("aux"),sample,WINDOW_ID,
+                    value = TargetCalibratedRetentionModel(fit("aux"),sample,config["observation_window_id"],
                         probability_floor=config["retention_probability_floor"])
                 fits[name] = value
             except (ValueError,ArithmeticError) as exc:
