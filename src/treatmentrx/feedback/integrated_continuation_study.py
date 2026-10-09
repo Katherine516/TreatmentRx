@@ -28,6 +28,8 @@ from treatmentrx.estimation.integrated_continuation import IntegratedContinuatio
 from treatmentrx.estimation.inference import normal_critical_value, simultaneous_alpha
 from treatmentrx.estimation.q_learning import QLearningModel, DEFAULT_POOLING_RIDGE
 from treatmentrx.estimation.retention_precision import PrecisionRetentionModel
+from treatmentrx.estimation.stage_retention import return_probability
+from treatmentrx.feedback import stage_retention_study
 from treatmentrx.feedback import qualified_reference as qr
 from treatmentrx.feedback.coverage_diagnosis import clamp_probability
 from treatmentrx.feedback.study_artifacts import StudyStore
@@ -79,10 +81,12 @@ def protocol(replications=20, cohort_size=400, patients=10, bootstrap_replicates
             raise ValueError(f"{key} must be a valid positive integer")
     if type(base_seed) is not int or base_seed < 0:
         raise ValueError("base_seed must be a nonnegative integer")
-    if version not in ("v1","v2","v3","v4","v5") or scenario not in ("baseline","stage_zero","weak_support","nonlinear_transition")+retention_worlds.SCENARIOS:
+    if version not in ("v1","v2","v3","v4","v5","v6") or scenario not in ("baseline","stage_zero","weak_support","nonlinear_transition")+retention_worlds.SCENARIOS:
         raise ValueError("Unknown integration protocol or scenario")
     if version == "v5" and scenario not in retention_worlds.SCENARIOS:
         raise ValueError("v5 requires a retention robustness world")
+    if version == "v6" and (scenario not in ("baseline","stage_shift","auxiliary_followup") or cohort_size<40):
+        raise ValueError("v6 requires a declared stage/transport world and adequate calibration cohort")
     if version == "v2" and scenario not in ("baseline","stage_zero","weak_support","nonlinear_transition"):
         raise ValueError("v2 requires a continuation stress world")
     if version in ("v1","v3","v4") and scenario != "baseline":
@@ -116,11 +120,13 @@ def protocol(replications=20, cohort_size=400, patients=10, bootstrap_replicates
             comparison="retention_multiplier_substitution_same_data_no_selection",
             oracle_use="feedback_diagnostic_only_never_an_estimator_input",
             optimal_reference_computed=False)
-    if version in ("v4","v5"):
+    if version in ("v4","v5","v6"):
         consumed = (202710071,202810081,202910081,202920081,202930081,202940081,
                     202950081,202960081,203010081,203110081,203210081)
-        if version == "v5":
+        if version in ("v5","v6"):
             consumed += (PRECISION_BASE_SEED,)
+        if version == "v6":
+            consumed += tuple(203410081+100000*i for i in range(6))
         # Reject overlap anywhere in the requested triples, not only equality
         # with a historical block's first policy seed. Reserve 20,000 seeds for
         # each listed block, including the untouched confirmation block.
@@ -135,10 +141,20 @@ def protocol(replications=20, cohort_size=400, patients=10, bootstrap_replicates
             grouping_id="synthetic_burden_v1_not_clinically_approved",
             auxiliary_retention_patients=4*cohort_size,
             auxiliary_seed_offset=3,oracle_use="feedback_probability_audit_only_not_fitted")
-        if version == "v5":
+        if version in ("v5","v6"):
             config.update(scenario=scenario,retention_scenario=scenario,
                 comparison="retention_group_and_transport_stress_no_selection",
                 coverage_scope="small_development_screen_not_calibration_acceptance")
+        if version == "v6":
+            config.update(methods=list(stage_retention_study.METHODS),
+                comparison="stage_conditioning_target_calibration_separate_weight_ablation_no_selection",
+                target_calibration_small_patients=cohort_size//4,
+                target_calibration_large_patients=cohort_size,
+                calibration_bootstrap="stratified_nested_target_joint_with_main_independent_auxiliary",
+                observation_window_id=stage_retention_study.WINDOW_ID,
+                retention_stage_response_penalty=.1,retention_probability_audit_stages=[0,1])
+            config.pop("retention_groups")
+            config.pop("grouping_id")
     return config
 
 
@@ -198,7 +214,7 @@ def _retention_audit(models, profiles, config=None):
                 continue
             for arm in TREATMENT_ARMS:
                 for response in (.3,.5,.7,.9):
-                    estimate = model.retention.continuation_probability(features,response,arm)
+                    estimate = return_probability(model.retention,features,response,arm,stage)
                     truth = 1-retention_worlds.dropout_probability(features,response,arm,stage,
                         (config or {}).get("retention_scenario","baseline"))
                     rows.append({"patient":patient,"stage":stage,"arm":arm,"response":response,
@@ -265,7 +281,8 @@ def _failure(kind, exc, **fields):
 def worker(seed, config):
     world = qr.World(transition_alt_curve=config.get("transition_alt_curve",0.))
     transition = lambda f,a,y,rng:qr.world_transition(f,a,y,rng,world)
-    robustness = config["version"].endswith("v5")
+    stage_transport = config["version"].endswith("v6")
+    robustness = config["version"].endswith(("v5","v6"))
     def cohort(n, cohort_seed, dropout=True, auxiliary=False):
         if robustness:
             return retention_worlds.cohort(n,cohort_seed,config["retention_scenario"],auxiliary,dropout)
@@ -276,16 +293,20 @@ def worker(seed, config):
         raise ValueError("Policy training did not observe the prespecified three-stage horizon")
     policy = qr.freeze_q_policy(policy_model)
     estimation = cohort(config["cohort_size"], seed+1)
-    precision = config["version"].endswith(("v4","v5"))
+    precision = config["version"].endswith(("v4","v5","v6"))
     auxiliary = cohort(config["auxiliary_retention_patients"],seed+3,auxiliary=True) if precision else []
     small_auxiliary = auxiliary[:config["cohort_size"]]
     assessment = cohort(config["patients"], seed+2, dropout=False)
     profiles = [(t.patient_index, j, dict(t.stages[j].features)) for t in assessment for j in config["stages"]]
+    probability_profiles = ([(t.patient_index,j,dict(t.stages[j].features)) for t in assessment for j in (0,1)]
+                            if stage_transport else profiles)
     references = {(i,j,target): _references(f,j,policy,target,
                    qr.substream_seed(seed+2,"matched-reference",i,j), config["reference_draws"],config)
                   for i,j,f in profiles for target in qr.TARGETS}
     models, points, fit_failures, draws, bootstrap_failures = {}, {}, {}, {}, {}
-    if precision:
+    if stage_transport:
+        models,fit_failures = stage_retention_study.batch(estimation,auxiliary,policy,config)
+    elif precision:
         models,fit_failures = _precision_batch(estimation,small_auxiliary,auxiliary,policy,config)
     for method in config["methods"]:
         draws[method], bootstrap_failures[method] = [], []
@@ -302,12 +323,16 @@ def worker(seed, config):
     aux_small_rng = random.Random(qr.substream_seed(seed,"retention-aux-small-bootstrap"))
     aux_large_rng = random.Random(qr.substream_seed(seed,"retention-aux-large-bootstrap"))
     for replicate in range(config["bootstrap_replicates"]):
-        sample = [estimation[rng.randrange(len(estimation))] for _ in estimation]
+        sample = (stage_retention_study.joint_resample(estimation,config["target_calibration_small_patients"],rng)
+                  if stage_transport else [estimation[rng.randrange(len(estimation))] for _ in estimation])
         if precision and models:
             small_sample = [small_auxiliary[aux_small_rng.randrange(len(small_auxiliary))] for _ in small_auxiliary]
             large_sample = [auxiliary[aux_large_rng.randrange(len(auxiliary))] for _ in auxiliary]
-            fitted_batch,batch_failures = _precision_batch(sample,small_sample,large_sample,policy,
-                dict(config,methods=list(models)))
+            if stage_transport:
+                fitted_batch,batch_failures = stage_retention_study.batch(sample,large_sample,policy,dict(config,methods=list(models)))
+            else:
+                fitted_batch,batch_failures = _precision_batch(sample,small_sample,large_sample,policy,
+                    dict(config,methods=list(models)))
         for method in models:
             try:
                 if precision and method in batch_failures:
@@ -380,7 +405,7 @@ def worker(seed, config):
              "maximum_absolute_contrast_change":max(abs(refined[i*len(PAIRS)+k]-points[method][i*len(PAIRS)+k])
                                                    for k in range(len(PAIRS)))}
             for i,(patient,stage,_) in enumerate(profiles)]
-    return {"retention_probability_audit":_retention_audit(models,profiles,config) if precision else {},
+    return {"retention_probability_audit":_retention_audit(models,probability_profiles,config) if precision else {},
             "auxiliary_retention_seed":seed+3 if precision else None,
             "auxiliary_retention_patients":len(auxiliary),
             "support_planning":support_plan(estimation,config["bootstrap_replicates"]),
@@ -452,7 +477,7 @@ def summarise(results, failures, config):
         report["methods"][method]["standardized_error"] = {
             str(stage): _standardized(results, method, stage) for stage in config["stages"]}
     report["paired_coverage"] = {}
-    if config["version"].endswith(("v4","v5")):
+    if config["version"].endswith(("v4","v5","v6")):
         for method in config["methods"]:
             if method in ("integrated_complete","integrated_retained_full"):
                 continue
@@ -549,7 +574,7 @@ def main():
                           ("reference-draws",3200),("base-seed",BASE_SEED),("jobs",4)):
         parser.add_argument("--"+name,type=int,default=default)
     parser.add_argument("--output-dir")
-    parser.add_argument("--version",choices=("v1","v2","v3","v4","v5"),default="v1")
+    parser.add_argument("--version",choices=("v1","v2","v3","v4","v5","v6"),default="v1")
     parser.add_argument("--scenario",choices=("baseline","stage_zero","weak_support","nonlinear_transition")+retention_worlds.SCENARIOS[1:],default="baseline")
     parser.add_argument("--worker",action="store_true",help=argparse.SUPPRESS)
     args = parser.parse_args()

@@ -1,0 +1,119 @@
+"""Research-only stage-aware transport calibration and observation weights.
+
+Observation-window identifiers are caller declarations, not proof of compatible
+measurement or transportability. Calibration needs target follow-up labels;
+stage intercept corrections cannot repair arbitrary effect modification.
+"""
+from __future__ import annotations
+
+import math
+
+from treatmentrx.estimation.retention_precision import fit_logistic, sigmoid
+
+
+def return_probability(model, features, outcome, arm, stage):
+    """Dispatch explicitly by capability; never guess from caught TypeErrors."""
+    stage_method = getattr(model,"continuation_probability_at_stage",None)
+    probability = (stage_method(features,outcome,arm,stage) if callable(stage_method)
+                   else model.continuation_probability(features,outcome,arm))
+    if not math.isfinite(probability) or not 0<=probability<=1:
+        raise ValueError("Retention multiplier returned an invalid probability")
+    return probability
+
+
+class TargetCalibratedRetentionModel:
+    """Stage-specific target intercepts with the source latent logit as offset.
+
+    Source fitting and target calibration must both be repeated per bootstrap.
+    If the calibration cohort overlaps outcome fitting, resample those patients
+    jointly. This class does not claim to account for uncertainty on its own.
+    """
+
+    def __init__(self, source, cohort, window_id, n_stages=3, probability_floor=.05):
+        if (not cohort or type(n_stages) is not int or n_stages<2
+                or not isinstance(window_id,str) or not window_id.strip()
+                or getattr(source,"window_id",None)!=window_id
+                or getattr(source,"n_stages",None)!=n_stages
+                or not callable(getattr(source,"predict_logit",None))
+                or not 0<=probability_floor<.5):
+            raise ValueError("Calibration needs compatible explicit horizon/window, latent logits and target data")
+        self.source,self.window_id,self.n_stages = source,window_id,n_stages
+        self.probability_floor = probability_floor
+        rows,targets,offsets = [],[],[]
+        support = {j:{"ids":set(),"returns":0,"losses":0} for j in range(n_stages-1)}
+        for patient in cohort:
+            if not patient.stages or len(patient.stages)>n_stages or (len(patient.stages)<n_stages and not patient.censored):
+                raise ValueError("Unclassified missing follow-up or trajectory outside declared horizon")
+            if any(type(r.stage) is not int or r.stage!=j+1 for j,r in enumerate(patient.stages)):
+                raise ValueError("Calibration requires contiguous ordered one-based stage records")
+            for j,record in enumerate(patient.stages[:n_stages-1]):
+                returned = int(j+1<len(patient.stages))
+                rows.append([float(j==k) for k in range(n_stages-1)])
+                targets.append(returned)
+                offsets.append(source.predict_logit(record.features,record.outcome,record.arm,stage=j))
+                support[j]["ids"].add(patient.patient_index)
+                support[j]["returns" if returned else "losses"] += 1
+        if any(len(s["ids"])<5 or not s["returns"] or not s["losses"] for s in support.values()):
+            raise ValueError("Calibration requires independent support and return/loss events at every risk stage")
+        self.beta,optimization = fit_logistic(rows,targets,[1e-4]*(n_stages-1),offsets=offsets)
+        self.diagnostics = {**optimization,"parameters":len(self.beta),"stage_intercepts":list(self.beta),
+            "window_id":window_id,"risk_rows":len(rows),"source_fit":source.diagnostics,
+            "independent_patients":len({p.patient_index for p in cohort}),
+            "stage_support":{str(j):{"independent_patients":len(s["ids"]),"returns":s["returns"],"losses":s["losses"]} for j,s in support.items()},
+            "fit_scope":"target_stage_intercepts_source_unfloored_logit_offset"}
+
+    def predict_logit(self, features, outcome, arm, stage=None):
+        if type(stage) is not int or not 0<=stage<self.n_stages-1:
+            raise ValueError("Explicit nonterminal risk stage required")
+        return self.source.predict_logit(features,outcome,arm,stage=stage)+self.beta[stage]
+
+    def continuation_probability(self, features, outcome, arm, stage=None):
+        return max(self.probability_floor,sigmoid(self.predict_logit(features,outcome,arm,stage)))
+
+    def continuation_probability_at_stage(self, features, outcome, arm, stage):
+        return self.continuation_probability(features,outcome,arm,stage)
+
+
+class StageObservationWeights:
+    """Separate ablation: fitted stage-aware stabilized observation weights.
+
+    Retains the legacy cumulative-probability floor and weight cap. Marginal
+    rates include bootstrap multiplicity; support is checked by the fit using
+    independent patient IDs. Only actually observed regression rows are valid.
+    """
+
+    def __init__(self, cohort, retention_model, n_stages=3):
+        if (not cohort or type(n_stages) is not int or n_stages<2
+                or getattr(retention_model,"n_stages",None)!=n_stages):
+            raise ValueError("Weights require compatible declared horizon and fitted retention")
+        self.n_stages,self.retention = n_stages,retention_model
+        self._cache = {}
+        for patient in cohort:
+            if not patient.stages or len(patient.stages)>n_stages or (len(patient.stages)<n_stages and not patient.censored):
+                raise ValueError("Unclassified missing follow-up or trajectory outside declared horizon")
+            if any(type(r.stage) is not int or r.stage!=j+1 for j,r in enumerate(patient.stages)):
+                raise ValueError("Weights require contiguous ordered one-based stage records")
+        self._marginal = [max(.05,sum(len(t.stages)>j for t in cohort)/len(cohort)) for j in range(n_stages)]
+        self.diagnostics = {"weight_probability_floor":.05,"weight_ceiling":10.,
+                            "marginal_reach":self._marginal,"retention_fit":retention_model.diagnostics}
+
+    def survival_probabilities(self, trajectory):
+        if id(trajectory) not in self._cache:
+            probabilities = [1.]
+            for j,record in enumerate(trajectory.stages[:-1]):
+                probabilities.append(probabilities[-1]*return_probability(
+                    self.retention,record.features,record.outcome,record.arm,j))
+            self._cache[id(trajectory)] = probabilities
+        return self._cache[id(trajectory)]
+
+    def row_weight(self, trajectory, position, needs_next):
+        if type(position) is not int or type(needs_next) is not bool:
+            raise ValueError("Explicit integer position and next-observation flag required")
+        index = position+int(needs_next)
+        if position<0 or not 0<=index<len(trajectory.stages) or index>=self.n_stages:
+            raise ValueError("Weight requested for an unobserved or out-of-horizon row")
+        probability = self.survival_probabilities(trajectory)[index]
+        return min(10.,max(.1,self._marginal[index]/max(.05,probability)))
+
+    def weights(self, trajectory):
+        return [self.row_weight(trajectory,j,False) for j in range(len(trajectory.stages))]

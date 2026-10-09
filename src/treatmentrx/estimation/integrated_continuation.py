@@ -20,6 +20,7 @@ from treatmentrx.arms import TREATMENT_ARMS, REFERENCE_ARM
 from treatmentrx.estimation import linalg
 from treatmentrx.estimation.bounded_continuation import BoundedNormalRegression, action_row
 from treatmentrx.estimation.censoring import CensoringModel, LogisticRetentionModel
+from treatmentrx.estimation.stage_retention import return_probability
 from treatmentrx.score_target import legacy_score_target
 
 STATE_KEYS = ("das28", "crp", "anti_ccp", "prior_tnf", "egfr", "alt")
@@ -135,7 +136,7 @@ class IntegratedContinuationModel:
 
     def __init__(self, cohort, policy, policy_id, target="complete_followup",
                  n_stages=3, min_arm_count=5, integration_nodes=32, bounded_solver="em",
-                 retention="linear", retention_model=None):
+                 retention="linear", retention_model=None, censoring_model=None):
         if (not cohort or not callable(policy) or not isinstance(policy_id, str) or not policy_id
                 or target not in ("complete_followup", "retained")
                 or type(n_stages) is not int or n_stages < 2
@@ -145,6 +146,9 @@ class IntegratedContinuationModel:
         self.integration_nodes = integration_nodes
         self.policy, self.policy_id, self.target = policy, policy_id, target
         self.n_stages, self.arms = n_stages, TREATMENT_ARMS
+        if any(component is not None and getattr(component,"n_stages",n_stages)!=n_stages
+               for component in (retention_model,censoring_model)):
+            raise ValueError("External retention/weight horizon must match the continuation target")
         self._cache, self.rewards, self.transitions, self.support = {}, {}, {}, {}
         for patient in cohort:
             if not patient.stages or len(patient.stages) > n_stages:
@@ -155,9 +159,12 @@ class IntegratedContinuationModel:
                 validate_state(stage.features)
                 if stage.arm not in self.arms:
                     raise ValueError("Unknown observed action")
-        self.censoring = CensoringModel(cohort)
+        if censoring_model is not None and not callable(getattr(censoring_model,"row_weight",None)):
+            raise ValueError("External observation weights must provide row_weight")
+        self.censoring = CensoringModel(cohort) if censoring_model is None else censoring_model
         # The retained target multiplies future benefit by P(return). Weights
-        # always come from `self.censoring`; only that multiplier can change.
+        # come from `self.censoring`; an explicit research ablation may replace
+        # these separately. The serving/default fit remains unchanged.
         # `retention_model` lets a feedback diagnostic substitute a known
         # probability; an estimator must never be handed one.
         if retention not in ("linear", "logistic"):
@@ -169,7 +176,8 @@ class IntegratedContinuationModel:
         elif retention == "logistic":
             self.retention, retention_name = LogisticRetentionModel(cohort), "logistic"
         else:
-            self.retention, retention_name = self.censoring, "linear"
+            self.retention, retention_name = (self.censoring if censoring_model is None
+                                             else CensoringModel(cohort)), "linear"
         for j in range(n_stages):
             rows, values, weights = [], [], []
             ids = {a: set() for a in self.arms}
@@ -195,6 +203,8 @@ class IntegratedContinuationModel:
                             "binary_transition_support": {str(j): t.binary_support for j,t in self.transitions.items()},
                             "bounded_solver":bounded_solver,
                             "retention_model":retention_name,
+                            "observation_weight_model":type(self.censoring).__name__,
+                            "observation_weight_fit":getattr(self.censoring,"diagnostics",None),
                             "transition_error_assumption": "conditionally independent latent normal margins",
                             "fit_mode": "full_data_parametric_plugin_no_crossfit"}
 
@@ -224,7 +234,7 @@ class IntegratedContinuationModel:
                 if chosen not in self.arms:
                     raise ValueError("Frozen continuation selected an unknown action")
                 future_value += mass*self.raw_q(following, chosen, stage+1)
-            retention = (self.retention.continuation_probability(features, outcome, arm)
+            retention = (return_probability(self.retention,features,outcome,arm,stage)
                          if self.target == "retained" else 1.)
             if not math.isfinite(retention) or not 0<=retention<=1:
                 raise ValueError("Retention multiplier returned an invalid probability")

@@ -14,6 +14,7 @@ from treatmentrx.estimation import linalg
 from treatmentrx.estimation.bounded_continuation import action_row, BoundedNormalRegression
 from treatmentrx.estimation.integrated_continuation import IntegratedContinuationModel, normal_nodes, validate_state
 from treatmentrx.estimation.retention_precision import PrecisionRetentionModel
+from treatmentrx.estimation.stage_retention import return_probability
 from treatmentrx.estimation.q_learning import QLearningModel, DEFAULT_POOLING_RIDGE
 from treatmentrx.feedback import qualified_reference as qr
 from treatmentrx.feedback.continuation_support import support_plan
@@ -69,7 +70,7 @@ def joint_path_value(model, features, arm, stage, count=1024, shift_seed=None):
         outcome = min(1.,max(0.,linalg.dot(row,model.rewards[j].beta)+model.rewards[j].sd*errors[offset]))
         transition = model.transitions[j]
         means,probability = transition.distribution(state,action,outcome)
-        retention = model.retention.continuation_probability(state,outcome,action) if model.target=="retained" else 1.
+        retention = return_probability(model.retention,state,outcome,action,j) if model.target=="retained" else 1.
         if not math.isfinite(retention) or not 0<=retention<=1:
             raise ValueError("Invalid fitted retention probability")
         future = 0.
