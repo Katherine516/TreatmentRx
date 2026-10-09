@@ -49,3 +49,25 @@ def support_plan(cohort, bootstrap_replicates=80, family_risk=.01):
             "empirical_family_omission_union_bound":min(1.,bootstrap_replicates*sum(c["empirical_single_draw_omission_probability"] for c in cells)),
             "planning_entry_n":max(c["planning_entry_n_for_omission_control"] for c in cells) if all(c["planning_entry_n_for_omission_control"] is not None for c in cells) else None,
             "scope":"approximate_cell_omission_planning_not_effect_precision"}
+
+
+def arm_support_by_stage(cohort, stages=3):
+    """Distinct patients observed on each arm at each stage, and the minimum.
+
+    The quantity `support_sizing.py` relates to interval coverage. Total entry
+    N hides it: dropout and confounded assignment thin some arms at later
+    stages far faster than others. Counts distinct `patient_index` values, so a
+    bootstrap resample cannot inflate them.
+    """
+    if not cohort or type(stages) is not int or stages < 1:
+        raise ValueError("A cohort and a positive stage count are required")
+    support = {}
+    for stage in range(stages):
+        ids = {arm: set() for arm in TREATMENT_ARMS}
+        for patient in cohort:
+            if len(patient.stages) > stage:
+                ids[patient.stages[stage].arm].add(patient.patient_index)
+        counts = {arm: len(group) for arm, group in ids.items()}
+        support[str(stage)] = {"by_arm": counts, "minimum": min(counts.values()),
+                               "minimum_arm": min(counts, key=counts.get)}
+    return support
