@@ -106,4 +106,79 @@ Each states what would refute it.
 
 ## Results
 
-Pending: added in the commit after the run.
+Run on the committed protocol (`1a7c8a8`), 26 minutes with 8 jobs. All 20
+triples completed; every candidate completed 1,600 of 1,600 bootstrap draws
+with no fit or bootstrap failures. Tracked summary:
+[retention_diagnosis_v3_20261008.json](results/retention_diagnosis_v3_20261008.json)
+(SHA-256 `ac0f6905...`), byte-identical to the run's `summary.json`; manifest
+`7acf60a6...`. Raw directory archived outside Git at
+`~/Documents/TreatmentRx-archives/retention-diagnosis-v3-20261008-1a7c8a8.tar.gz`
+(SHA-256 `baf8407d...`). The 20 triples are the independent units.
+
+Stage 1 (100 assessments per candidate):
+
+| candidate | family coverage (MCSE) | RMSE | RMSE ratio vs linear (jackknife SE) | z mean | z SD | median half-width | recommendations |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| complete follow-up | 95.0% (2.5) | 0.00937 | | +0.05 | 1.03 | 0.026 | 32 |
+| retained, linear retention | 89.0% (3.1) | 0.02043 | 1 | -0.00 | 1.13 | 0.051 | 15 |
+| retained, logistic retention | 97.0% (1.6) | 0.01907 | 0.93 (0.04) | +0.03 | 0.95 | 0.054 | 20 |
+| retained, true retention | 95.0% (2.5) | 0.01125 | **0.55 (0.03)** | +0.05 | 1.04 | **0.032** | 32 |
+
+Paired stage-1 coverage differences against linear retention: logistic +8.0
+points (MCSE 3.0), true retention +6.0 points (MCSE 4.1). All final-stage
+results are identical across the retained candidates (coverage 98.0%, RMSE
+0.01597). One assessment per candidate exceeded the 0.001 integration-resolution
+budget (maximum change 0.0012 from 128 to 512 nodes). No candidate made a
+below-margin recommendation. Half-widths, recommendation counts and RMSE
+ratios were computed after the run from the saved worker records.
+
+### Predictions against outcomes
+
+- **R5: neither confirmed nor refuted.** Linear-retention SD is 1.13, between
+  the 1.10 refutation line and the predicted 1.15; coverage is 89.0%, against
+  81.7% on the earlier 12-triple block. The problem is real but smaller than the
+  first screen suggested, as a 12-triple estimate might be.
+- **R1: retention is the cause, the coverage gain short of prediction.** True
+  retention brings SD to 1.04, as predicted, but the paired coverage gain is
+  6.0 points, short of the 8 predicted and clear of the 3-point refutation
+  line. The decisive numbers are the others: stage-1 RMSE falls 45%, the
+  median half-width falls from 0.051 to 0.032, and recommendations double from
+  15 to 32. These match the complete-follow-up target almost exactly. With
+  retention known, the retained target is about as estimable as the complete
+  one.
+- **R2: refuted as written on coverage, supported on accuracy.** Logistic
+  retention raises coverage by 8 points, more than the oracle's 6. But it
+  reduces RMSE by only 7%, within one jackknife SE of nothing, and widens the
+  intervals slightly (SD 0.95). It covers by being wider, not by being right.
+  This is the case where coverage alone would have picked the wrong repair.
+- **R3: confirmed.** Final-stage results are identical across retained
+  candidates; the complete-follow-up SD is 1.03.
+- **R4: confirmed.** Every stage-1 mean lies within ±0.05.
+
+### What this establishes
+
+The retained target's extra cost is retention *estimation*, not the reward and
+transition fits and not the link. Knowing P(return) removes almost all of the
+gap to the complete target: in error, in interval width and in how often the
+agent can recommend. The logistic link changes almost nothing, because at the
+responses that matter the linear and logistic fits err by similar amounts.
+That points at the precision of the retention estimate, not its shape: with
+800 patients the per-arm design (five indicators and five arm-by-response
+interactions) is estimated from a limited number of dropout events.
+
+Two consequences:
+
+1. **Decision §5 now has a measured price.** In this world, defining dropout as
+   the end of benefit costs about twice the interval width and half the
+   recommendations, unless retention can be estimated much better. That is a
+   reason to make the decision deliberately, not a reason to choose either
+   answer.
+2. **The next modelling question is retention precision.** Candidates include
+   a more parsimonious design (for example, response slopes shared within
+   clinically defined route classes rather than per arm, which is a reviewable
+   assumption), more patients, or auxiliary information about why patients
+   leave. Each must be pre-registered and judged on RMSE and width as well as
+   coverage, which this study showed can reward the wrong fix.
+
+This block (203210081) is now consumed development data. The confirmation
+block (203010081) stays uninspected. No serving model changed.

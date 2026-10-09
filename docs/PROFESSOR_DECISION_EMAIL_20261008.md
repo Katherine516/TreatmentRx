@@ -37,6 +37,12 @@ Adding ALT as a stage-1 tailoring variable removed that error and raised stage-1
 coverage by 6 to 7 points, to 89-94%, in a development screen. It is one
 cause, not the whole gap, and the served model is unchanged.
 
+Question 1 below now has a measured price. If dropout ends benefit, the model
+must also estimate the probability of staying in care. In our simulation that
+estimate roughly doubles interval width and halves how often the agent can
+recommend; with the true probability substituted, the two targets perform
+almost identically.
+
 Could you advise on three decisions?
 
 1. Does dropout represent **missing follow-up** while benefit continues, or
@@ -70,5 +76,7 @@ Best regards,
   as a paired intervention effect. Both are synthetic development studies.
 - Stage-1 ALT mechanism: `ALT_HISTORY_TEST_20261008.md` and invariant 89;
   fresh block 203110081, predictions committed before the run (`645eaaf`).
+- Retention cost: `RETENTION_DIAGNOSIS_20261008.md`; fresh block 203210081,
+  predictions committed before the run (`1a7c8a8`).
 - Detailed checklist: `PROFESSOR_EMAIL.md`. Current open decisions, including
   comorbidity routing: `OPEN_CLINICAL_DECISIONS.md`.
