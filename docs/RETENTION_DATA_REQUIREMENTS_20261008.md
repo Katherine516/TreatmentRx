@@ -78,3 +78,28 @@ safe action/history/event cross-tabs. Next, if approved, define one linked,
 pseudonymous longitudinal extract. No real cohort has been obtained or requested
 by this implementation. A sample-size plan must address probability accuracy
 where policy integration uses it, not merely the total number of patients.
+
+## Reviewer decision sheet (not submitted)
+
+Complete these fields before using a real auxiliary cohort. All entries remain
+pending; software experiments must not supply the clinical answers.
+
+| Decision | Required recorded answer | Consequence if unresolved |
+| --- | --- | --- |
+| Scientific target | Missing observation, end of benefit, or a separately defined intercurrent-event strategy; named owner and date | Keep complete and retained research targets separate |
+| Return window | Index decision, expected opportunity to return, grace period, administrative end and ascertainment source | A return label is not comparable across sources |
+| Stage dependence | Whether risk windows or follow-up opportunities change across decisions; stage-specific counts | Do not assume pooled probabilities transport across stages |
+| Permissible grouping | Named actions, exceptions, response interactions and rationale; explicit approval or rejection | Retain arm-specific estimates; synthetic grouping is not clinical approval |
+| Auxiliary transport | Eligibility, site/calendar, capture, time window and variable definitions compared with the target cohort | More auxiliary patients cannot substitute for comparability |
+| Patient overlap | Authorized linkage method and disjointness or joint-resampling plan | Do not call overlapping cohorts independent |
+| Evidence threshold | Joint precision, calibration, false-benefit and unavailable-fit criteria; subgroup scope | No model promotion based on narrower intervals alone |
+
+The next authorized data interaction would be a disclosure-safe aggregate
+feasibility review, not a patient-level download. No custodian has been contacted,
+no access request has been submitted, and the professor email remains on hold.
+
+Clinical approval of a rationale is not empirical evidence of equality. The
+completed synthetic robustness screen (`RETENTION_ROBUSTNESS_RESULTS_20261008.md`)
+finds severe undercoverage when hard grouping is wrong. Require within-group
+heterogeneity and transport checks as well as review; do not promote the current
+hard-grouped research candidate from its favorable-world precision gain.

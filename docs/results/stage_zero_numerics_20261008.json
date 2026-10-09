@@ -1,0 +1,79 @@
+{
+  "all_refinement_checks_within_budget": true,
+  "clinical_release": false,
+  "comparisons_to_joint4096": {
+    "joint1024": {
+      "assessments": 8,
+      "maximum_absolute_contrast_change": 0.00011287146633698342,
+      "over_budget": 0,
+      "requested": 8,
+      "total_seconds": 17.962259840999973
+    },
+    "joint256": {
+      "assessments": 8,
+      "maximum_absolute_contrast_change": 0.0002676238597189365,
+      "over_budget": 0,
+      "requested": 8,
+      "total_seconds": 4.340922062000043
+    },
+    "joint4096": {
+      "total_seconds": 80.17192553199999
+    },
+    "nested16": {
+      "assessments": 8,
+      "maximum_absolute_contrast_change": 0.002391272231153957,
+      "over_budget": 4,
+      "requested": 8,
+      "total_seconds": 2.0373767480000406
+    },
+    "nested64": {
+      "assessments": 8,
+      "maximum_absolute_contrast_change": 0.0004822137847425856,
+      "over_budget": 0,
+      "requested": 8,
+      "total_seconds": 29.128785142999995
+    },
+    "shiftA4096": {
+      "assessments": 8,
+      "maximum_absolute_contrast_change": 0.00012226208668845995,
+      "over_budget": 0,
+      "requested": 8,
+      "total_seconds": 80.408329033
+    },
+    "shiftB4096": {
+      "assessments": 8,
+      "maximum_absolute_contrast_change": 7.305424094031926e-05,
+      "over_budget": 0,
+      "requested": 8,
+      "total_seconds": 79.92898870299996
+    }
+  },
+  "default_integration_changed": false,
+  "failures": [],
+  "fine_terminal_support": {
+    "cells": 48,
+    "empty": 0,
+    "endpoint_only": 0,
+    "minimum_nonempty_independent_patients": 3
+  },
+  "minimum_transition_cell": 16,
+  "protocol": {
+    "budget": 0.001,
+    "cohort_size": 800,
+    "confirmation": false,
+    "profiles": 2,
+    "seeds": [
+      203910081,
+      203910091
+    ],
+    "version": "stage-zero-joint-path-screen-v1"
+  },
+  "scope": "empirical_resolution_check_not_absolute_error_bound_or_statistical_calibration",
+  "source_sha256": "105b5929b04e6a3ec3ec2e1fa258d4351f218518a674426f65d2d465e9d605d3",
+  "terminal_ridge_contrast_sensitivity": {
+    "0.0001": 1.2884405184432346e-06,
+    "1e-08": 1.2884534661417035e-08
+  },
+  "workers_completed": 2,
+  "workers_requested": 2
+}

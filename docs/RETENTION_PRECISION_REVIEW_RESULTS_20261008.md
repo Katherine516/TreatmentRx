@@ -5,6 +5,11 @@ the retention diagnosis and its raw artifacts, the affected estimation and
 feedback paths, and the unchanged operational layer audit. All documentation
 is English. The professor email remains unsent; all clinical gates stay closed.
 
+Follow-up completed: `RETENTION_ROBUSTNESS_RESULTS_20261008.md` tests grouping,
+stage dependence and auxiliary transport; `STAGE_ZERO_NUMERICAL_RESULTS_20261008.md`
+records the numerical/support checks. The favorable results below are retained
+as historical evidence, not an endorsement of hard grouping under misspecification.
+
 ## Review findings and implemented corrections
 
 | Finding | Evaluation | Action |

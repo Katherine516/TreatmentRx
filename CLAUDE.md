@@ -15,7 +15,7 @@ translating prose; do not translate raw data or quoted source material in place.
 ## Commands
 
 ```bash
-PYTHONPATH=src python3 -m unittest discover -s tests    # 1213 tests, ~13 min
+PYTHONPATH=src python3 -m unittest discover -s tests    # 1224 tests, runtime depends on concurrent studies
 PYTHONPATH=src python3 -m treatmentrx.cli demo          # one patient end to end
 PYTHONPATH=src python3 -m treatmentrx.cli evaluate      # estimator scorecard
 PYTHONPATH=src python3 -m treatmentrx.cli regimens      # synthetic dose-aware study + HTML case; research-only
@@ -131,6 +131,15 @@ is in `docs/INVARIANTS.md`.
 - **Figures in `docs/INVARIANTS.md` are historical**: each describes the rules
   when it was measured. Check its recorded protocol and artifact before quoting
   it; do not repeat completed experiments solely to recover their results.
+- **Retention robustness is not established.** The five-world screen completes
+  40 datasets and 11,200 candidate bootstrap evaluations. Hard grouping covers
+  only 8.3% under violated grouping; stage-pooled full logistic covers 70.8%
+  under stage shift. Incompatible auxiliary follow-up covers 79.2% despite
+  precision gains. Joint-path stage-zero checks pass on eight fresh and 12
+  historical target/profiles, but sparse cells remain. See
+  `docs/RETENTION_ROBUSTNESS_RESULTS_20261008.md`. Next: stage conditioning and
+  target-population auxiliary calibration; no hard-group promotion, serving
+  change or confirmation. Clinical decisions and email remain on hold.
 
 ## Hard constraints
 

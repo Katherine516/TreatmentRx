@@ -4,6 +4,10 @@ This is a readiness checklist, not a frozen confirmation protocol or approval.
 No email, access application, patient contact or deployment is authorized.
 See `CONTINUATION_STABILITY_PROTOCOL_20261008.md` for the current development
 screen and `REAL_DATA_FEASIBILITY_PROTOCOL.md` for the data-review framework.
+The later retention robustness and stage-zero numerical screen is specified in
+`RETENTION_ROBUSTNESS_PROTOCOL_20261008.md`. It is development work, not a change
+to the confirmation hold. The reviewer decision sheet is in
+`RETENTION_DATA_REQUIREMENTS_20261008.md`.
 
 ## What must be fixed before confirmation
 

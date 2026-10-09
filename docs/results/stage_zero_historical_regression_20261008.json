@@ -1,0 +1,85 @@
+{
+  "clinical_release": false,
+  "failures": [],
+  "scope": "selected_historical_numerical_regression_not_fresh_validation",
+  "source_sha256": "105b5929b04e6a3ec3ec2e1fa258d4351f218518a674426f65d2d465e9d605d3",
+  "workers_completed": 6,
+  "workers_requested": 6,
+  "worlds": {
+    "nonlinear_transition": {
+      "completed": 4,
+      "maximum_original_point_drift": 0.0,
+      "old_nested_refinement_over_budget": 2,
+      "original16_vs_joint4096_maximum": 0.0017266173685232347,
+      "refinements": {
+        "joint1024": {
+          "maximum": 4.8902911602866084e-05,
+          "over_budget": 0
+        },
+        "joint256": {
+          "maximum": 0.00030686086980594163,
+          "over_budget": 0
+        },
+        "shiftA4096": {
+          "maximum": 4.129796411111997e-05,
+          "over_budget": 0
+        },
+        "shiftB4096": {
+          "maximum": 8.362045439591625e-05,
+          "over_budget": 0
+        }
+      },
+      "requested": 4
+    },
+    "stage_zero": {
+      "completed": 4,
+      "maximum_original_point_drift": 0.0,
+      "old_nested_refinement_over_budget": 2,
+      "original16_vs_joint4096_maximum": 0.002050318563917214,
+      "refinements": {
+        "joint1024": {
+          "maximum": 8.352187407867362e-05,
+          "over_budget": 0
+        },
+        "joint256": {
+          "maximum": 0.00025410779474493994,
+          "over_budget": 0
+        },
+        "shiftA4096": {
+          "maximum": 8.150223790992506e-05,
+          "over_budget": 0
+        },
+        "shiftB4096": {
+          "maximum": 5.434927790111746e-05,
+          "over_budget": 0
+        }
+      },
+      "requested": 4
+    },
+    "weak_support": {
+      "completed": 4,
+      "maximum_original_point_drift": 0.0,
+      "old_nested_refinement_over_budget": 2,
+      "original16_vs_joint4096_maximum": 0.0021534544627977575,
+      "refinements": {
+        "joint1024": {
+          "maximum": 0.00010379822655903759,
+          "over_budget": 0
+        },
+        "joint256": {
+          "maximum": 0.00018005156293110502,
+          "over_budget": 0
+        },
+        "shiftA4096": {
+          "maximum": 4.725558793960971e-05,
+          "over_budget": 0
+        },
+        "shiftB4096": {
+          "maximum": 0.00014698764384046825,
+          "over_budget": 0
+        }
+      },
+      "requested": 4
+    }
+  }
+}

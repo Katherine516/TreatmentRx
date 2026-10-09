@@ -12,6 +12,28 @@ experiments merely to recover their results.
 
 ## Continuation checkpoint, 2026-10-08
 
+### Retention robustness and stage-zero numerics
+
+The next diagnostic priorities are complete; see
+`docs/RETENTION_ROBUSTNESS_RESULTS_20261008.md`. Forty fresh datasets across five
+worlds complete all 11,200 candidate bootstrap evaluations. Hard grouping fails
+when its restriction is violated: stage-1 family coverage is 8.3% versus 95.8%
+for full logistic. Stage-pooled full logistic covers 70.8% in a stage-shift world;
+large auxiliary data with incompatible follow-up cover 79.2% despite lower RMSE
+and narrower intervals. Two original predictions fail in magnitude and are
+retained as failures. No model is promoted. Next: explicit stage conditioning,
+then target-population auxiliary recalibration, with grouping kept out of
+promotion and clinical decisions still pending.
+
+`docs/STAGE_ZERO_NUMERICAL_RESULTS_20261008.md` records a joint-path numerical
+candidate: all eight fresh and 12 selected historical refinement checks meet
+the budget; the historical fitted contrasts reproduce exactly. This does not
+establish statistical calibration, and finer support cells still contain only
+three patients. Full regression exercised 1,224 tests; its lone stale-doc-count
+failure was corrected and the 23 documentation tests rerun successfully.
+All six serving audit sections remain unchanged; confirmation and email remain
+on hold. The earlier results below are historical checkpoints, not current gates.
+
 ### Retention precision after reviewing Claude's diagnosis
 
 `docs/RETENTION_PRECISION_REVIEW_RESULTS_20261008.md` records the latest review
