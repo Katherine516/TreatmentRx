@@ -19,7 +19,7 @@ from statistics import NormalDist
 from treatmentrx.arms import TREATMENT_ARMS, REFERENCE_ARM
 from treatmentrx.estimation import linalg
 from treatmentrx.estimation.bounded_continuation import BoundedNormalRegression, action_row
-from treatmentrx.estimation.censoring import CensoringModel
+from treatmentrx.estimation.censoring import CensoringModel, LogisticRetentionModel
 from treatmentrx.score_target import legacy_score_target
 
 STATE_KEYS = ("das28", "crp", "anti_ccp", "prior_tnf", "egfr", "alt")
@@ -134,7 +134,8 @@ class IntegratedContinuationModel:
     """
 
     def __init__(self, cohort, policy, policy_id, target="complete_followup",
-                 n_stages=3, min_arm_count=5, integration_nodes=32, bounded_solver="em"):
+                 n_stages=3, min_arm_count=5, integration_nodes=32, bounded_solver="em",
+                 retention="linear", retention_model=None):
         if (not cohort or not callable(policy) or not isinstance(policy_id, str) or not policy_id
                 or target not in ("complete_followup", "retained")
                 or type(n_stages) is not int or n_stages < 2
@@ -155,6 +156,18 @@ class IntegratedContinuationModel:
                 if stage.arm not in self.arms:
                     raise ValueError("Unknown observed action")
         self.censoring = CensoringModel(cohort)
+        # The retained target multiplies future benefit by P(return). Weights
+        # always come from `self.censoring`; only that multiplier can change.
+        # `retention_model` lets a feedback diagnostic substitute a known
+        # probability; an estimator must never be handed one.
+        if retention not in ("linear", "logistic"):
+            raise ValueError("retention must be 'linear' or 'logistic'")
+        if retention_model is not None:
+            self.retention, retention_name = retention_model, type(retention_model).__name__
+        elif retention == "logistic":
+            self.retention, retention_name = LogisticRetentionModel(cohort), "logistic"
+        else:
+            self.retention, retention_name = self.censoring, "linear"
         for j in range(n_stages):
             rows, values, weights = [], [], []
             ids = {a: set() for a in self.arms}
@@ -179,6 +192,7 @@ class IntegratedContinuationModel:
                             "transition_support": {str(j): t.support for j, t in self.transitions.items()},
                             "binary_transition_support": {str(j): t.binary_support for j,t in self.transitions.items()},
                             "bounded_solver":bounded_solver,
+                            "retention_model":retention_name,
                             "transition_error_assumption": "conditionally independent latent normal margins",
                             "fit_mode": "full_data_parametric_plugin_no_crossfit"}
 
@@ -208,7 +222,7 @@ class IntegratedContinuationModel:
                 if chosen not in self.arms:
                     raise ValueError("Frozen continuation selected an unknown action")
                 future_value += mass*self.raw_q(following, chosen, stage+1)
-            retention = (self.censoring.continuation_probability(features, outcome, arm)
+            retention = (self.retention.continuation_probability(features, outcome, arm)
                          if self.target == "retained" else 1.)
             continuation += retention*future_value
         value = immediate+continuation/len(self.nodes)

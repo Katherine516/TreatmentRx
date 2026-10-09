@@ -37,6 +37,26 @@ BASE_SEED = 202920081
 INTEGRATION_NODES = 32  # 64 nodes after antithetic pairing.
 AUDIT_NODES = 128  # 256 nodes; point-fit precision diagnostic.
 METHODS = ("bounded_complete", "integrated_complete", "bounded_retained", "integrated_retained")
+# Protocol v3 asks one question: is the retained target's undercoverage the
+# retention multiplier? The oracle candidate substitutes the generator's own
+# return probability inside this feedback study only.
+RETENTION_METHODS = ("integrated_complete", "integrated_retained",
+                     "integrated_retained_logistic", "integrated_retained_oracle_retention")
+RETENTION_BASE_SEED = 203210081
+
+
+class GeneratorRetention:
+    """The generator's true P(return). Diagnostic only; never an estimator input.
+
+    It answers what the retained-benefit fit would look like if retention were
+    known exactly, so that whatever error remains belongs to the reward and
+    transition fits. Passing it to a served or estimated model would be using
+    simulator truth as data.
+    """
+
+    def continuation_probability(self, features, outcome, arm):
+        from treatmentrx.simulation import ra_cohort as rc
+        return 1.0 - rc.dropout_probability(features, outcome, arm)
 STAGES = (1, 2)
 PAIRS = tuple(combinations(sorted(TREATMENT_ARMS), 2))
 
@@ -49,9 +69,9 @@ def protocol(replications=20, cohort_size=400, patients=10, bootstrap_replicates
             raise ValueError(f"{key} must be a valid positive integer")
     if type(base_seed) is not int or base_seed < 0:
         raise ValueError("base_seed must be a nonnegative integer")
-    if version not in ("v1","v2") or scenario not in ("baseline","stage_zero","weak_support","nonlinear_transition"):
+    if version not in ("v1","v2","v3") or scenario not in ("baseline","stage_zero","weak_support","nonlinear_transition"):
         raise ValueError("Unknown integration protocol or scenario")
-    if version == "v1" and scenario != "baseline":
+    if version in ("v1","v3") and scenario != "baseline":
         raise ValueError("Stress scenarios require the v2 protocol")
     config = {"version": "integrated-continuation-development-"+version, "replications": replications,
             "cohort_size": cohort_size, "patients": patients, "bootstrap_replicates": bootstrap_replicates,
@@ -74,6 +94,14 @@ def protocol(replications=20, cohort_size=400, patients=10, bootstrap_replicates
             transition_alt_curve=20. if scenario=="nonlinear_transition" else 0.,
             comparison="same_data_ALT_history_vs_integration_no_selection",
             optimal_reference_computed=False)
+    if version == "v3":
+        if base_seed in (BASE_SEED,203010081,202930081,202940081,202950081,202960081,203110081):
+            raise ValueError("v3 requires a fresh development seed, not a consumed or reserved block")
+        config.update(methods=list(RETENTION_METHODS), scenario="baseline", bounded_solver="newton",
+            stages=[1,2], integration_nodes=128, integration_audit_nodes=512, transition_alt_curve=0.,
+            comparison="retention_multiplier_substitution_same_data_no_selection",
+            oracle_use="feedback_diagnostic_only_never_an_estimator_input",
+            optimal_reference_computed=False)
     return config
 
 
@@ -81,18 +109,20 @@ def _fit(method, cohort, policy, config=None):
     config = config or {"methods":METHODS,"integration_nodes":2*INTEGRATION_NODES}
     if method not in config["methods"]:
         raise ValueError("Unknown prespecified integration-study candidate")
-    target = "retained" if method.endswith("retained") else "complete_followup"
+    target = "retained" if "_retained" in method else "complete_followup"
     if method.startswith("integrated_"):
         return IntegratedContinuationModel(cohort, policy, policy.policy_id, target=target,
                                            integration_nodes=config["integration_nodes"]//2,
-                                           bounded_solver=config.get("bounded_solver","em"))
+                                           bounded_solver=config.get("bounded_solver","em"),
+                                           retention="logistic" if method.endswith("_logistic") else "linear",
+                                           retention_model=GeneratorRetention() if method.endswith("_oracle_retention") else None)
     return FixedContinuationModel(cohort, policy, policy.policy_id, target=target,
         alt_history="_alt_" in method, terminal_method="linear" if method.startswith("linear_") else "censored_normal",
         bounded_solver=config.get("bounded_solver","em"))
 
 
 def _target(method):
-    return qr.RETAINED if method.endswith("retained") else qr.COMPLETE_FOLLOWUP
+    return qr.RETAINED if "_retained" in method else qr.COMPLETE_FOLLOWUP
 
 
 def _predictions(model, profiles):
@@ -289,10 +319,22 @@ def summarise(results, failures, config):
             "assessments":len(values),"assessment_requested":requested,
             "over_budget":sum(r["maximum_absolute_contrast_change"]>config["integration_contrast_budget"] for r in values),
             "maximum_absolute_contrast_change":max((r["maximum_absolute_contrast_change"] for r in values),default=None)}
+    for method in config["methods"]:
+        report["methods"][method]["standardized_error"] = {
+            str(stage): _standardized(results, method, stage) for stage in config["stages"]}
     report["paired_coverage"] = {}
+    if config["version"].endswith("v3"):
+        # Every retained variant against the default linear-retention fit.
+        for method in ("integrated_retained_logistic", "integrated_retained_oracle_retention"):
+            for stage in config["stages"]:
+                report["paired_coverage"][f"{method}_vs_integrated_retained_stage_{stage}"] = \
+                    _paired(results, failures, config, method, "integrated_retained", stage)
+        return report
     for target in ("complete","retained"):
         for stage in config["stages"]:
             comparator = "bounded_alt_"+target if "bounded_alt_"+target in config["methods"] else "bounded_"+target
+            if comparator not in config["methods"]:
+                continue
             differences = [(sum(r["all_pairs_point_covered"] for r in result["rows"]
                                 if r["method"]=="integrated_"+target and r["stage"]==stage)
                            -sum(r["all_pairs_point_covered"] for r in result["rows"]
@@ -304,6 +346,26 @@ def summarise(results, failures, config):
                 "difference":center,
                 "monte_carlo_se":math.sqrt(sum((d-center)**2 for d in differences)/(count*(count-1))) if count>1 else None}
     return report
+
+
+def _standardized(results, method, stage):
+    """(estimate - reference) / reported SE: a shift is bias, spread above 1 is width."""
+    z = [p["estimation_error"]/p["standard_error"] for result in results for row in result["rows"]
+         if row["method"] == method and row["stage"] == stage for p in row["pairs"] if p["standard_error"]]
+    if len(z) < 2:
+        return None
+    mean = sum(z)/len(z)
+    return {"pairs": len(z), "mean": mean, "sd": math.sqrt(sum((v-mean)**2 for v in z)/(len(z)-1))}
+
+
+def _paired(results, failures, config, method, comparator, stage):
+    differences = [(sum(r["all_pairs_point_covered"] for r in result["rows"] if r["method"]==method and r["stage"]==stage)
+                    - sum(r["all_pairs_point_covered"] for r in result["rows"] if r["method"]==comparator and r["stage"]==stage))
+                   / config["patients"] for result in results] + [0.]*len(failures)
+    center = sum(differences)/config["replications"]
+    count = len(differences)
+    return {"difference": center,
+            "monte_carlo_se": math.sqrt(sum((d-center)**2 for d in differences)/(count*(count-1))) if count > 1 else None}
 
 
 def _run_one(seed,config):
@@ -350,7 +412,7 @@ def main():
                           ("reference-draws",3200),("base-seed",BASE_SEED),("jobs",4)):
         parser.add_argument("--"+name,type=int,default=default)
     parser.add_argument("--output-dir")
-    parser.add_argument("--version",choices=("v1","v2"),default="v1")
+    parser.add_argument("--version",choices=("v1","v2","v3"),default="v1")
     parser.add_argument("--scenario",choices=("baseline","stage_zero","weak_support","nonlinear_transition"),default="baseline")
     parser.add_argument("--worker",action="store_true",help=argparse.SUPPRESS)
     args = parser.parse_args()
