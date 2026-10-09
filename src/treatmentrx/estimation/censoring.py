@@ -177,12 +177,11 @@ class LogisticRetentionModel(CensoringModel):
     """The same retention design on the logit scale, for use as a multiplier.
 
     `CensoringModel` fits P(return) as a linear probability model. That is
-    adequate for its job, which is forming stabilised, clipped weights: the
-    coverage diagnosis found that replacing its probabilities with the
-    generator's changed no stage-1 result. It is not adequate when the
-    probability itself multiplies a future value, which is what the
-    retained-benefit target does. There a linear fit to a sigmoid is a bias the
-    bootstrap cannot see, because each resample refits the same wrong shape.
+    used for stabilised, clipped weights. A prior synthetic diagnosis found
+    little benefit from replacing those weights with true probabilities; that
+    does not establish their adequacy in other settings. As a retained-benefit
+    multiplier, probability error directly affects future value. Changing the
+    link can change both bias and variance, not only one of them.
 
     This fits the identical design (treatment-free basis, response, arm
     indicators and arm-by-response interactions) by iteratively reweighted
@@ -210,7 +209,7 @@ class LogisticRetentionModel(CensoringModel):
             reached = sum(1 for t in cohort if t.n_observed > stage_index)
             self._marginal[stage_index] = max(reached / total, PROBABILITY_FLOOR)
         if not design or len(design) <= len(design[0]):
-            return
+            raise ValueError("Insufficient observations for logistic retention")
         beta = [0.0] * len(design[0])
         for iteration in range(1, self.MAX_ITERATIONS + 1):
             working, weights = [], []
@@ -236,7 +235,7 @@ class LogisticRetentionModel(CensoringModel):
     ) -> float:
         """Estimated P(patient returns for the next decision point)."""
         if not self._coefficients:
-            return 1.0
+            raise ValueError("Logistic retention is not fitted")
         eta = linalg.dot(self._row(features, outcome, arm), self._coefficients)
         probability = 1.0 / (1.0 + math.exp(-eta)) if eta > -700 else 0.0
         return clamp(probability, PROBABILITY_FLOOR, 1.0)

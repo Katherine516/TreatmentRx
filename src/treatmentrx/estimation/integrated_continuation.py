@@ -163,6 +163,8 @@ class IntegratedContinuationModel:
         if retention not in ("linear", "logistic"):
             raise ValueError("retention must be 'linear' or 'logistic'")
         if retention_model is not None:
+            if not callable(getattr(retention_model,"continuation_probability",None)):
+                raise ValueError("Retention multiplier must provide continuation_probability")
             self.retention, retention_name = retention_model, type(retention_model).__name__
         elif retention == "logistic":
             self.retention, retention_name = LogisticRetentionModel(cohort), "logistic"
@@ -224,6 +226,8 @@ class IntegratedContinuationModel:
                 future_value += mass*self.raw_q(following, chosen, stage+1)
             retention = (self.retention.continuation_probability(features, outcome, arm)
                          if self.target == "retained" else 1.)
+            if not math.isfinite(retention) or not 0<=retention<=1:
+                raise ValueError("Retention multiplier returned an invalid probability")
             continuation += retention*future_value
         value = immediate+continuation/len(self.nodes)
         if not math.isfinite(value):

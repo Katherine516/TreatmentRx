@@ -12,6 +12,7 @@ weight learning in this study. Each requested attempt is durably retained.
 from __future__ import annotations
 
 import argparse
+from copy import copy
 from collections import defaultdict
 from concurrent.futures import ThreadPoolExecutor, as_completed
 from dataclasses import asdict
@@ -26,6 +27,7 @@ from treatmentrx.estimation.bounded_continuation import FixedContinuationModel
 from treatmentrx.estimation.integrated_continuation import IntegratedContinuationModel, normal_nodes
 from treatmentrx.estimation.inference import normal_critical_value, simultaneous_alpha
 from treatmentrx.estimation.q_learning import QLearningModel, DEFAULT_POOLING_RIDGE
+from treatmentrx.estimation.retention_precision import PrecisionRetentionModel
 from treatmentrx.feedback import qualified_reference as qr
 from treatmentrx.feedback.coverage_diagnosis import clamp_probability
 from treatmentrx.feedback.study_artifacts import StudyStore
@@ -43,6 +45,13 @@ METHODS = ("bounded_complete", "integrated_complete", "bounded_retained", "integ
 RETENTION_METHODS = ("integrated_complete", "integrated_retained",
                      "integrated_retained_logistic", "integrated_retained_oracle_retention")
 RETENTION_BASE_SEED = 203210081
+PRECISION_BASE_SEED = 203310081
+PRECISION_METHODS = ("integrated_complete", "integrated_retained",
+    "integrated_retained_full", "integrated_retained_shrunk", "integrated_retained_grouped",
+    "integrated_retained_aux_small", "integrated_retained_aux_large")
+# This is a synthetic burden grouping, NOT an approved clinical route grouping.
+SIMULATION_RETENTION_GROUPS = {a:"synthetic_high_burden" if a in ("IL-6 inhibitor","rituximab")
+                              else "synthetic_other" for a in TREATMENT_ARMS}
 
 
 class GeneratorRetention:
@@ -69,9 +78,9 @@ def protocol(replications=20, cohort_size=400, patients=10, bootstrap_replicates
             raise ValueError(f"{key} must be a valid positive integer")
     if type(base_seed) is not int or base_seed < 0:
         raise ValueError("base_seed must be a nonnegative integer")
-    if version not in ("v1","v2","v3") or scenario not in ("baseline","stage_zero","weak_support","nonlinear_transition"):
+    if version not in ("v1","v2","v3","v4") or scenario not in ("baseline","stage_zero","weak_support","nonlinear_transition"):
         raise ValueError("Unknown integration protocol or scenario")
-    if version in ("v1","v3") and scenario != "baseline":
+    if version in ("v1","v3","v4") and scenario != "baseline":
         raise ValueError("Stress scenarios require the v2 protocol")
     config = {"version": "integrated-continuation-development-"+version, "replications": replications,
             "cohort_size": cohort_size, "patients": patients, "bootstrap_replicates": bootstrap_replicates,
@@ -102,7 +111,89 @@ def protocol(replications=20, cohort_size=400, patients=10, bootstrap_replicates
             comparison="retention_multiplier_substitution_same_data_no_selection",
             oracle_use="feedback_diagnostic_only_never_an_estimator_input",
             optimal_reference_computed=False)
+    if version == "v4":
+        consumed = (202710071,202810081,202910081,202920081,202930081,202940081,
+                    202950081,202960081,203010081,203110081,203210081)
+        # Reject overlap anywhere in the requested triples, not only equality
+        # with a historical block's first policy seed. Reserve 20,000 seeds for
+        # each listed block, including the untouched confirmation block.
+        requested_last = base_seed+10*(replications-1)+3
+        if any(base_seed<=old+19999 and requested_last>=old for old in consumed):
+            raise ValueError("v4 seed range overlaps consumed or reserved development/confirmation data")
+        config.update(methods=list(PRECISION_METHODS),scenario="baseline",bounded_solver="newton",
+            stages=[1,2],integration_nodes=256,integration_audit_nodes=1024,transition_alt_curve=0.,
+            comparison="retention_precision_same_backbone_no_selection",optimal_reference_computed=False,
+            retention_arm_penalty=.1,retention_probability_floor=.05,
+            retention_groups=SIMULATION_RETENTION_GROUPS,
+            grouping_id="synthetic_burden_v1_not_clinically_approved",
+            auxiliary_retention_patients=4*cohort_size,
+            auxiliary_seed_offset=3,oracle_use="feedback_probability_audit_only_not_fitted")
     return config
+
+
+def _precision_batch(cohort, auxiliary_small, auxiliary_large, policy, config):
+    """Refit a shared backbone once, then each multiplier on its declared data.
+
+    Copying a fitted backbone avoids identical duplicate work. Each bootstrap
+    still refits every nuisance and each estimated retention model; no fit is
+    carried over from the point estimate or a previous bootstrap draw.
+    """
+    models, failures = {},{}
+    try:
+        backbone = IntegratedContinuationModel(cohort,policy,policy.policy_id,
+            target="complete_followup",integration_nodes=config["integration_nodes"]//2,bounded_solver="newton")
+    except (ValueError,ArithmeticError) as exc:
+        return {},{m:_failure("fit",exc) for m in config["methods"]}
+    for method in config["methods"]:
+        try:
+            model = copy(backbone)
+            model._cache = {}
+            model.diagnostics = dict(backbone.diagnostics)
+            if method != "integrated_complete":
+                model.target = "retained"
+            if method in ("integrated_complete","integrated_retained"):
+                model.retention = backbone.censoring
+            else:
+                sample = auxiliary_small if method.endswith("aux_small") else auxiliary_large if method.endswith("aux_large") else cohort
+                grouped = method.endswith("grouped")
+                model.retention = PrecisionRetentionModel(sample,n_stages=3,
+                    arm_penalty=config["retention_arm_penalty"] if method.endswith("shrunk") else 1e-4,
+                    arm_groups=config["retention_groups"] if grouped else None,
+                    grouping_id=config["grouping_id"] if grouped else None,
+                    probability_floor=config["retention_probability_floor"])
+            model.diagnostics.update(retention_model=method,
+                retention_fit=getattr(model.retention,"diagnostics",None),
+                shared_backbone_refitted_per_bootstrap=True)
+            models[method] = model
+        except (ValueError,ArithmeticError) as exc:
+            failures[method] = _failure("fit",exc)
+    return models,failures
+
+
+def _retention_audit(models, profiles):
+    """Feedback-only known-probability benchmark at fixed response probes.
+
+    These probe responses are design points, not a patient outcome forecast.
+    The true probability is never supplied to an estimated component.
+    """
+    from treatmentrx.simulation import ra_cohort as rc
+    output = {}
+    for method,model in models.items():
+        if "_retained" not in method:
+            continue
+        rows = []
+        for patient,stage,features in profiles:
+            if stage==2:
+                continue
+            for arm in TREATMENT_ARMS:
+                for response in (.3,.5,.7,.9):
+                    estimate = model.retention.continuation_probability(features,response,arm)
+                    truth = 1-rc.dropout_probability(features,response,arm)
+                    rows.append({"patient":patient,"stage":stage,"arm":arm,"response":response,
+                        "estimate":estimate,"truth":truth,"error":estimate-truth,
+                        "synthetic_group":SIMULATION_RETENTION_GROUPS[arm],"at_floor":estimate<=.05})
+        output[method] = rows
+    return output
 
 
 def _fit(method, cohort, policy, config=None):
@@ -167,26 +258,43 @@ def worker(seed, config):
         raise ValueError("Policy training did not observe the prespecified three-stage horizon")
     policy = qr.freeze_q_policy(policy_model)
     estimation = generate_ra_cohort(config["cohort_size"], seed+1,transition_fn=transition)
+    precision = config["version"].endswith("v4")
+    auxiliary = generate_ra_cohort(config["auxiliary_retention_patients"],seed+3) if precision else []
+    small_auxiliary = auxiliary[:config["cohort_size"]]
     assessment = generate_ra_cohort(config["patients"], seed+2, dropout=False,transition_fn=transition)
     profiles = [(t.patient_index, j, dict(t.stages[j].features)) for t in assessment for j in config["stages"]]
     references = {(i,j,target): _references(f,j,policy,target,
                    qr.substream_seed(seed+2,"matched-reference",i,j), config["reference_draws"],config)
                   for i,j,f in profiles for target in qr.TARGETS}
     models, points, fit_failures, draws, bootstrap_failures = {}, {}, {}, {}, {}
+    if precision:
+        models,fit_failures = _precision_batch(estimation,small_auxiliary,auxiliary,policy,config)
     for method in config["methods"]:
         draws[method], bootstrap_failures[method] = [], []
         try:
-            candidate = _fit(method, estimation, policy,config)
+            if method in fit_failures:
+                continue
+            candidate = models[method] if precision else _fit(method, estimation, policy,config)
             predictions = _predictions(candidate,profiles)
             models[method], points[method] = candidate, predictions
         except (ValueError, ArithmeticError) as exc:
             fit_failures[method] = _failure("fit",exc)
+            models.pop(method,None)
     rng = random.Random(qr.substream_seed(seed,"conditional-bootstrap"))
+    aux_small_rng = random.Random(qr.substream_seed(seed,"retention-aux-small-bootstrap"))
+    aux_large_rng = random.Random(qr.substream_seed(seed,"retention-aux-large-bootstrap"))
     for replicate in range(config["bootstrap_replicates"]):
         sample = [estimation[rng.randrange(len(estimation))] for _ in estimation]
+        if precision and models:
+            small_sample = [small_auxiliary[aux_small_rng.randrange(len(small_auxiliary))] for _ in small_auxiliary]
+            large_sample = [auxiliary[aux_large_rng.randrange(len(auxiliary))] for _ in auxiliary]
+            fitted_batch,batch_failures = _precision_batch(sample,small_sample,large_sample,policy,
+                dict(config,methods=list(models)))
         for method in models:
             try:
-                fitted = _fit(method,sample,policy,config)
+                if precision and method in batch_failures:
+                    raise ValueError(batch_failures[method]["error"])
+                fitted = fitted_batch[method] if precision else _fit(method,sample,policy,config)
                 draws[method].append({"replicate": replicate, "values": _predictions(fitted,profiles),
                                       "terminal_sd": fitted.terminal.sd if hasattr(fitted,"terminal") else None})
             except (ValueError, ArithmeticError) as exc:
@@ -254,7 +362,10 @@ def worker(seed, config):
              "maximum_absolute_contrast_change":max(abs(refined[i*len(PAIRS)+k]-points[method][i*len(PAIRS)+k])
                                                    for k in range(len(PAIRS)))}
             for i,(patient,stage,_) in enumerate(profiles)]
-    return {"support_planning":support_plan(estimation,config["bootstrap_replicates"]),
+    return {"retention_probability_audit":_retention_audit(models,profiles) if precision else {},
+            "auxiliary_retention_seed":seed+3 if precision else None,
+            "auxiliary_retention_patients":len(auxiliary),
+            "support_planning":support_plan(estimation,config["bootstrap_replicates"]),
             "integration_audit":integration_audit,"seed":seed,"policy_training_seed":seed,"estimation_seed":seed+1,"assessment_seed":seed+2,
             "policy_id":policy.policy_id,"assessment_requested_per_method":len(profiles),
             "fit_failures":fit_failures,"bootstrap_failures":bootstrap_failures,
@@ -323,6 +434,14 @@ def summarise(results, failures, config):
         report["methods"][method]["standardized_error"] = {
             str(stage): _standardized(results, method, stage) for stage in config["stages"]}
     report["paired_coverage"] = {}
+    if config["version"].endswith("v4"):
+        for method in config["methods"]:
+            if method in ("integrated_complete","integrated_retained_full"):
+                continue
+            for stage in config["stages"]:
+                report["paired_coverage"][f"{method}_vs_integrated_retained_full_stage_{stage}"] = \
+                    _paired(results,failures,config,method,"integrated_retained_full",stage)
+        return report
     if config["version"].endswith("v3"):
         # Every retained variant against the default linear-retention fit.
         for method in ("integrated_retained_logistic", "integrated_retained_oracle_retention"):
@@ -412,7 +531,7 @@ def main():
                           ("reference-draws",3200),("base-seed",BASE_SEED),("jobs",4)):
         parser.add_argument("--"+name,type=int,default=default)
     parser.add_argument("--output-dir")
-    parser.add_argument("--version",choices=("v1","v2","v3"),default="v1")
+    parser.add_argument("--version",choices=("v1","v2","v3","v4"),default="v1")
     parser.add_argument("--scenario",choices=("baseline","stage_zero","weak_support","nonlinear_transition"),default="baseline")
     parser.add_argument("--worker",action="store_true",help=argparse.SUPPRESS)
     args = parser.parse_args()
