@@ -120,6 +120,14 @@ is in `docs/INVARIANTS.md`.
   intervals. Oracle substitution removes bias and sampling error together; it
   does not isolate precision. Next: retention precision, judged on RMSE and width as well as coverage. See
   `docs/RETENTION_DIAGNOSIS_20261008.md`.
+- **Retention precision follow-up completed.** Fresh 20-dataset comparison:
+  synthetic grouping cuts stage-1 value RMSE 34.9% versus full logistic;
+  independent retention N=3,200 versus N=800 cuts it 28.3% and narrows intervals
+  26.7%. All 11,200 candidate bootstrap evaluations complete. Grouped/large-cohort
+  stage-1 coverage is 95%/93%, while common terminal coverage is 92%; no release
+  claim follows. See `docs/RETENTION_PRECISION_REVIEW_RESULTS_20261008.md`.
+  Next: grouping/transport robustness, clinical dropout semantics, then local
+  support and stage 0. Grouping is synthetic only; serving remains unchanged.
 - **Figures in `docs/INVARIANTS.md` are historical**: each describes the rules
   when it was measured. Check its recorded protocol and artifact before quoting
   it; do not repeat completed experiments solely to recover their results.

@@ -1,8 +1,9 @@
 # Is the retained-benefit undercoverage the retention model? A pre-registered test
 
 Protocol committed 2026-10-08, before the run. Results are added below in a
-later commit. Research only: no serving change, no clinical gate opened, and the
-oracle candidate is a feedback diagnostic that no estimator may use.
+later commit. Research only: no serving change and no clinical gate opened. The
+oracle multiplier is injected only into the explicitly labeled feedback
+diagnostic; it is not an observed-data method or a serving candidate.
 
 Review update after `d9741a0`: the numerical results and original predictions
 below are retained. Interpretation has been qualified: oracle substitution
@@ -36,8 +37,11 @@ That is the right next step, for three reasons:
 3. **The other two priorities are less urgent.** Local identification matters,
    but the baseline's smallest transition cell holds 10 independent patients
    and every bootstrap fit completed. Stage-0 precision matters for a
-   full-horizon claim, but Layer 1 never serves stage 0. Both remain on the
-   list.
+   full-horizon claim, but the default data contract requires a completed line
+   plus an explicit open decision (at least two line events), so ordinary
+   requests do not reach stage index 0. This is a configured serving limitation,
+   not a reason to omit stage 0 from a full-regime research claim. Both remain
+   on the list.
 
 The dropout target itself is undecided (`OPEN_CLINICAL_DECISIONS.md` §5). A
 cheap diagnosis is still worth running now, because if retention is the
@@ -144,8 +148,10 @@ ratios were computed after the run from the saved worker records.
 
 - **R5: neither confirmed nor refuted.** Linear-retention SD is 1.13, between
   the 1.10 refutation line and the predicted 1.15; coverage is 89.0%, against
-  81.7% on the earlier 12-triple block. The problem is real but smaller than the
-  first screen suggested, as a 12-triple estimate might be.
+  81.7% on the earlier 12-triple block. The observed coverage deficit is smaller,
+  but this is not a pure seed replication: bootstrap draws also increased from
+  40 to 80. Dataset variation and bootstrap Monte Carlo precision may both
+  contribute; the experiment does not isolate those explanations.
 - **R1: retention is a major contributor, the coverage gain short of prediction.** True
   retention brings SD to 1.04, as predicted, but the paired coverage gain is
   6.0 points, short of the 8 predicted and clear of the 3-point refutation
@@ -156,7 +162,8 @@ ratios were computed after the run from the saved worker records.
   it does not establish equivalence of the targets' difficulty more generally.
 - **R2: refuted as written on coverage; accuracy is a post hoc comparison.** Logistic
   retention raises coverage by 8 points, more than the oracle's 6. But it
-  reduces RMSE by only 7%, within one jackknife SE of nothing, and widens the
+  reduces RMSE by about 7%, with a jackknife SE of about four percentage points,
+  and widens the
   intervals slightly (SD 0.95). The coverage gain accompanies modestly improved
   accuracy and wider intervals. It does not prove that logistic regression is
   the wrong model. Accuracy was not R2's prespecified endpoint; coverage alone

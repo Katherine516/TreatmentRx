@@ -52,6 +52,9 @@ preferences or clinical termination from demographics or a missing visit.
    definitions, actions, covariates, response measurement and follow-up capture.
    Audit site/calendar transportability and missingness before transferring its
    probabilities. More patients with incompatible follow-up do not solve precision.
+   Verify that auxiliary and main cohorts have disjoint patient identities; if
+   patients overlap, link them and resample jointly rather than treating repeated
+   people as an independent source of information.
 4. Report losses/returns and independent patients by stage, action, prespecified
    history and site; include calibration and probability tails. Bootstrap whole
    patients, and account for site dependence if the source design requires it.

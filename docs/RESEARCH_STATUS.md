@@ -12,6 +12,21 @@ experiments merely to recover their results.
 
 ## Continuation checkpoint, 2026-10-08
 
+### Retention precision after reviewing Claude's diagnosis
+
+`docs/RETENTION_PRECISION_REVIEW_RESULTS_20261008.md` records the latest review
+and fresh 20-dataset comparison (protocol commit `9f72bad`). The review corrects
+an insufficient-data logistic fallback and qualifies variance-only and
+cross-study interpretations. All 11,200 candidate bootstrap evaluations finish;
+shared backbones are refitted in each of 1,600 patient-bootstrap samples.
+Synthetic grouping reduces stage-1 value RMSE 34.9% versus full logistic;
+increasing independent retention data from 800 to 3,200 reduces it 28.3% and
+narrows intervals 26.7%. Shrinkage helps modestly but misses its predicted 10%
+gain. Grouped/large-cohort stage-1 coverage is 95%/93%; common terminal coverage
+is 92%. The 1,213-test suite passes, but no serving or clinical gate advances.
+Next are grouping/transport robustness and reviewed dropout/data definitions,
+followed by local support and stage-0 precision. The email remains unsent.
+
 ### Stable likelihood and same-data ALT comparison
 
 `docs/CONTINUATION_STABILITY_RESULTS_20261008.md` is the latest continuation

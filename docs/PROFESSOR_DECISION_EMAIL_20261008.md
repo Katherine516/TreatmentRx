@@ -46,6 +46,11 @@ These are synthetic development findings, not clinical costs; the targets also
 have different true treatment contrasts. The diagnostic removes both retention
 bias and sampling error and does not establish that model shape is irrelevant.
 
+A subsequent paired development screen found that a favorable **synthetic**
+burden grouping reduced value-estimation RMSE by 35%, while increasing an
+independent retention cohort from 800 to 3,200 reduced it by 28%. Neither is
+clinically validated; whether any real grouping is defensible needs review.
+
 Could you advise on three decisions?
 
 1. Does dropout represent **missing follow-up** while benefit continues, or
@@ -81,5 +86,7 @@ Best regards,
   fresh block 203110081, predictions committed before the run (`645eaaf`).
 - Retention cost: `RETENTION_DIAGNOSIS_20261008.md`; fresh block 203210081,
   predictions committed before the run (`1a7c8a8`).
+- Retention precision: `RETENTION_PRECISION_REVIEW_RESULTS_20261008.md`; fresh
+  block 203310081, protocol committed before the run (`9f72bad`).
 - Detailed checklist: `PROFESSOR_EMAIL.md`. Current open decisions, including
   comorbidity routing: `OPEN_CLINICAL_DECISIONS.md`.
