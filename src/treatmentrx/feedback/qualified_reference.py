@@ -19,8 +19,9 @@ integration and matching the continuation target are separate requirements.
 * Two stages back it is nested Monte Carlo. The inner maximum over noisy
   estimates is biased upward by an amount of the order of the inner standard
   error; the reported standard error covers the outer draws only and says so in
-  `method`. No served decision is at stage 0, because Layer 1 appends the
-  pending visit, so this path exists for the stage sweep rather than serving.
+  `method`. The default serving contract requires a completed line plus an
+  explicit pending decision; it does not automatically append that decision.
+  Stage 0 still requires qualification for whole-horizon research.
 
 **Two dropout targets, reported side by side.** The generator lets a patient
 leave after any non-terminal stage with `dropout_probability(X, Y, A)`, which is
@@ -77,9 +78,15 @@ class World:
     curvature: float = rc.DEFAULT_CURVATURE
     blip_modifier: float = rc.DEFAULT_BLIP_MODIFIER
     transition_alt_curve: float = 0.0
+    retention_scenario: str = "baseline"
 
 
 DEFAULT_WORLD = World()
+
+
+def world_dropout(features, outcome, arm, stage, world=DEFAULT_WORLD):
+    from treatmentrx.simulation.retention_worlds import dropout_probability
+    return dropout_probability(features, outcome, arm, stage, world.retention_scenario)
 
 
 def world_transition(features, arm, outcome, rng, world=DEFAULT_WORLD):
@@ -267,7 +274,7 @@ def _paths(
                                    + rng.gauss(0.0, rc._OUTCOME_NOISE_SD), 0.0, 1.0)
                 value += weight * outcome
                 if target == RETAINED:
-                    weight *= 1.0 - rc.dropout_probability(current, outcome, action)
+                    weight *= 1.0 - world_dropout(current, outcome, action, j, world)
                 current = world_transition(current, action, outcome, rng, world)
                 action = continuation(current, j + 1)
             values.append(value)
@@ -279,7 +286,7 @@ def _paths(
         outcome = rc.clamp(mean + rng.gauss(0.0, rc._OUTCOME_NOISE_SD), 0.0, 1.0)
         stays = (
             1.0 if target == COMPLETE_FOLLOWUP
-            else 1.0 - rc.dropout_probability(features, outcome, arm)
+            else 1.0 - world_dropout(features, outcome, arm, stage, world)
         )
         following = world_transition(features, arm, outcome, rng, world)
         future = _continuation(

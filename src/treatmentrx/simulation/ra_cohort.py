@@ -487,6 +487,7 @@ def generate_ra_cohort(
     blip_modifier: float = DEFAULT_BLIP_MODIFIER,
     shift: CohortShift | None = None,
     transition_fn=None,
+    dropout_fn=None,
 ) -> list[CohortTrajectory]:
     """Generate `n` confounded multi-stage trajectories under the behaviour policy.
 
@@ -494,6 +495,9 @@ def generate_ra_cohort(
     toxicity and response — both consequences of the arm given — the censoring is
     informative, and the resulting cohort is what `estimation/censoring.py` is
     validated against. Pass `dropout=False` for the complete-data comparison.
+    An opt-in research `dropout_fn(X, Y, A, zero_based_stage)` overrides the
+    loss mechanism, including its recorded cumulative probability. Default
+    draws and metadata remain unchanged for historical reproducibility.
     """
     rng = random.Random(seed)
     cohort: list[CohortTrajectory] = []
@@ -516,10 +520,15 @@ def generate_ra_cohort(
                 0.0,
                 1.0,
             )
+            loss_probability = (dropout_fn(features, outcome, arm, stage-1)
+                                if dropout_fn is not None and stage < stages else None)
+            if loss_probability is not None and (not math.isfinite(loss_probability) or not 0<=loss_probability<=1):
+                raise ValueError("Research dropout mechanism returned an invalid probability")
             leaving = (
                 dropout
                 and stage < stages
-                and rng.random() < dropout_probability(features, outcome, arm, shift)
+                and rng.random() < (loss_probability if loss_probability is not None
+                                    else dropout_probability(features, outcome, arm, shift))
             )
             if leaving:
                 reason = dropout_reason(features, outcome)
@@ -540,7 +549,8 @@ def generate_ra_cohort(
                 censored = True
                 break
             if stage < stages:
-                survival *= 1.0 - dropout_probability(features, outcome, arm)
+                survival *= 1.0 - (loss_probability if loss_probability is not None
+                                   else dropout_probability(features, outcome, arm))
                 interval = visit_interval(features, rng)
                 day += interval
                 features = (transition_fn or transition)(features, arm, outcome, rng)
