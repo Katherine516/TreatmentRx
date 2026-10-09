@@ -219,6 +219,12 @@ def bounded_sandwich_covariance(model, design, outcomes, weights, ridge=1e-6):
     n/(n-1) factor matches `inference.sandwich_covariance`. No Monte Carlo
     noise, which is the point: it is the bootstrap's B=infinity comparator
     under the model, not a replacement for it.
+
+    **Diagnostic only; do not build intervals on it.** Measured in
+    `TERMINAL_INFERENCE_RESULTS_20261009.md`, its SE runs at 0.96 (N=800) and
+    0.92 (N=400) of the true spread, and its family coverage (93.7% / 87.5%)
+    is below the bootstrap's at both sizes. A sandwich that stacks the weight
+    model's estimating equations is the only variant worth a future comparison.
     """
     parameters = [b/model.sd for b in model.beta]+[1/model.sd]
     _, _, hessian = _bounded_objective(parameters, design, outcomes, weights, ridge)
