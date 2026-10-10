@@ -138,6 +138,7 @@ class PrecisionRetentionModel:
         if stage_terms=="response":
             penalties += [stage_penalty]*(n_stages-2)
         self.beta,optimization = fit_logistic(design,targets,penalties,max_iterations)
+        self._fit_data,self._covariance = (design,targets,penalties),None
         self.diagnostics = {**optimization,"parameters":len(self.beta),
                     "arm_penalty":arm_penalty,"grouping_id":self.grouping_id,"action_groups":self.groups,
                     "probability_floor":probability_floor,"risk_rows":len(targets),"observed_losses":len(targets)-sum(targets),
@@ -163,6 +164,19 @@ class PrecisionRetentionModel:
             if self.stage_terms=="response":
                 row += [v*(outcome-.5) for v in stage_indicators]
         return row
+
+    def covariance(self):
+        """Inverse penalized information at the fit: the coefficients' model-based covariance.
+
+        Computed on first request only, since most fits never need it. Used by
+        `stage_retention.arm_transport_test` to carry this source model's own
+        estimation error into a target-side test instead of treating its
+        logits as known.
+        """
+        if self._covariance is None:
+            design,targets,penalties = self._fit_data
+            self._covariance = linalg.inverse(logistic_objective(self.beta,design,targets,penalties)[2])
+        return self._covariance
 
     def predict_logit(self, features, outcome, arm=REFERENCE_ARM, stage=None):
         return linalg.dot(self.row(features,outcome,arm,stage),self.beta)

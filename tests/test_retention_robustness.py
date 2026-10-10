@@ -30,8 +30,8 @@ class RetentionRobustnessTests(unittest.TestCase):
                             delta = .8
                         elif scenario=="auxiliary_response_slope" and auxiliary:
                             delta = worlds.SOURCE_RESPONSE_SLOPE*(y-.5)
-                        elif scenario=="auxiliary_burden_shift" and auxiliary:
-                            delta = worlds.SOURCE_BURDEN_SHIFT if arm in rc.HIGH_BURDEN_ARMS else 0.
+                        elif scenario in worlds.SOURCE_BURDEN_SHIFTS and auxiliary:
+                            delta = worlds.SOURCE_BURDEN_SHIFTS[scenario] if arm in rc.HIGH_BURDEN_ARMS else 0.
                         odds = p/(1-p)*math.exp(delta)
                         self.assertAlmostEqual(worlds.dropout_probability(f,y,arm,stage,scenario,auxiliary),odds/(1+odds))
 

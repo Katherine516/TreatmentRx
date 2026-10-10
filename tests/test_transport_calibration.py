@@ -31,8 +31,8 @@ class SourceShiftWorldTests(unittest.TestCase):
                     shifted = _logit(retention_worlds.dropout_probability(features, y, arm, 1, world, auxiliary=True))
                     expected = {"auxiliary_followup": .8,
                                 "auxiliary_response_slope": retention_worlds.SOURCE_RESPONSE_SLOPE*(y-.5),
-                                "auxiliary_burden_shift": (retention_worlds.SOURCE_BURDEN_SHIFT
-                                                           if arm in rc.HIGH_BURDEN_ARMS else 0.)}[world]
+                                **{w: (shift if arm in rc.HIGH_BURDEN_ARMS else 0.)
+                                   for w, shift in retention_worlds.SOURCE_BURDEN_SHIFTS.items()}}[world]
                     self.assertAlmostEqual(shifted-_logit(base), expected, places=9)
 
 
@@ -63,7 +63,7 @@ class SlopeCalibrationTests(unittest.TestCase):
             expected = model.source.predict_logit(features, y, TREATMENT_ARMS[0], stage=1)+model.beta[1]+model.beta[3]*(y-.5)
             self.assertAlmostEqual(model.predict_logit(features, y, TREATMENT_ARMS[0], stage=1), expected, places=12)
         with self.assertRaises(ValueError):
-            TargetCalibratedRetentionModel(model.source, retention_worlds.cohort(50, 1173), WINDOW, terms="arm")
+            TargetCalibratedRetentionModel(model.source, retention_worlds.cohort(50, 1173), WINDOW, terms="covariate")
 
 
 class SharedIntegrationTests(unittest.TestCase):

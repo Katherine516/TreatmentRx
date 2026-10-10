@@ -174,6 +174,51 @@ def regularized_incomplete_beta(a: float, b: float, x: float) -> float:
     return 1.0 - front * _beta_continued_fraction(b, a, 1.0 - x) / b
 
 
+def chi_square_survival(statistic: float, degrees_of_freedom: int) -> float:
+    """P(X >= statistic) for X ~ chi-square(df), the p-value of a score test.
+
+    The regularized upper incomplete gamma Q(df/2, statistic/2): a power
+    series below a+1, Lentz's continued fraction above it, the standard split
+    that keeps both in their fast-converging regions. Written here rather than
+    imported for the same reason as the t quantile above: no dependencies.
+    """
+    if type(degrees_of_freedom) is not int or degrees_of_freedom < 1:
+        raise ValueError("degrees_of_freedom must be a positive integer")
+    if not math.isfinite(statistic) or statistic < 0.0:
+        raise ValueError("A finite nonnegative statistic is required")
+    if statistic == 0.0:
+        return 1.0
+    a, x = degrees_of_freedom/2.0, statistic/2.0
+    log_front = a*math.log(x)-x-math.lgamma(a)
+    if x < a+1.0:
+        term = total = 1.0/a
+        denominator = a
+        for _ in range(10000):
+            denominator += 1.0
+            term *= x/denominator
+            total += term
+            if abs(term) < abs(total)*1e-15:
+                break
+        return max(0.0, 1.0-total*math.exp(log_front))
+    tiny = 1e-300
+    b = x+1.0-a
+    c, d = 1.0/tiny, 1.0/b
+    h = d
+    for i in range(1, 10000):
+        an = -i*(i-a)
+        b += 2.0
+        d = an*d+b
+        d = tiny if abs(d) < tiny else d
+        c = b+an/c
+        c = tiny if abs(c) < tiny else c
+        d = 1.0/d
+        delta = d*c
+        h *= delta
+        if abs(delta-1.0) < 1e-15:
+            break
+    return min(1.0, h*math.exp(log_front))
+
+
 def student_t_critical_value(alpha: float, degrees_of_freedom: int) -> float:
     """Two-sided Student-t critical value.
 

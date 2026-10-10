@@ -6,16 +6,22 @@ import math
 from treatmentrx.simulation import ra_cohort as rc
 
 SCENARIOS = ("baseline", "group_violation", "stage_shift", "auxiliary_case_mix", "auxiliary_followup",
-             "auxiliary_response_slope", "auxiliary_burden_shift")
+             "auxiliary_response_slope", "auxiliary_burden_shift", "auxiliary_burden_small",
+             "auxiliary_burden_moderate")
 # Worlds where only the auxiliary source's follow-up differs; the target keeps
 # the baseline mechanism. `auxiliary_followup` is a constant log-odds change,
 # which a stage-intercept calibration can absorb by construction. The two
 # added worlds are built so that it cannot: one changes how steeply dropout
 # depends on response, the other changes the burdensome arms only. Fictional
 # log-odds changes, not pharmacological or clinical claims.
-SOURCE_ONLY = ("auxiliary_followup", "auxiliary_response_slope", "auxiliary_burden_shift")
+SOURCE_ONLY = ("auxiliary_followup", "auxiliary_response_slope", "auxiliary_burden_shift",
+               "auxiliary_burden_small", "auxiliary_burden_moderate")
 SOURCE_RESPONSE_SLOPE = -2.0
 SOURCE_BURDEN_SHIFT = 1.0
+# The same burden-arm change at three sizes, so a diagnostic's power can be
+# set against the coverage damage each size does.
+SOURCE_BURDEN_SHIFTS = {"auxiliary_burden_small": .25, "auxiliary_burden_moderate": .5,
+                        "auxiliary_burden_shift": SOURCE_BURDEN_SHIFT}
 # Deviations deliberately break the favorable two-group restriction. They are
 # fictional log-odds changes, not pharmacological or clinical claims.
 ARM_OFFSETS = {"continue-current": -.6, "methotrexate-optimization": .6,
@@ -38,8 +44,8 @@ def dropout_probability(features, outcome, arm, stage, scenario="baseline", auxi
         logit += .8
     elif scenario == "auxiliary_response_slope":
         logit += SOURCE_RESPONSE_SLOPE*(outcome-.5)
-    elif scenario == "auxiliary_burden_shift":
-        logit += SOURCE_BURDEN_SHIFT if arm in rc.HIGH_BURDEN_ARMS else 0.
+    elif scenario in SOURCE_BURDEN_SHIFTS:
+        logit += SOURCE_BURDEN_SHIFTS[scenario] if arm in rc.HIGH_BURDEN_ARMS else 0.
     return 1/(1+math.exp(-logit))
 
 
