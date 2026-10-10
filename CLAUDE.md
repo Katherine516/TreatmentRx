@@ -15,7 +15,7 @@ translating prose; do not translate raw data or quoted source material in place.
 ## Commands
 
 ```bash
-PYTHONPATH=src python3 -m unittest discover -s tests    # 1250 tests, runtime depends on concurrent studies
+PYTHONPATH=src python3 -m unittest discover -s tests    # 1265 tests, runtime depends on concurrent studies
 PYTHONPATH=src python3 -m treatmentrx.cli demo          # one patient end to end
 PYTHONPATH=src python3 -m treatmentrx.cli evaluate      # estimator scorecard
 PYTHONPATH=src python3 -m treatmentrx.cli regimens      # synthetic dose-aware study + HTML case; research-only
@@ -55,6 +55,14 @@ PYTHONPATH=src python3 -m treatmentrx.feedback.matched_continuation_study --outp
 # independent frozen-policy targets, bounded terminal models and durable bootstrap records
 PYTHONPATH=src python3 -m treatmentrx.feedback.terminal_inference --output-dir artifacts/terminal-inference-v1
 # terminal-stage interval diagnosis: oracle SD, B=40/80/400, t(B-1), sandwich (~25m with 12 jobs)
+PYTHONPATH=src python3 -m treatmentrx.feedback.stage_inference --output-dir artifacts/stage-inference-v1
+# stage-1 diagnosis, fixed frozen policy, B=200 t(199) vs oracle SD (~4h on 3.9; run detached)
+PYTHONPATH=src python3 -m treatmentrx.feedback.support_sizing --output-dir artifacts/support-sizing-v1
+# terminal coverage vs per-arm stage-2 support, five entry sizes (~70m)
+PYTHONPATH=src python3.11 -m treatmentrx.feedback.transport_calibration --output-dir artifacts/transport-v1
+# auxiliary retention transport: constant, slope and arm-only source shifts; B=40 t(39)
+# Long studies: run with python3.11 (bit-identical to 3.9; never 3.12+, whose float sum()
+# differs), detached from the session, from a worktree at the frozen commit.
 PYTHONPATH=src python3 -m treatmentrx.feedback.target_alignment        # stage-specific target diagnostics; feedback only
 PYTHONPATH=src python3 -m treatmentrx.feedback.priority_study          # reference bridges, paired selection, support stress worlds, sizing
 PYTHONPATH=src python3 -m treatmentrx.feedback.benefit_stability       # assignment stabilisation and augmented continuation
@@ -161,6 +169,13 @@ is in `docs/INVARIANTS.md`.
   noise, fixed by t(B-1) (95.5%). At N=400 the SE itself varies too much
   (B=400 92.1%), plausibly thin stage-2 arm support (untested). Next: t(B-1), B >= 200 for
   whole-horizon inference before attributing stage-1 error. No promotion.
+- **Stage-1 inference holds for one frozen policy once bootstrap noise is removed**
+  (`docs/STAGE_INFERENCE_RESULTS_20261010.md`). N=800 baseline, 100 datasets,
+  B=200 t(199): complete 94.5%, retained 96.8%, oracle 95.9% / 95.0%. All 12
+  predictions met. B=40 + t(39) matches B=200 + t(199), so screens may use it.
+  Untested: variation between learned policies. Terminal sizing
+  (`docs/SUPPORT_SIZING_RESULTS_20261010.md`): no sharp threshold; ~45 per-arm
+  stage-2 support keeps family coverage near 94%, ~90 for nominal pairs.
 
 ## Hard constraints
 

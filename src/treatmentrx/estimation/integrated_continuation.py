@@ -261,6 +261,12 @@ class IntegratedContinuationModel:
     def contrast(self, features, arm, comparator, stage):
         return (self.raw_q(features, arm, stage)-self.raw_q(features, comparator, stage))/(self.n_stages-stage)
 
+    def shares_backbone(self, other):
+        """True when `other` is a copy of this fit differing only in target/retention."""
+        return (other.rewards is self.rewards and other.transitions is self.transitions
+                and other.nodes is self.nodes and other.policy is self.policy
+                and other.n_stages == self.n_stages and other.arms == self.arms)
+
     def score_target(self, stage):
         if type(stage) is not int or not 0 <= stage < self.n_stages:
             raise ValueError("Stage lies outside the target horizon")
@@ -269,3 +275,53 @@ class IntegratedContinuationModel:
         if stage < self.n_stages-1 and self.target == "retained":
             target = replace(target, observation_strategy="benefit_stops_at_dropout")
         return target
+
+
+def shared_raw_q(models, features, arm, stage):
+    """`raw_q` for several models sharing one fitted backbone, in one integration pass.
+
+    Research studies compare retention multipliers on copies of one backbone
+    (`stage_retention_study.batch`). For those the reward draw, transition,
+    successor and policy call at every node are identical; only the multiplier
+    differs, so evaluating each model separately repeats the expensive part.
+    This walks the nodes once and keeps a separate running sum per model in the
+    order `raw_q` uses, so each value is bit-identical to that model's own
+    `raw_q` (`tests/test_transport_calibration.py` asserts equality). Models
+    that do not share a backbone are refused rather than silently mixed.
+    """
+    if not models or any(not models[0].shares_backbone(m) for m in models):
+        raise ValueError("Shared integration requires copies of one fitted backbone")
+    base = models[0]
+    validate_state(features)
+    if type(stage) is not int or not 0 <= stage < base.n_stages or arm not in base.arms:
+        raise ValueError("Conditional score action/stage lies outside its target")
+    row = action_row(features, arm)
+    immediate = base.rewards[stage].predict(row)
+    if stage == base.n_stages-1:
+        return [immediate for _ in models]
+    mu = linalg.dot(row, base.rewards[stage].beta)
+    transition = base.transitions[stage]
+    continuation = [0.]*len(models)
+    for errors in base.nodes:
+        outcome = min(1., max(0., mu+base.rewards[stage].sd*errors[0]))
+        means, prior_probability = transition.distribution(features, arm, outcome)
+        future_value = [0.]*len(models)
+        for prior, mass in ((0., 1-prior_probability), (1., prior_probability)):
+            if not mass:
+                continue
+            following = transition.successor(features, means, errors[1:], prior)
+            chosen = base.policy(dict(following), stage+1)
+            if chosen not in base.arms:
+                raise ValueError("Frozen continuation selected an unknown action")
+            for i, value in enumerate(shared_raw_q(models, following, chosen, stage+1)):
+                future_value[i] += mass*value
+        for i, model in enumerate(models):
+            retention = (return_probability(model.retention, features, outcome, arm, stage)
+                         if model.target == "retained" else 1.)
+            if not math.isfinite(retention) or not 0<=retention<=1:
+                raise ValueError("Retention multiplier returned an invalid probability")
+            continuation[i] += retention*future_value[i]
+    values = [immediate+c/len(base.nodes) for c in continuation]
+    if any(not math.isfinite(v) for v in values):
+        raise ValueError("Non-finite integrated continuation value")
+    return values

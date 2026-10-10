@@ -24,21 +24,32 @@ def return_probability(model, features, outcome, arm, stage):
 class TargetCalibratedRetentionModel:
     """Stage-specific target intercepts with the source latent logit as offset.
 
+    `terms="response"` adds one slope per risk stage on centered response,
+    (outcome - 0.5), shrunk by `slope_penalty`. An intercept alone can absorb
+    only a constant source/target log-odds change. A slope can also absorb a
+    change in how steeply dropout tracks response. Neither can repair a change
+    confined to particular arms, which is the negative control in
+    `transport_calibration.py`.
+
     Source fitting and target calibration must both be repeated per bootstrap.
     If the calibration cohort overlaps outcome fitting, resample those patients
     jointly. This class does not claim to account for uncertainty on its own.
     """
 
-    def __init__(self, source, cohort, window_id, n_stages=3, probability_floor=.05):
+    def __init__(self, source, cohort, window_id, n_stages=3, probability_floor=.05,
+                 terms="intercept", slope_penalty=.1):
         if (not cohort or type(n_stages) is not int or n_stages<2
                 or not isinstance(window_id,str) or not window_id.strip()
                 or getattr(source,"window_id",None)!=window_id
                 or getattr(source,"n_stages",None)!=n_stages
                 or not callable(getattr(source,"predict_logit",None))
-                or not 0<=probability_floor<.5):
+                or not 0<=probability_floor<.5
+                or terms not in ("intercept","response")
+                or not math.isfinite(slope_penalty) or slope_penalty<=0):
             raise ValueError("Calibration needs compatible explicit horizon/window, latent logits and target data")
         self.source,self.window_id,self.n_stages = source,window_id,n_stages
-        self.probability_floor = probability_floor
+        self.probability_floor,self.terms = probability_floor,terms
+        risk = n_stages-1
         rows,targets,offsets = [],[],[]
         support = {j:{"ids":set(),"returns":0,"losses":0} for j in range(n_stages-1)}
         for patient in cohort:
@@ -48,24 +59,30 @@ class TargetCalibratedRetentionModel:
                 raise ValueError("Calibration requires contiguous ordered one-based stage records")
             for j,record in enumerate(patient.stages[:n_stages-1]):
                 returned = int(j+1<len(patient.stages))
-                rows.append([float(j==k) for k in range(n_stages-1)])
+                indicators = [float(j==k) for k in range(risk)]
+                rows.append(indicators+([v*(record.outcome-.5) for v in indicators] if terms=="response" else []))
                 targets.append(returned)
                 offsets.append(source.predict_logit(record.features,record.outcome,record.arm,stage=j))
                 support[j]["ids"].add(patient.patient_index)
                 support[j]["returns" if returned else "losses"] += 1
         if any(len(s["ids"])<5 or not s["returns"] or not s["losses"] for s in support.values()):
             raise ValueError("Calibration requires independent support and return/loss events at every risk stage")
-        self.beta,optimization = fit_logistic(rows,targets,[1e-4]*(n_stages-1),offsets=offsets)
-        self.diagnostics = {**optimization,"parameters":len(self.beta),"stage_intercepts":list(self.beta),
+        penalties = [1e-4]*risk+([slope_penalty]*risk if terms=="response" else [])
+        self.beta,optimization = fit_logistic(rows,targets,penalties,offsets=offsets)
+        self.diagnostics = {**optimization,"parameters":len(self.beta),"stage_intercepts":list(self.beta[:risk]),
+            "calibration_terms":terms,"stage_response_slopes":list(self.beta[risk:]),
+            "slope_penalty":slope_penalty if terms=="response" else None,
             "window_id":window_id,"risk_rows":len(rows),"source_fit":source.diagnostics,
             "independent_patients":len({p.patient_index for p in cohort}),
             "stage_support":{str(j):{"independent_patients":len(s["ids"]),"returns":s["returns"],"losses":s["losses"]} for j,s in support.items()},
-            "fit_scope":"target_stage_intercepts_source_unfloored_logit_offset"}
+            "fit_scope":("target_stage_intercepts_source_unfloored_logit_offset" if terms=="intercept"
+                         else "target_stage_intercepts_and_response_slopes_source_unfloored_logit_offset")}
 
     def predict_logit(self, features, outcome, arm, stage=None):
         if type(stage) is not int or not 0<=stage<self.n_stages-1:
             raise ValueError("Explicit nonterminal risk stage required")
-        return self.source.predict_logit(features,outcome,arm,stage=stage)+self.beta[stage]
+        slope = self.beta[self.n_stages-1+stage]*(outcome-.5) if self.terms=="response" else 0.
+        return self.source.predict_logit(features,outcome,arm,stage=stage)+self.beta[stage]+slope
 
     def continuation_probability(self, features, outcome, arm, stage=None):
         return max(self.probability_floor,sigmoid(self.predict_logit(features,outcome,arm,stage)))
