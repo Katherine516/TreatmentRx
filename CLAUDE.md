@@ -176,6 +176,12 @@ is in `docs/INVARIANTS.md`.
   Untested: variation between learned policies. Terminal sizing
   (`docs/SUPPORT_SIZING_RESULTS_20261010.md`): no sharp threshold; ~45 per-arm
   stage-2 support keeps family coverage near 94%, ~90 for nominal pairs.
+- **Auxiliary retention transport** (`docs/TRANSPORT_CALIBRATION_RESULTS_20261010.md`):
+  intercept calibration repairs a constant source shift; a new response-slope
+  term partly repairs a slope shift (coverage 88.7% to 94.3%). An arm-only
+  source shift drops calibrated contrast coverage to 31-34% (target-only 97%)
+  while pooled probe RMSE looks *better*. Pooled calibration cannot certify
+  transport; next is an arm-level diagnostic. Target-only stays the default.
 
 ## Hard constraints
 

@@ -36,6 +36,22 @@ rule-based statement of 45 is fragile. Pair-level misses stay about 1.7x nominal
 until support reaches 90. Protocols should check `arm_support_by_stage`, not
 assume support from entry N.
 
+### Auxiliary retention transport beyond a constant offset
+
+`TRANSPORT_CALIBRATION_RESULTS_20261010.md` (protocol
+`TRANSPORT_CALIBRATION_PROTOCOL_20261010.md`, frozen `75c4a7f`, Python 3.11):
+three source-only shift worlds x 40 datasets, B=40 t(39), with no failures.
+Intercept calibration repairs the constant shift (probe 0.28x raw, value 0.63x,
+coverage 74.9% to 95.7%). The new response-slope calibration partly repairs a
+slope shift (value 0.89x intercept-only, coverage 88.7% to 94.3%; probe 0.76x
+vs the predicted 0.67x). In the burden-arm negative control, calibrated
+auxiliary contrast coverage collapses to 31-34% (target-only 97.0%), yet pooled
+probe RMSE is lower than target-only's: T3 fails because the metric is blind to
+arm-specific error, not because calibration repaired it. T1, T4, T5 and T6 are
+met; T2 and T3 fail. Next: a prespecified arm-level transport diagnostic and
+its power, then arm-aware calibration; learned-policy variation is still
+untested.
+
 ### Speed
 
 Measured: 2.45 s per stage-1 refit on Python 3.9 vs 1.51 s on 3.11 with
