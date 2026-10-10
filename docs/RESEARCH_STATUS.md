@@ -10,6 +10,40 @@ Figures here describe each study as it was last run. Check the recorded protocol
 code snapshot and saved output before quoting a number; do not rerun completed
 experiments merely to recover their results.
 
+## Inference checkpoint, 2026-10-10
+
+### Stage-1 interval diagnosis
+
+`STAGE_INFERENCE_RESULTS_20261010.md` (protocol `STAGE_INFERENCE_PROTOCOL_20261009.md`,
+frozen `f8488c4`): one frozen Q policy, fixed 30-patient panel, 100 datasets x
+B=200, 500 oracle fits, 32,000-draw references. All 12 predictions met. Stage-1
+B=200 t(199) family coverage is 94.5% (complete) and 96.8% (retained) against
+oracle-SD 95.9% / 95.0%. The terminal control covers 95.4%. Bias is at most 0.14
+SD, and SE ratios are 0.98-1.01. B=40 + t(39) is within 0.6 points of B=200 + t
+in all three cells, so development screens may use it. The earlier screens'
+lower stage-1 figures are not explained by B noise alone. Per-dataset policy
+learning, few datasets and N=400 remain candidates; between-policy variation
+is untested. The run was interrupted twice by session teardown and resumed from
+a frozen worktree; interrupted workers had written nothing.
+
+### Terminal sizing in per-arm support
+
+`SUPPORT_SIZING_RESULTS_20261010.md` (frozen `178c350`): five entry sizes x 150
+datasets, B=200 t(199). S1 met (>= 94% from N=800, 93.7% at N=400); S2 and S3
+narrowly failed. Coverage rises gently with minimum stage-2 arm support (93.1%
+below 30, about 94% from 30 to 89, 96.4% at 90+), with no sharp threshold. The
+rule-based statement of 45 is fragile. Pair-level misses stay about 1.7x nominal
+until support reaches 90. Protocols should check `arm_support_by_stage`, not
+assume support from entry N.
+
+### Speed
+
+Measured: 2.45 s per stage-1 refit on Python 3.9 vs 1.51 s on 3.11 with
+bit-identical output. B=40 + t replaces B=200 for screens (5x). The new
+`shared_raw_q` evaluates candidates on one backbone in a single bit-identical
+pass (2.5x on predictions with four candidates). 13 jobs oversubscribe this
+8-core laptop. Long studies must run detached.
+
 ## Continuation checkpoint, 2026-10-09
 
 ### Terminal-stage interval diagnosis
