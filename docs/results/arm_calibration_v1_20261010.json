@@ -1,0 +1,469 @@
+{
+  "clinical_release": false,
+  "confirmatory": false,
+  "predictions": {
+    "A1": true,
+    "A2": true,
+    "A3": false,
+    "A4": true,
+    "A5": false,
+    "A6": true
+  },
+  "protocol": {
+    "alpha_per_pair": 0.0033333333333333335,
+    "arm_penalty": 2.0,
+    "blocks": {
+      "auxiliary_burden_moderate": 204950091,
+      "auxiliary_burden_shift": 204970091,
+      "auxiliary_burden_small": 204930091,
+      "auxiliary_response_slope": 204910091,
+      "baseline": 204890091
+    },
+    "bootstrap_replicates": 40,
+    "calibration_slope_penalty": 0.1,
+    "candidates": [
+      "target_only",
+      "aux_cal_slope",
+      "aux_cal_arm",
+      "gated"
+    ],
+    "clinical_release": false,
+    "cohort_size": 800,
+    "confirmatory": false,
+    "datasets": 40,
+    "gate_alpha": 0.05,
+    "gate_in_every_bootstrap_draw": true,
+    "gate_test": "arm_transport_test(slope calibration, 5 df, source uncertainty carried)",
+    "integration_nodes": 64,
+    "normal_critical": 2.9351994688666982,
+    "observation_window_id": "synthetic_ra_next_decision_variable_intervals_v1",
+    "predictions": {
+      "A1_arm_family_coverage_at_least_every_world": 0.92,
+      "A2_arm_value_rmse_at_most_target_only_every_world": true,
+      "A3_arm_over_slope_value_rmse_at_most_in_baseline_and_slope": 1.1,
+      "A4_gated_coverage_at_least_at_burden_1_0": 0.92,
+      "A5_gated_coverage_below_in_at_least_one_small_or_moderate_world": 0.92,
+      "A6_target_only_coverage_at_least_every_world": 0.94
+    },
+    "reference_protocol": {
+      "block": 204510091,
+      "panel_patients": 30,
+      "panel_seed": 204510092,
+      "policy_id": "q_snapshot:8c57327a69a50b1b8ff4ee2ec50761e846be7121e08cbbff731220a6039f25b9",
+      "policy_seed": 204510091,
+      "reference_draws": 32000
+    },
+    "resampling": "target_and_source_patients_resampled_independently",
+    "retention_probability_floor": 0.05,
+    "retention_stage_response_penalty": 0.1,
+    "scope": "arm_aware_calibration_and_gate_contrast_coverage_no_selection",
+    "source_seed_offset": 3,
+    "source_size": 3200,
+    "stage": 1,
+    "t_critical": 3.126868707352969,
+    "true_burden_shift": {
+      "auxiliary_burden_moderate": 0.5,
+      "auxiliary_burden_shift": 1.0,
+      "auxiliary_burden_small": 0.25,
+      "auxiliary_response_slope": 0.0,
+      "baseline": 0.0
+    },
+    "version": "arm-calibration-v1",
+    "worlds": [
+      "baseline",
+      "auxiliary_response_slope",
+      "auxiliary_burden_small",
+      "auxiliary_burden_moderate",
+      "auxiliary_burden_shift"
+    ]
+  },
+  "selected_model": null,
+  "worker_failures": [],
+  "worlds": {
+    "auxiliary_burden_moderate": {
+      "arm_correction_mean": {
+        "IL-6 inhibitor": 0.39205840761457467,
+        "JAK-inhibitor": -0.0758335222654368,
+        "TNF-inhibitor": -0.12853003008501573,
+        "methotrexate-optimization": -0.055271549233936054,
+        "rituximab": 0.41722541634707194
+      },
+      "candidates": {
+        "aux_cal_arm": {
+          "dataset_signed_error_mcse": 0.0005063063617925914,
+          "datasets_with_point": 40,
+          "family_coverage_t": {
+            "dataset_mcse": 0.011506841765115537,
+            "mean": 0.9649999999999999
+          },
+          "intervals_available": 40,
+          "mean_signed_error": -0.001589230311777364,
+          "median_halfwidth_t": 0.04645943966509858,
+          "value_rmse": 0.015288263116730637
+        },
+        "aux_cal_slope": {
+          "dataset_signed_error_mcse": 0.000544272884895462,
+          "datasets_with_point": 40,
+          "family_coverage_t": {
+            "dataset_mcse": 0.028765866425767048,
+            "mean": 0.8191666666666665
+          },
+          "intervals_available": 40,
+          "mean_signed_error": -0.0013002983449111802,
+          "median_halfwidth_t": 0.040232307820358006,
+          "value_rmse": 0.018507255937331026
+        },
+        "gated": {
+          "dataset_signed_error_mcse": 0.0005996449494388953,
+          "datasets_with_point": 40,
+          "family_coverage_t": {
+            "dataset_mcse": 0.014578601185834407,
+            "mean": 0.96
+          },
+          "intervals_available": 40,
+          "mean_signed_error": -0.0016294070006400607,
+          "median_halfwidth_t": 0.05450788568852284,
+          "value_rmse": 0.01915785228055418
+        },
+        "target_only": {
+          "dataset_signed_error_mcse": 0.0005572618629308162,
+          "datasets_with_point": 40,
+          "family_coverage_t": {
+            "dataset_mcse": 0.008785793700068932,
+            "mean": 0.9708333333333332
+          },
+          "intervals_available": 40,
+          "mean_signed_error": -0.0019526608613177495,
+          "median_halfwidth_t": 0.054987433686163975,
+          "value_rmse": 0.01902624890407275
+        }
+      },
+      "datasets_completed": 40,
+      "datasets_requested": 40,
+      "gate": {
+        "computed": 40,
+        "mean_bootstrap_pass_share": 0.33437499999999987,
+        "pass_rate": 0.5,
+        "slope_candidate_coverage_by_gate": {
+          "failed": {
+            "aux_cal_slope_coverage": 0.8216666666666669,
+            "datasets": 20
+          },
+          "passed": {
+            "aux_cal_slope_coverage": 0.8166666666666668,
+            "datasets": 20
+          }
+        }
+      },
+      "true_burden_shift": 0.5
+    },
+    "auxiliary_burden_shift": {
+      "arm_correction_mean": {
+        "IL-6 inhibitor": 0.792628833672417,
+        "JAK-inhibitor": -0.029851528502275078,
+        "TNF-inhibitor": -0.09410760272125629,
+        "methotrexate-optimization": -0.13585929530014978,
+        "rituximab": 0.84620350796058
+      },
+      "candidates": {
+        "aux_cal_arm": {
+          "dataset_signed_error_mcse": 0.000712457681714713,
+          "datasets_with_point": 40,
+          "family_coverage_t": {
+            "dataset_mcse": 0.016775287073855293,
+            "mean": 0.9450000000000001
+          },
+          "intervals_available": 40,
+          "mean_signed_error": 3.4495965936256573e-06,
+          "median_halfwidth_t": 0.0462349210499874,
+          "value_rmse": 0.016599748733862302
+        },
+        "aux_cal_slope": {
+          "dataset_signed_error_mcse": 0.0005445436128237237,
+          "datasets_with_point": 40,
+          "family_coverage_t": {
+            "dataset_mcse": 0.025761549010247953,
+            "mean": 0.36083333333333334
+          },
+          "intervals_available": 40,
+          "mean_signed_error": -0.0006207331659276847,
+          "median_halfwidth_t": 0.03969236417957571,
+          "value_rmse": 0.02998551090469478
+        },
+        "gated": {
+          "dataset_signed_error_mcse": 0.0008083764204022812,
+          "datasets_with_point": 40,
+          "family_coverage_t": {
+            "dataset_mcse": 0.01886703738574501,
+            "mean": 0.9524999999999997
+          },
+          "intervals_available": 40,
+          "mean_signed_error": -2.2698056564417035e-05,
+          "median_halfwidth_t": 0.054943826518652025,
+          "value_rmse": 0.019282831857493656
+        },
+        "target_only": {
+          "dataset_signed_error_mcse": 0.0008259310572574489,
+          "datasets_with_point": 40,
+          "family_coverage_t": {
+            "dataset_mcse": 0.010183501544346307,
+            "mean": 0.9633333333333332
+          },
+          "intervals_available": 40,
+          "mean_signed_error": -0.00014751972002305006,
+          "median_halfwidth_t": 0.054649499154665576,
+          "value_rmse": 0.018878742775340743
+        }
+      },
+      "datasets_completed": 40,
+      "datasets_requested": 40,
+      "gate": {
+        "computed": 40,
+        "mean_bootstrap_pass_share": 0.016874999999999998,
+        "pass_rate": 0.025,
+        "slope_candidate_coverage_by_gate": {
+          "failed": {
+            "aux_cal_slope_coverage": 0.36666666666666664,
+            "datasets": 39
+          },
+          "passed": {
+            "aux_cal_slope_coverage": 0.13333333333333333,
+            "datasets": 1
+          }
+        }
+      },
+      "true_burden_shift": 1.0
+    },
+    "auxiliary_burden_small": {
+      "arm_correction_mean": {
+        "IL-6 inhibitor": 0.1988899728896663,
+        "JAK-inhibitor": -0.06585454038500853,
+        "TNF-inhibitor": -0.0128268860026123,
+        "methotrexate-optimization": -0.08958558055909409,
+        "rituximab": 0.23549882879676268
+      },
+      "candidates": {
+        "aux_cal_arm": {
+          "dataset_signed_error_mcse": 0.0007239321901813504,
+          "datasets_with_point": 40,
+          "family_coverage_t": {
+            "dataset_mcse": 0.012764997324526028,
+            "mean": 0.9641666666666666
+          },
+          "intervals_available": 40,
+          "mean_signed_error": -0.0007050514681115168,
+          "median_halfwidth_t": 0.046445334688400564,
+          "value_rmse": 0.015159628364490188
+        },
+        "aux_cal_slope": {
+          "dataset_signed_error_mcse": 0.0005670698210578907,
+          "datasets_with_point": 40,
+          "family_coverage_t": {
+            "dataset_mcse": 0.027391003888450203,
+            "mean": 0.9208333333333331
+          },
+          "intervals_available": 40,
+          "mean_signed_error": -0.0006848705486019486,
+          "median_halfwidth_t": 0.040301404711955056,
+          "value_rmse": 0.01550976975351078
+        },
+        "gated": {
+          "dataset_signed_error_mcse": 0.0005839059453531467,
+          "datasets_with_point": 40,
+          "family_coverage_t": {
+            "dataset_mcse": 0.010391208205844405,
+            "mean": 0.9799999999999999
+          },
+          "intervals_available": 40,
+          "mean_signed_error": -0.0006528567707310488,
+          "median_halfwidth_t": 0.053507252848788996,
+          "value_rmse": 0.015852278182527192
+        },
+        "target_only": {
+          "dataset_signed_error_mcse": 0.0007931899801945321,
+          "datasets_with_point": 40,
+          "family_coverage_t": {
+            "dataset_mcse": 0.008429994947496397,
+            "mean": 0.9808333333333333
+          },
+          "intervals_available": 40,
+          "mean_signed_error": -0.0007886786117868488,
+          "median_halfwidth_t": 0.054459699598848305,
+          "value_rmse": 0.018341144648793908
+        }
+      },
+      "datasets_completed": 40,
+      "datasets_requested": 40,
+      "gate": {
+        "computed": 40,
+        "mean_bootstrap_pass_share": 0.521875,
+        "pass_rate": 0.9,
+        "slope_candidate_coverage_by_gate": {
+          "failed": {
+            "aux_cal_slope_coverage": 0.9416666666666668,
+            "datasets": 4
+          },
+          "passed": {
+            "aux_cal_slope_coverage": 0.9185185185185184,
+            "datasets": 36
+          }
+        }
+      },
+      "true_burden_shift": 0.25
+    },
+    "auxiliary_response_slope": {
+      "arm_correction_mean": {
+        "IL-6 inhibitor": -0.042266916941130175,
+        "JAK-inhibitor": -0.04068025349599068,
+        "TNF-inhibitor": -0.03469490026694917,
+        "methotrexate-optimization": -0.019409597210826225,
+        "rituximab": 0.028243057558612263
+      },
+      "candidates": {
+        "aux_cal_arm": {
+          "dataset_signed_error_mcse": 0.000810400109795185,
+          "datasets_with_point": 40,
+          "family_coverage_t": {
+            "dataset_mcse": 0.014081569454098447,
+            "mean": 0.9566666666666664
+          },
+          "intervals_available": 40,
+          "mean_signed_error": -0.000730774032218973,
+          "median_halfwidth_t": 0.048577708691691035,
+          "value_rmse": 0.01625855288380221
+        },
+        "aux_cal_slope": {
+          "dataset_signed_error_mcse": 0.0006434926633363057,
+          "datasets_with_point": 40,
+          "family_coverage_t": {
+            "dataset_mcse": 0.011227224492303064,
+            "mean": 0.9591666666666665
+          },
+          "intervals_available": 40,
+          "mean_signed_error": 0.00010324103571045385,
+          "median_halfwidth_t": 0.04259103017314012,
+          "value_rmse": 0.014480312531115716
+        },
+        "gated": {
+          "dataset_signed_error_mcse": 0.0006434926633363057,
+          "datasets_with_point": 40,
+          "family_coverage_t": {
+            "dataset_mcse": 0.0035780869962462537,
+            "mean": 0.9908333333333333
+          },
+          "intervals_available": 40,
+          "mean_signed_error": 0.00010324103571045385,
+          "median_halfwidth_t": 0.05290840465225381,
+          "value_rmse": 0.014480312531115716
+        },
+        "target_only": {
+          "dataset_signed_error_mcse": 0.0008296987892463561,
+          "datasets_with_point": 40,
+          "family_coverage_t": {
+            "dataset_mcse": 0.012200106253332088,
+            "mean": 0.9591666666666663
+          },
+          "intervals_available": 40,
+          "mean_signed_error": -0.0007320427388571297,
+          "median_halfwidth_t": 0.055229721887465874,
+          "value_rmse": 0.019288422900560747
+        }
+      },
+      "datasets_completed": 40,
+      "datasets_requested": 40,
+      "gate": {
+        "computed": 40,
+        "mean_bootstrap_pass_share": 0.6725000000000001,
+        "pass_rate": 1.0,
+        "slope_candidate_coverage_by_gate": {
+          "failed": {
+            "aux_cal_slope_coverage": null,
+            "datasets": 0
+          },
+          "passed": {
+            "aux_cal_slope_coverage": 0.9591666666666665,
+            "datasets": 40
+          }
+        }
+      },
+      "true_burden_shift": 0.0
+    },
+    "baseline": {
+      "arm_correction_mean": {
+        "IL-6 inhibitor": 0.02987960096386988,
+        "JAK-inhibitor": 0.008759302931928597,
+        "TNF-inhibitor": -0.0315402067563754,
+        "methotrexate-optimization": 0.07558467889447984,
+        "rituximab": 0.041243528335949964
+      },
+      "candidates": {
+        "aux_cal_arm": {
+          "dataset_signed_error_mcse": 0.0007223366450734921,
+          "datasets_with_point": 40,
+          "family_coverage_t": {
+            "dataset_mcse": 0.013857228872425827,
+            "mean": 0.9533333333333331
+          },
+          "intervals_available": 40,
+          "mean_signed_error": -0.00123473530203166,
+          "median_halfwidth_t": 0.046649256250107476,
+          "value_rmse": 0.015843739602432075
+        },
+        "aux_cal_slope": {
+          "dataset_signed_error_mcse": 0.0005248707824748753,
+          "datasets_with_point": 40,
+          "family_coverage_t": {
+            "dataset_mcse": 0.013284499246411967,
+            "mean": 0.9608333333333332
+          },
+          "intervals_available": 40,
+          "mean_signed_error": -0.000496782373861988,
+          "median_halfwidth_t": 0.0403152997641039,
+          "value_rmse": 0.013752011614117541
+        },
+        "gated": {
+          "dataset_signed_error_mcse": 0.0005473702042507794,
+          "datasets_with_point": 40,
+          "family_coverage_t": {
+            "dataset_mcse": 0.008672581807839879,
+            "mean": 0.9866666666666666
+          },
+          "intervals_available": 40,
+          "mean_signed_error": -0.000592509294331747,
+          "median_halfwidth_t": 0.050166085749434264,
+          "value_rmse": 0.014129888892342696
+        },
+        "target_only": {
+          "dataset_signed_error_mcse": 0.0007163515222892401,
+          "datasets_with_point": 40,
+          "family_coverage_t": {
+            "dataset_mcse": 0.012460050120398755,
+            "mean": 0.9508333333333333
+          },
+          "intervals_available": 40,
+          "mean_signed_error": -0.0010874611665610638,
+          "median_halfwidth_t": 0.05449662662260804,
+          "value_rmse": 0.01878877125272355
+        }
+      },
+      "datasets_completed": 40,
+      "datasets_requested": 40,
+      "gate": {
+        "computed": 40,
+        "mean_bootstrap_pass_share": 0.6637500000000002,
+        "pass_rate": 0.95,
+        "slope_candidate_coverage_by_gate": {
+          "failed": {
+            "aux_cal_slope_coverage": 0.9833333333333334,
+            "datasets": 2
+          },
+          "passed": {
+            "aux_cal_slope_coverage": 0.9596491228070174,
+            "datasets": 38
+          }
+        }
+      },
+      "true_burden_shift": 0.0
+    }
+  }
+}

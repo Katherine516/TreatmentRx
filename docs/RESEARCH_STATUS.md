@@ -10,6 +10,38 @@ Figures here describe each study as it was last run. Check the recorded protocol
 code snapshot and saved output before quoting a number; do not rerun completed
 experiments merely to recover their results.
 
+## Transport and policy checkpoint, 2026-10-11
+
+### Arm-level transport diagnostic
+
+`TRANSPORT_DIAGNOSTIC_RESULTS_20261010.md` (frozen `667ae13`): an efficient
+score test of per-arm target corrections against the calibrated source, with
+the source's estimation error carried (D Sigma D'). Over 6 worlds x 200
+datasets, size is 4.0% in the no-shift, constant and slope worlds, and power is
+9.0% / 43.0% / 99.5% at 0.25 / 0.5 / 1.0 log-odds arm shifts. D5 (>= 50% at
+0.5) fails. Treating the source as known would have given 9-13% false alarms;
+that was recomputed deterministically from the same seeds after the worker
+omitted it, a disclosed deviation.
+
+### Arm-aware calibration and gating
+
+`ARM_CALIBRATION_RESULTS_20261011.md` (frozen `6dc08a7`, before the diagnostic
+results were read): over 5 worlds x 40 datasets with B=40 t(39), arm-aware
+calibration covers 94.5-96.5% everywhere, including the 1.0 arm shift where
+slope-only calibration covers 36%. It cuts RMSE 12-20% versus target-only but
+costs 12-15% versus slope-only when no arm shift exists (A3 fails). A gated
+estimator re-run in every bootstrap draw covers 95-99% (A5 fails: misses do not
+show as undercoverage), but its intervals are nearly target-only width.
+Decide-once gating would cover 81.7% where the gate passed at a 0.5 shift.
+
+### Policy variation
+
+`POLICY_VARIATION_RESULTS_20261011.md` (frozen `654a3ed`): ten learned policies
+x 20 datasets, step 1's panel. Pooled stage-1 coverage is 95.95% (complete) and
+95.98% (retained); policy minimums are 95.3% / 93.8%, and the between-policy SD
+is 0. All predictions are met. Policies agree with step 1's on only 70-97% of
+stage-2 states, so the robustness is not a matter of near-identical policies.
+
 ## Inference checkpoint, 2026-10-10
 
 ### Stage-1 interval diagnosis

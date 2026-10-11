@@ -1,0 +1,643 @@
+{
+  "adopted_gate": null,
+  "clinical_release": false,
+  "confirmatory": false,
+  "predictions": {
+    "D1": true,
+    "D2": true,
+    "D3": true,
+    "D4": true,
+    "D5": false,
+    "D6": true,
+    "D7": true
+  },
+  "protocol": {
+    "alpha": 0.05,
+    "arm_penalty": 2.0,
+    "blocks": {
+      "auxiliary_burden_moderate": 204850091,
+      "auxiliary_burden_shift": 204870091,
+      "auxiliary_burden_small": 204830091,
+      "auxiliary_followup": 204790091,
+      "auxiliary_response_slope": 204810091,
+      "baseline": 204770091
+    },
+    "chunk": 10,
+    "clinical_release": false,
+    "cohort_size": 800,
+    "confirmatory": false,
+    "datasets": 200,
+    "observation_window_id": "synthetic_ra_next_decision_variable_intervals_v1",
+    "predictions": {
+      "D1_baseline_primary_rejection_at_most": 0.075,
+      "D2_followup_primary_rejection_at_most": 0.075,
+      "D3_slope_primary_rejection_at_most": 0.075,
+      "D4_burden_1_0_primary_power_at_least": 0.95,
+      "D5_burden_0_5_primary_power_at_least": 0.5,
+      "D6_burden_0_25_primary_power_below": 0.5,
+      "D7_burden_1_0_arm_correction_mean_error_within": 0.15
+    },
+    "primary_test": "slope_cal_arm",
+    "retention_probability_floor": 0.05,
+    "scope": "arm_transport_gate_size_and_power_no_selection",
+    "slope_penalty": 0.1,
+    "source_model": "PrecisionRetentionModel_stage_intercept_as_v6_aux",
+    "source_seed_offset": 3,
+    "source_size": 3200,
+    "tests": [
+      "slope_cal_arm",
+      "slope_cal_arm_by_stage",
+      "intercept_cal_arm"
+    ],
+    "true_burden_shift": {
+      "auxiliary_burden_moderate": 0.5,
+      "auxiliary_burden_shift": 1.0,
+      "auxiliary_burden_small": 0.25,
+      "auxiliary_followup": 0.0,
+      "auxiliary_response_slope": 0.0,
+      "baseline": 0.0
+    },
+    "version": "transport-diagnostic-v1",
+    "worlds": [
+      "baseline",
+      "auxiliary_followup",
+      "auxiliary_response_slope",
+      "auxiliary_burden_small",
+      "auxiliary_burden_moderate",
+      "auxiliary_burden_shift"
+    ]
+  },
+  "worker_failures": [],
+  "worlds": {
+    "auxiliary_burden_moderate": {
+      "arm_corrections": {
+        "IL-6 inhibitor": {
+          "mean": 0.4282689843978009,
+          "mean_error": -0.07173101560219908,
+          "sd": 0.22436405351312527,
+          "truth": 0.5
+        },
+        "JAK-inhibitor": {
+          "mean": -0.061202308868801604,
+          "mean_error": -0.061202308868801604,
+          "sd": 0.254946471321325,
+          "truth": 0.0
+        },
+        "TNF-inhibitor": {
+          "mean": -0.03006776154285243,
+          "mean_error": -0.03006776154285243,
+          "sd": 0.2516184840306033,
+          "truth": 0.0
+        },
+        "methotrexate-optimization": {
+          "mean": -0.03095700998356029,
+          "mean_error": -0.03095700998356029,
+          "sd": 0.2662946294374613,
+          "truth": 0.0
+        },
+        "rituximab": {
+          "mean": 0.40182466155474034,
+          "mean_error": -0.09817533844525966,
+          "sd": 0.2658938512530228,
+          "truth": 0.5
+        }
+      },
+      "dataset_failures": [],
+      "datasets_completed": 200,
+      "datasets_requested": 200,
+      "mean_standardized_residual_primary": {
+        "IL-6 inhibitor": 1.6398597540820654,
+        "JAK-inhibitor": -0.9303784328311315,
+        "TNF-inhibitor": -0.7480866764009696,
+        "continue-current": -0.960152515164483,
+        "methotrexate-optimization": -0.7711991790561643,
+        "rituximab": 1.3520922772636763
+      },
+      "tests": {
+        "intercept_cal_arm": {
+          "binomial_mcse": 0.03509985754956849,
+          "p_value_deciles": [
+            0.00250326853310628,
+            0.0075894532178244125,
+            0.017011531805446616,
+            0.03978945410354756,
+            0.06970787097066053,
+            0.1064034313442341,
+            0.14877376857026733,
+            0.22241668456417552,
+            0.4300500706178988
+          ],
+          "rejection_rate": 0.44,
+          "rejections": 88
+        },
+        "slope_cal_arm": {
+          "binomial_mcse": 0.03500714212842859,
+          "p_value_deciles": [
+            0.002445695103110429,
+            0.0075198602959829445,
+            0.017225453191464915,
+            0.03931587155760923,
+            0.059295515009198455,
+            0.11221399834455745,
+            0.15948088044889536,
+            0.22384781021304884,
+            0.4033763677125089
+          ],
+          "rejection_rate": 0.43,
+          "rejections": 86
+        },
+        "slope_cal_arm_by_stage": {
+          "binomial_mcse": 0.0347113093962184,
+          "p_value_deciles": [
+            0.005004277392063014,
+            0.016401976062970537,
+            0.02861077361046952,
+            0.04953886254971194,
+            0.08612775948617563,
+            0.14705097340709244,
+            0.24220527964659908,
+            0.34336298248989194,
+            0.548975933668177
+          ],
+          "rejection_rate": 0.405,
+          "rejections": 81
+        }
+      }
+    },
+    "auxiliary_burden_shift": {
+      "arm_corrections": {
+        "IL-6 inhibitor": {
+          "mean": 0.8653862220952493,
+          "mean_error": -0.1346137779047507,
+          "sd": 0.21721902036329832,
+          "truth": 1.0
+        },
+        "JAK-inhibitor": {
+          "mean": -0.07392696314249123,
+          "mean_error": -0.07392696314249123,
+          "sd": 0.24219228536387702,
+          "truth": 0.0
+        },
+        "TNF-inhibitor": {
+          "mean": -0.08003840358207018,
+          "mean_error": -0.08003840358207018,
+          "sd": 0.26157251488885147,
+          "truth": 0.0
+        },
+        "methotrexate-optimization": {
+          "mean": -0.08220041576967947,
+          "mean_error": -0.08220041576967947,
+          "sd": 0.2534928167703767,
+          "truth": 0.0
+        },
+        "rituximab": {
+          "mean": 0.8570520755766505,
+          "mean_error": -0.14294792442334947,
+          "sd": 0.24655629712721946,
+          "truth": 1.0
+        }
+      },
+      "dataset_failures": [],
+      "datasets_completed": 200,
+      "datasets_requested": 200,
+      "mean_standardized_residual_primary": {
+        "IL-6 inhibitor": 3.1332914876145144,
+        "JAK-inhibitor": -1.8060535300295624,
+        "TNF-inhibitor": -1.7499755454444759,
+        "continue-current": -2.219985180165369,
+        "methotrexate-optimization": -1.8367254337803167,
+        "rituximab": 2.7643858885550157
+      },
+      "tests": {
+        "intercept_cal_arm": {
+          "binomial_mcse": 0.004987484335815003,
+          "p_value_deciles": [
+            3.189304402859239e-09,
+            8.594709427390502e-08,
+            5.234689997818179e-07,
+            1.9648355007076624e-06,
+            7.056178116439571e-06,
+            2.654672356430767e-05,
+            8.328078762773054e-05,
+            0.00036821863262228487,
+            0.0013596382377250907
+          ],
+          "rejection_rate": 0.995,
+          "rejections": 199
+        },
+        "slope_cal_arm": {
+          "binomial_mcse": 0.004987484335815003,
+          "p_value_deciles": [
+            3.958688284798332e-09,
+            6.85268243835646e-08,
+            4.1005422525385416e-07,
+            1.8009387917312975e-06,
+            7.062296173328199e-06,
+            1.831752949092751e-05,
+            8.687079411370375e-05,
+            0.0004137712398498143,
+            0.001661591702204868
+          ],
+          "rejection_rate": 0.995,
+          "rejections": 199
+        },
+        "slope_cal_arm_by_stage": {
+          "binomial_mcse": 0.013856406460551024,
+          "p_value_deciles": [
+            2.360872484320195e-08,
+            4.2137732010293213e-07,
+            4.150200198408478e-06,
+            2.153880043939556e-05,
+            6.440440219754305e-05,
+            0.00018334338922893124,
+            0.0005282252617844109,
+            0.0025438294616939383,
+            0.011168731374358504
+          ],
+          "rejection_rate": 0.96,
+          "rejections": 192
+        }
+      }
+    },
+    "auxiliary_burden_small": {
+      "arm_corrections": {
+        "IL-6 inhibitor": {
+          "mean": 0.22209741989440177,
+          "mean_error": -0.027902580105598235,
+          "sd": 0.2421563122921352,
+          "truth": 0.25
+        },
+        "JAK-inhibitor": {
+          "mean": -0.03146524302443225,
+          "mean_error": -0.03146524302443225,
+          "sd": 0.22821722485008247,
+          "truth": 0.0
+        },
+        "TNF-inhibitor": {
+          "mean": 0.006584863845515127,
+          "mean_error": 0.006584863845515127,
+          "sd": 0.2600499241347916,
+          "truth": 0.0
+        },
+        "methotrexate-optimization": {
+          "mean": -0.013090373218825536,
+          "mean_error": -0.013090373218825536,
+          "sd": 0.2638715277173042,
+          "truth": 0.0
+        },
+        "rituximab": {
+          "mean": 0.2026818514584984,
+          "mean_error": -0.0473181485415016,
+          "sd": 0.24482851298246808,
+          "truth": 0.25
+        }
+      },
+      "dataset_failures": [],
+      "datasets_completed": 200,
+      "datasets_requested": 200,
+      "mean_standardized_residual_primary": {
+        "IL-6 inhibitor": 0.8596476560615094,
+        "JAK-inhibitor": -0.4777569695263199,
+        "TNF-inhibitor": -0.2828184911772412,
+        "continue-current": -0.48899951898357413,
+        "methotrexate-optimization": -0.39498854606292577,
+        "rituximab": 0.6694732856855723
+      },
+      "tests": {
+        "intercept_cal_arm": {
+          "binomial_mcse": 0.021213203435596427,
+          "p_value_deciles": [
+            0.05735112259277958,
+            0.10420133037034447,
+            0.17608594153208834,
+            0.27866573132840533,
+            0.34466084735775565,
+            0.43804044772379214,
+            0.5544169458803333,
+            0.6682996031576027,
+            0.7841664011816586
+          ],
+          "rejection_rate": 0.1,
+          "rejections": 20
+        },
+        "slope_cal_arm": {
+          "binomial_mcse": 0.02023610634484806,
+          "p_value_deciles": [
+            0.06034386481184781,
+            0.1120086235662661,
+            0.17416960610388632,
+            0.27960494080894244,
+            0.3734867853593058,
+            0.4520388674752107,
+            0.5707442533816058,
+            0.6655254954681972,
+            0.7885835053284994
+          ],
+          "rejection_rate": 0.09,
+          "rejections": 18
+        },
+        "slope_cal_arm_by_stage": {
+          "binomial_mcse": 0.01971991379291502,
+          "p_value_deciles": [
+            0.0616229954601619,
+            0.14217882412871022,
+            0.21995328050531146,
+            0.32553221742938127,
+            0.39489790590879653,
+            0.4802691567516818,
+            0.5862346671543869,
+            0.6629783664456506,
+            0.8270847286639192
+          ],
+          "rejection_rate": 0.085,
+          "rejections": 17
+        }
+      }
+    },
+    "auxiliary_followup": {
+      "arm_corrections": {
+        "IL-6 inhibitor": {
+          "mean": 0.016345190725189012,
+          "mean_error": 0.016345190725189012,
+          "sd": 0.24014852292507713,
+          "truth": 0.0
+        },
+        "JAK-inhibitor": {
+          "mean": 0.023402131682370333,
+          "mean_error": 0.023402131682370333,
+          "sd": 0.23677127420885877,
+          "truth": 0.0
+        },
+        "TNF-inhibitor": {
+          "mean": 0.010149863007421062,
+          "mean_error": 0.010149863007421062,
+          "sd": 0.25024435772238224,
+          "truth": 0.0
+        },
+        "methotrexate-optimization": {
+          "mean": 0.028112865547505885,
+          "mean_error": 0.028112865547505885,
+          "sd": 0.24834580452215657,
+          "truth": 0.0
+        },
+        "rituximab": {
+          "mean": -0.009971970411766139,
+          "mean_error": -0.009971970411766139,
+          "sd": 0.26808689949362324,
+          "truth": 0.0
+        }
+      },
+      "dataset_failures": [],
+      "datasets_completed": 200,
+      "datasets_requested": 200,
+      "mean_standardized_residual_primary": {
+        "IL-6 inhibitor": 0.02688574128602978,
+        "JAK-inhibitor": 0.048095500113207325,
+        "TNF-inhibitor": -0.021922694239714585,
+        "continue-current": -0.06906476190707758,
+        "methotrexate-optimization": 0.06976436077592042,
+        "rituximab": -0.11051579350094996
+      },
+      "tests": {
+        "intercept_cal_arm": {
+          "binomial_mcse": 0.016120638945153507,
+          "p_value_deciles": [
+            0.12577748853314485,
+            0.19870779782785952,
+            0.2653720720598379,
+            0.3759444991424408,
+            0.48563516905364446,
+            0.5995406485355887,
+            0.6868986965877591,
+            0.7989459411281096,
+            0.8843434311353907
+          ],
+          "rejection_rate": 0.055,
+          "rejections": 11
+        },
+        "slope_cal_arm": {
+          "binomial_mcse": 0.013856406460551017,
+          "p_value_deciles": [
+            0.12956648280904168,
+            0.2043621300886012,
+            0.2756880004760448,
+            0.3564886064059857,
+            0.4900397808583201,
+            0.6003465399634877,
+            0.6825669313259973,
+            0.7947905399871457,
+            0.8885684191080054
+          ],
+          "rejection_rate": 0.04,
+          "rejections": 8
+        },
+        "slope_cal_arm_by_stage": {
+          "binomial_mcse": 0.014658615214269049,
+          "p_value_deciles": [
+            0.11397200331423235,
+            0.2068896766995727,
+            0.2938616694327658,
+            0.41570973954637414,
+            0.5193036794652627,
+            0.6510199068198534,
+            0.7682647288749733,
+            0.8379107075746314,
+            0.9125004673413407
+          ],
+          "rejection_rate": 0.045,
+          "rejections": 9
+        }
+      }
+    },
+    "auxiliary_response_slope": {
+      "arm_corrections": {
+        "IL-6 inhibitor": {
+          "mean": -0.004638180820244847,
+          "mean_error": -0.004638180820244847,
+          "sd": 0.24040477435771498,
+          "truth": 0.0
+        },
+        "JAK-inhibitor": {
+          "mean": -0.020464319728054296,
+          "mean_error": -0.020464319728054296,
+          "sd": 0.26454270891598985,
+          "truth": 0.0
+        },
+        "TNF-inhibitor": {
+          "mean": -0.0038966359426233586,
+          "mean_error": -0.0038966359426233586,
+          "sd": 0.25913923590783833,
+          "truth": 0.0
+        },
+        "methotrexate-optimization": {
+          "mean": -0.0025263660073638517,
+          "mean_error": -0.0025263660073638517,
+          "sd": 0.25802763506042714,
+          "truth": 0.0
+        },
+        "rituximab": {
+          "mean": 0.005976861590526826,
+          "mean_error": 0.005976861590526826,
+          "sd": 0.27685979831295465,
+          "truth": 0.0
+        }
+      },
+      "dataset_failures": [],
+      "datasets_completed": 200,
+      "datasets_requested": 200,
+      "mean_standardized_residual_primary": {
+        "IL-6 inhibitor": -0.02304040501875375,
+        "JAK-inhibitor": -0.11217855262946845,
+        "TNF-inhibitor": -0.03634257061529208,
+        "continue-current": 0.04249655442840975,
+        "methotrexate-optimization": -0.015083407652150991,
+        "rituximab": 0.02177742572322126
+      },
+      "tests": {
+        "intercept_cal_arm": {
+          "binomial_mcse": 0.017432010784760317,
+          "p_value_deciles": [
+            0.08952104003702815,
+            0.16544509795279927,
+            0.2356267754194838,
+            0.3195215391384495,
+            0.43007238958945665,
+            0.5364414148147079,
+            0.6616283703488338,
+            0.795730783792421,
+            0.9121705945376947
+          ],
+          "rejection_rate": 0.065,
+          "rejections": 13
+        },
+        "slope_cal_arm": {
+          "binomial_mcse": 0.013856406460551017,
+          "p_value_deciles": [
+            0.12540922789827386,
+            0.20383441455031406,
+            0.28015096948067536,
+            0.36634895075038776,
+            0.4391311932408639,
+            0.5535942874172383,
+            0.7095410330905083,
+            0.7922470513809968,
+            0.9003322474680816
+          ],
+          "rejection_rate": 0.04,
+          "rejections": 8
+        },
+        "slope_cal_arm_by_stage": {
+          "binomial_mcse": 0.012995191418367026,
+          "p_value_deciles": [
+            0.1377871016155043,
+            0.22805094805268197,
+            0.32837071407104995,
+            0.42631679048994364,
+            0.4773477615335741,
+            0.5731108190046774,
+            0.6639974242653547,
+            0.7825488707875788,
+            0.8772407052087745
+          ],
+          "rejection_rate": 0.035,
+          "rejections": 7
+        }
+      }
+    },
+    "baseline": {
+      "arm_corrections": {
+        "IL-6 inhibitor": {
+          "mean": -0.025850946464867887,
+          "mean_error": -0.025850946464867887,
+          "sd": 0.2608854636274117,
+          "truth": 0.0
+        },
+        "JAK-inhibitor": {
+          "mean": 0.017398920548647702,
+          "mean_error": 0.017398920548647702,
+          "sd": 0.2625516266125019,
+          "truth": 0.0
+        },
+        "TNF-inhibitor": {
+          "mean": 0.0019192122712639633,
+          "mean_error": 0.0019192122712639633,
+          "sd": 0.24916025397524724,
+          "truth": 0.0
+        },
+        "methotrexate-optimization": {
+          "mean": -0.004775685520381584,
+          "mean_error": -0.004775685520381584,
+          "sd": 0.27105444523239625,
+          "truth": 0.0
+        },
+        "rituximab": {
+          "mean": -0.01118409892547813,
+          "mean_error": -0.01118409892547813,
+          "sd": 0.2283978689761432,
+          "truth": 0.0
+        }
+      },
+      "dataset_failures": [],
+      "datasets_completed": 200,
+      "datasets_requested": 200,
+      "mean_standardized_residual_primary": {
+        "IL-6 inhibitor": -0.14716478389153642,
+        "JAK-inhibitor": 0.08196958557935626,
+        "TNF-inhibitor": 0.006432934372154566,
+        "continue-current": 0.04304013143321746,
+        "methotrexate-optimization": -0.031577759259294624,
+        "rituximab": -0.043062483729482175
+      },
+      "tests": {
+        "intercept_cal_arm": {
+          "binomial_mcse": 0.014658615214269049,
+          "p_value_deciles": [
+            0.10316093064110887,
+            0.1748011185786308,
+            0.2713028381400329,
+            0.3857980598620904,
+            0.4838264558266981,
+            0.5823898070917213,
+            0.6933216199589283,
+            0.8544970475985356,
+            0.9250884868661536
+          ],
+          "rejection_rate": 0.045,
+          "rejections": 9
+        },
+        "slope_cal_arm": {
+          "binomial_mcse": 0.013856406460551017,
+          "p_value_deciles": [
+            0.0982383145496078,
+            0.18387353948488983,
+            0.2729682955300569,
+            0.37840578341552805,
+            0.49491662687666804,
+            0.5625208503342836,
+            0.7056217857001034,
+            0.8606268483755208,
+            0.9266991581665259
+          ],
+          "rejection_rate": 0.04,
+          "rejections": 8
+        },
+        "slope_cal_arm_by_stage": {
+          "binomial_mcse": 0.015411035007422441,
+          "p_value_deciles": [
+            0.09989316481457274,
+            0.18178788540368862,
+            0.269688862509422,
+            0.35741267155090906,
+            0.4998093868767948,
+            0.6279068645349013,
+            0.712571264355306,
+            0.8139064551458011,
+            0.9137385179482229
+          ],
+          "rejection_rate": 0.05,
+          "rejections": 10
+        }
+      }
+    }
+  }
+}

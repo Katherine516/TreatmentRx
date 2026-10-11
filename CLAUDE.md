@@ -15,7 +15,7 @@ translating prose; do not translate raw data or quoted source material in place.
 ## Commands
 
 ```bash
-PYTHONPATH=src python3 -m unittest discover -s tests    # 1265 tests, runtime depends on concurrent studies
+PYTHONPATH=src python3 -m unittest discover -s tests    # 1278 tests, runtime depends on concurrent studies
 PYTHONPATH=src python3 -m treatmentrx.cli demo          # one patient end to end
 PYTHONPATH=src python3 -m treatmentrx.cli evaluate      # estimator scorecard
 PYTHONPATH=src python3 -m treatmentrx.cli regimens      # synthetic dose-aware study + HTML case; research-only
@@ -61,6 +61,12 @@ PYTHONPATH=src python3 -m treatmentrx.feedback.support_sizing --output-dir artif
 # terminal coverage vs per-arm stage-2 support, five entry sizes (~70m)
 PYTHONPATH=src python3.11 -m treatmentrx.feedback.transport_calibration --output-dir artifacts/transport-v1
 # auxiliary retention transport: constant, slope and arm-only source shifts; B=40 t(39)
+PYTHONPATH=src python3.11 -m treatmentrx.feedback.transport_diagnostic --output-dir artifacts/transport-diagnostic-v1
+# size/power of the arm-level transport score test (source error carried) (~3m)
+PYTHONPATH=src python3.11 -m treatmentrx.feedback.arm_calibration --output-dir artifacts/arm-calibration-v1
+# arm-aware calibration and a re-gated estimator, judged on contrast coverage (~1h)
+PYTHONPATH=src python3.11 -m treatmentrx.feedback.policy_variation --output-dir artifacts/policy-variation-v1
+# stage-1 coverage across ten learned policies (~30m)
 # Long studies: run with python3.11 (bit-identical to 3.9; never 3.12+, whose float sum()
 # differs), detached from the session, from a worktree at the frozen commit.
 PYTHONPATH=src python3 -m treatmentrx.feedback.target_alignment        # stage-specific target diagnostics; feedback only
@@ -182,6 +188,15 @@ is in `docs/INVARIANTS.md`.
   source shift drops calibrated contrast coverage to 31-34% (target-only 97%)
   while pooled probe RMSE looks *better*. Pooled calibration cannot certify
   transport; next is an arm-level diagnostic. Target-only stays the default.
+- **Transport gate and repair, and policy variation (2026-10-11).** An arm-level
+  score test (source error carried) holds size at 4% and detects a 1.0 log-odds
+  arm shift 99.5% of the time, but a 0.5 shift only 43%
+  (`docs/TRANSPORT_DIAGNOSTIC_RESULTS_20261010.md`). Arm-aware calibration covers
+  94.5-96.5% in every world with 12-20% lower RMSE than target-only; a re-gated
+  estimator is valid but about as wide as target-only, and a decide-once gate is
+  unsafe (`docs/ARM_CALIBRATION_RESULTS_20261011.md`). Stage-1 coverage holds
+  across ten learned policies (96% pooled, between-policy SD 0;
+  `docs/POLICY_VARIATION_RESULTS_20261011.md`). Next: stage-0 inference.
 
 ## Hard constraints
 
