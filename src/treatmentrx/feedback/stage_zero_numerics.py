@@ -3,6 +3,7 @@ from __future__ import annotations
 
 import argparse
 from copy import copy
+from functools import lru_cache
 from itertools import combinations
 import math
 import random
@@ -88,6 +89,60 @@ def joint_path_value(model, features, arm, stage, count=1024, shift_seed=None):
     if not math.isfinite(result):
         raise ValueError("Nonfinite joint-path integral")
     return result
+
+
+@lru_cache(maxsize=8)
+def _joint_node_table(count, shift_seed=None):
+    return tuple(joint_nodes(count, shift_seed))
+
+
+def shared_joint_path_values(models, features, arm, stage, count=1024, shift_seed=None):
+    """`joint_path_value` for several models sharing one fitted backbone, in one walk.
+
+    Rewards, transitions, successors and policy calls along every path are
+    identical for copies of one backbone; only the retention multiplier
+    differs. This walks each path once and keeps a per-model running value in
+    the order `joint_path_value` uses, so each result is bit-identical to that
+    model evaluated alone (asserted in `tests/test_stage_zero_inference.py`).
+    """
+    if not models or any(not models[0].shares_backbone(m) for m in models):
+        raise ValueError("Shared joint paths require copies of one fitted backbone")
+    base = models[0]
+    validate_state(features)
+    if base.n_stages != 3 or type(stage) is not int or stage not in (0, 1, 2) or arm not in base.arms:
+        raise ValueError("Three-stage fitted model, valid stage and action required")
+
+    def path(state, action, j, errors):
+        row = action_row(state, action)
+        immediate = base.rewards[j].predict(row)
+        if j == 2:
+            return [immediate for _ in models]
+        offset = 5*(j-stage)
+        outcome = min(1., max(0., linalg.dot(row, base.rewards[j].beta)+base.rewards[j].sd*errors[offset]))
+        transition = base.transitions[j]
+        means, probability = transition.distribution(state, action, outcome)
+        retention = []
+        for model in models:
+            value = return_probability(model.retention, state, outcome, action, j) if model.target == "retained" else 1.
+            if not math.isfinite(value) or not 0 <= value <= 1:
+                raise ValueError("Invalid fitted retention probability")
+            retention.append(value)
+        future = [0.]*len(models)
+        for prior, mass in ((0., 1-probability), (1., probability)):
+            if mass:
+                following = transition.successor(state, means, errors[offset+1:offset+5], prior)
+                chosen = base.policy(dict(following), j+1)
+                if chosen not in base.arms:
+                    raise ValueError("Policy returned an unknown action")
+                for i, value in enumerate(path(following, chosen, j+1, errors)):
+                    future[i] += mass*value
+        return [immediate+r*f for r, f in zip(retention, future)]
+
+    values = [path(features, arm, stage, row) for row in _joint_node_table(count, shift_seed)]
+    results = [sum(v[i] for v in values)/len(values) for i in range(len(models))]
+    if any(not math.isfinite(r) for r in results):
+        raise ValueError("Nonfinite joint-path integral")
+    return results
 
 
 def fine_terminal_support(cohort):
