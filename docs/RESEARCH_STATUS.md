@@ -12,6 +12,20 @@ experiments merely to recover their results.
 
 ## Whole-horizon checkpoint, 2026-10-12
 
+### Single-cohort policy-learning designs
+
+`POLICY_REUSE_RESULTS_20261012.md` (frozen `78b3259`): one cohort of N = 800 or
+1,600, with the policy learned on the same data, on a random half, or on an
+independent cohort; 30 datasets per cell, B=40 t(39), stages 0 and 1. R1, R3,
+R4 and R5 are met; R2 and R6 fail. Splitting at 800 yields no intervals in
+5 of 30 datasets: a resample omits a rare arm/prior-TNF transition cell
+(reproduced from recorded seeds). Where intervals exist they cover 95-98%.
+At 1,600 splitting covers but costs 41-46% width and half the
+recommendations. Same-data reuse covers 93.3-96.9%, -0.8 points versus
+independent on average and -2.8 ± 1.3 in one cell. Post hoc, there is no
+per-contrast bias difference. R6 (512 vs 4,096 paths) misses its 0.0005 bound by
+0.00002, so stage-0 comparisons are not read as confirmatory.
+
 ### Stage-0 interval diagnosis
 
 `STAGE_ZERO_INFERENCE_RESULTS_20261011.md` (frozen `5f4d14f`, Python 3.11):
