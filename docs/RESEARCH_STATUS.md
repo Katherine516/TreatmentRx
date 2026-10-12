@@ -10,6 +10,23 @@ Figures here describe each study as it was last run. Check the recorded protocol
 code snapshot and saved output before quoting a number; do not rerun completed
 experiments merely to recover their results.
 
+## Whole-horizon checkpoint, 2026-10-12
+
+### Stage-0 interval diagnosis
+
+`STAGE_ZERO_INFERENCE_RESULTS_20261011.md` (frozen `5f4d14f`, Python 3.11):
+step 1's frozen policy and panel, stage 0 by the 256-path joint rule in the
+point fit and every bootstrap draw, 80 datasets x B=40, 400 oracle fits and
+32,000-draw references. All 10 predictions are met. B=40 t(39) family coverage
+is 97.0% (complete) and 96.8% (retained) against oracle 97.0% / 95.3%. SE
+ratios are 1.00-1.01, bias is at most 0.16 SD, and the stage-1 control is
+95.9% / 96.8%. The integration audit passes at 0.00079 against a 0.001 budget,
+a 20% margin. With the earlier studies, all three decisions are qualified for
+frozen policies at N=800 in the baseline world. Afterwards `CompiledJointPaths`
+and a tighter frozen-policy loop made stage-0 evaluation about 2x faster, with
+a frozen dataset's stored point estimate reproduced exactly. Untested:
+uncertainty from learning the policy itself.
+
 ## Transport and policy checkpoint, 2026-10-11
 
 ### Arm-level transport diagnostic

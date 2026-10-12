@@ -152,14 +152,35 @@ def freeze_q_policy(model) -> FrozenContinuation:
                "starts": starts, "rule": "raw_q_argmax_first_in_menu_v1"}
     identity = "q_snapshot:" + hashlib.sha256(json.dumps(payload, sort_keys=True).encode()).hexdigest()
 
+    # Each arm's blip coefficients, flattened in the (start, i) order the sum
+    # below has always used, so the arithmetic and therefore every tie-break
+    # is unchanged; only the per-call indexing and generator overhead go.
+    blip_width = len(model._blip_names)
+    flat = {j: {a: tuple(beta[start + i] for start in starts[j][a] for i in range(blip_width))
+                for a in arms} for j in range(stages)}
+
     def policy(features, stage):
         if type(stage) is not int or not 0 <= stage < stages:
             raise ValueError("Continuation stage outside the frozen policy horizon")
         h = blip(features)
+        if len(h) != blip_width:
+            raise ValueError("Blip basis length differs from the frozen policy's declared names")
         # Prognosis is common to all actions, but retain it to match raw Q.
-        base = sum(beta[stage * width + i] * value for i, value in enumerate(free(features)))
-        return max(arms, key=lambda a: base + sum(
-            beta[start + i] * value for start in starts[stage][a] for i, value in enumerate(h)))
+        offset = stage * width
+        base = 0
+        for i, value in enumerate(free(features)):
+            base += beta[offset + i] * value
+        best, best_score, coefficients = None, None, flat[stage]
+        for a in arms:
+            # Same as sum(...) over (start, i): int 0 start, left-to-right adds.
+            total, row = 0, coefficients[a]
+            for k in range(len(row)):
+                total += row[k] * h[k % blip_width]
+            score = base + total
+            # max() keeps the first maximal arm; only a strictly larger score replaces it.
+            if best is None or score > best_score:
+                best, best_score = a, score
+        return best
 
     return FrozenContinuation(identity, policy, arms)
 

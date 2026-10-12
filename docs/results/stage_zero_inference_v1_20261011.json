@@ -1,0 +1,288 @@
+{
+  "cells": {
+    "integrated_complete/stage0": {
+      "bias": {
+        "max_abs_standardized": 0.1637338267337382,
+        "median_abs_standardized": 0.039901036586260374,
+        "monte_carlo_se_in_sd_units": 0.05,
+        "share_over_0_1": 0.06888888888888889,
+        "share_over_0_25": 0.0
+      },
+      "bootstrap_draw_failures": 0,
+      "contrast_rmse": 0.006950398157293522,
+      "coverage": {
+        "bootstrap_normal": {
+          "dataset_mcse": 0.010422572165666354,
+          "family_coverage": 0.9445833333333333
+        },
+        "bootstrap_t": {
+          "dataset_mcse": 0.007015999146415534,
+          "family_coverage": 0.9704166666666666
+        },
+        "oracle_sd_normal": {
+          "dataset_mcse": 0.006965702343773631,
+          "family_coverage": 0.9704166666666664
+        }
+      },
+      "datasets_requested": 80,
+      "datasets_with_point": 80,
+      "intervals_available": 80,
+      "oracle_fits_completed": 400,
+      "oracle_fits_requested": 400,
+      "oracle_sd_median": 0.006730983307352063,
+      "oracle_tail_share_beyond_z": 0.003288888888888889,
+      "paired_differences": {
+        "bootstrap_t_minus_bootstrap_normal": {
+          "dataset_mcse": 0.0050306724461245626,
+          "difference": 0.02583333333333333
+        },
+        "bootstrap_t_minus_oracle_sd_normal": {
+          "dataset_mcse": 0.005066366857663147,
+          "difference": 0.0
+        }
+      },
+      "reference": {
+        "max_monte_carlo_se": 0.00011984528115656086,
+        "within_budget": true
+      },
+      "se_ratio_to_oracle_sd": {
+        "median": 1.0041266598504657,
+        "p10": 0.955145343654842,
+        "p90": 1.0647979700401757
+      }
+    },
+    "integrated_complete/stage1": {
+      "bias": {
+        "max_abs_standardized": 0.20604489158587896,
+        "median_abs_standardized": 0.048239183209821804,
+        "monte_carlo_se_in_sd_units": 0.05,
+        "share_over_0_1": 0.13333333333333333,
+        "share_over_0_25": 0.0
+      },
+      "bootstrap_draw_failures": 0,
+      "contrast_rmse": 0.00915332008008907,
+      "coverage": {
+        "bootstrap_normal": {
+          "dataset_mcse": 0.01158614466688176,
+          "family_coverage": 0.9358333333333334
+        },
+        "bootstrap_t": {
+          "dataset_mcse": 0.008474412342868507,
+          "family_coverage": 0.9587499999999999
+        },
+        "oracle_sd_normal": {
+          "dataset_mcse": 0.008637767258195315,
+          "family_coverage": 0.9695833333333332
+        }
+      },
+      "datasets_requested": 80,
+      "datasets_with_point": 80,
+      "intervals_available": 80,
+      "oracle_fits_completed": 400,
+      "oracle_fits_requested": 400,
+      "oracle_sd_median": 0.008785480503896097,
+      "oracle_tail_share_beyond_z": 0.004205555555555555,
+      "paired_differences": {
+        "bootstrap_t_minus_bootstrap_normal": {
+          "dataset_mcse": 0.0052233433500451934,
+          "difference": 0.02291666666666666
+        },
+        "bootstrap_t_minus_oracle_sd_normal": {
+          "dataset_mcse": 0.005394917387192065,
+          "difference": -0.010833333333333334
+        }
+      },
+      "reference": {
+        "max_monte_carlo_se": 0.00012226736209697267,
+        "within_budget": true
+      },
+      "se_ratio_to_oracle_sd": {
+        "median": 0.9817982960087985,
+        "p10": 0.9487895191695592,
+        "p90": 1.0355669224213944
+      }
+    },
+    "integrated_retained_full/stage0": {
+      "bias": {
+        "max_abs_standardized": 0.13225456676398537,
+        "median_abs_standardized": 0.04405849887621508,
+        "monte_carlo_se_in_sd_units": 0.05,
+        "share_over_0_1": 0.04888888888888889,
+        "share_over_0_25": 0.0
+      },
+      "bootstrap_draw_failures": 0,
+      "contrast_rmse": 0.019366316899932404,
+      "coverage": {
+        "bootstrap_normal": {
+          "dataset_mcse": 0.010582436255544954,
+          "family_coverage": 0.95375
+        },
+        "bootstrap_t": {
+          "dataset_mcse": 0.007662331373777514,
+          "family_coverage": 0.9674999999999999
+        },
+        "oracle_sd_normal": {
+          "dataset_mcse": 0.010881909916544344,
+          "family_coverage": 0.9525
+        }
+      },
+      "datasets_requested": 80,
+      "datasets_with_point": 80,
+      "intervals_available": 80,
+      "oracle_fits_completed": 400,
+      "oracle_fits_requested": 400,
+      "oracle_sd_median": 0.01833574828868431,
+      "oracle_tail_share_beyond_z": 0.004977777777777778,
+      "paired_differences": {
+        "bootstrap_t_minus_bootstrap_normal": {
+          "dataset_mcse": 0.0038288705447406543,
+          "difference": 0.013750000000000002
+        },
+        "bootstrap_t_minus_oracle_sd_normal": {
+          "dataset_mcse": 0.008672425869624655,
+          "difference": 0.014999999999999996
+        }
+      },
+      "reference": {
+        "max_monte_carlo_se": 0.0001688278013696339,
+        "within_budget": true
+      },
+      "se_ratio_to_oracle_sd": {
+        "median": 1.0078294868358117,
+        "p10": 0.9568564635315653,
+        "p90": 1.070929984479492
+      }
+    },
+    "integrated_retained_full/stage1": {
+      "bias": {
+        "max_abs_standardized": 0.15288809764673642,
+        "median_abs_standardized": 0.04267150740180971,
+        "monte_carlo_se_in_sd_units": 0.05,
+        "share_over_0_1": 0.1,
+        "share_over_0_25": 0.0
+      },
+      "bootstrap_draw_failures": 0,
+      "contrast_rmse": 0.019152322562636593,
+      "coverage": {
+        "bootstrap_normal": {
+          "dataset_mcse": 0.010089155134903329,
+          "family_coverage": 0.94625
+        },
+        "bootstrap_t": {
+          "dataset_mcse": 0.006720346909788535,
+          "family_coverage": 0.9679166666666668
+        },
+        "oracle_sd_normal": {
+          "dataset_mcse": 0.011534818567327076,
+          "family_coverage": 0.9400000000000001
+        }
+      },
+      "datasets_requested": 80,
+      "datasets_with_point": 80,
+      "intervals_available": 80,
+      "oracle_fits_completed": 400,
+      "oracle_fits_requested": 400,
+      "oracle_sd_median": 0.01758417218969427,
+      "oracle_tail_share_beyond_z": 0.004527777777777778,
+      "paired_differences": {
+        "bootstrap_t_minus_bootstrap_normal": {
+          "dataset_mcse": 0.004155047089390109,
+          "difference": 0.021666666666666664
+        },
+        "bootstrap_t_minus_oracle_sd_normal": {
+          "dataset_mcse": 0.010973112356850357,
+          "difference": 0.027916666666666656
+        }
+      },
+      "reference": {
+        "max_monte_carlo_se": 0.00014661958504479496,
+        "within_budget": true
+      },
+      "se_ratio_to_oracle_sd": {
+        "median": 1.0226606262144382,
+        "p10": 0.969696130695723,
+        "p90": 1.0975020971193246
+      }
+    }
+  },
+  "clinical_release": false,
+  "confirmatory": false,
+  "integration_audit": {
+    "integrated_complete": {
+      "datasets": 10,
+      "maximum_absolute_contrast_change": 0.0007552060340102843
+    },
+    "integrated_retained_full": {
+      "datasets": 10,
+      "maximum_absolute_contrast_change": 0.0007909530643042118
+    }
+  },
+  "predictions": {
+    "Z1_integrated_complete": true,
+    "Z2_integrated_retained_full": true,
+    "Z3_integrated_complete": true,
+    "Z3_integrated_retained_full": true,
+    "Z4_integrated_complete": true,
+    "Z4_integrated_retained_full": true,
+    "Z5_integrated_complete": true,
+    "Z5_integrated_retained_full": true,
+    "Z6_integrated_complete": true,
+    "Z6_integrated_retained_full": true
+  },
+  "protocol": {
+    "alpha_per_pair": 0.0033333333333333335,
+    "audit_datasets": 10,
+    "audit_paths": 4096,
+    "block": 205010091,
+    "bootstrap_replicates": 40,
+    "clinical_release": false,
+    "cohort_size": 800,
+    "confirmatory": false,
+    "datasets": 80,
+    "integration_contrast_budget": 0.001,
+    "integration_nodes": 64,
+    "joint_paths": 256,
+    "methods": [
+      "integrated_complete",
+      "integrated_retained_full"
+    ],
+    "normal_critical": 2.9351994688666982,
+    "observation_window_id": "synthetic_ra_next_decision_variable_intervals_v1",
+    "oracle_chunk": 10,
+    "oracle_datasets": 400,
+    "panel_patients": 30,
+    "panel_seed": 204510092,
+    "policy_id": "q_snapshot:8c57327a69a50b1b8ff4ee2ec50761e846be7121e08cbbff731220a6039f25b9",
+    "policy_seed": 204510091,
+    "predictions": {
+      "Z1_complete_stage0_oracle_coverage_at_least": 0.94,
+      "Z2_retained_stage0_oracle_coverage_at_least": 0.94,
+      "Z3_stage0_bootstrap_se_ratio_median_within": [
+        0.93,
+        1.07
+      ],
+      "Z4_stage0_bootstrap_t_coverage_at_least": 0.93,
+      "Z4_stage0_bootstrap_t_minus_oracle_within": 0.025,
+      "Z5_stage0_audit_max_contrast_change_at_most": 0.001,
+      "Z6_stage1_bootstrap_t_coverage_at_least": 0.94
+    },
+    "reference_draws": 32000,
+    "reference_error_budget": 0.002,
+    "reference_halfwidth_multiplier": 3.5,
+    "resampling": "simple_patient_bootstrap",
+    "retention_probability_floor": 0.05,
+    "retention_stage_response_penalty": 0.1,
+    "scope": "stage_zero_interval_diagnosis_fixed_policy_no_selection",
+    "stage0_rule": "shared_joint_path_values",
+    "stage1_rule": "shared_raw_q_nested",
+    "stages": [
+      0,
+      1
+    ],
+    "t_critical": 3.126868707352969,
+    "version": "stage-zero-inference-v1",
+    "world": "retention_worlds_baseline"
+  },
+  "selected_interval_rule": null,
+  "worker_failures": []
+}

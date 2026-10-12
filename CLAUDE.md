@@ -15,7 +15,7 @@ translating prose; do not translate raw data or quoted source material in place.
 ## Commands
 
 ```bash
-PYTHONPATH=src python3 -m unittest discover -s tests    # 1278 tests, runtime depends on concurrent studies
+PYTHONPATH=src python3 -m unittest discover -s tests    # 1284 tests, runtime depends on concurrent studies
 PYTHONPATH=src python3 -m treatmentrx.cli demo          # one patient end to end
 PYTHONPATH=src python3 -m treatmentrx.cli evaluate      # estimator scorecard
 PYTHONPATH=src python3 -m treatmentrx.cli regimens      # synthetic dose-aware study + HTML case; research-only
@@ -67,6 +67,8 @@ PYTHONPATH=src python3.11 -m treatmentrx.feedback.arm_calibration --output-dir a
 # arm-aware calibration and a re-gated estimator, judged on contrast coverage (~1h)
 PYTHONPATH=src python3.11 -m treatmentrx.feedback.policy_variation --output-dir artifacts/policy-variation-v1
 # stage-1 coverage across ten learned policies (~30m)
+PYTHONPATH=src python3.11 -m treatmentrx.feedback.stage_zero_inference --output-dir artifacts/stage-zero-v1
+# stage-0 diagnosis: joint-path rule in every draw, B=40 t(39) vs oracle SD (~50m with compiled paths)
 # Long studies: run with python3.11 (bit-identical to 3.9; never 3.12+, whose float sum()
 # differs), detached from the session, from a worktree at the frozen commit.
 PYTHONPATH=src python3 -m treatmentrx.feedback.target_alignment        # stage-specific target diagnostics; feedback only
@@ -196,7 +198,12 @@ is in `docs/INVARIANTS.md`.
   estimator is valid but about as wide as target-only, and a decide-once gate is
   unsafe (`docs/ARM_CALIBRATION_RESULTS_20261011.md`). Stage-1 coverage holds
   across ten learned policies (96% pooled, between-policy SD 0;
-  `docs/POLICY_VARIATION_RESULTS_20261011.md`). Next: stage-0 inference.
+  `docs/POLICY_VARIATION_RESULTS_20261011.md`).
+- **Stage 0 is qualified too** (`docs/STAGE_ZERO_INFERENCE_RESULTS_20261011.md`):
+  joint-path rule in every draw, 80 datasets, B=40 t(39): complete 97.0%,
+  retained 96.8% (oracle 97.0% / 95.3%), SE ratio 1.00, all 10 predictions met.
+  Every stage is now qualified for frozen policies at N=800 in the baseline
+  world. Integration margin is ~20%. Next: policy-learning uncertainty.
 
 ## Hard constraints
 

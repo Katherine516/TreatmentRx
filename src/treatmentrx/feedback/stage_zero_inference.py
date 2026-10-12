@@ -34,7 +34,7 @@ from treatmentrx.feedback import integrated_continuation_study as continuation
 from treatmentrx.feedback import qualified_reference as qr
 from treatmentrx.feedback import stage_inference as si
 from treatmentrx.feedback.policy_variation import PROTECTED_BLOCKS as _EARLIER
-from treatmentrx.feedback.stage_zero_numerics import shared_joint_path_values
+from treatmentrx.feedback.stage_zero_numerics import CompiledJointPaths
 from treatmentrx.feedback.study_artifacts import StudyStore
 from treatmentrx.feedback.terminal_inference import _mean_se, _quantile, _sd
 from treatmentrx.simulation import retention_worlds
@@ -116,10 +116,11 @@ def points(models, failures, profiles, config, paths=None):
     ordered = [models[m] for m in present]
     values = {m: [] for m in present}
     try:
+        # Compiled once per fit; bit-identical to `shared_joint_path_values`.
+        compiled = CompiledJointPaths(ordered)
         for _, stage, features in profiles:
             if stage == 0:
-                q = {a: shared_joint_path_values(ordered, features, a, 0, paths or config["joint_paths"])
-                     for a in TREATMENT_ARMS}
+                q = {a: compiled.values(features, a, 0, paths or config["joint_paths"]) for a in TREATMENT_ARMS}
             else:
                 q = {a: shared_raw_q(ordered, features, a, stage) for a in TREATMENT_ARMS}
             for i, m in enumerate(present):
