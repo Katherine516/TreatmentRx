@@ -48,12 +48,33 @@ PROTECTED_BLOCKS = sz.PROTECTED_BLOCKS+(205010091,)
 METHODS = si.METHODS
 TARGETS = si.TARGETS
 STAGES = (0, 1)
+# v2: the 100-dataset N=800 replication at stage 1 with the empty-cell fallback.
+VERSION_2 = "policy-reuse-v2"
+BLOCKS_2 = {800: 205070091}
+CONSUMED_BY_V1 = (205030091, 205050091)
+PREDICTIONS = {
+    VERSION: {"R1_independent_coverage_at_least_every_cell": .94,
+              "R2_same_minus_independent_coverage_within_at_800": .02,
+              "R3_split_coverage_at_least_at_1600_every_cell": .93,
+              "R4_split_over_same_halfwidth_at_least": 1.30,
+              "R5_split_recommendations_below_same_at_each_size": True,
+              "R6_audit_max_contrast_change_at_most": .0005},
+    VERSION_2: {"Q1_independent_coverage_at_least": .94,
+                "Q2_same_data_coverage_at_least": .94,
+                "Q2_same_minus_independent_at_least": -.02,
+                "Q3_split_intervals_available_share_at_least": .98,
+                "Q4_split_coverage_at_least": .93,
+                "Q5_split_over_same_halfwidth_at_least": 1.30}}
 
 
 def protocol(sizes=SIZES, datasets=30, bootstrap_replicates=40, panel_patients=12, reference_draws=8000,
              joint_paths=512, audit_paths=4096, audit_datasets=3, integration_nodes=64, minimum_benefit=.02,
-             blocks=None):
-    blocks = dict(BLOCKS if blocks is None else blocks)
+             blocks=None, stages=STAGES, version=VERSION):
+    if version not in PREDICTIONS or not stages or any(s not in STAGES for s in stages) or list(stages) != sorted(set(stages)):
+        raise ValueError("Known protocol version and ascending stages from (0, 1) required")
+    if 0 not in stages:
+        audit_datasets = 0
+    blocks = dict((BLOCKS if version == VERSION else BLOCKS_2) if blocks is None else blocks)
     for key, value in (("datasets", datasets), ("bootstrap_replicates", bootstrap_replicates),
                        ("panel_patients", panel_patients), ("reference_draws", reference_draws),
                        ("integration_nodes", integration_nodes)):
@@ -66,39 +87,36 @@ def protocol(sizes=SIZES, datasets=30, bootstrap_replicates=40, panel_patients=1
     chosen = [blocks[n] for n in sizes]
     if any(abs(a-b) < 20000 for i, a in enumerate(chosen) for b in chosen[i+1:]):
         raise ValueError("Size blocks must not overlap one another")
+    protected = PROTECTED_BLOCKS+(CONSUMED_BY_V1 if version != VERSION else ())
     for block in chosen:
-        if any(block <= old+19999 and block+19999 >= old for old in PROTECTED_BLOCKS):
+        if any(block <= old+19999 and block+19999 >= old for old in protected):
             raise ValueError("Policy-reuse block overlaps consumed or reserved data")
     step1 = si.protocol()
     alpha = simultaneous_alpha(6)
-    return {"version": VERSION, "scope": "single_cohort_policy_learning_designs_no_selection",
+    return {"version": version, "scope": "single_cohort_policy_learning_designs_no_selection",
             "clinical_release": False, "confirmatory": False, "world": "retention_worlds_baseline",
             "sizes": list(sizes), "blocks": {str(n): blocks[n] for n in sizes}, "designs": list(DESIGNS),
             "datasets": datasets, "bootstrap_replicates": bootstrap_replicates, "methods": list(METHODS),
-            "stages": list(STAGES), "panel_seed": step1["panel_seed"], "panel_patients": panel_patients,
+            "stages": list(stages), "panel_seed": step1["panel_seed"], "panel_patients": panel_patients,
             "reference_draws": reference_draws, "joint_paths": joint_paths, "audit_paths": audit_paths,
             "audit_datasets": audit_datasets, "integration_nodes": integration_nodes,
             "policy_learning": "QLearningModel_pooled_greedy_frozen_snapshot",
             "split_rule": "seeded_shuffle_first_half_policy_second_half_estimation",
             "bootstrap": "estimation_cohort_resampled_policy_held_fixed",
+            "prior_tnf_transition": ("per_cell" if version == VERSION
+                                     else "per_cell_with_same_prior_pooled_fallback_for_empty_cells"),
             "retention_probability_floor": .05, "observation_window_id": step1["observation_window_id"],
             "retention_stage_response_penalty": .1, "integration_contrast_budget": .001,
             "reference_error_budget": .002, "reference_halfwidth_multiplier": 3.5,
             "minimum_benefit": minimum_benefit, "alpha_per_pair": alpha,
             "normal_critical": normal_critical_value(alpha),
             "t_critical": student_t_critical_value(alpha, bootstrap_replicates-1),
-            "predictions": {
-                "R1_independent_coverage_at_least_every_cell": .94,
-                "R2_same_minus_independent_coverage_within_at_800": .02,
-                "R3_split_coverage_at_least_at_1600_every_cell": .93,
-                "R4_split_over_same_halfwidth_at_least": 1.30,
-                "R5_split_recommendations_below_same_at_each_size": True,
-                "R6_audit_max_contrast_change_at_most": .0005}}
+            "predictions": dict(PREDICTIONS[version])}
 
 
 def panel(config):
     cohort = retention_worlds.cohort(config["panel_patients"], config["panel_seed"], "baseline", dropout=False)
-    return [(t.patient_index, j, dict(t.stages[j].features)) for t in cohort for j in STAGES]
+    return [(t.patient_index, j, dict(t.stages[j].features)) for t in cohort for j in config["stages"]]
 
 
 def learn_policy(cohort):
@@ -151,14 +169,19 @@ def worker(size, index, design, config):
         audit = {m: (max(abs(a-b) for a, b in zip(coarse[m], fine[m]))
                      if coarse[m] is not None and fine[m] is not None else None) for m in METHODS}
     rng = random.Random(qr.substream_seed(seed, "policy-reuse-bootstrap", design))
-    draws = {m: [] for m in METHODS}
-    for _ in range(config["bootstrap_replicates"]):
+    draws, fallback_draws, draw_errors = {m: [] for m in METHODS}, 0, []
+    for replicate in range(config["bootstrap_replicates"]):
         sample = [estimation[rng.randrange(len(estimation))] for _ in estimation]
         try:
             fitted, fit_failures = sz._fit(sample, policy, config)
+            fallback_draws += any(t.binary_fallback_cells for model in fitted.values()
+                                  for t in model.transitions.values()) if fitted else 0
             values = sz.points(fitted, fit_failures, profiles, config)
-        except (ValueError, ArithmeticError):
+            if fit_failures:
+                draw_errors.append({"replicate": replicate, "fit": {m: v.get("error") for m, v in fit_failures.items()}})
+        except (ValueError, ArithmeticError) as exc:
             values = {m: None for m in METHODS}
+            draw_errors.append({"replicate": replicate, "error": str(exc)})
         for m in METHODS:
             draws[m].append(values[m])
     sds = {m: ([_sd([d[k] for d in draws[m]]) for k in range(len(point[m]))]
@@ -169,6 +192,9 @@ def worker(size, index, design, config):
             "policy_cohort_size": len(policy_cohort), "estimation_size": len(estimation),
             "point": point, "bootstrap_sd": sds, "references": references(policy, size, index, design, config),
             "bootstrap_failures": {m: sum(d is None for d in draws[m]) for m in METHODS}, "fit_failures": failures,
+            "draws_with_fallback_eligible_cells": fallback_draws, "draw_errors": draw_errors,
+            "point_fallback_cells": sorted({c for model in models.values() for t in model.transitions.values()
+                                            for c in t.binary_fallback_cells}),
             "integration_audit_max_change": audit,
             "stage2_arms_chosen": [policy(x, 2) for x in stage2_states],
             "estimation_stage2_minimum_arm_support": arm_support_by_stage(estimation)["2"]["minimum"]}
@@ -223,7 +249,7 @@ def _score(result, method, stage, profiles, config):
 
 def summarise(records, config):
     profiles = panel(config)
-    n_profiles = sum(1 for p in profiles if p[1] == 0)
+    n_profiles = sum(1 for p in profiles if p[1] == config["stages"][0])
     results = {tuple(r["key"]): r["result"] for r in records if r["result"]}
     out = {"protocol": config, "clinical_release": False, "confirmatory": False, "selected_design": None,
            "worker_failures": [r["failure"] for r in records if r["failure"]], "cells": {}, "paired": {}}
@@ -231,8 +257,8 @@ def summarise(records, config):
     for n in config["sizes"]:
         for design in DESIGNS:
             for method in METHODS:
-                for stage in STAGES:
-                    rates, rates_z, errors, widths, recs, below, signed, ref_se = [], [], [], [], 0, 0, [], 0.
+                for stage in config["stages"]:
+                    rates, rates_z, errors, widths, recs, below, signed, ref_se, available = [], [], [], [], 0, 0, [], 0., 0
                     for i in range(config["datasets"]):
                         result = results.get((n, i, design))
                         if result is None:
@@ -240,6 +266,7 @@ def summarise(records, config):
                             rates_z.append(0.)
                             continue
                         s = _score(result, method, stage, profiles, config)
+                        available += result["bootstrap_sd"][method] is not None
                         rates.append(s["covered"]/n_profiles)
                         rates_z.append(s["covered_normal"]/n_profiles)
                         errors += s["errors"]
@@ -254,7 +281,7 @@ def summarise(records, config):
                     mean, mcse = _mean_se(rates)
                     out["cells"][key] = {
                         "datasets_completed": sum(1 for i in range(config["datasets"]) if (n, i, design) in results),
-                        "family_coverage_t": mean, "dataset_mcse": mcse,
+                        "intervals_available": available, "family_coverage_t": mean, "dataset_mcse": mcse,
                         "family_coverage_normal": _mean_se(rates_z)[0],
                         "contrast_rmse": math.sqrt(sum(e*e for e in errors)/len(errors)) if errors else None,
                         "mean_signed_error": sum(errors)/len(errors) if errors else None,
@@ -264,7 +291,7 @@ def summarise(records, config):
                         "assessments": config["datasets"]*n_profiles,
                         "reference_budget_met": config["reference_halfwidth_multiplier"]*ref_se <= config["reference_error_budget"]}
         for method in METHODS:
-            for stage in STAGES:
+            for stage in config["stages"]:
                 for a, b in (("same_data", "independent"), ("split", "same_data"), ("split", "independent")):
                     x, y = per_dataset[f"{n}/{a}/{method}/stage{stage}"], per_dataset[f"{n}/{b}/{method}/stage{stage}"]
                     mean, mcse = _mean_se([u-v for u, v in zip(x, y)])
@@ -285,6 +312,32 @@ def summarise(records, config):
 
 
 def predictions(summary, config):
+    return (_predictions_v2 if config["version"] == VERSION_2 else _predictions_v1)(summary, config)
+
+
+def _predictions_v2(summary, config):
+    """Stage-1, N=800: is single-cohort reuse qualified, and does the fallback rescue splitting?"""
+    p, cells, out = config["predictions"], summary["cells"], {}
+    n, stages = config["sizes"][0], config["stages"]
+
+    def cell(design, method, stage):
+        return cells[f"{n}/{design}/{method}/stage{stage}"]
+    out["Q1"] = all(cell("independent", m, s)["family_coverage_t"] >= p["Q1_independent_coverage_at_least"]
+                    for m in METHODS for s in stages)
+    out["Q2"] = all(cell("same_data", m, s)["family_coverage_t"] >= p["Q2_same_data_coverage_at_least"]
+                    and summary["paired"][f"{n}/same_data_minus_independent/{m}/stage{s}"]["coverage_difference"]
+                    >= p["Q2_same_minus_independent_at_least"] for m in METHODS for s in stages)
+    out["Q3"] = all(cell("split", m, s)["intervals_available"]/config["datasets"]
+                    >= p["Q3_split_intervals_available_share_at_least"] for m in METHODS for s in stages)
+    out["Q4"] = all(cell("split", m, s)["family_coverage_t"] >= p["Q4_split_coverage_at_least"]
+                    for m in METHODS for s in stages)
+    out["Q5"] = all(cell("split", m, s)["median_halfwidth_t"]/cell("same_data", m, s)["median_halfwidth_t"]
+                    >= p["Q5_split_over_same_halfwidth_at_least"] for m in METHODS for s in stages
+                    if cell("split", m, s)["median_halfwidth_t"] and cell("same_data", m, s)["median_halfwidth_t"])
+    return out
+
+
+def _predictions_v1(summary, config):
     p, cells = config["predictions"], summary["cells"]
 
     def cov(n, design, method, stage):
@@ -334,12 +387,18 @@ def run(output_dir, config, jobs=8):
     return summary
 
 
+def protocol_v2():
+    """The prespecified replication: N=800, stage 1, 100 datasets per design."""
+    return protocol(sizes=(800,), datasets=100, stages=(1,), version=VERSION_2)
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     parser.add_argument("--output-dir", required=True)
     parser.add_argument("--jobs", type=int, default=8)
+    parser.add_argument("--version", choices=(VERSION, VERSION_2), default=VERSION)
     args = parser.parse_args()
-    summary = run(args.output_dir, protocol(), args.jobs)
+    summary = run(args.output_dir, protocol_v2() if args.version == VERSION_2 else protocol(), args.jobs)
     json.dump({"predictions": summary.get("predictions")}, sys.stdout, indent=2)
     print()
 

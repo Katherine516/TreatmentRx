@@ -91,6 +91,24 @@ class ConditionalTransition:
         if min(self.support.values()) < minimum or not rows or len(rows) <= len(rows[0]):
             raise ValueError(f"Insufficient independent transition support at stage {stage}: {self.support}")
         self.binary = {key: total/mass if mass else None for key, (total, mass) in binary.items()}
+        # A bootstrap resample of a small cohort can omit a rare (arm, prior-TNF)
+        # cell entirely, and integration then had no probability to use: 17% of
+        # split N=800 datasets lost every interval that way
+        # (POLICY_REUSE_RESULTS_20261012.md). An empty cell now takes the
+        # weighted rate pooled across arms with the same prior status, estimated
+        # from this cohort, because prior status is what dominates the next one.
+        # Cells with any observed mass are untouched, so every fit that never hit
+        # an empty cell is bit-identical to before. The cells that would use the
+        # fallback are listed, never hidden.
+        pooled = {}
+        for prior in (0, 1):
+            total = sum(binary[(a, prior)][0] for a in TREATMENT_ARMS)
+            mass = sum(binary[(a, prior)][1] for a in TREATMENT_ARMS)
+            pooled[prior] = total/mass if mass else None
+        self.resolved_binary = {key: (value if value is not None else pooled[key[1]])
+                                for key, value in self.binary.items()}
+        self.binary_fallback_cells = sorted(f"{arm}|prior={prior}" for (arm, prior), value in self.binary.items()
+                                            if value is None)
         self.binary_support = {f"{arm}|prior={prior}": {
             "independent_patients":len(values),
             "patient_cluster_weight_ess":sum(values.values())**2/sum(w*w for w in values.values()) if values else 0.,
@@ -104,9 +122,9 @@ class ConditionalTransition:
     def distribution(self, features, arm, outcome):
         row = transition_row(features, arm, outcome)
         means = {key: linalg.dot(row, model.beta) for key, model in self.models.items()}
-        probability = self.binary[(arm, features["prior_tnf"])]
+        probability = self.resolved_binary[(arm, features["prior_tnf"])]
         if probability is None:
-            raise ValueError("Unobserved action/prior-TNF transition cell")
+            raise ValueError("Unobserved action/prior-TNF transition cell and no same-prior data to pool")
         return means, probability
 
     def successor(self, features, means, normal_errors, prior):

@@ -183,7 +183,7 @@ class CompiledJointPaths:
         for j in (0, 1):
             transition = base.transitions[j]
             self.transitions[j] = ([(key, tuple(transition.models[key].beta), transition.models[key].sd, low, high)
-                                    for key, (low, high) in BOUNDS.items()], transition.binary)
+                                    for key, (low, high) in BOUNDS.items()], transition.resolved_binary)
         self.retention = [self._compile_retention(m) for m in self.models]
 
     @staticmethod
@@ -245,7 +245,7 @@ class CompiledJointPaths:
             means[key] = total
         probability = binary[(action, state["prior_tnf"])]
         if probability is None:
-            raise ValueError("Unobserved action/prior-TNF transition cell")
+            raise ValueError("Unobserved action/prior-TNF transition cell and no same-prior data to pool")
         retention = [1. if c is None else self._probability(c, state, free, outcome, action, j) for c in self.retention]
         future = [0.]*len(self.models)
         noise = errors[offset+1:offset+5]
