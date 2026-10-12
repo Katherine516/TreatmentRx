@@ -15,7 +15,7 @@ translating prose; do not translate raw data or quoted source material in place.
 ## Commands
 
 ```bash
-PYTHONPATH=src python3 -m unittest discover -s tests    # 1290 tests, runtime depends on concurrent studies
+PYTHONPATH=src python3 -m unittest discover -s tests    # 1292 tests, runtime depends on concurrent studies
 PYTHONPATH=src python3 -m treatmentrx.cli demo          # one patient end to end
 PYTHONPATH=src python3 -m treatmentrx.cli evaluate      # estimator scorecard
 PYTHONPATH=src python3 -m treatmentrx.cli regimens      # synthetic dose-aware study + HTML case; research-only
@@ -72,6 +72,7 @@ PYTHONPATH=src python3.11 -m treatmentrx.feedback.stage_zero_inference --output-
 PYTHONPATH=src python3.11 -m treatmentrx.feedback.policy_reuse --output-dir artifacts/policy-reuse-v1
 # one cohort: policy on the same data, a random half, or an independent cohort (~2h)
 # add --version policy-reuse-v2 for the N=800 stage-1 replication with the empty-cell fallback (~1.5h)
+# or --version policy-reuse-v3 for stage-0 reuse, independent vs same_data, prior-TNF rule (~2h)
 # Long studies: run with python3.11 (bit-identical to 3.9; never 3.12+, whose float sum()
 # differs), detached from the session, from a worktree at the frozen commit.
 PYTHONPATH=src python3 -m treatmentrx.feedback.target_alignment        # stage-specific target diagnostics; feedback only

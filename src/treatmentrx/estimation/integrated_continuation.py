@@ -7,8 +7,9 @@ No simulator parameters or counterfactual outcomes are used in fitting.
 
 Assumptions are explicit: the six-state Markov profile, known synthetic state
 bounds, invariant anti-CCP, independent latent transition errors given state,
-action and reward, and prior-TNF transition probabilities depending on arm and
-current prior-TNF status. These assumptions require new validation in other worlds.
+action and reward, and cumulative prior-TNF exposure (`prior_tnf_after`), which
+is checked against every observed transition rather than estimated. These
+assumptions require new validation in other worlds.
 """
 from __future__ import annotations
 
@@ -27,6 +28,21 @@ STATE_KEYS = ("das28", "crp", "anti_ccp", "prior_tnf", "egfr", "alt")
 BOUNDS = {"das28": (1.5, 9.0), "crp": (2.0, 120.0),
           "egfr": (15.0, 130.0), "alt": (5.0, 200.0)}
 PRIMES = (2, 3, 5, 7, 11)
+TNF_ARM = "TNF-inhibitor"
+if TNF_ARM not in TREATMENT_ARMS:
+    raise ImportError("The prior-TNF rule needs the TNF-inhibitor arm")
+
+
+def prior_tnf_after(arm, prior):
+    """Next prior-TNF status, by definition rather than by estimate.
+
+    `docs/INPUT_DATA.md` derives `prior_tnf` as 1 once any completed stage used
+    a TNF inhibitor, so it can never return to 0 and becomes 1 after a TNF stage.
+    Estimating it per (arm, prior) cell reproduced these 0/1 values exactly where
+    a cell had data and had nothing to offer where a bootstrap resample emptied
+    one (`POLICY_REUSE_REPLICATION_RESULTS_20261012.md`).
+    """
+    return 1.0 if prior or arm == TNF_ARM else 0.0
 
 
 def normal_nodes(count):
@@ -91,24 +107,18 @@ class ConditionalTransition:
         if min(self.support.values()) < minimum or not rows or len(rows) <= len(rows[0]):
             raise ValueError(f"Insufficient independent transition support at stage {stage}: {self.support}")
         self.binary = {key: total/mass if mass else None for key, (total, mass) in binary.items()}
-        # A bootstrap resample of a small cohort can omit a rare (arm, prior-TNF)
-        # cell entirely, and integration then had no probability to use: 17% of
-        # split N=800 datasets lost every interval that way
-        # (POLICY_REUSE_RESULTS_20261012.md). An empty cell now takes the
-        # weighted rate pooled across arms with the same prior status, estimated
-        # from this cohort, because prior status is what dominates the next one.
-        # Cells with any observed mass are untouched, so every fit that never hit
-        # an empty cell is bit-identical to before. The cells that would use the
-        # fallback are listed, never hidden.
-        pooled = {}
-        for prior in (0, 1):
-            total = sum(binary[(a, prior)][0] for a in TREATMENT_ARMS)
-            mass = sum(binary[(a, prior)][1] for a in TREATMENT_ARMS)
-            pooled[prior] = total/mass if mass else None
-        self.resolved_binary = {key: (value if value is not None else pooled[key[1]])
-                                for key, value in self.binary.items()}
-        self.binary_fallback_cells = sorted(f"{arm}|prior={prior}" for (arm, prior), value in self.binary.items()
-                                            if value is None)
+        # The next prior-TNF status is fixed by its definition, so integration
+        # uses the rule. Observed cells must agree with it exactly: a cohort whose
+        # `prior_tnf` is not cumulative exposure has to fail here, not be overridden.
+        # Where every cell has data this is bit-identical to the earlier per-cell
+        # estimate, and an empty cell no longer needs an estimate or a fallback.
+        violations = sorted(f"{arm}|prior={prior}" for (arm, prior), value in self.binary.items()
+                            if value is not None and value != prior_tnf_after(arm, prior))
+        if violations:
+            raise ValueError(f"Observed prior-TNF transitions contradict cumulative exposure: {violations}")
+        self.resolved_binary = {key: prior_tnf_after(*key) for key in self.binary}
+        self.binary_empty_cells = sorted(f"{arm}|prior={prior}" for (arm, prior), value in self.binary.items()
+                                         if value is None)
         self.binary_support = {f"{arm}|prior={prior}": {
             "independent_patients":len(values),
             "patient_cluster_weight_ess":sum(values.values())**2/sum(w*w for w in values.values()) if values else 0.,
@@ -122,10 +132,7 @@ class ConditionalTransition:
     def distribution(self, features, arm, outcome):
         row = transition_row(features, arm, outcome)
         means = {key: linalg.dot(row, model.beta) for key, model in self.models.items()}
-        probability = self.resolved_binary[(arm, features["prior_tnf"])]
-        if probability is None:
-            raise ValueError("Unobserved action/prior-TNF transition cell and no same-prior data to pool")
-        return means, probability
+        return means, self.resolved_binary[(arm, features["prior_tnf"])]
 
     def successor(self, features, means, normal_errors, prior):
         future = dict(features)

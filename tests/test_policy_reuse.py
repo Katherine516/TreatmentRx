@@ -1,6 +1,7 @@
 from __future__ import annotations
 
 from copy import deepcopy
+from dataclasses import replace
 import unittest
 
 from treatmentrx.estimation.integrated_continuation import ConditionalTransition
@@ -37,29 +38,34 @@ class PolicyReuseDesignTests(unittest.TestCase):
                 pr.protocol(blocks={**pr.BLOCKS, 800: block})
 
 
-class EmptyCellFallbackTests(unittest.TestCase):
-    """An omitted (arm, prior-TNF) cell borrows the same-prior pooled rate; full cells are untouched."""
+class PriorTnfRuleTests(unittest.TestCase):
+    """Next prior-TNF status comes from its definition; observed cells must agree with it."""
 
-    def test_empty_cell_uses_the_same_prior_pooled_rate_and_full_cells_are_unchanged(self):
+    def test_rule_matches_every_observed_cell_and_fills_an_empty_one(self):
         full = retention_worlds.cohort(400, 1601, "baseline")
         dropped = [p for p in full if not (len(p.stages) > 1 and p.stages[0].arm == "TNF-inhibitor"
                                            and p.stages[0].features["prior_tnf"] == 1)]
         transition = ConditionalTransition(dropped, 0, CensoringModel(dropped))
         self.assertIsNone(transition.binary[("TNF-inhibitor", 1)])
-        self.assertEqual(transition.binary_fallback_cells, ["TNF-inhibitor|prior=1"])
-        masses = [(sum(p.stages[1].features["prior_tnf"] for p in dropped if len(p.stages) > 1
-                       and p.stages[0].arm == a and p.stages[0].features["prior_tnf"] == 1)) for a in pr.TREATMENT_ARMS]
-        self.assertGreater(sum(masses), 0)
+        self.assertEqual(transition.binary_empty_cells, ["TNF-inhibitor|prior=1"])
         features = dict(next(p for p in dropped if p.stages[0].features["prior_tnf"] == 1).stages[0].features)
-        _, probability = transition.distribution(features, "TNF-inhibitor", .6)
-        # Prior TNF exposure is history in this cohort, so the pooled prior=1 rate is exactly 1.
-        self.assertEqual(probability, 1.0)
-        for key, value in transition.binary.items():
-            if value is not None:
-                self.assertEqual(transition.resolved_binary[key], value)
+        self.assertEqual(transition.distribution(features, "TNF-inhibitor", .6)[1], 1.0)
         reference = ConditionalTransition(full, 0, CensoringModel(full))
-        self.assertEqual(reference.binary_fallback_cells, [])
+        self.assertEqual(reference.binary_empty_cells, [])
+        # The per-cell estimate the rule replaced is exactly the rule wherever a cell has data.
         self.assertEqual(reference.resolved_binary, reference.binary)
+        for (arm, prior), value in reference.resolved_binary.items():
+            self.assertEqual(value, 1.0 if prior or arm == "TNF-inhibitor" else 0.0)
+            self.assertIs(type(value), float)
+
+    def test_a_cohort_whose_exposure_reverts_is_rejected(self):
+        full = retention_worlds.cohort(400, 1601, "baseline")
+        index = next(i for i, p in enumerate(full) if len(p.stages) > 1 and p.stages[0].features["prior_tnf"] == 1)
+        patient = full[index]
+        reverted = replace(patient.stages[1], features={**patient.stages[1].features, "prior_tnf": 0.0})
+        broken = full[:index]+[replace(patient, stages=(patient.stages[0], reverted)+patient.stages[2:])]+full[index+1:]
+        with self.assertRaisesRegex(ValueError, "cumulative exposure"):
+            ConditionalTransition(broken, 0, CensoringModel(broken))
 
 
 class PolicyReuseVersionTwoTests(unittest.TestCase):
@@ -78,6 +84,30 @@ class PolicyReuseVersionTwoTests(unittest.TestCase):
         summary = pr.summarise(records, config)
         self.assertEqual(set(summary["predictions"]), {"Q1", "Q2", "Q3", "Q4", "Q5"})
         self.assertEqual(summary["cells"]["800/split/integrated_complete/stage1"]["intervals_available"], 2)
+
+
+class PolicyReuseVersionThreeTests(unittest.TestCase):
+    def test_stage_zero_protocol_and_smoke_run(self):
+        frozen = pr.protocol_v3()
+        self.assertEqual((frozen["stages"], frozen["designs"], frozen["datasets"], frozen["audit_datasets"]),
+                         ([0, 1], ["independent", "same_data"], 100, 5))
+        self.assertEqual(frozen["prior_tnf_transition"], "cumulative_exposure_rule")
+        for block in (205070091, 205030091):
+            with self.assertRaises(ValueError):
+                pr.protocol(version=pr.VERSION_3, sizes=(800,), blocks={800: block})
+        with self.assertRaises(ValueError):
+            pr.protocol(version=pr.VERSION_3, designs=("same_data", "independent"))
+        config = pr.protocol(version=pr.VERSION_3, sizes=(800,), datasets=2, bootstrap_replicates=2,
+                             panel_patients=2, reference_draws=20, joint_paths=32, audit_paths=64,
+                             audit_datasets=1, integration_nodes=16, designs=("independent", "same_data"))
+        self.assertEqual({key[2] for key in pr.keys(config)}, {"independent", "same_data"})
+        records = [{"key": list(key), **pr._run(key, config)} for key in pr.keys(config)]
+        self.assertFalse([r["failure"] for r in records if r["failure"]])
+        summary = pr.summarise(records, config)
+        self.assertEqual(set(summary["predictions"]), {"S1", "S2", "S3", "S4", "S5"})
+        self.assertIsNotNone(summary["predictions"]["S3"])
+        self.assertEqual(set(summary["paired"]), {f"800/same_data_minus_independent/{m}/stage{s}"
+                                                  for m in pr.METHODS for s in (0, 1)})
 
 
 class PolicyReuseSmokeTests(unittest.TestCase):

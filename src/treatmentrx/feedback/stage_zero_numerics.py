@@ -244,8 +244,6 @@ class CompiledJointPaths:
                 total += 1.0*coefficients[indicator]
             means[key] = total
         probability = binary[(action, state["prior_tnf"])]
-        if probability is None:
-            raise ValueError("Unobserved action/prior-TNF transition cell and no same-prior data to pool")
         retention = [1. if c is None else self._probability(c, state, free, outcome, action, j) for c in self.retention]
         future = [0.]*len(self.models)
         noise = errors[offset+1:offset+5]

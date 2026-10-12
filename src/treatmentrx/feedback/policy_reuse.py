@@ -52,6 +52,11 @@ STAGES = (0, 1)
 VERSION_2 = "policy-reuse-v2"
 BLOCKS_2 = {800: 205070091}
 CONSUMED_BY_V1 = (205030091, 205050091)
+# v3: stage-0 reuse (stage 1 as a control), full-cohort designs only, with the
+# prior-TNF transition taken from its definition (`prior_tnf_after`).
+VERSION_3 = "policy-reuse-v3"
+BLOCKS_3 = {800: 205090091}
+CONSUMED_BY_V2 = (205070091,)
 PREDICTIONS = {
     VERSION: {"R1_independent_coverage_at_least_every_cell": .94,
               "R2_same_minus_independent_coverage_within_at_800": .02,
@@ -64,17 +69,26 @@ PREDICTIONS = {
                 "Q2_same_minus_independent_at_least": -.02,
                 "Q3_split_intervals_available_share_at_least": .98,
                 "Q4_split_coverage_at_least": .93,
-                "Q5_split_over_same_halfwidth_at_least": 1.30}}
+                "Q5_split_over_same_halfwidth_at_least": 1.30},
+    VERSION_3: {"S1_independent_stage0_coverage_at_least": .94,
+                "S2_same_data_stage0_coverage_at_least": .94,
+                "S2_same_minus_independent_stage0_at_least": -.02,
+                "S3_audit_max_contrast_change_at_most": .001,
+                "S4_same_data_stage1_coverage_at_least": .94,
+                "S4_same_minus_independent_stage1_at_least": -.02,
+                "S5_intervals_available_share_at_least": .98}}
 
 
 def protocol(sizes=SIZES, datasets=30, bootstrap_replicates=40, panel_patients=12, reference_draws=8000,
              joint_paths=512, audit_paths=4096, audit_datasets=3, integration_nodes=64, minimum_benefit=.02,
-             blocks=None, stages=STAGES, version=VERSION):
+             blocks=None, stages=STAGES, version=VERSION, designs=DESIGNS):
     if version not in PREDICTIONS or not stages or any(s not in STAGES for s in stages) or list(stages) != sorted(set(stages)):
         raise ValueError("Known protocol version and ascending stages from (0, 1) required")
+    if list(designs) != [d for d in DESIGNS if d in designs] or "same_data" not in designs or "independent" not in designs:
+        raise ValueError("Designs must be a canonical-order subset of DESIGNS holding same_data and independent")
     if 0 not in stages:
         audit_datasets = 0
-    blocks = dict((BLOCKS if version == VERSION else BLOCKS_2) if blocks is None else blocks)
+    blocks = dict({VERSION: BLOCKS, VERSION_2: BLOCKS_2, VERSION_3: BLOCKS_3}[version] if blocks is None else blocks)
     for key, value in (("datasets", datasets), ("bootstrap_replicates", bootstrap_replicates),
                        ("panel_patients", panel_patients), ("reference_draws", reference_draws),
                        ("integration_nodes", integration_nodes)):
@@ -87,7 +101,8 @@ def protocol(sizes=SIZES, datasets=30, bootstrap_replicates=40, panel_patients=1
     chosen = [blocks[n] for n in sizes]
     if any(abs(a-b) < 20000 for i, a in enumerate(chosen) for b in chosen[i+1:]):
         raise ValueError("Size blocks must not overlap one another")
-    protected = PROTECTED_BLOCKS+(CONSUMED_BY_V1 if version != VERSION else ())
+    protected = (PROTECTED_BLOCKS+(CONSUMED_BY_V1 if version != VERSION else ())
+                 +(CONSUMED_BY_V2 if version == VERSION_3 else ()))
     for block in chosen:
         if any(block <= old+19999 and block+19999 >= old for old in protected):
             raise ValueError("Policy-reuse block overlaps consumed or reserved data")
@@ -95,7 +110,7 @@ def protocol(sizes=SIZES, datasets=30, bootstrap_replicates=40, panel_patients=1
     alpha = simultaneous_alpha(6)
     return {"version": version, "scope": "single_cohort_policy_learning_designs_no_selection",
             "clinical_release": False, "confirmatory": False, "world": "retention_worlds_baseline",
-            "sizes": list(sizes), "blocks": {str(n): blocks[n] for n in sizes}, "designs": list(DESIGNS),
+            "sizes": list(sizes), "blocks": {str(n): blocks[n] for n in sizes}, "designs": list(designs),
             "datasets": datasets, "bootstrap_replicates": bootstrap_replicates, "methods": list(METHODS),
             "stages": list(stages), "panel_seed": step1["panel_seed"], "panel_patients": panel_patients,
             "reference_draws": reference_draws, "joint_paths": joint_paths, "audit_paths": audit_paths,
@@ -103,8 +118,11 @@ def protocol(sizes=SIZES, datasets=30, bootstrap_replicates=40, panel_patients=1
             "policy_learning": "QLearningModel_pooled_greedy_frozen_snapshot",
             "split_rule": "seeded_shuffle_first_half_policy_second_half_estimation",
             "bootstrap": "estimation_cohort_resampled_policy_held_fixed",
-            "prior_tnf_transition": ("per_cell" if version == VERSION
-                                     else "per_cell_with_same_prior_pooled_fallback_for_empty_cells"),
+            # Labels record what each frozen run used. Since then `prior_tnf_after`
+            # replaces both, giving identical values wherever those runs had data.
+            "prior_tnf_transition": {VERSION: "per_cell",
+                                     VERSION_2: "per_cell_with_same_prior_pooled_fallback_for_empty_cells",
+                                     VERSION_3: "cumulative_exposure_rule"}[version],
             "retention_probability_floor": .05, "observation_window_id": step1["observation_window_id"],
             "retention_stage_response_penalty": .1, "integration_contrast_budget": .001,
             "reference_error_budget": .002, "reference_halfwidth_multiplier": 3.5,
@@ -174,7 +192,7 @@ def worker(size, index, design, config):
         sample = [estimation[rng.randrange(len(estimation))] for _ in estimation]
         try:
             fitted, fit_failures = sz._fit(sample, policy, config)
-            fallback_draws += any(t.binary_fallback_cells for model in fitted.values()
+            fallback_draws += any(t.binary_empty_cells for model in fitted.values()
                                   for t in model.transitions.values()) if fitted else 0
             values = sz.points(fitted, fit_failures, profiles, config)
             if fit_failures:
@@ -194,14 +212,14 @@ def worker(size, index, design, config):
             "bootstrap_failures": {m: sum(d is None for d in draws[m]) for m in METHODS}, "fit_failures": failures,
             "draws_with_fallback_eligible_cells": fallback_draws, "draw_errors": draw_errors,
             "point_fallback_cells": sorted({c for model in models.values() for t in model.transitions.values()
-                                            for c in t.binary_fallback_cells}),
+                                            for c in t.binary_empty_cells}),
             "integration_audit_max_change": audit,
             "stage2_arms_chosen": [policy(x, 2) for x in stage2_states],
             "estimation_stage2_minimum_arm_support": arm_support_by_stage(estimation)["2"]["minimum"]}
 
 
 def keys(config):
-    return [(n, i, d) for n in config["sizes"] for i in range(config["datasets"]) for d in DESIGNS]
+    return [(n, i, d) for n in config["sizes"] for i in range(config["datasets"]) for d in config["designs"]]
 
 
 def _run(key, config):
@@ -255,7 +273,7 @@ def summarise(records, config):
            "worker_failures": [r["failure"] for r in records if r["failure"]], "cells": {}, "paired": {}}
     per_dataset = {}
     for n in config["sizes"]:
-        for design in DESIGNS:
+        for design in config["designs"]:
             for method in METHODS:
                 for stage in config["stages"]:
                     rates, rates_z, errors, widths, recs, below, signed, ref_se, available = [], [], [], [], 0, 0, [], 0., 0
@@ -293,6 +311,8 @@ def summarise(records, config):
         for method in METHODS:
             for stage in config["stages"]:
                 for a, b in (("same_data", "independent"), ("split", "same_data"), ("split", "independent")):
+                    if a not in config["designs"] or b not in config["designs"]:
+                        continue
                     x, y = per_dataset[f"{n}/{a}/{method}/stage{stage}"], per_dataset[f"{n}/{b}/{method}/stage{stage}"]
                     mean, mcse = _mean_se([u-v for u, v in zip(x, y)])
                     out["paired"][f"{n}/{a}_minus_{b}/{method}/stage{stage}"] = {"coverage_difference": mean,
@@ -312,7 +332,32 @@ def summarise(records, config):
 
 
 def predictions(summary, config):
-    return (_predictions_v2 if config["version"] == VERSION_2 else _predictions_v1)(summary, config)
+    return {VERSION: _predictions_v1, VERSION_2: _predictions_v2,
+            VERSION_3: _predictions_v3}[config["version"]](summary, config)
+
+
+def _predictions_v3(summary, config):
+    """N=800: is reuse qualified at stage 0, with stage 1 replicated as a control?"""
+    p, cells, paired, out = config["predictions"], summary["cells"], summary["paired"], {}
+    n = config["sizes"][0]
+
+    def coverage(design, method, stage):
+        return cells[f"{n}/{design}/{method}/stage{stage}"]["family_coverage_t"]
+
+    def difference(method, stage):
+        return paired[f"{n}/same_data_minus_independent/{method}/stage{stage}"]["coverage_difference"]
+    out["S1"] = all(coverage("independent", m, 0) >= p["S1_independent_stage0_coverage_at_least"] for m in METHODS)
+    out["S2"] = all(coverage("same_data", m, 0) >= p["S2_same_data_stage0_coverage_at_least"]
+                    and difference(m, 0) >= p["S2_same_minus_independent_stage0_at_least"] for m in METHODS)
+    audit = [v for v in summary["integration_audit"].values() if v is not None]
+    out["S3"] = (None if summary["integration_audit_count"] < config["audit_datasets"]*len(config["designs"])
+                 or len(audit) < len(METHODS) else max(audit) <= p["S3_audit_max_contrast_change_at_most"])
+    out["S4"] = all(coverage("same_data", m, 1) >= p["S4_same_data_stage1_coverage_at_least"]
+                    and difference(m, 1) >= p["S4_same_minus_independent_stage1_at_least"] for m in METHODS)
+    out["S5"] = all(cells[f"{n}/{d}/{m}/stage{s}"]["intervals_available"]/config["datasets"]
+                    >= p["S5_intervals_available_share_at_least"]
+                    for d in config["designs"] for m in METHODS for s in config["stages"])
+    return out
 
 
 def _predictions_v2(summary, config):
@@ -392,13 +437,22 @@ def protocol_v2():
     return protocol(sizes=(800,), datasets=100, stages=(1,), version=VERSION_2)
 
 
+def protocol_v3():
+    """Stage-0 reuse: N=800, independent vs same_data, 100 datasets each, 5 audited per design."""
+    return protocol(sizes=(800,), datasets=100, stages=(0, 1), designs=("independent", "same_data"),
+                    audit_datasets=5, version=VERSION_3)
+
+
+PROTOCOLS = {VERSION: protocol, VERSION_2: protocol_v2, VERSION_3: protocol_v3}
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     parser.add_argument("--output-dir", required=True)
     parser.add_argument("--jobs", type=int, default=8)
-    parser.add_argument("--version", choices=(VERSION, VERSION_2), default=VERSION)
+    parser.add_argument("--version", choices=tuple(PROTOCOLS), default=VERSION)
     args = parser.parse_args()
-    summary = run(args.output_dir, protocol_v2() if args.version == VERSION_2 else protocol(), args.jobs)
+    summary = run(args.output_dir, PROTOCOLS[args.version](), args.jobs)
     json.dump({"predictions": summary.get("predictions")}, sys.stdout, indent=2)
     print()
 
