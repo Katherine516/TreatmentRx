@@ -5,6 +5,11 @@ Python 3.11.15, 2 h 11 min detached). All 180 workers completed with no worker
 failures. Four of six predictions are met; R2 and R6 fail. No design is
 adopted. Synthetic, conditional research evidence.
 
+Update: the 100-dataset stage-1 replication
+(`POLICY_REUSE_REPLICATION_RESULTS_20261012.md`) does not reproduce R2's
+shortfall (+0.4 ± 0.5 points) and qualifies same-data reuse at stage 1. With an
+empty-cell fallback, splitting at 800 keeps its intervals.
+
 ## Answer
 
 1. **Splitting one cohort of 800 is not viable.** Estimating on 400 patients,

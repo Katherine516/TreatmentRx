@@ -207,12 +207,14 @@ is in `docs/INVARIANTS.md`.
   retained 96.8% (oracle 97.0% / 95.3%), SE ratio 1.00, all 10 predictions met.
   Every stage is now qualified for frozen policies at N=800 in the baseline
   world. Integration margin is ~20%.
-- **Single-cohort designs** (`docs/POLICY_REUSE_RESULTS_20261012.md`). Splitting
-  N=800 in half loses all intervals in 17% of datasets (an empty arm/prior-TNF
-  transition cell in a resample); at N=1600 it covers but is 41-46% wider with
-  half the recommendations. Reusing one cohort covers 93.3-96.9%, ~1 point
-  below an independent policy, with no detectable bias; R2 fails in one cell.
-  Next: a 100-dataset same-data replication and a shrunken prior-TNF transition.
+- **Single-cohort reuse is qualified at stage 1** (`docs/POLICY_REUSE_RESULTS_20261012.md`,
+  `docs/POLICY_REUSE_REPLICATION_RESULTS_20261012.md`). Learning the policy and
+  estimating on the same N=800 cohort covers 96.3% for both targets over 100
+  datasets, +0.4 ± 0.5 points versus an independent policy; v1's -2.8 did not
+  replicate. An empty-cell fallback (exact here) rescues splitting, but split
+  intervals are 1.5x wider and recommend 4.5x less often. Untested: stage-0
+  reuse. The prior-TNF transition is deterministic by contract, so it need
+  not be estimated.
 
 ## Hard constraints
 

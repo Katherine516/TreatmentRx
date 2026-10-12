@@ -12,6 +12,22 @@ experiments merely to recover their results.
 
 ## Whole-horizon checkpoint, 2026-10-12
 
+### Single-cohort replication with an empty-cell fallback
+
+`POLICY_REUSE_REPLICATION_RESULTS_20261012.md` (frozen `9d3c753`): N = 800,
+stage 1 only, 100 datasets per design, B=40 t(39), with an empty (arm,
+prior-TNF) transition cell now taking the same-prior pooled rate. All five
+predictions are met and no draw failed. `same_data` covers 96.3% / 96.3%
+against `independent` 95.8% / 95.7%; the paired difference is +0.4 ± 0.5 /
++0.6 ± 0.7 points, so v1's R2 shortfall does not replicate. Single-cohort reuse
+is qualified at stage 1 in the baseline world. `split` now always has
+intervals (95.2% / 96.6%), but they are 1.46-1.47x wider, contrast RMSE is
+46-48% higher and it recommends 65 times against 291. A read-only replay shows
+the only empty cell was (TNF-inhibitor, prior=1), where the pooled rate is
+exactly the true 1.0. Without the fallback, about 6% of split datasets would
+have lost their intervals. Untested: stage-0 reuse, other worlds, learners with
+a selection step.
+
 ### Single-cohort policy-learning designs
 
 `POLICY_REUSE_RESULTS_20261012.md` (frozen `78b3259`): one cohort of N = 800 or
