@@ -17,7 +17,7 @@ translating prose; do not translate raw data or quoted source material in place.
 ## Commands
 
 ```bash
-PYTHONPATH=src python3 -m unittest discover -s tests    # 1553 tests, optional research tests need terminal-research extras
+PYTHONPATH=src python3 -m unittest discover -s tests    # 1571 tests, optional research tests need terminal-research extras
 PYTHONPATH=src python3 -m treatmentrx.cli demo          # one patient end to end
 PYTHONPATH=src python3 -m treatmentrx.cli evaluate      # estimator scorecard
 PYTHONPATH=src python3 -m treatmentrx.cli regimens      # synthetic dose-aware study + HTML case; research-only
@@ -86,6 +86,9 @@ PYTHONPATH=src python3 -m treatmentrx.feedback.terminal_sharing_confirmation --o
 PYTHONPATH=src python3 -m treatmentrx.feedback.terminal_headroom --phase fixture --replicates 1 --output-dir artifacts/terminal-headroom-fixture --jobs 8
 # can contrast stacking or an 11-learner library beat the best learner? simulator-chosen weights;
 # the screen itself (protocol: docs/TERMINAL_HEADROOM_PROTOCOL_20261021.md) drops --phase/--replicates
+PYTHONPATH=src python3 -m treatmentrx.feedback.terminal_stack --phase fixture --replicates 1 --output-dir artifacts/terminal-stack-fixture --jobs 8
+# do CV-learned Stack-11 weights beat every single learner? the study (210/world, protocol
+# docs/TERMINAL_STACK_LEARNING_PROTOCOL_20261022.md) drops --phase/--replicates; from a worktree add --inputs-root
 PYTHONPATH=src python3 -m treatmentrx.feedback.target_alignment        # stage-specific target diagnostics; feedback only
 PYTHONPATH=src python3 -m treatmentrx.feedback.priority_study          # reference bridges, paired selection, support stress worlds, sizing
 PYTHONPATH=src python3 -m treatmentrx.feedback.benefit_stability       # assignment stabilisation and augmented continuation
