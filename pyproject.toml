@@ -12,6 +12,16 @@ requires-python = ">=3.9"
 authors = [{ name = "TreatmentRx" }]
 dependencies = []
 
+# Opt-in terminal-outcome experiments only; never imported by the service.
+[project.optional-dependencies]
+terminal-research = [
+    "numpy==1.26.4",
+    "scipy==1.13.1",
+    "scikit-learn==1.6.1",
+    "joblib==1.5.3",
+    "threadpoolctl==3.6.0",
+]
+
 [project.scripts]
 treatmentrx = "treatmentrx.cli:main"
 

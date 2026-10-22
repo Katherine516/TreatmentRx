@@ -3,6 +3,7 @@ __pycache__/
 *.py[cod]
 .pytest_cache/
 .venv/
+.venv-terminal-research/
 .DS_Store
 
 # Scratch output from local tooling; never part of the artifact.

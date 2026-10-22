@@ -103,14 +103,12 @@ class QuotedConstantTests(unittest.TestCase):
 
 
 class ZeroDependencyTests(unittest.TestCase):
-    """`dependencies = []` is a hard constraint, and nothing asserted it.
+    """Core runtime stays stdlib-only; one explicit research extra is allowed.
 
-    CLAUDE.md calls it deliberate — it is what keeps the prototype auditable and
-    installable anywhere — and `pyproject.toml` declares it, but declaring is not
-    checking. This walks every module and resolves each top-level import, which
-    also pins the claim `AgentLayer`'s docstring makes: there is no model call
-    here, and a package that imports only the standard library cannot acquire one
-    quietly.
+    The user authorized optional numerical/forest learners for the terminal study
+    on 2026-10-17. Only that module may import numpy/sklearn, lazily. All other
+    package modules retain the original dependency restriction. Terminal-study
+    isolation tests separately verify that importing it does not load the extras.
     """
 
     @classmethod
@@ -153,6 +151,7 @@ class ZeroDependencyTests(unittest.TestCase):
             name: sorted(files)
             for name, files in self.imports.items()
             if name != "treatmentrx" and not self._is_stdlib(name)
+            and not (name in {"numpy", "sklearn"} and files == {"terminal_ensemble.py"})
         }
         self.assertEqual(
             third_party,
