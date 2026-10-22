@@ -1,6 +1,7 @@
 """Heterogeneity-dial world, pooling-dial learners and the phase-diagram study."""
 from __future__ import annotations
 
+import hashlib
 import importlib.util
 import itertools
 import math
@@ -77,6 +78,18 @@ class SharingWorldTests(unittest.TestCase):
         with self.assertRaises(ValueError):
             world.policy_value(target, bad)
 
+    def test_modifier_shapes(self):
+        h = original.History(0., 1., 1., 1, 0)
+        def effect(target, t):
+            return world.increment(target, h, t, 1) - world.increment(target, h, t, 0)
+        constant, varying = (world.SharingTarget(0., .6, modifier=m) for m in ("constant", "stage_varying"))
+        none = world.SharingTarget(0., 0.)
+        self.assertAlmostEqual(effect(constant, 0) - effect(none, 0), .6)
+        self.assertAlmostEqual(effect(constant, 3) - effect(none, 3), .6)
+        self.assertAlmostEqual(effect(varying, 3) - effect(none, 3), -.6)
+        with self.assertRaises(ValueError):
+            world.SharingTarget(modifier="other")
+
     def test_deterministic_cohort(self):
         target = world.SharingTarget(.25)
         self.assertEqual(world.generate(5, 1, target), world.generate(5, 1, target))
@@ -152,7 +165,13 @@ class SharingStudyTests(unittest.TestCase):
     def test_seed_namespaces(self):
         seeds = {self.study.seed(p, k, o, n, r, role) for p in self.study.PHASES for k in (0., 1.)
                  for o in (0., .6) for n in (300, 1000) for r in range(3) for role in ("train", "folds")}
-        self.assertEqual(len(seeds), 2*2*2*2*3*2)
+        self.assertEqual(len(seeds), len(self.study.PHASES)*2*2*2*3*2)
+        # Adding modifier shapes must not move the completed development seeds.
+        key = f"{world.VERSION}/development/0.5/0.6/300/4/train"
+        self.assertEqual(self.study.seed("development", .5, .6, 300, 4, "train"),
+                         int.from_bytes(hashlib.sha256(key.encode()).digest()[:8], "big"))
+        self.assertNotEqual(self.study.seed("probe", .5, .6, 300, 4, "train"),
+                            self.study.seed("probe", .5, .6, 300, 4, "train", "stage_varying"))
         with self.assertRaises(ValueError):
             self.study.seed("confirmation", 0., 0., 300, 0, "train")
 
@@ -185,6 +204,44 @@ class SharingStudyTests(unittest.TestCase):
         with tempfile.TemporaryDirectory() as tmp:
             with self.assertRaises(FileExistsError):
                 self.study.run(Path(tmp), "fixture", dict(kappas=[0.], omitted=[0.], sizes=[200], replicates=1, folds=2))
+
+
+@unittest.skipUnless(OPTIONAL, "terminal-research extra not installed")
+class SharingProbeTests(unittest.TestCase):
+    @classmethod
+    def setUpClass(cls):
+        from treatmentrx.feedback import terminal_sharing as study
+        from treatmentrx.feedback import terminal_sharing_probe as probe
+        cls.study, cls.probe = study, probe
+
+    def test_large_limit_records_and_interaction(self):
+        from unittest.mock import patch
+        with patch.dict(self.probe.LARGE, n=400):
+            records = [self.probe.large_task(args) for args in
+                       ((1.0, 0.0, "constant", 0), (1.0, 0.6, "constant", 0), (1.0, 0.6, "stage_varying", 0))]
+        self.assertTrue(all(r["error"] is None for r in records))
+        cells = self.probe.analyze_large(records + [dict(key=[1.0, 0.9, "constant", 0], result=None, error="X")])
+        self.assertEqual(len(cells), 3)
+        base = next(c for c in cells if c["omitted"] == 0)
+        self.assertEqual(base["interaction"], 0)
+        self.assertEqual(base["table_agreement_with_omitted_zero"]["shared"], 1)
+        for c in cells:
+            self.assertTrue(all(v >= -1e-12 for v in c["regret"].values()))
+
+    def test_replication_tasks_cover_the_grid(self):
+        tasks = self.probe.replication_tasks(self.probe.REPLICATION)
+        self.assertEqual(len(tasks), 3*4*2*20)
+        self.assertEqual(len(set(tasks)), len(tasks))
+        self.assertTrue(all(t[0] == "probe" for t in tasks))
+
+    def test_confirmation_plan_is_planning_only(self):
+        records = [self.study._task(("fixture", k, 0.0, 200, r, 2)) for k in (0.0, 1.0) for r in range(3)]
+        plan = self.probe.confirmation_plan(records)
+        self.assertFalse(plan["launched"])
+        self.assertEqual(plan["cells"], 24)
+        self.assertTrue(any(r["reason"] == "no planning data" for r in plan["not_sizable"]))
+        for row in plan["hypotheses"]:
+            self.assertTrue(row["required"] is None or row["required"] >= 1)
 
 
 if __name__ == "__main__":

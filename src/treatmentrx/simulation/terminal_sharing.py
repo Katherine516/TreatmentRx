@@ -26,6 +26,8 @@ UNIFORM = (.25, .25, .25, .25)
 # never sees it; it is used only to score frozen policies.
 SHIFTED_X = (.1, .2, .3, .4)
 SHIFTED_Y = (.4, .3, .2, .1)
+# The omitted modifier is either the same at every stage or reverses with SIGNS.
+MODIFIERS = ("constant", "stage_varying")
 
 
 @dataclass(frozen=True)
@@ -35,17 +37,19 @@ class SharingTarget:
     n_actions: int = 2
     world: str = "sharing"
     version: str = VERSION
+    modifier: str = "constant"
 
     def __post_init__(self):
         for v in (self.kappa, self.omitted):
             if isinstance(v, bool) or not isinstance(v, (int, float)) or not math.isfinite(v) or not 0 <= v <= 2:
                 raise ValueError("kappa and omitted must be finite values in [0, 2]")
-        if self.n_actions != 2 or self.world != "sharing" or self.version != VERSION:
+        if (self.n_actions != 2 or self.world != "sharing" or self.version != VERSION
+                or self.modifier not in MODIFIERS):
             raise ValueError("Unknown sharing target")
 
     def contract(self):
         return dict(original.Target().contract(), world=self.world, version=self.version,
-                    kappa=self.kappa, omitted=self.omitted)
+                    kappa=self.kappa, omitted=self.omitted, modifier=self.modifier)
 
 
 def increment(target, h, stage, action):
@@ -53,7 +57,8 @@ def increment(target, h, stage, action):
     original._validate_decision(target, stage, action)
     common = .3 + .5*h.x + .25*h.state
     departure = SIGNS[stage] * (.2 + .6*h.x - .5*h.y)
-    effect = common + target.kappa*departure + target.omitted*h.x*h.y
+    shape = SIGNS[stage] if target.modifier == "stage_varying" else 1
+    effect = common + target.kappa*departure + target.omitted*shape*h.x*h.y
     return .12*h.x + .08*h.y + .15*h.state + action*effect
 
 

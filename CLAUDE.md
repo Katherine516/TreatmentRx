@@ -17,7 +17,7 @@ translating prose; do not translate raw data or quoted source material in place.
 ## Commands
 
 ```bash
-PYTHONPATH=src python3 -m unittest discover -s tests    # 1518 tests, optional research tests need terminal-research extras
+PYTHONPATH=src python3 -m unittest discover -s tests    # 1522 tests, optional research tests need terminal-research extras
 PYTHONPATH=src python3 -m treatmentrx.cli demo          # one patient end to end
 PYTHONPATH=src python3 -m treatmentrx.cli evaluate      # estimator scorecard
 PYTHONPATH=src python3 -m treatmentrx.cli regimens      # synthetic dose-aware study + HTML case; research-only
@@ -79,6 +79,8 @@ PYTHONPATH=src python3.11 -m treatmentrx.feedback.policy_reuse --output-dir arti
 # differs), detached from the session, from a worktree at the frozen commit.
 PYTHONPATH=src python3 -m treatmentrx.feedback.terminal_sharing --output-dir artifacts/terminal-sharing-dev-v1 --jobs 8
 # kappa x omitted-modifier x N phase diagram of stage pooling; exact values, no rollout error (~5m)
+PYTHONPATH=src python3 -m treatmentrx.feedback.terminal_sharing_probe --output-dir artifacts/terminal-sharing-probe-v1 --jobs 8
+# why misspecification enlarges sharing's cost (N=40,000 limits + fresh replication) and confirmation sizing
 PYTHONPATH=src python3 -m treatmentrx.feedback.target_alignment        # stage-specific target diagnostics; feedback only
 PYTHONPATH=src python3 -m treatmentrx.feedback.priority_study          # reference bridges, paired selection, support stress worlds, sizing
 PYTHONPATH=src python3 -m treatmentrx.feedback.benefit_stability       # assignment stabilisation and augmented continuation

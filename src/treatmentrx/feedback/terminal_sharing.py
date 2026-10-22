@@ -25,7 +25,7 @@ from treatmentrx.estimation import terminal_sharing as dial
 from treatmentrx.feedback.terminal_study import atomic_json, environment, estimate, source_identity
 from treatmentrx.simulation import terminal_sharing as world
 
-PHASES = ("fixture", "development")
+PHASES = ("fixture", "development", "probe")
 DEVELOPMENT = dict(kappas=[0.0, 0.25, 0.5, 1.0], omitted=[0.0, 0.6], sizes=[300, 1000],
                    replicates=20, folds=5)
 # Loss margins for the "harm" tail, in benefit units. Synthetic, not a clinical MCID.
@@ -33,10 +33,12 @@ MARGINS = (0.02, 0.05)
 METHODS = ("shared", "least_pooled", "stage", "cv_argmax", "cv_one_se", "oracle_lambda")
 
 
-def seed(phase, kappa, omitted, n, replicate, role):
-    if phase not in PHASES or role not in ("train", "folds"):
+def seed(phase, kappa, omitted, n, replicate, role, modifier="constant"):
+    if phase not in PHASES or role not in ("train", "folds", "large") or modifier not in world.MODIFIERS:
         raise ValueError("Invalid sharing-study seed namespace")
-    key = f"{world.VERSION}/{phase}/{kappa:g}/{omitted:g}/{n}/{replicate}/{role}"
+    # The constant shape keeps the original key, so development seeds are unchanged.
+    shape = "" if modifier == "constant" else f"/{modifier}"
+    key = f"{world.VERSION}/{phase}/{kappa:g}/{omitted:g}/{n}/{replicate}/{role}{shape}"
     return int.from_bytes(hashlib.sha256(key.encode()).digest()[:8], "big")
 
 
@@ -50,9 +52,9 @@ def _mismatches(model, cohort, table):
     return count
 
 
-def run_dataset(phase, kappa, omitted, n, replicate, folds):
-    target = world.SharingTarget(kappa, omitted)
-    cohort = world.generate(n, seed(phase, kappa, omitted, n, replicate, "train"), target)
+def run_dataset(phase, kappa, omitted, n, replicate, folds, modifier="constant"):
+    target = world.SharingTarget(kappa, omitted, modifier=modifier)
+    cohort = world.generate(n, seed(phase, kappa, omitted, n, replicate, "train", modifier), target)
     shifted = dict(weights_x=world.SHIFTED_X, weights_y=world.SHIFTED_Y)
     candidates = {}
     for name in dial.DIAL + (dial.STAGE_COMPARATOR,):
@@ -62,7 +64,8 @@ def run_dataset(phase, kappa, omitted, n, replicate, folds):
                                 shifted_value=world.policy_value(target, table, **shifted),
                                 iterations=model.iterations, biomarker_mismatches=_mismatches(model, cohort, table),
                                 treated_share=[sum(table[t].values())/len(table[t]) for t in range(4)])
-    scores, fold_models = dial.cross_validate(cohort, target, seed(phase, kappa, omitted, n, replicate, "folds"), folds)
+    scores, fold_models = dial.cross_validate(cohort, target, seed(phase, kappa, omitted, n, replicate, "folds", modifier),
+                                              folds)
     chosen = dial.select(scores)
     # F: exact value of the fold-trained policies that the CV score actually scored.
     fold_values = [statistics.mean(world.policy_value(target, world.policy_table(models[j])) for models in fold_models)

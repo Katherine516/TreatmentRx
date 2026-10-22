@@ -138,5 +138,6 @@ change follows.
 
 ```bash
 PYTHONPATH=src python3 -m treatmentrx.feedback.terminal_sharing --output-dir artifacts/terminal-sharing-dev-v1 --jobs 8 --resume
-# recomputes summary.json from saved records; refuses if source or protocol changed
+# recomputes summary.json from saved records; refuses if source or protocol changed,
+# so run it from a worktree at 48889bd (later commits change the source identity)
 ```
