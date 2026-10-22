@@ -121,9 +121,12 @@ class Learner:
         return self.values(histories, stage).argmax(axis=1)
 
 
-def fit_learner(cohort, spec, target, seed=0):
+def fit_learner(cohort, spec, target, seed=0, deviation_penalty=50.0):
     np = backend()
     validate_cohort(cohort, target)
+    if isinstance(deviation_penalty, bool) or not isinstance(deviation_penalty, (int, float)) \
+            or not math.isfinite(deviation_penalty) or deviation_penalty <= 0:
+        raise ValueError("Stage-departure penalty must be finite and positive")
     ids = frozenset(p.patient_id for p in cohort)
     hs = [[p.histories[t] for p in cohort] for t in range(4)]
     actions = np.asarray([p.actions for p in cohort])
@@ -153,8 +156,10 @@ def fit_learner(cohort, spec, target, seed=0):
     penalty = np.full(x.shape[1], spec.ridge)
     if spec.kind == "pooled":
         # Global treatment contrast plus penalized stage-specific departures.
+        # 50 is the historical default every earlier study used; the sharing
+        # study varies it to move between stage-specific and shared contrasts.
         width = basis(hs[0], target, spec.tailoring).shape[1] * (target.n_actions - 1)
-        penalty[-4*width:] = 50.0
+        penalty[-4*width:] = deviation_penalty
     op = _operator(x, penalty)
     all_actions = [np.stack([design(hs[t], t, [a]*len(cohort), spec, target)
                             for a in range(target.n_actions)], axis=1) for t in range(4)]
