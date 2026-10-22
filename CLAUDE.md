@@ -111,8 +111,12 @@ including those moved out of this file on 2026-10-21, are in
   results in `docs/TERMINAL_SHARING_{PROTOCOL,RESULTS}_20261021.md`. The
   320-dataset development pilot finds a crossover that moves with N; CV
   partial pooling closes 58-99% of the gap beyond it, with a 15-20% chance of
-  losing more than .02 at N = 300 below it. 4 of 8 predictions held. Next: a
-  reviewed loss tolerance (CV argmax versus one-SE), then a sized confirmation.
+  losing more than .02 at N = 300 below it. CV argmax is frozen as primary.
+  The P6 probe (`docs/TERMINAL_SHARING_PROBE_RESULTS_20261021.md`, 6/6
+  predictions) shows misspecification enlarges sharing's cost structurally,
+  not through estimation; one cell (kappa .25, constant x*y, N 300) breaches
+  the accepted loss rate. Confirmation is sized (4,540 datasets per cell
+  allocation) but not launched.
 - **Stop refining terminal selectors.** The 2026-10-17 to 10-20 ensemble,
   selection, cross-fit and fold screens did not beat selecting one learner;
   stage-adaptive gains appeared only in the stage-specialist world.
