@@ -1,5 +1,13 @@
 # Single-cohort reuse at stage 0: prospective protocol
 
+**2026-10-12 audit update:** the original 200-worker run is complete and is
+reported in `POLICY_REUSE_STAGE_ZERO_RESULTS_20261012.md`. Its seed block was
+also reachable from historical smoke tests, so it is development evidence, not
+untouched confirmation. The recovered records pass all five predictions and
+the newly mandatory numerical-completeness/precision audit. S5 is required
+alongside S1-S4 for qualification. The original protocol below is retained for
+provenance; do not rerun it merely to recover a missing results document.
+
 Written before any outcome of this study was generated. It is step 2 of the
 next steps in `POLICY_REUSE_REPLICATION_RESULTS_20261012.md`, which qualified
 learning the policy and estimating on one cohort of 800 at stage 1 only.

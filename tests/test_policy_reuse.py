@@ -1,5 +1,7 @@
 from __future__ import annotations
 
+from treatmentrx.feedback.study_seeds import FIXTURE_BLOCKS
+
 from copy import deepcopy
 from dataclasses import replace
 import unittest
@@ -14,7 +16,7 @@ from treatmentrx.feedback import stage_inference as si
 
 class PolicyReuseDesignTests(unittest.TestCase):
     def test_designs_share_or_split_the_cohort_as_declared(self):
-        config = pr.protocol(sizes=(800,), datasets=2, audit_datasets=1)
+        config = pr.protocol(sizes=(800,), datasets=2, audit_datasets=1, blocks={800: FIXTURE_BLOCKS["reuse_v1"]})
         same_policy, same_estimation, seed = pr.cohorts(800, 1, "same_data", config)
         indep_policy, indep_estimation, _ = pr.cohorts(800, 1, "independent", config)
         split_policy, split_estimation, _ = pr.cohorts(800, 1, "split", config)
@@ -28,7 +30,7 @@ class PolicyReuseDesignTests(unittest.TestCase):
         self.assertFalse(set(halves[0]) & set(halves[1]))
         self.assertEqual({p.patient_index for p in split_policy+split_estimation},
                          {p.patient_index for p in same_estimation})
-        self.assertEqual(seed, pr.BLOCKS[800]+10)
+        self.assertEqual(seed, config["blocks"]["800"]+10)
 
     def test_protocol_protects_blocks(self):
         config = pr.protocol()
@@ -75,6 +77,7 @@ class PolicyReuseVersionTwoTests(unittest.TestCase):
         with self.assertRaises(ValueError):
             pr.protocol(version=pr.VERSION_2, sizes=(800,), stages=(1,), blocks={800: 205030091})
         config = pr.protocol(version=pr.VERSION_2, sizes=(800,), datasets=2, bootstrap_replicates=2,
+                             blocks={800: FIXTURE_BLOCKS["reuse_v2"]},
                              panel_patients=2, reference_draws=20, stages=(1,), integration_nodes=16)
         records = [{"key": list(key), **pr._run(key, config)} for key in pr.keys(config)]
         self.assertFalse([r["failure"] for r in records if r["failure"]])
@@ -98,6 +101,7 @@ class PolicyReuseVersionThreeTests(unittest.TestCase):
         with self.assertRaises(ValueError):
             pr.protocol(version=pr.VERSION_3, designs=("same_data", "independent"))
         config = pr.protocol(version=pr.VERSION_3, sizes=(800,), datasets=2, bootstrap_replicates=2,
+                             blocks={800: FIXTURE_BLOCKS["reuse_v3"]},
                              panel_patients=2, reference_draws=20, joint_paths=32, audit_paths=64,
                              audit_datasets=1, integration_nodes=16, designs=("independent", "same_data"))
         self.assertEqual({key[2] for key in pr.keys(config)}, {"independent", "same_data"})
@@ -114,6 +118,7 @@ class PolicyReuseSmokeTests(unittest.TestCase):
     @classmethod
     def setUpClass(cls):
         cls.config = pr.protocol(sizes=(800,), datasets=2, bootstrap_replicates=2, panel_patients=2,
+                                 blocks={800: FIXTURE_BLOCKS["reuse_v1"]},
                                  reference_draws=20, joint_paths=32, audit_paths=64, audit_datasets=1,
                                  integration_nodes=16)
         cls.records = [{"key": list(key), **pr._run(key, cls.config)} for key in pr.keys(cls.config)]

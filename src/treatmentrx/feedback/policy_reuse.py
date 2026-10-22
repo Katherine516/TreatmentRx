@@ -37,6 +37,7 @@ from treatmentrx.feedback import stage_inference as si
 from treatmentrx.feedback import stage_zero_inference as sz
 from treatmentrx.feedback.continuation_support import arm_support_by_stage
 from treatmentrx.feedback.study_artifacts import StudyStore
+from treatmentrx.feedback.research_checks import numerical_checks
 from treatmentrx.feedback.terminal_inference import _mean_se, _quantile, _sd
 from treatmentrx.simulation import retention_worlds
 
@@ -328,7 +329,35 @@ def summarise(records, config):
     out["integration_audit"] = {m: max((a[m] for a in audits if a.get(m) is not None), default=None) for m in METHODS}
     out["integration_audit_count"] = len(audits)
     out["predictions"] = predictions(out, config)
+    if config["version"] == VERSION_3:
+        # Additive qualification: historical numerical summaries are preserved,
+        # but a coverage threshold alone must never qualify an unresolved truth.
+        out["qualification"] = qualification(records, config, out["predictions"])
     return out
+
+
+def qualification(records, config, verdicts):
+    expected = keys(config)
+    supplied = [tuple(r["key"]) for r in records]
+    if len(supplied) != len(set(supplied)) or any(key not in expected for key in supplied):
+        raise ValueError("Duplicate or out-of-protocol worker records")
+    results = {tuple(r["key"]): r["result"] for r in records if r["result"]}
+    audits = {key: r["integration_audit_max_change"] for key, r in results.items()
+              if r.get("integration_audit_max_change") is not None}
+    audit_keys = [(n, i, d) for n in config["sizes"] for i in range(config["audit_datasets"])
+                  for d in config["designs"]]
+    rows = []
+    width = len(panel(config))*len(continuation.PAIRS)
+    for r in results.values():
+        for method in METHODS:
+            reference = r["references"].get(method, [])
+            rows.append([v["monte_carlo_se"] for v in reference] if len(reference) == width else [])
+    checks = numerical_checks(rows, len(expected)*len(METHODS), audits, audit_keys, METHODS, config)
+    passed = checks["passed"] and all(verdicts.get(key) is True for key in ("S1", "S2", "S3", "S4", "S5"))
+    return {"status": "inconclusive" if not checks["passed"] else "passed_development_screen" if passed else "failed_development_screen",
+            "numerical_checks": checks, "clinical_release": False, "confirmatory": False,
+            "scope": "fixed_panel_conditional_policy_development_evidence",
+            "seed_caveat": "Original v3 block was reachable by historical smoke tests; not fresh confirmation"}
 
 
 def predictions(summary, config):

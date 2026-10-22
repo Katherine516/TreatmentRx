@@ -1,0 +1,216 @@
+{
+  "cells": {
+    "800/independent/integrated_complete/stage0": {
+      "assessments": 1200,
+      "below_margin_recommendations": 0,
+      "contrast_rmse": 0.007379876192697167,
+      "dataset_mcse": 0.00889322810754563,
+      "datasets_completed": 100,
+      "family_coverage_normal": 0.9383333333333335,
+      "family_coverage_t": 0.9625,
+      "intervals_available": 100,
+      "mean_signed_error": 0.00015076040560012242,
+      "median_halfwidth_t": 0.02143059225468389,
+      "recommendations": 196,
+      "reference_budget_met": true,
+      "signed_error_mcse": 0.00015469233910849373
+    },
+    "800/independent/integrated_complete/stage1": {
+      "assessments": 1200,
+      "below_margin_recommendations": 0,
+      "contrast_rmse": 0.009747030075315228,
+      "dataset_mcse": 0.009794106544644927,
+      "datasets_completed": 100,
+      "family_coverage_normal": 0.9283333333333335,
+      "family_coverage_t": 0.9541666666666666,
+      "intervals_available": 100,
+      "mean_signed_error": 0.00025927486580155836,
+      "median_halfwidth_t": 0.028103967749200327,
+      "recommendations": 194,
+      "reference_budget_met": true,
+      "signed_error_mcse": 0.0002111828303664931
+    },
+    "800/independent/integrated_retained_full/stage0": {
+      "assessments": 1200,
+      "below_margin_recommendations": 0,
+      "contrast_rmse": 0.02044185463116823,
+      "dataset_mcse": 0.008901506196714464,
+      "datasets_completed": 100,
+      "family_coverage_normal": 0.9433333333333335,
+      "family_coverage_t": 0.96,
+      "intervals_available": 100,
+      "mean_signed_error": 2.5085091461974846e-05,
+      "median_halfwidth_t": 0.05853323573671303,
+      "recommendations": 78,
+      "reference_budget_met": true,
+      "signed_error_mcse": 0.000537172431565539
+    },
+    "800/independent/integrated_retained_full/stage1": {
+      "assessments": 1200,
+      "below_margin_recommendations": 0,
+      "contrast_rmse": 0.01984649123436406,
+      "dataset_mcse": 0.008663493332529519,
+      "datasets_completed": 100,
+      "family_coverage_normal": 0.9358333333333337,
+      "family_coverage_t": 0.9583333333333337,
+      "intervals_available": 100,
+      "mean_signed_error": 0.00016457706453700465,
+      "median_halfwidth_t": 0.055226854022921115,
+      "recommendations": 81,
+      "reference_budget_met": true,
+      "signed_error_mcse": 0.0005096085620557615
+    },
+    "800/same_data/integrated_complete/stage0": {
+      "assessments": 1200,
+      "below_margin_recommendations": 0,
+      "contrast_rmse": 0.007331098927999683,
+      "dataset_mcse": 0.00882235198235488,
+      "datasets_completed": 100,
+      "family_coverage_normal": 0.9333333333333337,
+      "family_coverage_t": 0.9600000000000002,
+      "intervals_available": 100,
+      "mean_signed_error": 0.00015400525688468385,
+      "median_halfwidth_t": 0.02141569434847379,
+      "recommendations": 195,
+      "reference_budget_met": true,
+      "signed_error_mcse": 0.00015386761165340563
+    },
+    "800/same_data/integrated_complete/stage1": {
+      "assessments": 1200,
+      "below_margin_recommendations": 0,
+      "contrast_rmse": 0.009736057078153967,
+      "dataset_mcse": 0.009958880104173005,
+      "datasets_completed": 100,
+      "family_coverage_normal": 0.9058333333333333,
+      "family_coverage_t": 0.9424999999999996,
+      "intervals_available": 100,
+      "mean_signed_error": 0.0002591999803618935,
+      "median_halfwidth_t": 0.028200796290915504,
+      "recommendations": 202,
+      "reference_budget_met": true,
+      "signed_error_mcse": 0.00020947348917656146
+    },
+    "800/same_data/integrated_retained_full/stage0": {
+      "assessments": 1200,
+      "below_margin_recommendations": 0,
+      "contrast_rmse": 0.020449749547940706,
+      "dataset_mcse": 0.008798466859611727,
+      "datasets_completed": 100,
+      "family_coverage_normal": 0.9458333333333333,
+      "family_coverage_t": 0.9650000000000003,
+      "intervals_available": 100,
+      "mean_signed_error": 2.961418209172957e-05,
+      "median_halfwidth_t": 0.05849430991863085,
+      "recommendations": 80,
+      "reference_budget_met": true,
+      "signed_error_mcse": 0.0005377397139348463
+    },
+    "800/same_data/integrated_retained_full/stage1": {
+      "assessments": 1200,
+      "below_margin_recommendations": 0,
+      "contrast_rmse": 0.019830422920787363,
+      "dataset_mcse": 0.008804444214991915,
+      "datasets_completed": 100,
+      "family_coverage_normal": 0.9275000000000004,
+      "family_coverage_t": 0.9525000000000005,
+      "intervals_available": 100,
+      "mean_signed_error": 0.00016758781737418292,
+      "median_halfwidth_t": 0.05523845054557241,
+      "recommendations": 81,
+      "reference_budget_met": true,
+      "signed_error_mcse": 0.0005092770587719552
+    }
+  },
+  "paired": {
+    "800/same_data_minus_independent/integrated_complete/stage0": {
+      "coverage_difference": -0.0024999999999999996,
+      "dataset_mcse": 0.005975891520206797
+    },
+    "800/same_data_minus_independent/integrated_complete/stage1": {
+      "coverage_difference": -0.011666666666666665,
+      "dataset_mcse": 0.008624541497922236
+    },
+    "800/same_data_minus_independent/integrated_retained_full/stage0": {
+      "coverage_difference": 0.0049999999999999975,
+      "dataset_mcse": 0.005658143719270805
+    },
+    "800/same_data_minus_independent/integrated_retained_full/stage1": {
+      "coverage_difference": -0.005833333333333336,
+      "dataset_mcse": 0.0077899435877217815
+    }
+  },
+  "posthoc_excluding_fixture_indices_0_1": {
+    "independent/integrated_complete/stage0": {
+      "coverage": 0.9617346938775511,
+      "datasets": 98,
+      "scope": "posthoc sensitivity, not independent confirmation"
+    },
+    "independent/integrated_complete/stage1": {
+      "coverage": 0.9549319727891158,
+      "datasets": 98,
+      "scope": "posthoc sensitivity, not independent confirmation"
+    },
+    "independent/integrated_retained_full/stage0": {
+      "coverage": 0.9591836734693877,
+      "datasets": 98,
+      "scope": "posthoc sensitivity, not independent confirmation"
+    },
+    "independent/integrated_retained_full/stage1": {
+      "coverage": 0.9574829931972791,
+      "datasets": 98,
+      "scope": "posthoc sensitivity, not independent confirmation"
+    },
+    "same_data/integrated_complete/stage0": {
+      "coverage": 0.9600340136054423,
+      "datasets": 98,
+      "scope": "posthoc sensitivity, not independent confirmation"
+    },
+    "same_data/integrated_complete/stage1": {
+      "coverage": 0.9430272108843538,
+      "datasets": 98,
+      "scope": "posthoc sensitivity, not independent confirmation"
+    },
+    "same_data/integrated_retained_full/stage0": {
+      "coverage": 0.9651360544217688,
+      "datasets": 98,
+      "scope": "posthoc sensitivity, not independent confirmation"
+    },
+    "same_data/integrated_retained_full/stage1": {
+      "coverage": 0.9540816326530617,
+      "datasets": 98,
+      "scope": "posthoc sensitivity, not independent confirmation"
+    }
+  },
+  "predictions": {
+    "S1": true,
+    "S2": true,
+    "S3": true,
+    "S4": true,
+    "S5": true
+  },
+  "qualification": {
+    "clinical_release": false,
+    "confirmatory": false,
+    "numerical_checks": {
+      "audits_complete": true,
+      "expected_audits": 10,
+      "expected_reference_rows": 400,
+      "integration_budget_met": true,
+      "integration_max_change": 0.0006980018549680445,
+      "passed": true,
+      "reasons": [],
+      "reference_budget_met": true,
+      "reference_max_se": 0.00033566780031018926,
+      "reference_rows": 400
+    },
+    "scope": "fixed_panel_conditional_policy_development_evidence",
+    "seed_caveat": "Original v3 block was reachable by historical smoke tests; not fresh confirmation",
+    "status": "passed_development_screen"
+  },
+  "source_manifest_sha256": "b05d017d4eadeb3d5385fb178d1cb7e20803d19a896c1ffb9410a777d8fa93fe",
+  "source_protocol_sha256": "d72d0634b475467e3043ad5b44f41f18a18eea6d400e91425191ac25aa0bb190",
+  "source_sha256": "d7899ed42b9f740a97aa94cb13d2ba5514cd56de755c7a8fe7251358c997e969",
+  "source_summary_sha256": "02b34963b0a6911f5aa2cf61f9f9dc3203f0f988a05d4d760f7d28459633ead2",
+  "unchanged_recalculated_cells": true,
+  "workers": 200
+}
