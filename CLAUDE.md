@@ -17,7 +17,7 @@ translating prose; do not translate raw data or quoted source material in place.
 ## Commands
 
 ```bash
-PYTHONPATH=src python3 -m unittest discover -s tests    # 1548 tests, optional research tests need terminal-research extras
+PYTHONPATH=src python3 -m unittest discover -s tests    # 1553 tests, optional research tests need terminal-research extras
 PYTHONPATH=src python3 -m treatmentrx.cli demo          # one patient end to end
 PYTHONPATH=src python3 -m treatmentrx.cli evaluate      # estimator scorecard
 PYTHONPATH=src python3 -m treatmentrx.cli regimens      # synthetic dose-aware study + HTML case; research-only
@@ -81,6 +81,8 @@ PYTHONPATH=src python3 -m treatmentrx.feedback.terminal_sharing --output-dir art
 # kappa x omitted-modifier x N phase diagram of stage pooling; exact values, no rollout error (~5m)
 PYTHONPATH=src python3 -m treatmentrx.feedback.terminal_sharing_probe --output-dir artifacts/terminal-sharing-probe-v1 --jobs 8
 # why misspecification enlarges sharing's cost (N=40,000 limits + fresh replication) and confirmation sizing
+PYTHONPATH=src python3 -m treatmentrx.feedback.terminal_sharing_confirmation --output-dir artifacts/terminal-sharing-confirmation-v1 --jobs 12 --launch
+# frozen 4,540-dataset confirmation; refuses unless the source matches the manifest and --launch is given
 PYTHONPATH=src python3 -m treatmentrx.feedback.terminal_headroom --phase fixture --replicates 1 --output-dir artifacts/terminal-headroom-fixture --jobs 8
 # can contrast stacking or an 11-learner library beat the best learner? simulator-chosen weights;
 # the screen itself (protocol: docs/TERMINAL_HEADROOM_PROTOCOL_20261021.md) drops --phase/--replicates
@@ -118,8 +120,10 @@ including those moved out of this file on 2026-10-21, are in
   The P6 probe (`docs/TERMINAL_SHARING_PROBE_RESULTS_20261021.md`, 6/6
   predictions) shows misspecification enlarges sharing's cost structurally,
   not through estimation; one cell (kappa .25, constant x*y, N 300) breaches
-  the accepted loss rate. Confirmation is sized (4,540 datasets per cell
-  allocation) but not launched.
+  the accepted loss rate. The confirmation is frozen
+  (`docs/TERMINAL_SHARING_CONFIRMATION_PROTOCOL_20261022.md`, 4,540 datasets,
+  that cell's H3 a prespecified likely failure at the unchanged .25 tolerance)
+  but not launched.
 - **Stop refining terminal selectors.** The 2026-10-17 to 10-20 ensemble,
   selection, cross-fit and fold screens did not beat selecting one learner;
   stage-adaptive gains appeared only in the stage-specialist world.
