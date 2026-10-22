@@ -106,9 +106,12 @@ class ZeroDependencyTests(unittest.TestCase):
     """Core runtime stays stdlib-only; one explicit research extra is allowed.
 
     The user authorized optional numerical/forest learners for the terminal study
-    on 2026-10-17. Only that module may import numpy/sklearn, lazily. All other
-    package modules retain the original dependency restriction. Terminal-study
-    isolation tests separately verify that importing it does not load the extras.
+    on 2026-10-17. Only that module may import numpy/sklearn, lazily. The
+    2026-10-21 headroom screen adds one lazy scikit-learn import, its pinned
+    boosting recipe, in `estimation/terminal_headroom.py`, because its protocol
+    keeps the frozen ensemble module unchanged. All other package modules retain
+    the original dependency restriction. Terminal-study isolation tests
+    separately verify that importing either module does not load the extras.
     """
 
     @classmethod
@@ -151,7 +154,8 @@ class ZeroDependencyTests(unittest.TestCase):
             name: sorted(files)
             for name, files in self.imports.items()
             if name != "treatmentrx" and not self._is_stdlib(name)
-            and not (name in {"numpy", "sklearn"} and files == {"terminal_ensemble.py"})
+            and not (name == "numpy" and files == {"terminal_ensemble.py"})
+            and not (name == "sklearn" and files <= {"terminal_ensemble.py", "terminal_headroom.py"})
         }
         self.assertEqual(
             third_party,

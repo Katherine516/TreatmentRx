@@ -17,7 +17,7 @@ translating prose; do not translate raw data or quoted source material in place.
 ## Commands
 
 ```bash
-PYTHONPATH=src python3 -m unittest discover -s tests    # 1522 tests, optional research tests need terminal-research extras
+PYTHONPATH=src python3 -m unittest discover -s tests    # 1548 tests, optional research tests need terminal-research extras
 PYTHONPATH=src python3 -m treatmentrx.cli demo          # one patient end to end
 PYTHONPATH=src python3 -m treatmentrx.cli evaluate      # estimator scorecard
 PYTHONPATH=src python3 -m treatmentrx.cli regimens      # synthetic dose-aware study + HTML case; research-only
@@ -81,6 +81,9 @@ PYTHONPATH=src python3 -m treatmentrx.feedback.terminal_sharing --output-dir art
 # kappa x omitted-modifier x N phase diagram of stage pooling; exact values, no rollout error (~5m)
 PYTHONPATH=src python3 -m treatmentrx.feedback.terminal_sharing_probe --output-dir artifacts/terminal-sharing-probe-v1 --jobs 8
 # why misspecification enlarges sharing's cost (N=40,000 limits + fresh replication) and confirmation sizing
+PYTHONPATH=src python3 -m treatmentrx.feedback.terminal_headroom --phase fixture --replicates 1 --output-dir artifacts/terminal-headroom-fixture --jobs 8
+# can contrast stacking or an 11-learner library beat the best learner? simulator-chosen weights;
+# the screen itself (protocol: docs/TERMINAL_HEADROOM_PROTOCOL_20261021.md) drops --phase/--replicates
 PYTHONPATH=src python3 -m treatmentrx.feedback.target_alignment        # stage-specific target diagnostics; feedback only
 PYTHONPATH=src python3 -m treatmentrx.feedback.priority_study          # reference bridges, paired selection, support stress worlds, sizing
 PYTHONPATH=src python3 -m treatmentrx.feedback.benefit_stability       # assignment stabilisation and augmented continuation
@@ -152,7 +155,10 @@ including those moved out of this file on 2026-10-21, are in
   lazy numpy/sklearn imports in `estimation/terminal_ensemble.py` only, installed
   through the pinned optional `terminal-research` extra. The other `terminal_*`
   research modules use numpy through its `backend()`, so they need the extra
-  too. None of them is imported by serving; tests retain the core boundary.
+  too. The 2026-10-21 headroom screen adds one lazy sklearn import (its pinned
+  boosting recipe) in `estimation/terminal_headroom.py`, since its protocol keeps
+  the ensemble module frozen. None of them is imported by serving; tests retain
+  the core boundary.
 - **Determinism.** The cohort is seeded (`training.COHORT_SEED`) and models are
   fit lazily once per process. A given commit must always produce the same
   recommendation for the same patient. The only wall-clock value anywhere is the
