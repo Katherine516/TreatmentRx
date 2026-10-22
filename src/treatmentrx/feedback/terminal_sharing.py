@@ -25,7 +25,7 @@ from treatmentrx.estimation import terminal_sharing as dial
 from treatmentrx.feedback.terminal_study import atomic_json, environment, estimate, source_identity
 from treatmentrx.simulation import terminal_sharing as world
 
-PHASES = ("fixture", "development", "probe")
+PHASES = ("fixture", "development", "probe", "confirmation")
 DEVELOPMENT = dict(kappas=[0.0, 0.25, 0.5, 1.0], omitted=[0.0, 0.6], sizes=[300, 1000],
                    replicates=20, folds=5)
 # Loss margins for the "harm" tail, in benefit units. Synthetic, not a clinical MCID.

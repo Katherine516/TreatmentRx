@@ -173,7 +173,7 @@ class SharingStudyTests(unittest.TestCase):
         self.assertNotEqual(self.study.seed("probe", .5, .6, 300, 4, "train"),
                             self.study.seed("probe", .5, .6, 300, 4, "train", "stage_varying"))
         with self.assertRaises(ValueError):
-            self.study.seed("confirmation", 0., 0., 300, 0, "train")
+            self.study.seed("pilot", 0., 0., 300, 0, "train")
 
     def test_fixture_datasets_are_exact_and_consistent(self):
         from treatmentrx.estimation.terminal_sharing import DIAL
@@ -242,6 +242,82 @@ class SharingProbeTests(unittest.TestCase):
         self.assertTrue(any(r["reason"] == "no planning data" for r in plan["not_sizable"]))
         for row in plan["hypotheses"]:
             self.assertTrue(row["required"] is None or row["required"] >= 1)
+
+
+class SharingConfirmationTests(unittest.TestCase):
+    @classmethod
+    def setUpClass(cls):
+        from treatmentrx.feedback import terminal_sharing_confirmation as confirmation
+        cls.c = confirmation
+
+    def test_frozen_allocation(self):
+        tasks = self.c.tasks()
+        self.assertEqual(len(tasks), 4540)
+        self.assertEqual(len(set(tasks)), 4540)
+        self.assertEqual(len(self.c.cells()), 24)
+        self.assertIn(self.c.EXPECTED_H3_FAILURE, self.c.cells())
+        self.assertEqual(self.c.replicates(self.c.EXPECTED_H3_FAILURE), 1820)
+
+    def test_exact_statistics(self):
+        self.assertAlmostEqual(self.c.t_upper_p(2.093, 19), .025, places=4)
+        self.assertAlmostEqual(self.c.t_upper_p(-2.093, 19), .975, places=4)
+        exact = sum(math.comb(30, i) * .25**i * .75**(30-i) for i in range(6))
+        self.assertAlmostEqual(self.c.binomial_cdf(5, 30, .25), exact, places=12)
+        self.assertAlmostEqual(self.c.clopper_pearson_upper(0, 20), 1 - .05**(1/20), places=9)
+        self.assertEqual(self.c.holm({"a": .001, "b": .02, "c": .04}), {"a": True, "b": True, "c": True})
+        self.assertEqual(self.c.holm({"a": .001, "b": .03, "c": .04}), {"a": True, "b": False, "c": False})
+
+    def _records(self, drop=0, fail_in=None):
+        rng = random.Random(1)
+        records = []
+        for shape, k, o, n in self.c.cells():
+            for r in range(self.c.replicates((shape, k, o, n))):
+                cell = (shape, k, o, n)
+                if cell == self.c.EXPECTED_H3_FAILURE:
+                    value = -.05 if r % 10 < 3 else .01
+                elif k >= .5:
+                    value = .1 + rng.gauss(0, .02)
+                elif k == 0 and o == 0:
+                    value = -.002 + rng.gauss(0, .004)
+                else:
+                    value = -.05 if r % 10 == 0 else .0
+                result = dict(candidates=dict(chosen=dict(value=value), shared=dict(value=0.)),
+                              picks=dict(cv_argmax="chosen", shared="shared"))
+                failed = cell == fail_in and r == 1  # a dataset that would not have been a loss
+                records.append(dict(key=[k, o, n, r], modifier=shape, result=None if failed else result,
+                                    error="ValueError: injected" if failed else None))
+        return records[drop:]
+
+    def test_hypotheses_and_prespecified_failure(self):
+        summary = self.c.analyze(self._records())
+        self.assertEqual(summary["status"], "complete")
+        self.assertTrue(summary["families"]["H1"])
+        self.assertTrue(summary["families"]["H2"])
+        self.assertFalse(summary["families"]["H3_all_cells"])
+        self.assertTrue(summary["families"]["H3_excluding_prespecified_likely_failure"])
+        flagged = [r for r in summary["cells"] if r.get("h3", {}).get("prespecified_likely_failure")]
+        self.assertEqual(len(flagged), 1)
+        self.assertFalse(flagged[0]["h3"]["confirmed"])
+
+    def test_missing_records_and_failures(self):
+        self.assertEqual(self.c.analyze(self._records(drop=1))["status"], "inconclusive")
+        cell = ("constant", 0.25, 0.0, 300)
+        summary = self.c.analyze(self._records(fail_in=cell))
+        row = next(r for r in summary["cells"] if (r["modifier"], r["kappa"], r["omitted"], r["n"]) == cell)
+        self.assertEqual(row["h3"]["losses"], 46)  # 45 observed losses plus the failed dataset
+        self.assertEqual(summary["failed"], 1)
+
+    def test_launch_needs_matching_manifest_and_flag(self):
+        from treatmentrx.feedback.terminal_study import source_identity
+        with tempfile.TemporaryDirectory() as tmp:
+            manifest = Path(tmp) / "manifest.json"
+            manifest.write_text('{"source_identity": "not-this-source"}')
+            with self.assertRaises(ValueError):
+                self.c.run(Path(tmp) / "out", manifest)
+            manifest.write_text('{"source_identity": "%s"}' % source_identity()["sha256"])
+            with self.assertRaises(PermissionError):
+                self.c.run(Path(tmp) / "out", manifest)
+            self.assertFalse((Path(tmp) / "out").exists())
 
 
 if __name__ == "__main__":
