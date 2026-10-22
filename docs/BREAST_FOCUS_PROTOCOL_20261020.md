@@ -5,6 +5,13 @@ Active application development is breast-focused. The generic statistical engine
 RA prototype, brain-tumor resources and all completed evaluations are retained.
 No clinical registration, recommendation threshold or serving behavior changes.
 
+**2026-10-22 update.** Breast cancer is now the default registry's only disease,
+registered *closed*: a breast record is refused before any layer reads it, with
+the open gates read from `breast_focus_protocol_v1.json` plus the missing
+workflow implementation. This names the target; it authorises no fitting or
+scoring, and a complete checklist still opens nothing. RA moved behind
+`DiseaseRegistry.legacy_ra()` and `serve --legacy-ra`.
+
 ## Priority 0: clinical question and decisions
 
 The candidate is one treatment-line transition in adults with HR-positive,
@@ -142,6 +149,7 @@ development evidence, not a locked clinical or paper-level confirmation study.
 
 | Gate | Current disposition |
 | --- | --- |
+| Disease registration | Registered closed 2026-10-22; scoring blocked by every gate in this table |
 | Reviewed clinical target and action catalog | Pending human decisions |
 | Authorized longitudinal cohort | Not obtained |
 | Clinical endpoint/survival/observation adapter | Blocked on protocol and dictionary |

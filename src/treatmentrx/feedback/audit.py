@@ -529,7 +529,7 @@ def audit_decision(n: int = AUDIT_PATIENTS, seed: int = AUDIT_SEED) -> Section:
     declines to separate two arms, the arms should actually be close. An agent
     that abstains at random is useless however well calibrated its Q-values are.
     """
-    orchestrator = TreatmentRxOrchestrator()
+    orchestrator = TreatmentRxOrchestrator.legacy_ra()
     horizon = training.fitted().pooled.n_stages
     statuses: dict[str, int] = {}
     gaps: dict[str, list[float]] = {}
@@ -928,7 +928,7 @@ def audit_safety() -> Section:
     kidneys" survives, and `tests/test_coverage.py` pins both that the check
     catches the crossed wire and that recall and precision do not.
     """
-    orchestrator = TreatmentRxOrchestrator()
+    orchestrator = TreatmentRxOrchestrator.legacy_ra()
     # (label, bundle, arms that must be removed, token that must not survive)
     # (label, bundle, arms that must go, allergen that must not survive,
     #  substring every removal reason must contain)
@@ -1215,7 +1215,7 @@ def audit_explanation(n: int = 30, seed: int = AUDIT_SEED) -> Section:
     returned in the served provenance block, which is a different question from
     this one: that block is addressed to the caller who supplied the record.
     """
-    orchestrator = TreatmentRxOrchestrator()
+    orchestrator = TreatmentRxOrchestrator.legacy_ra()
     faithful = checked = 0
     worst_residual = 0.0
     matched_source = source_checked = 0
@@ -1438,7 +1438,7 @@ def _narrative_with_memory() -> tuple[int, int]:
     """
     from treatmentrx.agent.memory import EpisodicItem
 
-    orchestrator = TreatmentRxOrchestrator()
+    orchestrator = TreatmentRxOrchestrator.legacy_ra()
     bundle = sample_ra_bundle()
     recommendation = orchestrator.run(bundle)
     orchestrator.agent.memory.record(
@@ -1495,7 +1495,7 @@ def audit_governance(n: int = 60, seed: int = AUDIT_SEED) -> Section:
     and could silently return; none of them has a denominator, because a
     structural assertion does not have one.
     """
-    orchestrator = TreatmentRxOrchestrator()
+    orchestrator = TreatmentRxOrchestrator.legacy_ra()
     estimand_sets: dict[tuple, int] = {}
     values: dict[str, float] = {}
     scored = coincident = 0
@@ -1602,7 +1602,7 @@ def audit_governance(n: int = 60, seed: int = AUDIT_SEED) -> Section:
 # ---------------------------------------------------------------- runtime
 
 def audit_runtime(repeats: int = 30) -> Section:
-    orchestrator = TreatmentRxOrchestrator()
+    orchestrator = TreatmentRxOrchestrator.legacy_ra()
     training.fitted()  # exclude the fit from the warm measurement
     start = time.time()
     for _ in range(repeats):

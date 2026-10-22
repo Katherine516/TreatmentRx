@@ -31,7 +31,7 @@ def _without_lab(code):
 
 class ReadinessHardeningTests(unittest.TestCase):
     def test_missing_current_safety_lab_never_yields_a_recommendation(self):
-        agent = TreatmentRxOrchestrator()
+        agent = TreatmentRxOrchestrator.legacy_ra()
         complete = agent.run(sample_ra_bundle())
         self.assertEqual(
             complete.audit_event["outcome_provenance"][-1],
@@ -58,7 +58,7 @@ class ReadinessHardeningTests(unittest.TestCase):
         self.assertEqual(state.latest.start_day, 365)
         self.assertEqual(state.latest.features["alt"], 25.0)
         self.assertEqual(state.latest.features["egfr"], 82.0)
-        recommendation = TreatmentRxOrchestrator().run(bundle)
+        recommendation = TreatmentRxOrchestrator.legacy_ra().run(bundle)
         self.assertFalse(any(flag.code == "missing_safety_labs" for flag in recommendation.safety_flags))
         # Present is not current. These are 365 days old at the decision, and
         # until `feature_days` existed nothing in the system could say so.
@@ -87,7 +87,7 @@ class ReadinessHardeningTests(unittest.TestCase):
             EstimationLayer().estimate(state)
 
     def test_trial_service_rejects_fractional_or_boolean_treatment(self):
-        service = RecommendationService()
+        service = RecommendationService(legacy_ra=True)
         payload = self._trial_payload()
         for code in (0.1, 1.9, True):
             with self.subTest(code=code):
@@ -97,7 +97,7 @@ class ReadinessHardeningTests(unittest.TestCase):
                     service.trial_precision(altered)
 
     def test_caller_cannot_claim_external_validation(self):
-        service = RecommendationService()
+        service = RecommendationService(legacy_ra=True)
         payload = self._trial_payload()
         payload["prognostic_artifact"]["externally_validated"] = True
         with self.assertRaisesRegex(ValueError, "caller-declared external validation"):
@@ -156,13 +156,13 @@ class SafetyLabFreshnessTests(unittest.TestCase):
     """
 
     def test_a_lab_inside_the_bound_raises_nothing(self):
-        flags = TreatmentRxOrchestrator().run(_lab_aged("alt", 60)).safety_flags
+        flags = TreatmentRxOrchestrator.legacy_ra().run(_lab_aged("alt", 60)).safety_flags
         self.assertNotIn("stale_safety_labs", [flag.code for flag in flags])
 
     def test_a_lab_past_the_bound_is_flagged(self):
         from treatmentrx.safety.rules import SAFETY_LAB_MAX_AGE_DAYS
 
-        flags = TreatmentRxOrchestrator().run(
+        flags = TreatmentRxOrchestrator.legacy_ra().run(
             _lab_aged("alt", SAFETY_LAB_MAX_AGE_DAYS + 1)
         ).safety_flags
         stale = [flag for flag in flags if flag.code == "stale_safety_labs"]
@@ -189,7 +189,7 @@ class SafetyLabFreshnessTests(unittest.TestCase):
         """Invariant 70: a flag reports what it observed, never the status."""
         from treatmentrx.safety.rules import SAFETY_LAB_MAX_AGE_DAYS
 
-        flags = TreatmentRxOrchestrator().run(
+        flags = TreatmentRxOrchestrator.legacy_ra().run(
             _lab_aged("egfr", SAFETY_LAB_MAX_AGE_DAYS + 30)
         ).safety_flags
         stale = next(f for f in flags if f.code == "stale_safety_labs")
@@ -203,7 +203,7 @@ class SafetyLabFreshnessTests(unittest.TestCase):
         protects against a real extract and against nothing here. Recording that
         is the difference between a gate with no load and a gate that is broken.
         """
-        agent = TreatmentRxOrchestrator()
+        agent = TreatmentRxOrchestrator.legacy_ra()
         fired = sum(
             1
             for bundle in simulated_bundles(20)

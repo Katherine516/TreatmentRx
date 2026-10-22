@@ -1,8 +1,11 @@
 # CLAUDE.md
 
 TreatmentRx: a research-stage clinical decision-support framework with a legacy
-RA prototype and a generic sequential-policy research engine. New application
-development is breast-focused; no breast treatment workflow is registered.
+RA prototype and a generic sequential-policy research engine. Breast cancer is
+the only target: it is the only disease in the default registry, registered
+closed, so a breast record is refused with its open gates and nothing is scored.
+The RA workflow is the legacy reference, reachable only through
+`TreatmentRxOrchestrator.legacy_ra()` or `serve --legacy-ra`.
 See `docs/BREAST_FOCUS_PROTOCOL_20261020.md`. **Research scaffolding, not a
 medical device.** Nothing here is clinically validated; the synthetic cohort is a
 test fixture, not evidence.
@@ -17,7 +20,7 @@ translating prose; do not translate raw data or quoted source material in place.
 ## Commands
 
 ```bash
-PYTHONPATH=src python3 -m unittest discover -s tests    # 1571 tests, optional research tests need terminal-research extras
+PYTHONPATH=src python3 -m unittest discover -s tests    # 1586 tests, optional research tests need terminal-research extras
 PYTHONPATH=src python3 -m treatmentrx.cli demo          # one patient end to end
 PYTHONPATH=src python3 -m treatmentrx.cli evaluate      # estimator scorecard
 PYTHONPATH=src python3 -m treatmentrx.cli regimens      # synthetic dose-aware study + HTML case; research-only
@@ -38,7 +41,8 @@ PYTHONPATH=src python3 -m treatmentrx.cli specification  # is the blip basis mis
 PYTHONPATH=src python3 -m treatmentrx.feedback.decision_surface   # what each decision rule costs (~4m)
 PYTHONPATH=src python3 -m treatmentrx.feedback.ensemble_agreement  # do the two serving members converge? (~6m)
 PYTHONPATH=src python3 -m treatmentrx.feedback.nuisance_headroom   # what could a better propensity buy? (~3m)
-PYTHONPATH=src python3 -m treatmentrx.cli serve           # HTTP on 127.0.0.1:8371, stdlib only
+PYTHONPATH=src python3 -m treatmentrx.cli serve           # HTTP on 127.0.0.1:8371, stdlib only; breast target, closed
+PYTHONPATH=src python3 -m treatmentrx.cli serve --legacy-ra  # the legacy RA reference workflow instead
 ```
 
 ```bash
@@ -135,9 +139,11 @@ including those moved out of this file on 2026-10-21, are in
   stacking eleven learners' contrasts beats the best single learner by
   .022-.060 in 4 of 8 worlds. Next: a prespecified learned-weight Stack-11
   study (family set by `docs/TERMINAL_HEADROOM_AMENDMENT_20261022.md`).
-- **Breast focus is blocked on people, not code.** No breast workflow is
-  registered; twelve clinical choices, three reviewer records and an eligible
-  longitudinal cohort are pending (`docs/BREAST_FOCUS_PROTOCOL_20261020.md`).
+- **Breast focus is blocked on people, not code.** Breast is registered closed
+  (2026-10-22): `diseases.breast_open_gates()` reads its open gates live from
+  `examples/breast_focus_protocol_v1.json`, and no workflow implementation
+  exists, so it cannot score. Twelve clinical choices, three reviewer records and
+  an eligible longitudinal cohort are pending (`docs/BREAST_FOCUS_PROTOCOL_20261020.md`).
   The one-decision breast fixture is degenerate (78/80 identical policies).
 - **Serving.** `Q-Pooled` and `dWOLS-Shared` are averaged only where they
   estimate the same thing, at the final visit; before it `Q-Pooled` decides
@@ -225,7 +231,8 @@ treatmentrx/
                  above; `qualified_reference.py` is the integrated reference
                  the coverage studies score against
   orchestrator/  sequencing only, no clinical logic
-  diseases.py    registered disease definitions; unsupported diagnoses fail closed
+  diseases.py    disease registry: breast is the closed default target, RA the
+                 legacy reference; closed or unknown diagnoses fail closed
   service.py     HTTP transport only, no clinical logic
 ```
 

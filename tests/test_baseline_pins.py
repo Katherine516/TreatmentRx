@@ -77,7 +77,7 @@ class BaselinePinTests(unittest.TestCase):
         from treatmentrx.orchestrator import TreatmentRxOrchestrator
 
         training.reset()
-        runner = TreatmentRxOrchestrator()
+        runner = TreatmentRxOrchestrator.legacy_ra()
         projection = []
         for bundle in simulated_bundles(40, seed=991):
             card = runner.run(bundle)
@@ -100,7 +100,7 @@ class ServingImportQuarantineTests(unittest.TestCase):
             "import sys, json\n"
             "from treatmentrx.service import RecommendationService\n"
             "from treatmentrx.demo_data import sample_ra_bundle\n"
-            "svc = RecommendationService()\n"
+            "svc = RecommendationService(legacy_ra=True)\n"
             "svc.recommend(sample_ra_bundle()); svc.health(); svc.capabilities(); svc.model_card()\n"
             "print(json.dumps(sorted(m for m in sys.modules if m.startswith('treatmentrx'))))\n"
         )
@@ -118,6 +118,38 @@ class ServingImportQuarantineTests(unittest.TestCase):
         # The sweep has to have reached the serving path, or it proves nothing.
         self.assertIn("treatmentrx.decision", loaded)
         self.assertIn("treatmentrx.simulation.ra_cohort", loaded)
+
+    def test_the_default_breast_service_adds_only_the_checklist_reader(self):
+        # The default target is closed: it reads its gates through the
+        # stdlib-only breast checklist reader and must fit nothing.
+        script = (
+            "import copy, sys, json\n"
+            "from treatmentrx.service import RecommendationService\n"
+            "from treatmentrx.diseases import DiseaseNotReadyError\n"
+            "from treatmentrx.demo_data import sample_ra_bundle\n"
+            "from treatmentrx.estimation import training\n"
+            "bundle = copy.deepcopy(sample_ra_bundle())\n"
+            "for entry in bundle['entry']:\n"
+            "    if entry['resource'].get('resourceType') == 'Condition':\n"
+            "        entry['resource']['code'] = {'text': 'Breast cancer'}\n"
+            "svc = RecommendationService()\n"
+            "try:\n    svc.recommend(bundle)\nexcept DiseaseNotReadyError:\n    pass\n"
+            "svc.health(); svc.capabilities(); svc.model_card(); svc.biomarkers()\n"
+            "print(json.dumps([training._FITTED is None,\n"
+            "                  sorted(m for m in sys.modules if m.startswith('treatmentrx'))]))\n"
+        )
+        completed = subprocess.run(
+            [sys.executable, "-c", script], capture_output=True, text=True, check=True,
+            cwd=ROOT, env={"PYTHONPATH": str(ROOT / "src"), "PATH": "/usr/bin:/bin"},
+        )
+        unfitted, modules = json.loads(completed.stdout.strip().splitlines()[-1])
+        self.assertTrue(unfitted, "the closed breast target must not fit the RA models")
+        loaded = set(modules)
+        simulation = {m for m in loaded if m.startswith("treatmentrx.simulation")}
+        feedback = {m for m in loaded if m.startswith("treatmentrx.feedback")}
+        self.assertLessEqual(simulation, SERVING_SIMULATION_ALLOWLIST)
+        self.assertLessEqual(feedback, SERVING_FEEDBACK_ALLOWLIST | {"treatmentrx.feedback.breast_readiness"})
+        self.assertIn("treatmentrx.feedback.breast_readiness", loaded)
 
 
 if __name__ == "__main__":

@@ -175,7 +175,7 @@ class DeployedPartitionTests(unittest.TestCase):
         otherwise assume a held-back split exists."""
         from treatmentrx.service import RecommendationService
 
-        block = RecommendationService().model_card()["known_limitations"][
+        block = RecommendationService(legacy_ra=True).model_card()["known_limitations"][
             "evaluation_partition"
         ]
         self.assertFalse(block["has_final_test"])
@@ -207,7 +207,7 @@ class ModeBoundaryTests(unittest.TestCase):
         )
 
     def test_recommendation_pins_mode_and_estimand(self):
-        recommendation = TreatmentRxOrchestrator().run(sample_ra_bundle())
+        recommendation = TreatmentRxOrchestrator.legacy_ra().run(sample_ra_bundle())
         self.assertEqual(recommendation.provenance["operating_mode"], "dtr_research")
         self.assertEqual(
             recommendation.audit_event["estimand_contract"]["fingerprint"],
@@ -219,7 +219,7 @@ class ModeBoundaryTests(unittest.TestCase):
 
     def test_trial_mode_cannot_use_patient_recommendation_workflow(self):
         with self.assertRaisesRegex(ValueError, "does not support operating mode"):
-            TreatmentRxOrchestrator().run(
+            TreatmentRxOrchestrator.legacy_ra().run(
                 sample_ra_bundle(), mode=ScientificMode.RANDOMIZED_TRIAL
             )
 

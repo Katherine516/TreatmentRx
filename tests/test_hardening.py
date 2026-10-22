@@ -27,7 +27,7 @@ def _allergy(bundle, text):
 
 class RecommendationPublicationTests(unittest.TestCase):
     def test_equipoise_publishes_no_recommended_arm(self):
-        orchestrator = TreatmentRxOrchestrator()
+        orchestrator = TreatmentRxOrchestrator.legacy_ra()
         recommendation = next(
             result
             for result in (
@@ -52,7 +52,7 @@ class RecommendationPublicationTests(unittest.TestCase):
                 }
             }
         )
-        recommendation = TreatmentRxOrchestrator().run(bundle)
+        recommendation = TreatmentRxOrchestrator.legacy_ra().run(bundle)
         self.assertEqual(recommendation.status, RecommendationStatus.REVIEW)
         self.assertIsNone(recommendation.recommended_arm)
         self.assertIn(recommendation.top_scored_arm, recommendation.q_values)
@@ -71,7 +71,7 @@ class DecisionPointContractTests(unittest.TestCase):
             )
         ]
         with self.assertRaises(DataContractError) as caught:
-            TreatmentRxOrchestrator().run(bundle)
+            TreatmentRxOrchestrator.legacy_ra().run(bundle)
         self.assertIn("current decision", str(caught.exception))
 
     def test_known_response_on_open_decision_is_rejected(self):
@@ -81,7 +81,7 @@ class DecisionPointContractTests(unittest.TestCase):
             if resource.get("medicationCodeableConcept", {}).get("text") == "current decision point":
                 resource["response"] = "good response"
         with self.assertRaises(DataContractError) as caught:
-            TreatmentRxOrchestrator().run(bundle)
+            TreatmentRxOrchestrator.legacy_ra().run(bundle)
         self.assertIn("has not occurred", str(caught.exception))
 
 
@@ -121,7 +121,7 @@ class AllergyTextTests(unittest.TestCase):
     def test_common_allergy_prose_blocks_the_top_arm(self):
         for text in ("rituximab allergy", "Allergy to rituximab"):
             with self.subTest(text=text):
-                recommendation = TreatmentRxOrchestrator().run(
+                recommendation = TreatmentRxOrchestrator.legacy_ra().run(
                     _allergy(copy.deepcopy(sample_ra_bundle()), text)
                 )
                 self.assertEqual(recommendation.status, RecommendationStatus.BLOCKED)
@@ -132,7 +132,7 @@ class AllergyTextTests(unittest.TestCase):
 class FeedbackOutcomeTests(unittest.TestCase):
     def test_open_stage_placeholder_is_not_reported_as_observed(self):
         state = DataLayer().build_patient_state(sample_ra_bundle())
-        selected = TreatmentRxOrchestrator().estimation.estimate(state)[0]
+        selected = TreatmentRxOrchestrator.legacy_ra().estimation.estimate(state)[0]
         result = SwitchingAwareOPE().evaluate(state.stages, selected)
         completed = [stage for stage in state.stages if stage.end_day is not None]
         self.assertEqual(result.n_stages, len(completed))
@@ -143,8 +143,8 @@ class FeedbackOutcomeTests(unittest.TestCase):
 
 
 class DiseaseIsolationTests(unittest.TestCase):
-    def test_registry_exposes_only_the_implemented_ra_workflow(self):
-        registry = DiseaseRegistry()
+    def test_legacy_registry_exposes_only_the_ra_reference_workflow(self):
+        registry = DiseaseRegistry.legacy_ra()
         self.assertEqual(registry.supported_ids(), ["rheumatoid_arthritis"])
         capability = registry.capabilities()[0]
         self.assertEqual(capability["disease_id"], "rheumatoid_arthritis")
@@ -157,7 +157,7 @@ class DiseaseIsolationTests(unittest.TestCase):
             if resource.get("resourceType") == "Condition":
                 resource["code"] = {"text": "Asthma"}
         with self.assertRaises(UnsupportedDiseaseError):
-            TreatmentRxOrchestrator().run(bundle)
+            TreatmentRxOrchestrator.legacy_ra().run(bundle)
 
     def test_supported_disease_need_not_be_the_first_condition(self):
         bundle = copy.deepcopy(sample_ra_bundle())
@@ -175,14 +175,14 @@ class DiseaseIsolationTests(unittest.TestCase):
                 }
             },
         )
-        recommendation = TreatmentRxOrchestrator().run(bundle)
+        recommendation = TreatmentRxOrchestrator.legacy_ra().run(bundle)
         self.assertEqual(
             recommendation.audit_event["disease_definition"]["disease_id"],
             "rheumatoid_arthritis",
         )
 
     def test_audit_pins_the_disease_definition(self):
-        recommendation = TreatmentRxOrchestrator().run(sample_ra_bundle())
+        recommendation = TreatmentRxOrchestrator.legacy_ra().run(sample_ra_bundle())
         definition = recommendation.audit_event["disease_definition"]
         self.assertEqual(definition["disease_id"], "rheumatoid_arthritis")
         self.assertEqual(

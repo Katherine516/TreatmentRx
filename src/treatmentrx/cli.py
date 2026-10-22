@@ -2,6 +2,7 @@ from __future__ import annotations
 
 import argparse
 import json
+import sys
 from dataclasses import asdict, is_dataclass
 from enum import Enum
 from typing import Any
@@ -43,6 +44,8 @@ def build_parser() -> argparse.ArgumentParser:
     service = subparsers.add_parser("serve", help="Run the HTTP service (stdlib only)")
     service.add_argument("--host", default=None)
     service.add_argument("--port", type=int, default=None)
+    service.add_argument("--legacy-ra", action="store_true",
+                         help="Serve the legacy RA reference workflow instead of the breast target")
     transfer = subparsers.add_parser(
         "transfer", help="Does any of it survive data it was not fit on?"
     )
@@ -121,7 +124,8 @@ def main(argv: list[str] | None = None) -> None:
     if args.command == "serve":
         from treatmentrx.service import DEFAULT_HOST, DEFAULT_PORT, serve
 
-        serve(host=args.host or DEFAULT_HOST, port=args.port or DEFAULT_PORT)
+        serve(host=args.host or DEFAULT_HOST, port=args.port or DEFAULT_PORT,
+              legacy_ra=args.legacy_ra)
         return
 
     if args.command == "specification":
@@ -230,7 +234,11 @@ def main(argv: list[str] | None = None) -> None:
         print(json.dumps(stability_report(), indent=2, sort_keys=True))
         return
 
-    recommendation = TreatmentRxOrchestrator().run(sample_ra_bundle())
+    # The only end-to-end workflow is the legacy RA reference; say so on stderr
+    # so the JSON on stdout is unchanged.
+    print("demo: legacy RA reference workflow; breast cancer is the only target "
+          "and is not ready to score", file=sys.stderr)
+    recommendation = TreatmentRxOrchestrator.legacy_ra().run(sample_ra_bundle())
     print(json.dumps(_to_json(recommendation), indent=2, sort_keys=True))
 
 

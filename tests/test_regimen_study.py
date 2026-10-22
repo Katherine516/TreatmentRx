@@ -250,5 +250,5 @@ class StudyIntegrationTests(unittest.TestCase):
 
     def test_orchestrator_explicit_research_entry_point(self):
         from treatmentrx.orchestrator import TreatmentRxOrchestrator
-        result = TreatmentRxOrchestrator().run_regimen_research(self.bundle, example_patient())
+        result = TreatmentRxOrchestrator.legacy_ra().run_regimen_research(self.bundle, example_patient())
         self.assertTrue(result["research_only"])

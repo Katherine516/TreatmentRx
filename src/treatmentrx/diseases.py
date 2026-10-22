@@ -4,12 +4,23 @@ The six-layer sequence is reusable; its clinical contents are not.  A disease
 definition binds the data contract, treatment vocabulary, endpoint, DAG, model
 family, safety policy, explanation knowledge and feedback implementation into one
 unit.  The registry fails closed when no such unit exists, so an unsupported
-diagnosis can never fall through to the rheumatoid-arthritis model.
+diagnosis can never fall through to another disease's model.
+
+Breast cancer is the only target disease, so it is the only definition in the
+default registry. It is registered *closed*: a breast diagnosis is recognised,
+and refused with the list of gates still open, because no breast data contract,
+model, endpoint or oncology safety library exists. Registration names the
+target; it does not authorise scoring. Rheumatoid arthritis is kept as the
+legacy reference implementation, reachable only through
+`DiseaseRegistry.legacy_ra()`, so its pinned behaviour stays reproducible
+without the default agent ever serving it.
 """
 
 from __future__ import annotations
 
 from dataclasses import dataclass, field
+import json
+from pathlib import Path
 from typing import Any, Callable
 
 from treatmentrx.arms import TREATMENT_ARMS
@@ -27,6 +38,27 @@ class UnsupportedDiseaseError(ValueError):
             f"No disease workflow is registered for {disease!r}; supported: "
             + ", ".join(supported)
         )
+
+
+class DiseaseNotReadyError(UnsupportedDiseaseError):
+    """The diagnosis is a registered target whose workflow is not ready to score.
+
+    A subclass on purpose: every caller that already fails closed on an
+    unsupported disease also fails closed here, so a closed target can never
+    be mistaken for a scoreable one by code written before targets existed.
+    """
+
+    def __init__(self, disease_id: str, display_name: str, open_gates: list[str]) -> None:
+        self.disease_id = disease_id
+        self.display_name = display_name
+        self.open_gates = list(open_gates)
+        ValueError.__init__(
+            self,
+            f"{display_name} is a registered target, but its workflow is not ready "
+            f"to score; open gates: " + "; ".join(self.open_gates),
+        )
+        self.disease = disease_id
+        self.supported = []
 
 
 @dataclass
@@ -54,9 +86,23 @@ class DiseaseDefinition:
     model_family: str
     safety_policy: str
     knowledge_base: str
-    workflow_factory: Callable[[], DiseaseWorkflow] = field(repr=False, compare=False)
+    # None means no implementation exists; such a definition can never score.
+    workflow_factory: Callable[[], DiseaseWorkflow] | None = field(repr=False, compare=False)
     operating_modes: tuple[ScientificMode, ...] = (ScientificMode.DTR_RESEARCH,)
     estimand_contracts: tuple[EstimandContract, ...] = ()
+    status: str = "active"
+    # Returns the gates still open. Asked at call time, never cached, so the
+    # report follows the checklist instead of a claim frozen into the code.
+    readiness: Callable[[], list[str]] | None = field(default=None, repr=False, compare=False)
+
+    def open_gates(self) -> list[str]:
+        gates = [] if self.readiness is None else list(self.readiness())
+        if self.workflow_factory is None:
+            gates.append("no workflow implementation exists for this disease")
+        return gates
+
+    def ready(self) -> bool:
+        return not self.open_gates()
 
     def matches(self, diagnosis: str) -> bool:
         # An allowlist, not a natural-language diagnosis classifier. Free-text
@@ -80,6 +126,9 @@ class DiseaseDefinition:
             "estimand_contracts": [
                 estimand.as_dict() for estimand in self.estimand_contracts
             ],
+            "status": self.status,
+            "can_score": self.ready(),
+            "open_gates": self.open_gates(),
         }
 
     def estimand_for(self, mode: ScientificMode) -> EstimandContract:
@@ -98,7 +147,7 @@ class DiseaseRegistry:
     """Deterministic diagnosis-to-workflow routing, with no default fallback."""
 
     def __init__(self, definitions: tuple[DiseaseDefinition, ...] | None = None) -> None:
-        definitions = definitions or (rheumatoid_arthritis_definition(),)
+        definitions = definitions or (breast_cancer_definition(),)
         ids = [definition.disease_id for definition in definitions]
         if len(ids) != len(set(ids)):
             raise ValueError("Disease definitions must have unique disease_id values")
@@ -138,6 +187,11 @@ class DiseaseRegistry:
             for disease_id in self.supported_ids()
         ]
 
+    @classmethod
+    def legacy_ra(cls) -> "DiseaseRegistry":
+        """The legacy RA reference workflow alone, exactly as served before 2026-10-22."""
+        return cls((rheumatoid_arthritis_definition(),))
+
 
 def _ra_workflow() -> DiseaseWorkflow:
     # Local imports keep the registry from creating a package-wide import cycle.
@@ -173,13 +227,62 @@ def rheumatoid_arthritis_definition() -> DiseaseDefinition:
         workflow_factory=_ra_workflow,
         operating_modes=(ScientificMode.DTR_RESEARCH,),
         estimand_contracts=(ra_dtr_estimand(TREATMENT_ARMS),),
+        status="legacy_reference",
+    )
+
+
+BREAST_PROTOCOL = Path(__file__).resolve().parents[2] / "examples" / "breast_focus_protocol_v1.json"
+
+
+def breast_open_gates(path: Path = BREAST_PROTOCOL) -> list[str]:
+    """The breast protocol's unresolved decisions and undocumented reviews.
+
+    A missing or unreadable checklist is itself an open gate, so an installed
+    package without the repository's `examples/` stays closed. A complete
+    checklist closes none of the implementation gates: the research checker
+    cannot authorise fitting or release, by its own contract.
+    """
+    from treatmentrx.feedback.breast_readiness import protocol_status
+
+    try:
+        status = protocol_status(json.loads(Path(path).read_text()))
+    except (OSError, ValueError) as error:
+        return [f"breast protocol checklist unavailable ({type(error).__name__})"]
+    return ([f"clinical decision unresolved: {key}" for key in status["unresolved_decisions"]]
+            + [f"review undocumented: {role}" for role in status["undocumented_reviews"]]
+            + ["approval authenticity not verified; fitting and release not authorised"])
+
+
+def breast_cancer_definition() -> DiseaseDefinition:
+    # An allowlist of exact terms, like RA's. Subtype, line and setting are
+    # eligibility questions for the clinical protocol, not routing questions.
+    return DiseaseDefinition(
+        disease_id="breast_cancer",
+        display_name="Breast Cancer",
+        diagnosis_terms=("breast cancer", "breast carcinoma", "carcinoma of breast",
+                         "malignant neoplasm of breast", "metastatic breast cancer"),
+        treatment_arms=(),
+        endpoint="unresolved (protocol decision endpoint_direction_and_horizon)",
+        dag="none",
+        model_family="none",
+        safety_policy="none (oncology safety library required)",
+        knowledge_base="none",
+        workflow_factory=None,
+        operating_modes=(ScientificMode.DTR_RESEARCH,),
+        estimand_contracts=(),
+        status="target_closed",
+        readiness=breast_open_gates,
     )
 
 
 __all__ = [
+    "BREAST_PROTOCOL",
     "DiseaseDefinition",
+    "DiseaseNotReadyError",
     "DiseaseRegistry",
     "DiseaseWorkflow",
     "UnsupportedDiseaseError",
+    "breast_cancer_definition",
+    "breast_open_gates",
     "rheumatoid_arthritis_definition",
 ]

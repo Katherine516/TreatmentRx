@@ -276,7 +276,7 @@ class AgentLayerTests(unittest.TestCase):
         from treatmentrx.orchestrator import TreatmentRxOrchestrator
         from treatmentrx.estimation.basis import BLIP_BASIS
 
-        recommendation = TreatmentRxOrchestrator().run(sample_ra_bundle())
+        recommendation = TreatmentRxOrchestrator.legacy_ra().run(sample_ra_bundle())
         drivers = [
             line for line in recommendation.clinician_card.split("\n\n")
             if line.startswith("Tailoring drivers:")
@@ -308,7 +308,7 @@ class AgentLayerTests(unittest.TestCase):
         from treatmentrx.orchestrator import TreatmentRxOrchestrator
         from treatmentrx.simulation.fhir_export import simulated_bundles
 
-        orchestrator = TreatmentRxOrchestrator()
+        orchestrator = TreatmentRxOrchestrator.legacy_ra()
         checked = 0
         for bundle in simulated_bundles(60, seed=909):
             recommendation = orchestrator.run(bundle)
@@ -436,7 +436,7 @@ class AgentLayerTests(unittest.TestCase):
         from treatmentrx.simulation.fhir_export import simulated_bundles
 
         known = {arm.lower() for arm in TREATMENT_ARMS}
-        orchestrator = TreatmentRxOrchestrator()
+        orchestrator = TreatmentRxOrchestrator.legacy_ra()
         for bundle in simulated_bundles(15, seed=909):
             recommendation = orchestrator.run(bundle)
             if recommendation.recommended_arm is None:
@@ -764,7 +764,7 @@ class ClampedRankingTests(unittest.TestCase):
         from treatmentrx.orchestrator import TreatmentRxOrchestrator
         from treatmentrx.simulation.fhir_export import simulated_bundles
 
-        orchestrator = TreatmentRxOrchestrator()
+        orchestrator = TreatmentRxOrchestrator.legacy_ra()
         cls.rows = []
         for bundle in simulated_bundles(60, seed=991):
             try:
@@ -899,7 +899,7 @@ class KnowledgeRetrievalTests(unittest.TestCase):
         from treatmentrx.demo_data import sample_ra_bundle
         from treatmentrx.orchestrator import TreatmentRxOrchestrator
 
-        recommendation = TreatmentRxOrchestrator().run(sample_ra_bundle())
+        recommendation = TreatmentRxOrchestrator.legacy_ra().run(sample_ra_bundle())
         arm = recommendation.top_scored_arm
         self.assertTrue(recommendation.evidence)
         self.assertIn(
@@ -935,7 +935,7 @@ class CareGoalGapTests(unittest.TestCase):
         from treatmentrx.orchestrator import TreatmentRxOrchestrator
         from treatmentrx.simulation.fhir_export import simulated_bundles
 
-        orchestrator = TreatmentRxOrchestrator()
+        orchestrator = TreatmentRxOrchestrator.legacy_ra()
         zero_gaps = scored = 0
         for bundle in simulated_bundles(60, seed=991):
             try:
@@ -1343,7 +1343,7 @@ class AttributionSourceTests(unittest.TestCase):
         from treatmentrx.decision import DecisionLayer
         from treatmentrx.estimation import EstimationLayer
 
-        orchestrator = TreatmentRxOrchestrator()
+        orchestrator = TreatmentRxOrchestrator.legacy_ra()
         cls.bundles = simulated_bundles(12, seed=4242)
         cls.recommendations = [orchestrator.run(bundle) for bundle in cls.bundles]
         data, estimation, decision = DataLayer(), EstimationLayer(), DecisionLayer()
@@ -1473,7 +1473,7 @@ class CounterfactualGapTests(unittest.TestCase):
         from treatmentrx.simulation.fhir_export import trajectory_to_bundle
         from treatmentrx.simulation.ra_cohort import generate_ra_cohort
 
-        orchestrator = TreatmentRxOrchestrator()
+        orchestrator = TreatmentRxOrchestrator.legacy_ra()
         cls.scored = []
         for trajectory in generate_ra_cohort(60, seed=4242):
             recommendation = orchestrator.run(trajectory_to_bundle(
@@ -1618,7 +1618,7 @@ class ExplanationAuditTests(unittest.TestCase):
         from treatmentrx.feedback.audit import _episodic_sections
         from treatmentrx.orchestrator import TreatmentRxOrchestrator
 
-        orchestrator = TreatmentRxOrchestrator()
+        orchestrator = TreatmentRxOrchestrator.legacy_ra()
         bundle = sample_ra_bundle()
         clean = orchestrator.run(bundle)
         self.assertEqual(
@@ -1657,7 +1657,7 @@ class ExplanationAuditTests(unittest.TestCase):
         from treatmentrx.feedback.audit import _identifiers_in_narrative
         from treatmentrx.orchestrator import TreatmentRxOrchestrator
 
-        orchestrator = TreatmentRxOrchestrator()
+        orchestrator = TreatmentRxOrchestrator.legacy_ra()
         bundle = sample_ra_bundle()
         clean = orchestrator.run(bundle)
         self.assertFalse(_identifiers_in_narrative(clean))
@@ -1720,7 +1720,7 @@ class EnsembleRegimeLabelTests(unittest.TestCase):
     def test_the_deployed_card_does_not_claim_a_members_label(self):
         from treatmentrx.orchestrator import TreatmentRxOrchestrator
 
-        audit = TreatmentRxOrchestrator().run(sample_ra_bundle()).audit_event
+        audit = TreatmentRxOrchestrator.legacy_ra().run(sample_ra_bundle()).audit_event
         weights = sorted(audit["model_weights"].values(), reverse=True)
         self.assertLess(weights[0] - weights[1], 0.05, "weights are no longer near-tied")
         self.assertEqual(audit["regime_type"], RegimeType.HYBRID.value)

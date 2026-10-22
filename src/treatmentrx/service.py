@@ -23,13 +23,19 @@ The service exposes the patient workflow and two statistically separate research
 surfaces:
 
     GET  /health      is the process up, and are the models fitted
-    GET  /capabilities which diseases this process is allowed to score
-    GET  /model       the RA model card: what it was fit on, what it scores, what
-                      it will not tell you
+    GET  /capabilities which diseases are registered, and which may score
+    GET  /model       the model card: by default the breast target's open gates;
+                      under --legacy-ra, what the RA model was fit on, what it
+                      scores, and what it will not tell you
     GET  /biomarkers  frozen external prognostic artifacts; empty means none
     POST /recommend   a FHIR bundle in, a Recommendation out
     POST /trial/precision  randomized continuous-outcome precision comparison
     POST /trial/power      deterministic precision-adjustment simulation
+
+Breast cancer is the only target and is registered closed, so by default
+`/recommend` refuses a breast record with the gates still open (422) and refuses
+any other diagnosis as unsupported. The legacy RA reference workflow is served
+only when asked for (`serve --legacy-ra`).
 
 `/model` exists because this agent abstains on roughly two in three patients it
 sees, and a consumer that does not know that will read equipoise as a failure.
@@ -89,10 +95,12 @@ class RecommendationService:
     thread-safe and the request itself is milliseconds.
     """
 
-    def __init__(self) -> None:
+    def __init__(self, legacy_ra: bool = False) -> None:
         from treatmentrx.orchestrator import TreatmentRxOrchestrator
 
-        self._orchestrator = TreatmentRxOrchestrator()
+        self.legacy_ra = legacy_ra
+        self._orchestrator = (TreatmentRxOrchestrator.legacy_ra() if legacy_ra
+                              else TreatmentRxOrchestrator())
         self._lock = threading.Lock()
 
     def warm(self) -> None:
@@ -104,7 +112,9 @@ class RecommendationService:
         """
         from treatmentrx.estimation import training
 
-        training.fitted()
+        # Only the legacy RA workflow has a model to fit; a closed target has none.
+        if self.legacy_ra:
+            training.fitted()
 
     def health(self) -> dict[str, Any]:
         from treatmentrx.contracts import VersionSet
@@ -114,6 +124,8 @@ class RecommendationService:
             "status": "ok",
             "models_fitted": training._FITTED is not None,
             "supported_diseases": self._orchestrator.registry.supported_ids(),
+            "scoreable_diseases": self._scoreable(),
+            "legacy_ra": self.legacy_ra,
             "versions": VersionSet().__dict__,
             "disclaimer": DISCLAIMER,
             "limitations": list(LIMITATIONS),
@@ -140,10 +152,14 @@ class RecommendationService:
             "disclaimer": DISCLAIMER,
         }
 
+    def _scoreable(self) -> list[str]:
+        registry = self._orchestrator.registry
+        return [disease_id for disease_id in registry.supported_ids() if registry.get(disease_id).ready()]
+
     def biomarkers(self) -> dict[str, Any]:
         """Frozen predictors this process can apply; no artifact is the default."""
         artifacts = []
-        for disease_id in self._orchestrator.registry.supported_ids():
+        for disease_id in self._scoreable():
             definition = self._orchestrator.registry.get(disease_id)
             workflow = self._orchestrator._workflow(definition)
             artifacts.extend(workflow.biomarkers.capabilities())
@@ -166,7 +182,13 @@ class RecommendationService:
         rate, the interval coverage, or that four confounders are unadjusted, and
         those are the facts that decide whether the number in front of them means
         anything.
+
+        Without --legacy-ra there is no fitted model to describe, so the card is
+        the breast target's readiness: what is still open, read from the
+        checklist at request time.
         """
+        if not self.legacy_ra:
+            return self._target_card()
         from treatmentrx.data.dag import CausalDAGRegistry
         from treatmentrx.domain import ValidationRung
         from treatmentrx.estimation import training
@@ -326,6 +348,24 @@ class RecommendationService:
                 ),
                 "readiness": readiness,
             },
+        }
+
+    def _target_card(self) -> dict[str, Any]:
+        registry = self._orchestrator.registry
+        targets = [registry.get(disease_id).capability() for disease_id in registry.supported_ids()]
+        return {
+            "disclaimer": DISCLAIMER,
+            "targets": targets,
+            "fitted_model": None,
+            "can_recommend_individual_treatment": any(t["can_score"] for t in targets),
+            "research_only_artifacts": [
+                "feedback/breast_readiness.py: single-decision structural audit",
+                "simulation/breast_pilot.py: fictional one-decision engineering fixture",
+            ],
+            "legacy_reference": (
+                "The rheumatoid-arthritis workflow is kept as the reference "
+                "implementation; run `treatmentrx serve --legacy-ra` for its model card."
+            ),
         }
 
     def recommend(self, bundle: dict[str, Any]) -> dict[str, Any]:
@@ -530,10 +570,22 @@ class _Handler(BaseHTTPRequestHandler):
         with no field name is not actionable.
         """
         from treatmentrx.data import DataContractError, LeakageError
-        from treatmentrx.diseases import UnsupportedDiseaseError
+        from treatmentrx.diseases import DiseaseNotReadyError, UnsupportedDiseaseError
 
         try:
             self._send(200, self.service.recommend(bundle))
+        except DiseaseNotReadyError as error:
+            # Before the generic case: it is a subclass, and the open gates are
+            # the actionable part of the answer.
+            self._send(
+                422,
+                {
+                    "error": "disease workflow not ready",
+                    "disease": error.disease_id,
+                    "open_gates": error.open_gates,
+                    "can_recommend_individual_treatment": False,
+                },
+            )
         except UnsupportedDiseaseError as error:
             self._send(
                 422,
@@ -615,10 +667,11 @@ class _Handler(BaseHTTPRequestHandler):
 
 
 def build_server(
-    host: str = DEFAULT_HOST, port: int = DEFAULT_PORT, warm: bool = True
+    host: str = DEFAULT_HOST, port: int = DEFAULT_PORT, warm: bool = True,
+    legacy_ra: bool = False,
 ) -> ThreadingHTTPServer:
     """A configured server, not yet serving. Split out so tests can drive it."""
-    service = RecommendationService()
+    service = RecommendationService(legacy_ra=legacy_ra)
     if warm:
         service.warm()
 
@@ -656,11 +709,17 @@ def exposure_warning(host: str) -> str | None:
     )
 
 
-def serve(host: str = DEFAULT_HOST, port: int = DEFAULT_PORT) -> None:
+def serve(host: str = DEFAULT_HOST, port: int = DEFAULT_PORT, legacy_ra: bool = False) -> None:
     warning = exposure_warning(host)
     if warning:
         _notice(warning)
-    server = build_server(host, port)
+    server = build_server(host, port, legacy_ra=legacy_ra)
+    _notice(
+        "Serving the legacy RA reference workflow (--legacy-ra)."
+        if legacy_ra else
+        "Breast cancer is the only registered target and is not ready to score; "
+        "/recommend refuses it with the open gates."
+    )
     _notice(
         f"TreatmentRx on http://{host}:{port}  "
         "(GET /health, GET /capabilities, GET /model, GET /biomarkers, "

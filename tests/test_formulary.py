@@ -238,7 +238,7 @@ class BreadthTests(unittest.TestCase):
         from treatmentrx.feedback.audit import _with_allergy
         from treatmentrx.orchestrator import TreatmentRxOrchestrator
 
-        orchestrator = TreatmentRxOrchestrator()
+        orchestrator = TreatmentRxOrchestrator.legacy_ra()
         for arm, row in self.breadth.items():
             for molecule in row["offerable_molecules"]:
                 recommendation = orchestrator.run(_with_allergy(molecule))

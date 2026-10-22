@@ -205,7 +205,7 @@ class UndecidedContraindicationTests(unittest.TestCase):
         appears there, something was promoted no matter what the status says."""
         from treatmentrx.orchestrator import TreatmentRxOrchestrator
 
-        orchestrator = TreatmentRxOrchestrator()
+        orchestrator = TreatmentRxOrchestrator.legacy_ra()
         seen = 0
         for bundle in simulated_bundles(40, seed=606):
             recommendation = orchestrator.run(_pregnant(bundle))
@@ -247,7 +247,7 @@ class ReviewNarrativeTests(unittest.TestCase):
         and must not inherit that sentence."""
         from treatmentrx.orchestrator import TreatmentRxOrchestrator
 
-        orchestrator = TreatmentRxOrchestrator()
+        orchestrator = TreatmentRxOrchestrator.legacy_ra()
         seen = 0
         for bundle in simulated_bundles(40, seed=606):
             recommendation = orchestrator.run(_pregnant(bundle))
@@ -280,7 +280,7 @@ class CardHonestyTests(unittest.TestCase):
     def setUpClass(cls):
         from treatmentrx.orchestrator import TreatmentRxOrchestrator
 
-        orchestrator = TreatmentRxOrchestrator()
+        orchestrator = TreatmentRxOrchestrator.legacy_ra()
         cls.cards = {}
         for mutate in (_pregnant, _hepatotoxic_risk, lambda b: _allergic_to(b, "rituximab")):
             for bundle in simulated_bundles(30, seed=606):
@@ -355,7 +355,7 @@ class DelayedToxicitySubjectTests(unittest.TestCase):
         from treatmentrx.orchestrator import TreatmentRxOrchestrator
         from treatmentrx.simulation.fhir_export import simulated_bundles
 
-        orchestrator = TreatmentRxOrchestrator()
+        orchestrator = TreatmentRxOrchestrator.legacy_ra()
         cls.flagged = []
         for bundle in simulated_bundles(120, seed=991):
             try:
@@ -446,7 +446,7 @@ class FlagMessagesReportObservationsTests(unittest.TestCase):
             lambda b: add(b, {"resourceType": "Observation", "code": {"text": "eGFR"},
                               "valueQuantity": {"value": 12}, "effectiveDay": 365}),
         )
-        orchestrator = TreatmentRxOrchestrator()
+        orchestrator = TreatmentRxOrchestrator.legacy_ra()
         bundles = simulated_bundles(15, seed=4242)
         bundles.append(sample_ra_bundle())
         cls.flags = [
@@ -485,7 +485,7 @@ class FlagMessagesReportObservationsTests(unittest.TestCase):
         bundle["entry"].append(
             {"resource": {"resourceType": "AllergyIntolerance", "code": {"text": "rituximab"}}}
         )
-        recommendation = TreatmentRxOrchestrator().run(bundle)
+        recommendation = TreatmentRxOrchestrator.legacy_ra().run(bundle)
         self.assertIs(recommendation.status, RecommendationStatus.BLOCKED)
         card = recommendation.clinician_card
         self.assertTrue(card.startswith("BLOCKED"))

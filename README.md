@@ -365,9 +365,11 @@ PYTHONPATH=src python3 -m treatmentrx.cli transfer
 PYTHONPATH=src python3 -m treatmentrx.cli serve
 ```
 
-The service exposes `GET /capabilities`. It currently lists only
-`rheumatoid_arthritis`; an unregistered diagnosis receives a typed 422 response
-and is never scored by the RA model as a fallback.
+The service exposes `GET /capabilities`. By default it lists only
+`breast_cancer`, registered closed: a breast record receives a typed 422
+response listing the gates still open, and any other diagnosis, RA included, is
+unsupported. Nothing is scored by another disease's model as a fallback.
+`serve --legacy-ra` serves the legacy RA reference workflow instead.
 
 It also exposes `GET /biomarkers`, `POST /trial/precision`, and
 `POST /trial/power`. These are deliberately separate from `/recommend`:
@@ -384,7 +386,9 @@ PYTHONPATH=src python3 -m unittest discover -s tests
 from treatmentrx import TreatmentRxOrchestrator
 from treatmentrx.demo_data import sample_ra_bundle
 
-recommendation = TreatmentRxOrchestrator().run(sample_ra_bundle())
+# The default agent targets breast cancer only and refuses this RA record;
+# the legacy reference workflow scores it.
+recommendation = TreatmentRxOrchestrator.legacy_ra().run(sample_ra_bundle())
 ```
 
 Pure Python 3.9, zero third-party dependencies.
@@ -438,8 +442,10 @@ FHIR bundle
 
 The six-layer sequence is reusable across diseases, but its clinical contents are
 not. `diseases.py` binds one disease to its contract, treatment vocabulary,
-endpoint, DAG, model family, safety policy and knowledge base. Only RA is
-registered in this build.
+endpoint, DAG, model family, safety policy and knowledge base. Breast cancer is
+the only target and is registered closed; it cannot score until its protocol,
+data and safety gates are met and a workflow exists. RA is kept as the legacy
+reference implementation (`DiseaseRegistry.legacy_ra()`).
 
 ## Scientific modes and biomarkers
 

@@ -359,7 +359,7 @@ class StaleFigureTests(unittest.TestCase):
     def test_the_model_card_does_not_quote_the_pre_covariance_abstention(self):
         from treatmentrx.service import RecommendationService
 
-        card = RecommendationService().model_card()
+        card = RecommendationService(legacy_ra=True).model_card()
         self.assertNotIn("0.78,", repr(card))
 
     def test_the_model_card_and_the_docs_quote_the_same_abstention(self):
@@ -373,7 +373,7 @@ class StaleFigureTests(unittest.TestCase):
         """
         from treatmentrx.service import RecommendationService
 
-        served = RecommendationService().model_card()["known_limitations"][
+        served = RecommendationService(legacy_ra=True).model_card()["known_limitations"][
             "abstention"
         ]["pooled_rate"]
         self.assertIsInstance(served, float)

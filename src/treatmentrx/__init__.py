@@ -1,5 +1,7 @@
 """TreatmentRx — a research-stage clinical decision-support agent for
-sequential treatment decisions in rheumatoid arthritis.
+sequential treatment decisions. Breast cancer is the only target disease; it is
+registered closed and refuses to score until its gates are met. The legacy
+rheumatoid-arthritis workflow is the reference implementation.
 
 Research scaffolding, not a medical device. The synthetic cohort is a test
 fixture, not evidence.
@@ -7,7 +9,8 @@ fixture, not evidence.
     from treatmentrx import TreatmentRxOrchestrator
     from treatmentrx.demo_data import sample_ra_bundle
 
-    recommendation = TreatmentRxOrchestrator().run(sample_ra_bundle())
+    # The default agent refuses this record: RA is not a target.
+    recommendation = TreatmentRxOrchestrator.legacy_ra().run(sample_ra_bundle())
 """
 
 from treatmentrx.contracts import (
@@ -30,7 +33,7 @@ from treatmentrx.biomarkers import (
     PrognosticScore,
 )
 from treatmentrx.domain import RecommendationStatus
-from treatmentrx.diseases import DiseaseDefinition, DiseaseRegistry, UnsupportedDiseaseError
+from treatmentrx.diseases import DiseaseDefinition, DiseaseNotReadyError, DiseaseRegistry, UnsupportedDiseaseError
 from treatmentrx.orchestrator import TreatmentRxOrchestrator
 from treatmentrx.scientific import (
     EstimandContract,
@@ -56,6 +59,7 @@ __all__ = [
     "ContextBundle",
     "Decision",
     "DiseaseDefinition",
+    "DiseaseNotReadyError",
     "DiseaseRegistry",
     "EstimandContract",
     "EstimandContractError",

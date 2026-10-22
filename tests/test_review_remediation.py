@@ -36,7 +36,7 @@ class InputIntegrityTests(unittest.TestCase):
                 patient = FHIRAdapter().parse_bundle(bundle)
                 self.assertIsNone(next(o.value for o in patient.observations if o.code == "ALT"))
                 with self.assertRaises(DataContractError):
-                    TreatmentRxOrchestrator().run(bundle)
+                    TreatmentRxOrchestrator.legacy_ra().run(bundle)
 
     def test_numeric_zero_is_not_missing(self):
         bundle = sample_ra_bundle()
@@ -57,14 +57,14 @@ class InputIntegrityTests(unittest.TestCase):
             patient = FHIRAdapter().parse_bundle(bundle)
             self.assertEqual(patient.condition_records[0].verification_status, status)
             with self.subTest(status=status), self.assertRaises(UnsupportedDiseaseError):
-                TreatmentRxOrchestrator().run(patient)
+                TreatmentRxOrchestrator.legacy_ra().run(patient)
 
     def test_negative_uncertain_and_family_history_text_do_not_route(self):
         for diagnosis in ("No rheumatoid arthritis", "Possible rheumatoid arthritis", "Family history of rheumatoid arthritis"):
             bundle = sample_ra_bundle()
             resource(bundle, "Rheumatoid Arthritis")["code"]["text"] = diagnosis
             with self.subTest(diagnosis=diagnosis), self.assertRaises(UnsupportedDiseaseError):
-                TreatmentRxOrchestrator().run(bundle)
+                TreatmentRxOrchestrator.legacy_ra().run(bundle)
             with self.assertRaises(DataContractError):
                 DataLayer().build_patient_state(bundle)
 
@@ -114,7 +114,7 @@ class ObservationTimeTests(unittest.TestCase):
         lab.pop("effectiveDay")
         lab.update(effectiveDateTime="2099-01-01T00:00:00Z", issued="2099-01-01T00:00:00Z")
         self.assertNotIn("alt", DataLayer().build_patient_state(bundle).latest.features)
-        self.assertIsNone(TreatmentRxOrchestrator().run(bundle).recommended_arm)
+        self.assertIsNone(TreatmentRxOrchestrator.legacy_ra().run(bundle).recommended_arm)
 
     def test_bounded_period_uses_end_and_rejects_reversed_period(self):
         self.lab.update(effectivePeriod={"start": self.baseline, "end": "2026-01-03T00:00:00Z"},

@@ -20,7 +20,7 @@ from treatmentrx.orchestrator import TreatmentRxOrchestrator
 
 def workflow_run(study_path):
     study = load_bundle(study_path)
-    orchestrator = TreatmentRxOrchestrator()
+    orchestrator = TreatmentRxOrchestrator.legacy_ra()
     legacy = orchestrator.run(sample_ra_bundle())
     audit = full_audit()
     scenarios = {"baseline": example_patient(),

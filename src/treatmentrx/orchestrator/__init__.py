@@ -21,7 +21,7 @@ from treatmentrx.contracts import Recommendation, VersionSet
 from treatmentrx.data import DataLayer  # noqa: F401
 from treatmentrx.data.fhir import FHIRAdapter
 from treatmentrx.decision import DecisionLayer  # noqa: F401
-from treatmentrx.diseases import DiseaseDefinition, DiseaseRegistry, DiseaseWorkflow
+from treatmentrx.diseases import DiseaseDefinition, DiseaseNotReadyError, DiseaseRegistry, DiseaseWorkflow
 from treatmentrx.domain import PatientRecord
 from treatmentrx.estimation import EstimationLayer, training  # noqa: F401
 from treatmentrx.feedback import FeedbackLayer  # noqa: F401
@@ -50,22 +50,20 @@ class TreatmentRxOrchestrator:
 
         # Compatibility aliases for callers that inspect the one currently
         # registered workflow.  Scoring itself always resolves through registry.
+        # A closed target has no layers, so its aliases stay None rather than
+        # borrowing another disease's.
         supported = self.registry.supported_ids()
         if not supported:
             raise ValueError("TreatmentRxOrchestrator requires at least one disease workflow")
-        default_id = (
-            "rheumatoid_arthritis"
-            if "rheumatoid_arthritis" in supported
-            else supported[0]
-        )
-        default = self.registry.get(default_id)
-        workflow = self._workflow(default)
-        self.data = workflow.data
-        self.estimation = workflow.estimation
-        self.decision = workflow.decision
-        self.safety = workflow.safety
-        self.agent = workflow.agent
-        self.feedback = workflow.feedback
+        ready = [disease_id for disease_id in supported if self.registry.get(disease_id).ready()]
+        workflow = self._workflow(self.registry.get(ready[0])) if ready else None
+        for layer in LAYER_ORDER:
+            setattr(self, layer, getattr(workflow, layer) if workflow else None)
+
+    @classmethod
+    def legacy_ra(cls) -> "TreatmentRxOrchestrator":
+        """The legacy RA reference agent. Never the default; RA is not a target."""
+        return cls(DiseaseRegistry.legacy_ra())
 
     def run(
         self,
@@ -77,6 +75,10 @@ class TreatmentRxOrchestrator:
         diagnoses = ([record.display for record in patient.condition_records if record.routing_eligible]
                      if patient.condition_records else patient.conditions or [patient.disease])
         definition = self.registry.resolve_diagnoses(diagnoses)
+        # Before any layer runs: a closed target reads no record and fits nothing.
+        if not definition.ready():
+            raise DiseaseNotReadyError(definition.disease_id, definition.display_name,
+                                       definition.open_gates())
         if mode not in definition.operating_modes:
             raise ValueError(
                 f"disease {definition.disease_id!r} does not support operating "
@@ -187,6 +189,9 @@ class TreatmentRxOrchestrator:
         return self.registry.capabilities()
 
     def _workflow(self, definition: DiseaseDefinition) -> DiseaseWorkflow:
+        if not definition.ready():
+            raise DiseaseNotReadyError(definition.disease_id, definition.display_name,
+                                       definition.open_gates())
         workflow = self._workflows.get(definition.disease_id)
         if workflow is None:
             workflow = definition.workflow_factory()

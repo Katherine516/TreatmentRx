@@ -367,7 +367,7 @@ class ConfidenceLabelTests(unittest.TestCase):
         from treatmentrx.demo_data import sample_ra_bundle
         from treatmentrx.orchestrator import TreatmentRxOrchestrator
 
-        recommendation = TreatmentRxOrchestrator().run(sample_ra_bundle())
+        recommendation = TreatmentRxOrchestrator.legacy_ra().run(sample_ra_bundle())
         contrast = recommendation.audit_event["contrast"]
         self.assertIsNotNone(contrast)
         expected = inference.confidence_label(contrast["alpha"])

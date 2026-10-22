@@ -130,10 +130,14 @@ class BreastReadinessTests(unittest.TestCase):
         self.assertFalse(result["structural_pass"])
         self.assertEqual(result["records_requested"], 4)
 
-    def test_breast_still_not_registered(self):
-        from treatmentrx.diseases import DiseaseRegistry, UnsupportedDiseaseError
-        with self.assertRaises(UnsupportedDiseaseError):
-            DiseaseRegistry().get("breast_cancer")
+    def test_breast_is_registered_closed_and_cannot_score(self):
+        # Registered as the target since 2026-10-22, but never scoreable while
+        # any protocol gate is open or no workflow implementation exists.
+        from treatmentrx.diseases import DiseaseRegistry
+        definition = DiseaseRegistry().get("breast_cancer")
+        self.assertFalse(definition.ready())
+        self.assertIsNone(definition.workflow_factory)
+        self.assertEqual(definition.treatment_arms, ())
 
 
 class BreastPilotTests(unittest.TestCase):

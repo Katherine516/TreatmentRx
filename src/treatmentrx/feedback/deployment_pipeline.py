@@ -180,7 +180,7 @@ def serving(world, index, config, cohort_seed, items, prepared=None):
     training.generate_ra_cohort = lambda n, seed, **kwargs: retention_worlds.cohort(n, seed, world)
     training.reset()
     try:
-        runner = TreatmentRxOrchestrator()
+        runner = TreatmentRxOrchestrator.legacy_ra()
         fit = training.fitted()
         policy = qr.freeze_q_policy(fit.pooled)
         rows = []

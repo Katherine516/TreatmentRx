@@ -35,7 +35,7 @@ def _worker(seed: int, cohort_size: int, patients: int, assessment_seed: int,
     training.COHORT_SEED = seed
     training.COHORT_SIZE = cohort_size
     training.reset()
-    runner = TreatmentRxOrchestrator()
+    runner = TreatmentRxOrchestrator.legacy_ra()
     fit = training.fitted()
     rows, failures = [], []
     for index, bundle in enumerate(simulated_bundles(patients, seed=assessment_seed)):

@@ -133,7 +133,7 @@ def _worker(seed, cohort_size, patients, anchor_seed=ANCHOR_SEED):
         raise ValueError("This protocol requires the three-stage RA model")
     anchor = QLearningModel(generate_ra_cohort(len(fit.train), seed=anchor_seed), pooling_ridge=DEFAULT_POOLING_RIDGE)
     frozen = FrozenContinuationQ(fit.train, anchor)
-    runners = {name: TreatmentRxOrchestrator() for name in VARIANTS}
+    runners = {name: TreatmentRxOrchestrator.legacy_ra() for name in VARIANTS}
     for name, runner in runners.items():
         runner.decision.bma = DiagnosticWeights(name)
     bundles = simulated_bundles(patients, seed=seed + 1)

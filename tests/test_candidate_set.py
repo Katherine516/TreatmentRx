@@ -93,7 +93,7 @@ class CardConsistencyTests(unittest.TestCase):
     def setUpClass(cls):
         from treatmentrx.feedback.audit import _with_pregnancy
 
-        orchestrator = TreatmentRxOrchestrator()
+        orchestrator = TreatmentRxOrchestrator.legacy_ra()
         cls.recommendations = []
         # The same patients with a contraindication injected, because a removed
         # arm is the only way to exercise the safety half of these rules.

@@ -410,7 +410,7 @@ class SimulatedIngestionTests(unittest.TestCase):
 
     def test_the_whole_pipeline_runs_on_every_simulated_patient(self):
         """One demo patient exercises one path; twenty exercise the branches."""
-        recommendations = [TreatmentRxOrchestrator().run(bundle) for bundle in simulated_bundles(20, seed=991)]
+        recommendations = [TreatmentRxOrchestrator.legacy_ra().run(bundle) for bundle in simulated_bundles(20, seed=991)]
         self.assertEqual(len(recommendations), 20)
         statuses = {recommendation.status for recommendation in recommendations}
         self.assertGreater(len(statuses), 1, "every patient took the same path")

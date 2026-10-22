@@ -111,7 +111,7 @@ class _Patched:
 
 def _score_cell(bundles, horizon) -> dict:
     """One (threshold, family) cell, scored against the generating process."""
-    orchestrator = TreatmentRxOrchestrator()
+    orchestrator = TreatmentRxOrchestrator.legacy_ra()
     layer = DataLayer()
     committed_regrets: list[float] = []
     committed_hits = 0

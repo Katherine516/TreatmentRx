@@ -44,7 +44,7 @@ def _bundle(*conditions: object) -> dict:
 class RoutingMatrixTests(unittest.TestCase):
     @classmethod
     def setUpClass(cls):
-        cls.runner = TreatmentRxOrchestrator()
+        cls.runner = TreatmentRxOrchestrator.legacy_ra()
 
     def test_ra_alone_routes_to_ra(self):
         card = self.runner.run(_bundle("Rheumatoid Arthritis"))
