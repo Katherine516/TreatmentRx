@@ -126,7 +126,12 @@ including those moved out of this file on 2026-10-21, are in
   but not launched.
 - **Stop refining terminal selectors.** The 2026-10-17 to 10-20 ensemble,
   selection, cross-fit and fold screens did not beat selecting one learner;
-  stage-adaptive gains appeared only in the stage-specialist world.
+  stage-adaptive gains appeared only in the stage-specialist world. The
+  2026-10-22 headroom screen (`docs/TERMINAL_HEADROOM_RESULTS_20261022.md`)
+  shows why: with simulator-chosen weights voting has almost no room, while
+  stacking eleven learners' contrasts beats the best single learner by
+  .022-.060 in 4 of 8 worlds. Next: a prespecified learned-weight Stack-11
+  study (family set by `docs/TERMINAL_HEADROOM_AMENDMENT_20261022.md`).
 - **Breast focus is blocked on people, not code.** No breast workflow is
   registered; twelve clinical choices, three reviewer records and an eligible
   longitudinal cohort are pending (`docs/BREAST_FOCUS_PROTOCOL_20261020.md`).

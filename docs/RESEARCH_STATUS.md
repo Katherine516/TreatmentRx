@@ -1,5 +1,20 @@
 # Research status: notes by study
 
+## Learner-combination headroom screen, 2026-10-22
+
+See [the results](TERMINAL_HEADROOM_RESULTS_20261022.md), the
+[protocol](TERMINAL_HEADROOM_PROTOCOL_20261021.md) and the dated
+[tie-break amendment](TERMINAL_HEADROOM_AMENDMENT_20261022.md). In the
+professor's simple B24 design at N = 1,000, 160/160 datasets completed with all
+numerical checks passing. With weights chosen using simulator truth, stacking
+eleven learners' treatment contrasts beats the best single learner by
+0.022-0.060 in four of eight worlds; voting the original seven gains only in
+stage specialists. Gradient-boosted Q alone also beats every original learner in
+the three specialist worlds. Three of six predictions held (P1 narrowly failed).
+The prespecified tie-break would have targeted Vote-7; the post hoc amendment
+targets Stack-11. Not established: that weights learned from data reach this
+headroom, any achievable gain, or anything about breast cancer or real data.
+
 ## GENIE/MSK released-field audit and permanent cleanup, 2026-10-20
 
 See [the field audit](BREAST_SOURCE_FIELD_AUDIT_20261020.md). GENIE's official
