@@ -21,8 +21,10 @@ import subprocess
 import tempfile
 from urllib.parse import urlencode
 
+from archive_nonbreast_data import permanently_deleted_paths, resolve_file
 
-PROJECTS = ("TCGA-BRCA", "TCGA-GBM", "TCGA-LGG")
+PROJECTS = ("TCGA-BRCA",)
+ALL_PROJECTS = ("TCGA-BRCA", "TCGA-GBM", "TCGA-LGG")
 CASE_FIELDS = (
     "case_id", "submitter_id", "project.project_id", "primary_site", "disease_type",
     "demographic.age_at_index", "demographic.sex_at_birth", "demographic.race",
@@ -353,18 +355,25 @@ def verify(root):
     manifest = json.loads((root / "manifest.json").read_text(encoding="utf-8"))
     if manifest["status"] != "complete":
         raise ValueError("Snapshot is incomplete; review its errors")
+    deleted = permanently_deleted_paths(root)
     for entry in manifest["files"]:
-        path = root / entry["path"]
+        if entry["path"] in deleted:
+            if (root/entry["path"]).exists():
+                raise ValueError("Permanently deleted data unexpectedly reappeared")
+            continue
+        path = resolve_file(root, entry["path"])
         if not path.is_file() or path.stat().st_size != entry["bytes"] or sha256(path) != entry["sha256"]:
             raise ValueError("File integrity failure: {}".format(path))
-    for project in PROJECTS:
+    projects = [item["project_id"] for item in manifest["datasets"] if item.get("project_id") and
+                "derived/tcga_" + item["project_id"].removeprefix("TCGA-").lower() + "_cases.csv" not in deleted]
+    for project in projects:
         info = next(item for item in manifest["datasets"] if item.get("project_id") == project)
         suffix = project.removeprefix("TCGA-").lower()
-        with (root / "derived" / ("tcga_" + suffix + "_cases.csv")).open(newline="") as handle:
+        with resolve_file(root, "derived/tcga_" + suffix + "_cases.csv").open(newline="") as handle:
             rows = list(csv.DictReader(handle))
         if len(rows) != info["case_count"] or len({row["case_id"] for row in rows}) != len(rows):
             raise ValueError("Case count or uniqueness failure")
-        with (root / "derived" / (project.lower() + "_age_sex_counts.csv")).open(newline="") as handle:
+        with resolve_file(root, "derived/" + project.lower() + "_age_sex_counts.csv").open(newline="") as handle:
             joint = list(csv.DictReader(handle))
         if sum(int(row["case_count"]) for row in joint) != len(rows):
             raise ValueError("Joint distribution loses cases")
@@ -376,7 +385,7 @@ def verify(root):
         stored = {(row["age_band_at_index"], row["sex_at_birth"]): int(row["case_count"]) for row in joint}
         if dict(observed) != stored:
             raise ValueError("Joint cells do not match the case records")
-        with (root / "derived" / ("tcga_" + suffix + "_diagnoses.csv")).open(newline="") as handle:
+        with resolve_file(root, "derived/tcga_" + suffix + "_diagnoses.csv").open(newline="") as handle:
             diagnoses = list(csv.DictReader(handle))
         if len(diagnoses) != info["diagnosis_record_count"]:
             raise ValueError("Diagnosis export count is inconsistent")
@@ -385,7 +394,10 @@ def verify(root):
             raise ValueError("Diagnosis export contains unknown cases")
     for info in manifest["datasets"]:
         for distribution in info.get("extracted_distributions", []):
-            path = root / "derived" / ("seer_" + info["name"] + "_" + distribution["kind"] + ".csv")
+            relative = "derived/seer_" + info["name"] + "_" + distribution["kind"] + ".csv"
+            if relative in deleted:
+                continue
+            path = resolve_file(root, relative)
             with path.open(newline="") as handle:
                 rows = list(csv.DictReader(handle))
             if len(rows) != distribution["rows"]:
@@ -398,7 +410,8 @@ def verify(root):
                     raise ValueError("SEER sampling weights do not sum to one")
             elif any(row["rounding_normalized_sampling_weight"] for row in rows):
                 raise ValueError("Inconsistent source table has sampling weights")
-    print("Verified {} files and all three TCGA cohort counts.".format(len(manifest["files"])), flush=True)
+    print("Verified {} retained files and {} TCGA cohorts; {} files explicitly permanently deleted (not verified).".format(
+        len(manifest["files"])-len(deleted), len(projects), len(deleted)), flush=True)
     return manifest
 
 
@@ -407,6 +420,7 @@ def main():
     parser.add_argument("--snapshot-date", required=True, help="Snapshot folder label, YYYY-MM-DD")
     parser.add_argument("--verify", action="store_true", help="Check existing snapshot without network")
     parser.add_argument("--rebuild", action="store_true", help="Rebuild owned extracts from verified raw files offline")
+    parser.add_argument("--include-nonbreast", action="store_true", help="Explicitly include historical brain/CNS resources")
     args = parser.parse_args()
     datetime.strptime(args.snapshot_date, "%Y-%m-%d")
     root = Path(__file__).resolve().parents[1] / "data" / "public_oncology" / args.snapshot_date
@@ -417,6 +431,8 @@ def main():
         return
     prior = None
     if args.rebuild:
+        if (root / "retirement_manifest.json").exists():
+            raise ValueError("Retired snapshot is immutable; choose a new snapshot for rebuilding")
         prior = json.loads((root / "manifest.json").read_text(encoding="utf-8"))
         known_downloads = {item["path"]: item for dataset in prior["datasets"]
                            for item in dataset.get("downloads", [])}
@@ -439,7 +455,12 @@ def main():
         raise FileExistsError("Snapshot already exists. Verify it or select a new snapshot date: {}".format(root))
     else:
         root.mkdir(parents=True)
+    include_nonbreast = args.include_nonbreast or bool(prior and any(
+        item.get("project_id") in ("TCGA-GBM", "TCGA-LGG") for item in prior["datasets"]))
+    projects = ALL_PROJECTS if include_nonbreast else PROJECTS
+    seer_pages = SEER_PAGES if include_nonbreast else {k: v for k, v in SEER_PAGES.items() if k != "brain_nervous_system_cancer"}
     manifest = {"schema_version": "public-oncology-download-v1", "snapshot_date": args.snapshot_date,
+                "requested_disease_scope": "historical_multi_disease" if include_nonbreast else "breast_only",
                 "started_at_utc": now(), "status": "in_progress", "datasets": [], "errors": [],
                 "scope": "Public aggregate statistics and open TCGA clinical metadata for offline exploration",
                 "integration": "No runtime, simulator, policy model or clinical recommendation changes",
@@ -447,8 +468,6 @@ def main():
                     {"resource": "SEER/USCS registry-level age-by-sex-by-histology exports",
                      "status": "registration_required; not downloaded",
                      "url": "https://seer.cancer.gov/data/access.html"},
-                    {"resource": "CBTRUS 2025 report", "status": "newer release; download unavailable in this run",
-                     "url": "https://doi.org/10.1093/neuonc/noaf194"},
                 ]}
     manifest["downloader_sha256"] = sha256(Path(__file__).resolve())
     if prior:
@@ -467,9 +486,10 @@ def main():
         manifest["datasets"].append({"source": "GDC release and field dictionary",
                                      "downloads": [status_download, mapping_download]})
         with ThreadPoolExecutor(max_workers=3) as pool:
-            jobs = [(project, pool.submit(download_gdc, root, project, available)) for project in PROJECTS]
-            jobs += [(name, pool.submit(download_seer, root, name, url)) for name, url in SEER_PAGES.items()]
-            jobs.append(("cbtrus_2024", pool.submit(download_cbtrus, root)))
+            jobs = [(project, pool.submit(download_gdc, root, project, available)) for project in projects]
+            jobs += [(name, pool.submit(download_seer, root, name, url)) for name, url in seer_pages.items()]
+            if include_nonbreast:
+                jobs.append(("cbtrus_2024", pool.submit(download_cbtrus, root)))
             for name, job in jobs:
                 try:
                     manifest["datasets"].append(job.result())

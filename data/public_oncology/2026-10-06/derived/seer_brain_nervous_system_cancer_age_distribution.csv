@@ -1,9 +1,0 @@
-category,reported_percent,reported_proportion,rounding_normalized_sampling_weight,distribution_status,source_url,source_table_id,source_period,registry,population,joint_age_sex_available
-<20,10.2,0.102,0.10210210210210209,usable_with_rounding_normalization,https://seer.cancer.gov/statfacts/html/brain.html,scrapeTable_03,2019-2023,SEER 21,incident brain and other nervous system cancer; both sexes,False
-20–34,8.3,0.083,0.08308308308308308,usable_with_rounding_normalization,https://seer.cancer.gov/statfacts/html/brain.html,scrapeTable_03,2019-2023,SEER 21,incident brain and other nervous system cancer; both sexes,False
-35–44,8.1,0.081,0.08108108108108107,usable_with_rounding_normalization,https://seer.cancer.gov/statfacts/html/brain.html,scrapeTable_03,2019-2023,SEER 21,incident brain and other nervous system cancer; both sexes,False
-45–54,11.2,0.11199999999999999,0.1121121121121121,usable_with_rounding_normalization,https://seer.cancer.gov/statfacts/html/brain.html,scrapeTable_03,2019-2023,SEER 21,incident brain and other nervous system cancer; both sexes,False
-55–64,19.9,0.19899999999999998,0.19919919919919918,usable_with_rounding_normalization,https://seer.cancer.gov/statfacts/html/brain.html,scrapeTable_03,2019-2023,SEER 21,incident brain and other nervous system cancer; both sexes,False
-65–74,22.8,0.228,0.22822822822822822,usable_with_rounding_normalization,https://seer.cancer.gov/statfacts/html/brain.html,scrapeTable_03,2019-2023,SEER 21,incident brain and other nervous system cancer; both sexes,False
-75–84,14.5,0.145,0.14514514514514515,usable_with_rounding_normalization,https://seer.cancer.gov/statfacts/html/brain.html,scrapeTable_03,2019-2023,SEER 21,incident brain and other nervous system cancer; both sexes,False
->84,4.9,0.049,0.04904904904904905,usable_with_rounding_normalization,https://seer.cancer.gov/statfacts/html/brain.html,scrapeTable_03,2019-2023,SEER 21,incident brain and other nervous system cancer; both sexes,False

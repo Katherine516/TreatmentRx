@@ -1,0 +1,105 @@
+{
+  "archive_root": "/Users/dongli/Documents/TreatmentRx-data-archive/nonbreast-20261020-oljmup59",
+  "bytes": 4235309,
+  "files": 18,
+  "original_manifest_sha256": "e9a67c47dafddfd300548e37465109c49b9637b361bff6ebfa40a0fb91d2231a",
+  "permanent_deletion_authorized_by": "Explicit user request in this chat",
+  "permanently_deleted_on": "2026-10-20",
+  "reason": "Breast-focused application scope",
+  "restorable_from_cleanup_archive": false,
+  "retired_files": [
+    {
+      "bytes": 286650,
+      "path": "derived/cbtrus_2024_table_cells.csv",
+      "sha256": "e0961a5255428b963931ca9f7c4803897e5ad6b35ea0c676b3b28d42fcd7d9ec"
+    },
+    {
+      "bytes": 1319430,
+      "path": "derived/cbtrus_2024_tables.json",
+      "sha256": "a7679499f691db2f4fd13dd678393e49d610e1b1f2dec85442d06ff3b212cdb4"
+    },
+    {
+      "bytes": 1988,
+      "path": "derived/seer_brain_nervous_system_cancer_age_distribution.csv",
+      "sha256": "d0d6c94c16b568b1a101ee866a187bb6acbe9115797284213e00b2502110baa3"
+    },
+    {
+      "bytes": 77810,
+      "path": "derived/seer_brain_nervous_system_cancer_tables.json",
+      "sha256": "910f12b70d9043c9de2283c3ac0544a84de6d6cfcce8f47f408a8bb1178ebf78"
+    },
+    {
+      "bytes": 1716,
+      "path": "derived/tcga-gbm_age_sex_counts.csv",
+      "sha256": "abf169a39daa9acb1c00bec344ba257dbc3757505fe7058f28ae6c53e8abf065"
+    },
+    {
+      "bytes": 1519,
+      "path": "derived/tcga-lgg_age_sex_counts.csv",
+      "sha256": "d20caaa547207051878ec79065b92a86e7b5693a42f2f8ccd4ee973cac818bb6"
+    },
+    {
+      "bytes": 82745,
+      "path": "derived/tcga_gbm_cases.csv",
+      "sha256": "fdc7f6fc8629f3c5c98c8d396d9fbf62618193b22348d0405952bc9bb4428631"
+    },
+    {
+      "bytes": 157628,
+      "path": "derived/tcga_gbm_diagnoses.csv",
+      "sha256": "3ad606e3872aadef90e8c38c9715e8d75bc088a3e8e3c10c6718fa942b6be6ff"
+    },
+    {
+      "bytes": 68982,
+      "path": "derived/tcga_lgg_cases.csv",
+      "sha256": "e12582b1ef430f0647a38e03e45ef3612a4776f540dcd122ccc1801717a6d3c0"
+    },
+    {
+      "bytes": 115352,
+      "path": "derived/tcga_lgg_diagnoses.csv",
+      "sha256": "ee71d4d0da0cb256db7c99016c205614d4aa3a5434142bb861c20e1210dd758f"
+    },
+    {
+      "bytes": 1023221,
+      "path": "raw/cbtrus/report_2024_diagnoses_2017_2021.html",
+      "sha256": "1f2295d0174b7565451062c8fcce0ca813ce33b5abb3a9e2040c4b33fdd39915"
+    },
+    {
+      "bytes": 810,
+      "path": "raw/cbtrus/report_2024_diagnoses_2017_2021.html.headers.txt",
+      "sha256": "5218f2987133d79e60a6d9be2e1488eace24f01d799ddab436c516043d466dd3"
+    },
+    {
+      "bytes": 571430,
+      "path": "raw/gdc/TCGA-GBM_cases_00000.json",
+      "sha256": "125d113610ec71640f09916cc0281810fb7b5769f9756078d1bc38f046e52a4f"
+    },
+    {
+      "bytes": 589,
+      "path": "raw/gdc/TCGA-GBM_cases_00000.json.headers.txt",
+      "sha256": "e8f49ee91b7b152bf764204d4ab86532fad5e766fb76bd1c57ca627f52d58a63"
+    },
+    {
+      "bytes": 437604,
+      "path": "raw/gdc/TCGA-LGG_cases_00000.json",
+      "sha256": "8869d821b9f526e0b032ba25c763b6476beb8b1f7b25d7d16e200bda531808bd"
+    },
+    {
+      "bytes": 589,
+      "path": "raw/gdc/TCGA-LGG_cases_00000.json.headers.txt",
+      "sha256": "182cc96248e1cc3fceed8eae41712a7239b7c8ce9fc7f8007636439b4e04bbe9"
+    },
+    {
+      "bytes": 86755,
+      "path": "raw/seer/brain_nervous_system_cancer.html",
+      "sha256": "cb7aaee4476a5fe096fba61380cc7e2604b13e59f2d3fd772e8132ef7c3cf9f8"
+    },
+    {
+      "bytes": 491,
+      "path": "raw/seer/brain_nervous_system_cancer.html.headers.txt",
+      "sha256": "13bbc7fcfbf422cdcad5855adf6fda0cc019eb786b069de2a11fe439fb22adcf"
+    }
+  ],
+  "schema_version": "oncology-data-retirement-v1",
+  "snapshot_root": "/Users/dongli/Documents/TreatmentRx/data/public_oncology/2026-10-06",
+  "status": "permanently_deleted"
+}

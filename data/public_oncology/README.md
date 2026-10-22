@@ -1,4 +1,28 @@
-# Public Breast Cancer and Brain Tumor Data
+# Public Breast Cancer Data and Historical Acquisition Record
+
+## Current scope and retirement, 2026-10-20
+
+Active data are breast-focused. Eighteen brain/CNS acquisition files (4,235,309
+bytes) and their external cleanup archive were permanently deleted locally at
+the user's explicit request. Restoration from that archive is unavailable.
+This includes TCGA-GBM/LGG, SEER brain and CBTRUS raw/derived files.
+The [retirement receipt](2026-10-06/retirement_manifest.json) records original
+paths and hashes. The original acquisition manifest is unchanged, and the offline
+verifier checks the 21 retained acquisition files and reports the 18 intentional
+deletions separately. It does not verify deleted bytes. Check retained data with:
+
+```bash
+python3 scripts/download_public_oncology.py --snapshot-date 2026-10-06 --verify
+```
+
+Breast files and shared GDC metadata remain local. The tables below describe the
+**historical acquisition**, not an assertion that retired brain files are still
+inside the project. New downloads default to breast only; historical all-disease
+downloads require `--include-nonbreast`. The new
+[longitudinal breast-data catalog](../../docs/BREAST_LONGITUDINAL_DATA_CATALOG_20261020.md)
+identifies more relevant treatment-history resources.
+The [released-field audit](../../docs/BREAST_SOURCE_FIELD_AUDIT_20261020.md)
+documents actual GENIE and MSK-CHORD fields and their limitations.
 
 This folder contains public oncology data for offline patient-simulation design
 and clinical data exploration. SEER case percentages describe incident cancer
@@ -9,7 +33,7 @@ The first snapshot is `2026-10-06`. Each snapshot contains a `manifest.json`
 with source URLs, retrieval times, GDC release, cohort counts, missingness,
 access gaps, and SHA-256 checksums. All project documentation is in English.
 
-## Available Data
+## Historical Acquisition Inventory
 
 | Source | Files in the snapshot | Appropriate use |
 | --- | --- | --- |

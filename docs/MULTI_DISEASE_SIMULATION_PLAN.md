@@ -1,5 +1,11 @@
 # Multi-disease patient simulation: evaluated architecture and implementation plan
 
+Scope update (2026-10-20): active application work is now breast-focused. This
+multi-disease design is retained as background, not an instruction to expand
+clinical scope. See [the staged breast protocol](BREAST_FOCUS_PROTOCOL_20261020.md).
+Its new one-decision fixture is fictional engineering evidence, not a calibrated
+breast-cancer simulator. Brain-tumor and persona-driven clinical work are deferred.
+
 Reviewed and revised: 2026-10-07. Status: **implementation specification, not an
 implemented or clinically validated multi-disease agent**. Existing synthetic
 cohorts and public oncology acquisition are implemented; the shared population

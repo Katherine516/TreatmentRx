@@ -1,5 +1,11 @@
 # Oncology Data Feasibility and Review Requirements
 
+Current application priority (2026-10-20): breast-focused research preparation;
+see [the staged protocol](BREAST_FOCUS_PROTOCOL_20261020.md) and
+[source feasibility matrix](BREAST_DATA_FEASIBILITY_20261020.md). Brain-tumor
+materials below are retained but not an active expansion priority. No clinical
+approvals or eligible longitudinal cohort have been obtained.
+
 This document prepares the first breast cancer and glioblastoma studies. It is
 for the biostatistics professor, disease specialists and data custodians. No real
 cohort has been supplied, no cancer model is trained, and neither disease is

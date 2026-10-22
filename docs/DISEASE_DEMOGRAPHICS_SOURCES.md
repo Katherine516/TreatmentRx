@@ -1,5 +1,13 @@
 # US disease-population demographics: sources and acceptance rules
 
+Scope update (2026-10-20): breast data remain in the project; the 18 brain/CNS
+download products described in this historical guide and their cleanup archive
+were permanently deleted locally at the user's request. Their checksum/deletion
+receipt remains; archive restoration is unavailable. See the [retirement record](../data/public_oncology/2026-10-06/retirement_manifest.json)
+and [longitudinal breast-data catalog](BREAST_LONGITUDINAL_DATA_CATALOG_20261020.md).
+Existing breast demographics still support composition scenarios, with the
+original limitations below. New downloads default to breast only.
+
 Reviewed and revised: 2026-10-07. Scope: demographic calibration for research
 simulation in TreatmentRx, especially rheumatoid arthritis (RA), metastatic
 breast cancer and adult glioblastoma. All project documentation remains English.
