@@ -1,5 +1,12 @@
 # TreatmentRx: Architecture, End-to-End Workflow, and Patient-Population Simulation
 
+Current-scope addendum (2026-10-20): new application development is breast-focused.
+The historical architecture below is retained; use the
+[breast-focused protocol](BREAST_FOCUS_PROTOCOL_20261020.md) and
+[implementation results](BREAST_FOCUS_IMPLEMENTATION_RESULTS_20261020.md) for the
+current priority/gate state. The generic terminal-policy engine is a separate
+methods benchmark, and no breast-cancer treatment workflow is registered.
+
 Consolidated: 2026-10-07. Language: English. Intended readers: biostatisticians,
 disease specialists, software engineers, data stewards and research collaborators.
 

@@ -1,5 +1,137 @@
 # TreatmentRx
 
+## Active application focus: breast cancer (research preparation)
+
+The [longitudinal breast-data search](docs/BREAST_LONGITUDINAL_DATA_CATALOG_20261020.md)
+identifies GENIE BPC, MSK-CHORD, specific trial products and other resources with
+links/access limitations. The [released-field audit](docs/BREAST_SOURCE_FIELD_AUDIT_20261020.md)
+maps GENIE and MSK-CHORD fields to eligibility, treatment, outcome and timing requirements.
+The 18 retired brain/CNS acquisition files and their cleanup archive were
+permanently deleted at the user's request; their checksum receipt remains.
+Future downloads default to breast only.
+
+The [breast-focused implementation protocol](docs/BREAST_FOCUS_PROTOCOL_20261020.md)
+and [source feasibility matrix](docs/BREAST_DATA_FEASIBILITY_20261020.md) narrow new
+application work to one breast-cancer decision. The clinical population, actions,
+endpoint and cohort access still require review. A research-only decision-record
+audit and a fictional one-decision policy fixture are implemented; neither is a
+trained breast-cancer model. RA serving and all prior evaluations remain intact.
+The generic terminal research track below remains a methods benchmark.
+
+The [breast-focus engineering screen](docs/BREAST_FOCUS_IMPLEMENTATION_RESULTS_20261020.md)
+completed 80 fictional datasets without failures. Voting matched selected-single
+in 78/80; one weak-support refit lost value. This establishes neither ensemble
+superiority nor breast-cancer efficacy. Clinical fitting remains blocked on the
+reviewed question, suitable data and governance.
+
+## Current primary research track: terminal-outcome policy ensembles
+
+The [2026-10-17 protocol](docs/TERMINAL_ENSEMBLE_PROTOCOL_20261017.md) studies
+four treatment decisions at months 0/6/12/18 to maximize a continuous benefit
+biomarker at month 24, initially without missingness or death. Seven Q learners
+(shared, unshared, partially pooled, nonlinear and random forest) feed a weighted
+vote learned from patient-level out-of-fold sequential policy value. Its exact
+optimal-value reference is separate from training; independent rollout compares
+the fitted ensemble with each learner, selecting one learner, equal voting and
+fixed strategies. It is a research policy, not the clinical serving path.
+The [completed pilot](docs/TERMINAL_ENSEMBLE_PILOT_RESULTS_20261017.md) finishes
+120 datasets without failed fits but does not demonstrate an advantage over
+selecting one learner. The frozen independent evaluation completed 240 datasets
+without failures and met its numerical/precision checks, but did not establish
+ensemble superiority over selecting one learner. Its [results](docs/TERMINAL_ENSEMBLE_INDEPENDENT_RESULTS_20261017.md)
+retain all six scenarios; the
+[implementation record](docs/TERMINAL_ENSEMBLE_IMPLEMENTATION_20261017.md) links
+its live status and verification evidence.
+
+The separate [ensemble revision protocol](docs/TERMINAL_ENSEMBLE_REVISION_PROTOCOL_20261017.md)
+preserves that frozen evaluation. It adds simulation-only headroom diagnostics,
+repeat-cross-fitted stability regularization, and honest backward vote/contrast
+learning under common continuation policies. These are research comparisons,
+not serving changes or established improvements. Each revision study records its
+own source snapshot, patient-level audits and disjoint seeds.
+The [revision evaluation](docs/TERMINAL_ENSEMBLE_REVISION_RESULTS_20261017.md)
+reports all 224 revision datasets completed without failures, including the
+160-dataset independent screen. All 1,375 regression tests passed. Regularized
+global voting does not establish superiority over selecting one learner.
+Backward contrast gains +0.0932 benefit units (MCSE 0.0131) in the stage-specialist
+world, with losses in the other seven worlds. This motivated a controlled study
+of continuation regression and sample allocation, followed by selection among
+complete global and stage-adaptive policies.
+
+Those priorities are implemented in the separate
+[mechanism and nested-selection study](docs/TERMINAL_MECHANISM_IMPLEMENTATION_20261018.md).
+It adds matched-core controls, a richer continuation nuisance, rotated honest
+splits and outer validation of entire candidate procedures. Its
+[completed results](docs/TERMINAL_MECHANISM_RESULTS_20261018.md) cover 32 mechanism,
+16 development and 80 independent datasets, with zero recorded fit failures;
+all 1,393 regression tests passed. A reference-only precision repair preserved
+all learned-policy values. Rotation gains +0.1092 (MCSE 0.0198) over selected-single
+in stage specialists, while the primary selector gains +0.0502 (0.0232) and does
+not establish consistent superiority. Selection stability, not more nonlinear
+terms alone, is the next priority. Existing studies and serving remain unchanged.
+
+The [selection-stability follow-up](docs/TERMINAL_SELECTION_RESULTS_20261018.md)
+now separates validation-score error from full-cohort refitting using exact
+retained fold policies and an independent score audit. Its 16-cohort diagnostic
+and separately frozen 24-cohort independent comparison completed on 2026-10-19
+without failures. Consensus reduces harmful policy switches from 4/24 to 2/24;
+stage-specialist mean gain is +0.0849 versus -0.0447 for the matched original
+selector. The two-SE rule avoids observed losses but rejects a useful gain.
+Three cohorts per world do not establish superiority; large backward-refit
+shifts remain a priority. All 1,408 regression tests passed.
+The prior 162 source/protocol files and 1,090 pinned artifacts remain unchanged;
+the two new modules are research-only additions, not serving changes.
+
+The [backward-stability and score-precision screen](docs/TERMINAL_STABILITY_PRECISION_RESULTS_20261019.md)
+adds independently seeded three-fit backward aggregation and regularized
+fixed-policy continuation scoring. All 8 diagnostic and 16 independent cohorts
+completed with passing checks. In the independent screen, observed seed/size
+absolute value changes fall 38.5%/64.1%, but negative refit-change magnitude
+barely improves. Richer scoring reduces aggregate contrast RMSE 25.4%, yet all
+scorers make the same selections (3/16 switches, all negative gains). The
+aggregate's mean gain over selected-single is -0.00055: superiority is not
+established. All 1,424 tests pass and all 2,176 pinned historical artifacts are
+unchanged. Next: full-patient honest scoring and persistent-role refit controls;
+no default or serving promotion.
+
+The [repeated-crossfit and persistent-role follow-up](docs/TERMINAL_CROSSFIT_ROLES_RESULTS_20261019.md)
+integrates those candidates into two honest three-fold scoring repeats over all
+1,000 patients, with a matched patient-ID-based internal-role ablation. It keeps
+validation-score error separate from full-refit changes and measures signed
+value losses and common-history action flips. All 16 fresh cohorts pass numerical
+and audit checks, but the primary selector retains selected-single in all 16.
+Scoring precision improves; persistent roles do not improve adverse value-change
+magnitude. No superiority or default promotion follows. A post-screen guard
+refuses confirmation sizing from the zero-gain pilot; all 1,442 current regression
+tests pass. Six completed study stores (2,884 files) remain unchanged.
+
+The [stage-score and outer-fold diagnosis](docs/TERMINAL_STAGE_FOLD_RESULTS_20261020.md)
+implements the next priorities with exact score decomposition, own-policy
+conditional controls and a fresh paired three-versus-five-fold screen. All four
+development cohorts pass whole-policy numerical/audit checks, but five folds
+are not uniformly better; mean selected gains are +0.02259 / -0.00296 in this
+small two-world screen. Earlier conditional controls still have precision
+warnings. All 1,461 tests pass and 3,229 historical files remain unchanged.
+No defaults or serving behavior change. Profiling and confirmation-planning
+requirements are recorded in the report; stronger conclusions need more precise
+diagnostics and a separately frozen broader pilot.
+
+The core still has no required third-party dependencies. This opt-in experiment
+uses the pinned `terminal-research` extra:
+
+```bash
+python3 -m pip install -e '.[terminal-research]'
+OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 PYTHONPATH=src python3 -m treatmentrx.feedback.terminal_study --help
+```
+
+Use an isolated environment for installation. Run long studies from their frozen
+source snapshot. Do not repeat completed runs to recover saved results. A pilot
+is development evidence, not confirmation. The [real-data checklist](docs/TERMINAL_REAL_DATA_FEASIBILITY.md)
+lists the separate data and scientific reviews still required.
+
+Historical RA and other research results below retain their original targets;
+they do not establish terminal-ensemble superiority or clinical validity.
+
 ## Estimand containment and exact-reference laboratory
 
 The current RA path excludes immediate dWOLS from intermediate sequential Q
@@ -17,7 +149,7 @@ reports 1,055 passing tests, 300 independent finite-world datasets and a fresh
 800-patient RA diagnostic. Exact-world results do not validate the legacy RA
 service; its intermediate-stage reference containment remains inadequate.
 
-## Current diagnostic priority
+## Historical RA diagnostic priority (2026-10-08)
 
 The new [conditional integration study and six-layer state report](docs/AGENT_LAYER_STATE_CONDITIONAL_INTEGRATION_20261008.md)
 evaluates learned reward and successor distributions under the same frozen policy.

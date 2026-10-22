@@ -1,7 +1,9 @@
 # CLAUDE.md
 
-TreatmentRx: a research-stage clinical decision-support agent for sequential
-treatment decisions in rheumatoid arthritis. **Research scaffolding, not a
+TreatmentRx: a research-stage clinical decision-support framework with a legacy
+RA prototype and a generic sequential-policy research engine. New application
+development is breast-focused; no breast treatment workflow is registered.
+See `docs/BREAST_FOCUS_PROTOCOL_20261020.md`. **Research scaffolding, not a
 medical device.** Nothing here is clinically validated; the synthetic cohort is a
 test fixture, not evidence.
 
@@ -15,7 +17,7 @@ translating prose; do not translate raw data or quoted source material in place.
 ## Commands
 
 ```bash
-PYTHONPATH=src python3 -m unittest discover -s tests    # 1292 tests, runtime depends on concurrent studies
+PYTHONPATH=src python3 -m unittest discover -s tests    # 1503 tests, optional research tests need terminal-research extras
 PYTHONPATH=src python3 -m treatmentrx.cli demo          # one patient end to end
 PYTHONPATH=src python3 -m treatmentrx.cli evaluate      # estimator scorecard
 PYTHONPATH=src python3 -m treatmentrx.cli regimens      # synthetic dose-aware study + HTML case; research-only
@@ -94,9 +96,135 @@ PYTHONPATH=src python3 -m treatmentrx.feedback.uncertainty_validation  # uncerta
 
 ## Current status
 
+- **2026-10-20 breast-focused preparation.** New clinical application work is
+  breast-focused, with no serving changes or breast disease registration. The
+  review checklist, source matrix, research-only decision audit and fictional
+  one-decision fixture are documented in `docs/BREAST_FOCUS_PROTOCOL_20261020.md`.
+  All 80 development datasets complete; voting matches selected-single in 78/80,
+  and one weak-support refit loses value. No efficacy or superiority claim.
+  All 1,489 tests pass. Twelve clinical choices and three reviewer records are
+  pending, and no eligible longitudinal cohort exists. Generic continuation
+  precision remains unresolved. See `docs/BREAST_FOCUS_IMPLEMENTATION_RESULTS_20261020.md`.
+
+- **2026-10-20 stage-score / outer-training-size diagnosis.** The ordered
+  follow-up in `docs/TERMINAL_STAGE_FOLD_PROTOCOL_20261020.md` adds observational
+  spline-score traces, own-policy conditional controls, exact terminal nuisance
+  substitution, and a fresh paired K=3/K=5 screen. All four development cohorts
+  complete with passing whole-policy reference/audit checks. Five folds are
+  not uniformly better: mean selected gains are +0.02259 (K=3) / -0.00296 (K=5)
+  in this small two-world screen. Early conditional-reference precision remains
+  insufficient in all eight probes; no strong early-stage attribution or
+  default promotion. All 1,461 tests pass; 3,229 files across seven prior roots
+  remain unchanged. Next: bounded validated feature reuse, tighter conditional
+  references, then reviewed objective/loss tradeoffs and a fresh broader pilot.
+  See `docs/TERMINAL_STAGE_FOLD_RESULTS_20261020.md`. Serving is unchanged.
+
+- **2026-10-19 repeated cross-fitting / persistent-role follow-up.** New opt-in
+  modules score all patients honestly in two repeated three-fold splits and
+  compare shuffled versus patient-ID-persistent internal backward-fit roles.
+  Protocol: `docs/TERMINAL_CROSSFIT_ROLES_PROTOCOL_20261019.md`. All 16 cohorts
+  complete without failed fits; numerical gates and raw reconstructions pass.
+  Spline repeated-score RMSE falls to 0.06007/0.03789 for shuffled/persistent
+  aggregates, but the primary selector retains selected-single in all 16.
+  Persistent roles reduce action flips without reducing adverse value-change
+  magnitude; no promotion. A separately recorded post-screen guard refuses
+  sizing from the degenerate zero-gain pilot. All 1,442 current regression tests
+  pass. Six completed study roots, 2,884 files, remain unchanged. Next: stage-
+  resolved score diagnosis and a controlled outer-training-size-gap test.
+  See `docs/TERMINAL_CROSSFIT_ROLES_RESULTS_20261019.md`. Serving is unchanged.
+
+- **2026-10-19 backward stability and score precision.** Separate opt-in modules
+  add three-fit backward policy aggregation and train-standardized, regularized
+  fixed-policy continuation scoring. The new matched-size/seed screen is defined
+  in `docs/TERMINAL_STABILITY_PRECISION_PROTOCOL_20261019.md`; its source and seed
+  namespace are separate from all completed evaluations. No serving changes.
+  All 8 diagnostic and 16 independent cohorts completed without failures; checks
+  and raw-audit reconstructions pass. Observed seed/size absolute value changes
+  fall 38.5%/64.1%, but negative size-change magnitude barely improves. Richer
+  scoring reduces aggregate contrast RMSE 25.4%, without changing any independent
+  selection: 3/16 switches, all negative gains, mean selected gain -0.00659.
+  Aggregate mean gain over selected-single is -0.00055, not superiority.
+  All 1,424 regression tests pass; 2,176 historical artifacts are unchanged.
+  Results and next priorities: `docs/TERMINAL_STABILITY_PRECISION_RESULTS_20261019.md`.
+  Next: honest full-patient scoring and a persistent-role refit ablation, not
+  post hoc penalty tuning or default promotion.
+
+- **2026-10-18 selection follow-up (completed 2026-10-19).** Exact outer-fold policies
+  are now retained for separate score-error and full-refit diagnostics, with an
+  independent randomized score audit and same-cohort seed sensitivity control.
+  Repeated-patient scoring and a prespecified consensus selector are research
+  candidates only. Protocol: `docs/TERMINAL_SELECTION_PROTOCOL_20261018.md`.
+  Completed evaluations are immutable; new artifacts use a separate directory
+  and seed namespace. All 16 diagnostic and 24 independent datasets completed
+  without failures; numerical checks and all 40 raw-audit reconstructions pass.
+  Consensus reduces harmful policy switches from 4/24 to 2/24 and improves the
+  stage-specialist mean gain from -0.0447 to +0.0849, but still loses in two
+  worlds. The two-SE rule has zero observed losses, with 22/24 anchor selections
+  and a missed useful gain. Large backward-refit shifts remain. Full regression
+  passed all 1,408 tests; no source or serving changes during evaluation.
+  Results: `docs/TERMINAL_SELECTION_RESULTS_20261018.md`.
+  No serving changes or superiority claim.
+
+- **2026-10-18 mechanism and nested selection.** Matched-core controls, richer
+  continuation nuisance regression, honest role rotation and nested selection
+  among complete single/global/backward procedures are implemented. No serving
+  changes. The initial reference precision gate blocked later phases; the
+  separately recorded 16,384-draw repair passes all 32 mechanism datasets and
+  preserves every policy value/audit hash. All phases are complete: 32 mechanism,
+  16 development and 80 independent datasets, zero recorded fit failures. A
+  stale-lock recovery resumed only eight missing runs and preserved all 72
+  completed independent records. Checksums/re-summarization/source checks pass.
+  All 105 focused tests and the full 1,393-test regression suite passed.
+  Rotation gains +0.1092 (MCSE 0.0198) in stage specialists; the primary selector
+  gains +0.0502 (0.0232), without established consistent superiority. Next:
+  distinguish outer-score error from full-refit instability before adding models.
+  See `docs/TERMINAL_MECHANISM_RESULTS_20261018.md` and the implementation record.
+
+- **2026-10-17 ensemble revision.** The original independent evaluation remains
+  frozen in its own worktree. Separate opt-in revision modules add exact vote
+  deduplication, repeat-cross-fitted regularization, simulation-only headroom
+  diagnostics and honest backward common-continuation vote/contrast learners.
+  `docs/TERMINAL_ENSEMBLE_REVISION_PROTOCOL_20261017.md` fixes the primary method,
+  data roles, fresh seed namespaces and staged evaluation. No serving changes.
+  Verified on 2026-10-18: development 32/32, sensitivity 32/32 and independent
+  160/160 complete with zero failures; source/environment/protocol and numerical
+  checks pass. Full regression: 1,375 tests passed. Primary global voting does
+  not establish superiority; backward contrast gains +0.0932 (MCSE 0.0131) in
+  stage specialists but loses on average in the other seven worlds. Findings and
+  controlled ablations: `docs/TERMINAL_ENSEMBLE_REVISION_RESULTS_20261017.md`.
+  Preserve completed stores; future methods require fresh evaluation seeds.
+
+- **2026-10-17 terminal-outcome research track.** Four decisions at months
+  0/6/12/18, endpoint B24, no dropout/death, known sequential randomization.
+  Seven candidate Q learners feed a global weighted vote trained on held-out
+  sequential terminal value. Opt-in only; no serving imports or promotion.
+  Protocol: `docs/TERMINAL_ENSEMBLE_PROTOCOL_20261017.md`. Run with
+  `PYTHONPATH=src python3 -m treatmentrx.feedback.terminal_study --help`.
+  The optional `terminal-research` extra supplies pinned numerical/forest
+  libraries; all core runtime dependencies remain empty. Historical notes below
+  describe the separate RA studies, not the objective of this new track.
+  The 120-dataset pilot completes without failures, but does not clearly beat
+  selecting one learner. See `docs/TERMINAL_ENSEMBLE_PILOT_RESULTS_20261017.md`.
+  The frozen independent evaluation completed 240/240 datasets, zero failures;
+  numerical and planned precision checks pass, but superiority is not established.
+  Results: `artifacts/terminal_implementation_20261017/INDEPENDENT_RESULTS.md`.
+
 Research scaffolding; every clinical gate is closed. The per-study notes that
 used to fill this section are in `docs/RESEARCH_STATUS.md`, and the defect record
 is in `docs/INVARIANTS.md`.
+
+- **2026-10-12 evaluation-integrity follow-up.** The completed 200-worker v3
+  stage-zero store was recovered and independently re-summarised; same-data
+  stage-zero coverage is 96.0% complete and 96.5% retained. Numerical checks
+  pass. The old seed block was reachable from smoke fixtures, so this remains
+  development evidence, not untouched confirmation. See
+  `docs/POLICY_REUSE_STAGE_ZERO_RESULTS_20261012.md`.
+  The v2 deployment screen now separates estimator potential from operational
+  actions, requires complete numerical audits and reference precision, records
+  raw bootstrap draws, and isolates serving errors from candidate ingestion.
+  Candidate-owned held-out calibration is absent: operational actions remain
+  REVIEW/BLOCKED, not borrowed from serving. Fixture seeds are separate;
+  `docs/EVALUATION_INTEGRITY_20261012.md` records the fresh study block and scope.
 
 - **Serving.** `Q-Pooled` and `dWOLS-Shared` are averaged only where they
   estimate the same thing, at the final visit. Before it, `Q-Pooled` decides
@@ -213,8 +341,9 @@ is in `docs/INVARIANTS.md`.
   estimating on the same N=800 cohort covers 96.3% for both targets over 100
   datasets, +0.4 ± 0.5 points versus an independent policy; v1's -2.8 did not
   replicate. An empty-cell fallback (exact here) rescues splitting, but split
-  intervals are 1.5x wider and recommend 4.5x less often. Untested: stage-0
-  reuse. The prior-TNF transition is deterministic by contract, so it need
+  intervals are 1.5x wider and recommend 4.5x less often. Stage-0 reuse was
+  untested at that checkpoint; the recovered v3 results are recorded above.
+  The prior-TNF transition is deterministic by contract, so it need
   not be estimated.
 
 ## Hard constraints
@@ -226,6 +355,10 @@ is in `docs/INVARIANTS.md`.
   algebra lives in `estimation/linalg.py`. Do not reach for numpy/scipy without
   the user asking — the constraint is what keeps the prototype auditable and
   installable anywhere.
+  Exception explicitly authorized for the 2026-10-17 terminal research track:
+  lazy numpy/sklearn imports in `estimation/terminal_ensemble.py` only, installed
+  through the pinned optional `terminal-research` extra. This module is never
+  imported by serving; tests retain the zero-dependency core boundary.
 - **Determinism.** The cohort is seeded (`training.COHORT_SEED`) and models are
   fit lazily once per process. A given commit must always produce the same
   recommendation for the same patient. The only wall-clock value anywhere is the
