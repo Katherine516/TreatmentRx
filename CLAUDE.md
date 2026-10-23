@@ -20,7 +20,7 @@ translating prose; do not translate raw data or quoted source material in place.
 ## Commands
 
 ```bash
-PYTHONPATH=src python3 -m unittest discover -s tests    # 1586 tests, optional research tests need terminal-research extras
+PYTHONPATH=src python3 -m unittest discover -s tests    # 1599 tests, optional research tests need terminal-research extras
 PYTHONPATH=src python3 -m treatmentrx.cli demo          # one patient end to end
 PYTHONPATH=src python3 -m treatmentrx.cli evaluate      # estimator scorecard
 PYTHONPATH=src python3 -m treatmentrx.cli regimens      # synthetic dose-aware study + HTML case; research-only
@@ -135,10 +135,19 @@ including those moved out of this file on 2026-10-21, are in
   selection, cross-fit and fold screens did not beat selecting one learner;
   stage-adaptive gains appeared only in the stage-specialist world. The
   2026-10-22 headroom screen (`docs/TERMINAL_HEADROOM_RESULTS_20261022.md`)
-  shows why: with simulator-chosen weights voting has almost no room, while
-  stacking eleven learners' contrasts beats the best single learner by
-  .022-.060 in 4 of 8 worlds. Next: a prespecified learned-weight Stack-11
-  study (family set by `docs/TERMINAL_HEADROOM_AMENDMENT_20261022.md`).
+  shows Stack-11 headroom of .022-.060 in 4 of 8 worlds (Vote-11 also has
+  headroom in three). The learned-weight study completed 1,680 datasets:
+  4/8 hypotheses passed, the overall statistical gate failed, and two numerical
+  flags remain. See `docs/TERMINAL_STACK_LEARNING_RESULTS_20261023.md`.
+  Status reporting now separates statistical and integrity gates. The fresh
+  matched-policy diagnostic is defined in
+  `docs/TERMINAL_STACK_DIAGNOSTIC_PROTOCOL_20261023.md`; no selector is changed.
+  Its eight-cohort results suggest score error dominates, but two cohorts miss
+  the precision budget: `docs/TERMINAL_STACK_DIAGNOSTIC_RESULTS_20261023.md`.
+- **Sharing semantics.** kappa=0 shares immediate increments, not necessarily
+  terminal Q-contrasts. The fixed unnormalized penalty also changes relative
+  strength with N. Read `docs/SHARING_TARGET_CLARIFICATION_20261023.md` before
+  interpreting the frozen sharing confirmation; it remains unlaunched.
 - **Breast focus is blocked on people, not code.** Breast is registered closed
   (2026-10-22): `diseases.breast_open_gates()` reads its open gates live from
   `examples/breast_focus_protocol_v1.json`, and no workflow implementation

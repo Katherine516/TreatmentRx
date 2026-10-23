@@ -1,5 +1,39 @@
 # Research status: notes by study
 
+## Matched-policy Stack-11 diagnostic, 2026-10-23
+
+[Eight fresh cohorts](TERMINAL_STACK_DIAGNOSTIC_RESULTS_20261023.md) completed,
+zero failures, all numerical checks passed. Mean absolute relative-gain score
+error exceeds mean absolute refit shift in all four sampled worlds; refitting
+improves Stack's own estimated value in all eight cohorts. These are two cohorts/world,
+not confirmation. Both complementary-world cohorts miss the prespecified paired
+MCSE budget (maximum 0.003406 versus 0.002), so the diagnostic remains formally
+**inconclusive** despite all three descriptive predictions holding. Do not
+relax the budget or rerun these seeds. Next: prospectively improve assessment
+precision and diagnose score variance/bias before changing the policy learners.
+All 14,152 pre-existing artifact files were preserved byte-for-byte.
+Full regression passed all 1,599 tests with no skips (1,988.107 seconds);
+200 focused regression tests also passed.
+
+## Stack-11 completion and reporting clarification, 2026-10-23
+
+The completed learned-weight study has 1,680/1,680 records, zero fit failures,
+four rejected hypotheses of eight and a failed statistical gate. Two records
+fail the three-MCSE stochastic reference check; all direct/vectorized checks
+pass. Original artifacts and protocols remain unchanged. See
+[the results](TERMINAL_STACK_LEARNING_RESULTS_20261023.md).
+
+New reporting separates statistical hypotheses, completeness/numerical/comparator
+integrity, and overall passed/failed/inconclusive status. Missing planned records
+or unresolved numerical flags cannot produce an overall pass. A separate
+[eight-cohort diagnostic](TERMINAL_STACK_DIAGNOSTIC_PROTOCOL_20261023.md)
+separates matched-fold-policy score error from full-cohort refit shifts; it is
+development work, not another confirmation or a new selector.
+
+[Sharing terminology](SHARING_TARGET_CLARIFICATION_20261023.md) now explicitly
+distinguishes immediate effects, continuation-value contrasts and imposed fitted
+coefficient sharing. The frozen sharing confirmation has not been launched.
+
 ## Learner-combination headroom screen, 2026-10-22
 
 See [the results](TERMINAL_HEADROOM_RESULTS_20261022.md), the
@@ -12,8 +46,9 @@ eleven learners' treatment contrasts beats the best single learner by
 stage specialists. Gradient-boosted Q alone also beats every original learner in
 the three specialist worlds. Three of six predictions held (P1 narrowly failed).
 The prespecified tie-break would have targeted Vote-7; the post hoc amendment
-targets Stack-11. Not established: that weights learned from data reach this
-headroom, any achievable gain, or anything about breast cancer or real data.
+targets Stack-11. At the time of this screen, learned-weight gains were not
+established; the subsequent completed study is summarized above. Neither study
+establishes anything about breast cancer or real data.
 
 ## GENIE/MSK released-field audit and permanent cleanup, 2026-10-20
 

@@ -1,5 +1,19 @@
 # TreatmentRx
 
+## Latest research checkpoint (2026-10-23)
+
+The learned Stack-11 study is complete: 1,680 datasets, four of eight hypotheses
+passed, original statistical gate failed, and two unresolved numerical flags.
+See [results and status-reporting correction](docs/TERMINAL_STACK_LEARNING_RESULTS_20261023.md).
+The [sharing-target clarification](docs/SHARING_TARGET_CLARIFICATION_20261023.md)
+distinguishes shared immediate effects from shared continuation-value contrasts.
+A separate [matched-policy diagnostic](docs/TERMINAL_STACK_DIAGNOSTIC_PROTOCOL_20261023.md)
+measures validation-score error and full-refit shifts without changing the learner
+library, selection rule, serving behavior or completed studies.
+Its [eight-cohort results](docs/TERMINAL_STACK_DIAGNOSTIC_RESULTS_20261023.md)
+suggest score error is the larger issue, but retain an inconclusive status because
+two cohorts miss the prespecified evaluation-precision budget.
+
 ## Active application focus: breast cancer (research preparation)
 
 The [longitudinal breast-data search](docs/BREAST_LONGITUDINAL_DATA_CATALOG_20261020.md)
