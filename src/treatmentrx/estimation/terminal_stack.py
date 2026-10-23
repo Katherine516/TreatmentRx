@@ -79,7 +79,12 @@ class StackFit:
 
 
 def fit_stack(cohort, target, fit_seed, fold_seed, weights_seed, fit=lib.fit_library, names=lib.NAMES,
-              repeats=REPEATS, folds=FOLDS, draws=lib.DIRICHLET_DRAWS):
+              repeats=REPEATS, folds=FOLDS, draws=lib.DIRICHLET_DRAWS, trace=None):
+    """Fit the unchanged rule; optionally retain observed-data diagnostic inputs.
+
+    `trace` is populated only after selection. No truth or feedback callback is
+    accepted. Omitting it retains the original memory footprint and output.
+    """
     np = backend()
     validate_cohort(cohort, target)
     n = len(cohort)
@@ -141,4 +146,7 @@ def fit_stack(cohort, target, fit_seed, fold_seed, weights_seed, fit=lib.fit_lib
                  learner_cv_scores={name: float(means[i]) for i, name in enumerate(available)},
                  one_se=one_se, patient_scores_sha256=hashlib.sha256(scores.tobytes()).hexdigest(),
                  cv_score_is_evidence=False, clinical_release=False)
+    if trace is not None:
+        trace.update(scores=scores, paths=paths, splits=splits, fits=fits,
+                     banks=banks, chosen=chosen)
     return StackFit({name: full[name] for name in available}, available, selected, audit)
