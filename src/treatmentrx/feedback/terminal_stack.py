@@ -7,9 +7,10 @@ every fit and selection is complete does simulator truth enter: all policies are
 valued on the same assessment particles, and a simulator-chosen Stack-11 on
 separate selection particles measures what weight learning loses.
 
-The primary comparison is against each world's best single learner, picked after
-the run as the hardest fixed comparator. Picking the maximum of eleven means
-biases that comparator upward, so the tests are conservative.
+The historical primary comparator is the learner with the highest observed mean
+in each world. This is not automatically the hardest paired t-test: paired
+variances differ. Historical tests are preserved, not reinterpreted as a proof
+against every learner. Overall study integrity is reported separately below.
 """
 from __future__ import annotations
 
@@ -260,20 +261,53 @@ def summarize(records, config, screen_headroom=None):
             mean_active=statistics.mean(r["selected"]["stack_11"]["concentration"]["active"] for r in ok) if ok else None,
             mean_weight={n: statistics.mean(r["selected"]["stack_11"]["weights"].get(n, 0.) for r in ok) for n in common})
         group["learner_failures"] = {name: sum(name in r["learner_failures"] for r in ok) for name in lib.NAMES}
-        group["numerical_pass"] = bool(ok) and all(r["numerical"]["passed"] for r in ok)
+        group["numerical_pass"] = bool(ok) and all(r.get("numerical", {}).get("passed") is True for r in ok)
         groups[world] = group
     rejected = holm(pvalues, config["alpha"]) if pvalues else {}
     for world, flag in rejected.items():
         groups[world]["hypothesis"]["rejected"] = flag
-    complete = len(keys) == len(expected) and all(r["status"] == "completed" for r in records)
+    all_records_present = set(keys) == expected
+    complete = all_records_present and all(r["status"] == "completed" for r in records)
     all_tested = set(pvalues) == set(GO_WORLDS + NO_HARM_WORLDS)
+    statistical_pass = all_tested and all(rejected.values())
+    numerical_pass = all_records_present and all(g["numerical_pass"] for g in groups.values())
+    # Do not let a dropped comparator silently make a claim against the original
+    # library easier. Actual fit failures remain recorded under the old policy.
+    comparator_changes = any(
+        set(r["learner_values"]) != set(other["learner_values"])
+        for w in config["worlds"]
+        for rows in [[r for r in records if r["world"] == w and r["status"] == "completed"]]
+        for r in rows for other in rows[:1]
+    ) or any(r.get("learner_failures") for r in records if r["status"] == "completed")
+    blockers = []
+    if not all_records_present:
+        blockers.append("planned records missing")
+    if any(g["hypothesis"]["failure_rule_triggered"] for g in groups.values() if "hypothesis" in g):
+        blockers.append("dataset failure rate exceeds the prespecified tolerance")
+    if not numerical_pass:
+        blockers.append("numerical checks missing or failed; documented review required")
+    if comparator_changes:
+        blockers.append("learner library changed or a learner failed; comparator review required")
+    if not all_tested:
+        blockers.append("not all prespecified hypotheses evaluated")
+    integrity_pass = not blockers
+    overall_status = ("inconclusive" if not integrity_pass else
+                      "passed" if statistical_pass else "failed")
     elapsed = [r["elapsed_seconds"] for r in records if r["status"] == "completed"]
     return dict(version=VERSION, config=config, groups=groups, holm=rejected,
-                gate=dict(passed=all_tested and all(rejected.values()), hypotheses=len(pvalues),
+                reporting_version="study-status-v2",
+                statistical_gate=dict(passed=statistical_pass, hypotheses=len(pvalues),
+                                      rejected=sum(rejected.values())),
+                integrity=dict(passed=integrity_pass, blockers=blockers,
+                               all_records_present=all_records_present,
+                               missing_records=len(expected - set(keys)),
+                               comparator_review_required=bool(comparator_changes)),
+                overall_status=overall_status,
+                gate=dict(passed=overall_status == "passed", hypotheses=len(pvalues),
                           rejected=sum(rejected.values())),
                 predictions=predictions(groups), attempted=len(keys), expected=len(expected),
                 failed=sum(r["status"] != "completed" for r in records), complete=complete,
-                numerical_pass=complete and all(g["numerical_pass"] for g in groups.values()),
+                numerical_pass=numerical_pass,
                 runtime=dict(mean_dataset_seconds=statistics.mean(elapsed) if elapsed else None,
                              max_dataset_seconds=max(elapsed) if elapsed else None),
                 deployable=False, clinical_release=False)
@@ -354,7 +388,9 @@ def main(argv=None):
     os.environ.setdefault("OMP_NUM_THREADS", "1")
     config = dict(STUDY, replicates=args.replicates or STUDY["replicates"])
     summary = run(args.output_dir, args.phase, config, args.jobs, args.resume, args.inputs_root)
-    print(json.dumps(dict(gate=summary["gate"], holm=summary["holm"], predictions=summary["predictions"],
+    print(json.dumps(dict(gate=summary["gate"], statistical_gate=summary["statistical_gate"],
+                          overall_status=summary["overall_status"], integrity=summary["integrity"],
+                          holm=summary["holm"], predictions=summary["predictions"],
                           runtime=summary["runtime"]), indent=2))
 
 
