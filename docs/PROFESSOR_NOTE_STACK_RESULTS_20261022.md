@@ -22,10 +22,10 @@ each with decisions at months 0, 6, 12 and 18, no death or censoring, and known
 randomization.
 
 - A headroom screen (160 datasets) chose the weights using the simulator's
-  truth. Voting on the learners' chosen actions had almost no room to beat the
-  best single learner. Stacking eleven learners' estimated treatment effects did,
-  by 0.022-0.060 in four of eight worlds. That explains why our earlier
-  ensembles never beat the best learner.
+  truth. Voting among the original seven learners had limited headroom, but
+  Vote-11 qualified in three worlds. Stacking eleven learners' estimated
+  treatment contrasts had headroom of 0.022-0.060 in four of eight worlds.
+  This helps explain the limitations of the earlier, narrower ensembles.
 - A learned-weight study (1,680 datasets, 210 per world) then learned the
   stacking weights from the 1,000 observed patients by repeated
   cross-validation. (A dated amendment, written after the screen, set stacking as
@@ -37,25 +37,29 @@ the single learner with the best mean value there, picked after the run.
 - Where combining has room, stacking was superior in all four worlds:
   +0.029 complementary, +0.018 region specialists, +0.004 stage specialists,
   +0.004 nonlinear, all significant after Holm adjustment.
-- Where it has none, stacking fell 0.009-0.016 short, missing the 0.01
-  non-inferiority margin in all four worlds. The protocol required all eight.
+- Where it has none, stacking fell 0.009-0.016 short and did not establish
+  non-inferiority in any of the four worlds. Near ties had a mean within the
+  0.01 margin but did not pass the test. The protocol required all eight.
 
-**Why those four worlds fail.** There the comparator is the learner known to be
-best only in hindsight, and any method that chooses from the data pays for not
-knowing it. Picking one learner by cross-validation loses just as much
-(0.006-0.016), and stacking ties with it. The shortfall is the cost of not
-knowing the true model, not a cost of stacking. I sized those tests assuming no
-difference, which was my error in the design; the failed result stands.
+**What remains to diagnose.** The comparator is selected in hindsight, and
+CV-selected-single also loses value against it. That does not establish that
+the entire shortfall is unavoidable selection cost: Stack-11 loses an additional
+0.0045 against selected-single in the delayed world. Nor do small differences
+establish equivalence. The recorded CV-score-minus-full-refit value mixes score
+error and refitting changes; a fresh matched-fold-policy diagnostic separates
+them. The original failed result stands.
 
 **What the result does show.**
 
-- For the first time, an ensemble with data-learned weights beat every
-  individual learner in the worlds where combining can help.
+- The prespecified tests against the largest observed learner mean passed in
+  four worlds. A formal claim against every learner needs review of the
+  comparator selection and paired-test strategy.
 - Across all eight worlds (descriptive), stacking's largest shortfall from each
   world's best learner is 0.016. The best single fixed learner overall falls
   short by up to 0.080, and every other learner by 0.12 or more.
 - Against picking one learner by cross-validation (descriptive), stacking is
-  ahead by 0.010-0.053 where combining has room and tied elsewhere.
+  ahead by 0.010-0.053 where combining has room; other differences range from
+  -0.0045 to +0.0021. Equivalence was not tested.
 - Caveats: weight learning kept only 12-39% of the screen's headroom; 12-28% of
   individual datasets lose more than 0.02 to the best learner; and two of the
   four gains are small (about 0.004).
@@ -63,9 +67,8 @@ difference, which was my error in the design; the failed result stands.
 **Three questions.**
 
 1. Which meaning of "better than any individual algorithm" should the gate use:
-   (a) in each world, against the learner known in hindsight to be best there,
-   which we tested and which no data-driven method can pass where one model is
-   right; (b) against any single algorithm fixed in advance, across all worlds;
+   (a) in each world, against its best fixed learner, with a valid prespecified
+   comparator/testing strategy; (b) against any single algorithm fixed in advance, across all worlds;
    or (c) against picking one learner from the data by cross-validation? I would
    propose (c) as the gate, with (b) as a supporting summary.
 2. Is a shortfall of about 0.01 acceptable where one model is exactly right, and
@@ -76,6 +79,11 @@ difference, which was my error in the design; the failed result stands.
 
 All of this is fictional simulation and makes no clinical claim. The protocols,
 results and amendment are in the project repository.
+
+Two records also exceeded the original three-MCSE stochastic reference check.
+All direct/vectorized checks passed, but the numerical flags remain recorded and
+need a documented disposition. This draft was clarified on 2026-10-23; it has
+not been sent and no completed evaluation was changed.
 
 Best regards,
 [Your name]

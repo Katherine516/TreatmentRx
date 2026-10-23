@@ -1,0 +1,480 @@
+<!doctype html>
+<html lang="zh-CN">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="color-scheme" content="light"><meta name="description" content="TreatmentRx architecture, layer status, workflows, research evidence and decisions for discussion, October 23, 2026."><title>TreatmentRx discussion outline — English / 中文</title><style>
+:root{--ink:#172b3a;--muted:#536776;--navy:#122c3b;--teal:#127b78;--line:#dbe4e8;--paper:#fff;--wash:#f3f7f8}
+*{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:30px}body{margin:0;background:var(--wash);color:var(--ink);font:16px/1.7 -apple-system,BlinkMacSystemFont,"Segoe UI","Noto Sans SC","PingFang SC","Microsoft YaHei",sans-serif}
+a{color:#096c79;text-decoration-thickness:1px;text-underline-offset:3px}a:hover{color:#043f49}a:focus-visible,button:focus-visible{outline:3px solid #e6ac46;outline-offset:4px}
+.topbar{background:var(--navy);color:#fff;padding:18px 32px;display:flex;gap:20px;align-items:center;justify-content:space-between}.brand{font-weight:750;font-size:21px;letter-spacing:-.5px}.edition{font-size:12px;letter-spacing:1.3px;text-transform:uppercase;opacity:.78}.tools{display:flex;flex-wrap:wrap;gap:12px;align-items:center}.tools a,.tools button{color:#fff;border:1px solid #72909c;border-radius:6px;background:transparent;padding:7px 12px;font:inherit;font-size:13px;text-decoration:none;cursor:pointer}
+.layout{max-width:1580px;margin:auto;display:grid;grid-template-columns:270px minmax(0,1fr);gap:32px;padding:32px}.sidebar{position:sticky;top:26px;align-self:start;max-height:calc(100vh - 52px);overflow:auto;padding:12px 0 20px}.nav-label{font-size:11px;letter-spacing:1.8px;font-weight:750;color:var(--muted);margin:0 0 14px}.sidebar a{display:block;padding:9px 12px;border-left:2px solid var(--line);font-size:13px;line-height:1.5;text-decoration:none;color:var(--muted)}.sidebar a:hover{border-color:var(--teal);color:var(--teal);background:#e8f1f2}.sidebar .source{font-size:12px;margin-top:24px;color:var(--muted)}
+main{min-width:0;background:var(--paper);border:1px solid var(--line);border-radius:12px;padding:44px 48px;box-shadow:0 6px 30px #19374606}h1{font-size:34px;line-height:1.2;letter-spacing:-.8px;margin:0 0 22px;max-width:850px}h2{font-size:24px;line-height:1.35;margin:48px 0 20px;padding-top:24px;border-top:2px solid var(--line);letter-spacing:-.35px}h3{font-size:18px;line-height:1.5;margin:30px 0 14px}p{margin:12px 0 18px}strong{font-weight:700}ul,ol{padding-left:25px;margin:14px 0 24px}li{margin:9px 0;padding-left:3px}li::marker{color:var(--teal);font-weight:650}
+blockquote{border-left:4px solid var(--teal);background:#eff8f7;margin:24px 0;padding:16px 23px;border-radius:0 8px 8px 0}blockquote p{margin:8px 0}code{font: .86em/1.5 "SFMono-Regular",Consolas,monospace;background:#edf2f4;padding:2px 5px;border-radius:4px;overflow-wrap:anywhere}pre{padding:23px;background:var(--navy);color:#edf8fa;border-radius:8px;overflow:auto;font-size:12px;line-height:1.7}pre code{background:none;padding:0;color:inherit;white-space:pre;overflow-wrap:normal;font-size:inherit}
+.table-wrap{overflow-x:auto;margin:22px 0 30px;border:1px solid var(--line);border-radius:8px}table{border-collapse:collapse;width:100%;font-size:13px;line-height:1.65}th{background:#eaf2f4;text-align:left;color:#153e4b;font-weight:700}td,th{padding:13px 14px;border-bottom:1px solid var(--line);vertical-align:top;overflow-wrap:anywhere}tbody tr:last-child td{border-bottom:0}tbody tr:nth-child(even){background:#f8fafb}th:first-child{min-width:135px}td:first-child{font-weight:550}table code{font-size:11px}footer{border-top:1px solid var(--line);margin-top:40px;padding-top:18px;font-size:11px;color:var(--muted);overflow-wrap:anywhere}.skip{position:absolute;left:-9999px}.skip:focus{left:16px;top:10px;z-index:2;background:white;padding:10px}
+@media(min-width:1500px){main{padding:52px 60px}}@media(max-width:1050px){.layout{grid-template-columns:220px minmax(0,1fr);gap:20px;padding:24px}main{padding:32px 26px}.topbar{padding:16px 24px}}@media(max-width:760px){.layout{display:block;padding:16px}.sidebar{position:static;max-height:none;padding:4px 0 18px}.sidebar nav{display:grid;grid-template-columns:1fr 1fr;gap:2px}.sidebar .source{display:none}main{padding:28px 20px}h1{font-size:28px}h2{font-size:22px}.topbar{align-items:flex-start;padding:16px;flex-direction:column;gap:12px}table{min-width:640px}pre{font-size:11px}}
+@media print{@page{size:A4 landscape;margin:13mm}body{background:white;font-size:10pt;line-height:1.5}.topbar,.sidebar,.skip{display:none}.layout{display:block;max-width:none;padding:0}main{padding:0;border:0;box-shadow:none}h1{font-size:23pt}h2{font-size:16pt;margin-top:22pt;padding-top:12pt;break-after:avoid}h3{font-size:12pt;break-after:avoid}p,li{orphans:3;widows:3}.table-wrap{overflow:visible;border-radius:0}table{font-size:8.5pt;min-width:0}td,th{padding:7px 9px}thead{display:table-header-group}tr{break-inside:avoid}pre{white-space:pre-wrap;overflow:visible;background:#f2f5f6;color:#172b3a;font-size:8pt;break-inside:avoid}pre code{white-space:pre-wrap}blockquote{break-inside:avoid}a{color:inherit}footer{font-size:8pt}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style></head>
+<body><a class="skip" href="#content">跳转至正文 / Skip to content</a>
+<header class="topbar"><div><div class="brand">TreatmentRx</div><div class="edition">Discussion notes · 23 October 2026</div></div><div class="tools"><a href="TREATMENTRX_DISCUSSION_OUTLINE_EN_20261023.html">English edition</a><a href="TREATMENTRX_DISCUSSION_OUTLINE_BILINGUAL_20261023.md">Markdown</a><button type="button" onclick="window.print()">打印 / Save PDF</button></div></header>
+<div class="layout"><aside class="sidebar"><p class="nav-label">CONTENTS / 目录</p><nav aria-label="目录 / Contents"><a href="#section-2">1. Opening and research question / 开场与研究问题</a>
+<a href="#section-3">2. Current architecture / 当前架构</a>
+<a href="#section-4">3. State of every layer / 各层现状</a>
+<a href="#section-5">4. Workflows to explain / 需要讲清的工作流程</a>
+<a href="#section-9">5. Evidence and limitations / 研究证据与限制</a>
+<a href="#section-11">6. Available and missing data / 现有与缺失数据</a>
+<a href="#section-12">7. Decisions required / 需要形成结论的事项</a>
+<a href="#section-15">8. Priority order and meeting outputs / 优先级与会议产出</a>
+<a href="#section-16">9. Verification and sources / 核验与来源</a></nav><p class="source">代码与结果审阅快照<br>Repository snapshot <code>9757b81</code></p></aside>
+<main id="content"><h1 id="section-1">TreatmentRx discussion outline — English / 中文</h1>
+<p><strong>Review date / 审阅日期:</strong> October 23, 2026 / 2026年10月23日。
+<strong>Repository snapshot / 仓库快照:</strong> <code>9757b81</code>。
+<strong>Audience / 讨论对象:</strong> PI, biostatistics professor, breast oncologist and data custodian / 项目负责人、生物统计教授、乳腺肿瘤医生和数据负责人。
+<strong>Companion / 配套文件:</strong> <a href="TREATMENTRX_DISCUSSION_OUTLINE_EN_20261023.html">English version / 英文版</a>。</p>
+<p>This outline uses inspected code, protocols and stored results; it separates implementation, simulation evidence, draft designs and open decisions. / 本提纲依据实际代码、protocol 和已保存结果，区分已实现功能、模拟证据、草案及待决事项。本次没有重新运行已完成的研究。</p>
+<h2 id="section-2">1. Opening and research question / 开场与研究问题</h2>
+<p><strong>Suggested opening / 建议开场：</strong></p>
+<blockquote>
+<p>TreatmentRx is a research framework for sequential treatment-policy learning and evaluation. We ask when sharing treatment-effect parameters across decision stages improves reliability under patient heterogeneity, model misspecification and population change. We also study whether a learned combination of complementary algorithms improves policy value. Breast cancer is the intended clinical application; its workflow remains closed pending scientific, data and implementation requirements.</p>
+<p>TreatmentRx 是用于学习和评价序贯治疗策略的研究框架。核心问题是：面对患者异质性、模型设定错误和人群变化，跨决策阶段共享治疗效应参数何时更可靠？我们也研究通过数据学习多个互补算法的组合权重，能否提高策略价值。乳腺癌是目标临床应用，但目前仍因科学问题、数据和实现要求未满足而关闭该工作流。</p>
+</blockquote>
+<ul>
+<li><strong>Architecture implemented; clinical content incomplete.</strong> The six-layer reference runs for legacy RA. / <strong>六层架构已实现，乳腺癌临床内容尚不完整。</strong> 可执行的患者级参考流程仍是显式启用的旧 RA 流程。</li>
+<li><strong>Breast is the only default registered disease</strong>, since October 22, with <code>target_closed</code>. / 自10月22日起，<strong>默认 registry 只有 breast cancer</strong>，但登记不等于可以评分。</li>
+<li><strong>17 open gates:</strong> 12 clinical decisions, three reviewer records, approval authenticity and missing breast workflow implementation. / **17项未关闭要求：**12项临床决策、3类审阅记录、审批真实性核验，以及乳腺癌工作流实现缺失。</li>
+<li>New work includes the pooling dial, mechanism probe, headroom screen and completed learned Stack-11 study. / 新增工作包括共享强度研究、机制探查、组合潜力研究，以及已完成的 Stack-11 权重学习研究。</li>
+<li>No eligible longitudinal breast treatment cohort has been integrated. No validated breast recommendation, autonomous prescribing, online learning or LLM decision agent exists. / 尚未接入符合研究要求的纵向乳腺癌治疗队列；没有经过临床验证的乳腺癌推荐、自动处方、在线学习或 LLM 决策 agent。</li>
+</ul>
+<p><strong>Discussion prompt / 讨论问题:</strong> Which claim leads the paper: sharing reliability, ensemble learning, or separate papers with distinct primary claims? / 论文的首要问题是共享参数的可靠性、集成学习，还是分别形成两篇主张明确的论文？</p>
+<h2 id="section-3">2. Current architecture / 当前架构</h2>
+<pre><code class="language-text">PATIENT INTERFACE / 患者接口
+FHIR-style Bundle / PatientRecord
+  -&gt; Parse + disease resolution / 解析与疾病识别
+  -&gt; Readiness / 就绪检查
+       Default breast: stop with open gates / 默认乳腺癌：列出未满足要求并停止
+       Explicit legacy RA: six-layer reference / 显式旧RA：进入六层参考流程
+
+L1 Data / 数据 -&gt; L2 Estimation / 估计 -&gt; Preliminary feasibility / 初步可行性
+ -&gt; L3 Decision / 统计决策 -&gt; L4 Safety / 安全规则
+ -&gt; L5 Explanation / 解释 -&gt; L6 Feedback / 反馈
+ -&gt; Recommendation + provenance / 输出与溯源
+
+OFFLINE RESEARCH / 离线研究
+Protocol + simulator / 方案与模拟器
+ -&gt; Observed histories / 可观测轨迹 -&gt; Fitting + CV + selection / 拟合与选择
+ -&gt; Frozen or refitted policy / 冻结或全样本重拟合的策略
+ -&gt; Independent evaluation / 独立评价 -&gt; Records + summaries / 记录与汇总
+    Simulator truth is evaluation-only / 模拟真值仅用于评价与参考计算
+
+BREAST APPLICATION / 乳腺癌应用
+SEER / TCGA context + GENIE / MSK dictionaries / 背景数据与字段字典
+ -&gt; Clinical target + feasibility / 临床目标与数据可行性
+ -&gt; Breast history / endpoint / action adapters [missing] / 适配器尚缺
+ -&gt; Reviewed breast workflow [unavailable] / 已审阅的乳腺癌工作流尚不存在
+</code></pre>
+<p>The orchestrator sequences calls and HTTP supplies transport; layer modules own the logic. / Orchestrator 负责调用顺序，HTTP 负责传输，各层拥有各自逻辑。</p>
+<p>Research modules are separate from serving. The proposed seven simulator responsibilities are not seven operational agents. / 研究模块独立于患者服务；拟议的七项模拟器职责不是额外七个临床 agent。</p>
+<p>Contracts / 数据对象链：<code>PatientRecord</code> / <code>StageRecord</code> -&gt; <code>PatientState</code> -&gt; <code>RegimeEstimate</code> -&gt; <code>Decision</code> -&gt; <code>SafeDecision</code> -&gt; <code>Recommendation</code> -&gt; <code>FeedbackReceipt</code>。</p>
+<h2 id="section-4">3. State of every layer / 各层现状</h2>
+<div class="table-wrap" tabindex="0" role="region" aria-label="Scrollable discussion table"><table>
+<thead>
+<tr>
+<th>Component / 组件</th>
+<th>Implemented / 已实现</th>
+<th>Missing or limited / 缺失或局限</th>
+<th>Discussion / 需讨论</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Registry + orchestrator / 注册与编排</td>
+<td>Breast-only closed default; live gates; explicit <code>legacy_ra()</code> / <code>serve --legacy-ra</code>. / 默认仅乳腺癌且关闭，实时读取要求；旧RA显式启用。</td>
+<td>Breast has no action menu, estimand, model, safety catalog or workflow factory. Parsing can occur before rejection. / 乳腺癌没有治疗菜单、estimand、模型、安全库或工作流实现；拒绝前可能已解析输入。</td>
+<td>Requirements for research-only opening. / 开启研究工作流需要哪些证据与实现？</td>
+</tr>
+<tr>
+<td><strong>L1 Data / 数据与历史</strong></td>
+<td>Limited FHIR, RA contract, stage building, availability timing, leakage checks, event annotations; separate breast structural checker. / 有限FHIR、RA数据契约、阶段构建、结果可用时间、防泄漏和事件标注；另有乳腺癌结构检查器。</td>
+<td>No GENIE/MSK patient-data adapter, reviewed breast line builder or accepted cohort. / 无患者数据适配器、已审阅的乳腺癌线次构建器或合格队列。</td>
+<td>Population, time zero, available history and clock rules. / 人群、时间零点、允许使用的历史信息和时间原点。</td>
+</tr>
+<tr>
+<td><strong>L2 Estimation / 估计</strong></td>
+<td>Legacy Q-Pooled; dWOLS combined only at compatible terminal target. Offline pooling dial and 11 learners. / 旧流程用Q-Pooled，dWOLS仅在末阶段目标兼容时组合；离线已有共享强度选择与11个学习器。</td>
+<td>No breast-trained model; fictional endpoints and mostly known randomization; survival modules not integrated for breast. / 无乳腺癌训练模型；终点虚构、主要使用已知随机赋值；生存模块未接入乳腺癌。</td>
+<td>Main model comparison, endpoint and continuation/nuisance validation. / 主模型比较、终点及继续价值和辅助模型验证。</td>
+</tr>
+<tr>
+<td><strong>L3 Decision / 决策与不确定性</strong></td>
+<td>Legacy <code>PolicyScoreEnsemble</code>, simultaneous comparisons, candidate set and threshold; offline CV selection, stacking and voting. / 旧流程有启发式组合、同时比较、候选集合和阈值；离线有CV选择、stacking及voting。</td>
+<td>Heuristic weights are not Bayesian posterior probabilities. Stack-11 gate failed; selected CV intervals are not clinically calibrated. / 权重不是贝叶斯后验；Stack-11总体检验未通过；选择后CV区间未获临床校准。</td>
+<td>Comparator, loss margin, interval target, multiplicity and abstention. / 对照、损失界值、区间目标、多重性及是否允许拒绝推荐。</td>
+</tr>
+<tr>
+<td><strong>L4 Safety / 安全与可行性</strong></td>
+<td>Legacy drug/dose/route filters, freshness, contraindications and block/review rules. / 旧RA有药物—剂量—途径过滤、时效、禁忌及阻断/复核规则。</td>
+<td>No oncology safety library, toxicity endpoint or dose-response evidence. / 无肿瘤安全库、毒性终点或剂量效应证据；RA规则不能直接用于乳腺癌。</td>
+<td>Feasible regimens, required labs, toxicity handling and fallback. / 可行方案、必要检查、毒性处理及医生接管策略。</td>
+</tr>
+<tr>
+<td><strong>L5 Explanation / 解释与记忆</strong></td>
+<td>Deterministic clinician/patient text, prototype retrieval, episodic memory; numerical outputs protected. / 模板化医生与患者文本、原型检索和情节记忆；数值输出受保护。</td>
+<td>No LLM/planning agents, verified oncology evidence library or complete permission-controlled profile. / 无LLM或独立规划agent、已核验的肿瘤证据库、完整权限化画像。</td>
+<td>Evidence provenance and optional presentation-only persona work. / 证据来源和可选的仅影响表达的persona。</td>
+</tr>
+<tr>
+<td><strong>L6 Feedback / 反馈与评价</strong></td>
+<td>Audit, action-policy and human–agent tracks; study records, overrides, validation ladder; no automatic retraining. / 分开记录审计、策略及人机系统；有研究结果、override及验证阶梯；不自动再训练。</td>
+<td>In-memory records, no real-world outcome loop or prospective validation. / 主要是内存记录，缺真实结局闭环和前瞻性验证。</td>
+<td>Actual action/outcome collection and update rules. / 收集实际治疗与结局，规定更新及独立评价方式。</td>
+</tr>
+<tr>
+<td>Simulator / population / 模拟与人群</td>
+<td>Exact sharing references, terminal particle evaluation, seeded demographics and fictional one-decision breast fixture. / 精确共享研究参考值、粒子评价、独立随机流人口模块和单阶段乳腺癌虚构fixture。</td>
+<td>Mechanistic breast simulator is a draft; general early-stage conditional precision remains unresolved. / 乳腺癌机制模拟器仍是草案；一般早期阶段条件参考值精度仍未解决。</td>
+<td>Is mechanistic simulation necessary for paper one? / 第一篇论文是否需要复杂机制模拟器？</td>
+</tr>
+</tbody></table></div>
+<h2 id="section-5">4. Workflows to explain / 需要讲清的工作流程</h2>
+<h3 id="section-6">A. Patient request / 患者请求</h3>
+<ol>
+<li>Parse and identify disease. / 解析记录并识别疾病。</li>
+<li>Default breast route lists open gates and stops before scoring. / 默认乳腺癌入口列出缺项，在评分前停止。</li>
+<li>Explicit legacy RA runs history validation -&gt; compatible estimation -&gt; feasible alternatives -&gt; statistical decision -&gt; safety -&gt; explanation -&gt; feedback. / 显式旧RA执行历史验证、目标兼容的估计、可行方案筛选、统计决策、安全检查、解释和反馈。</li>
+<li>Only <code>RECOMMEND</code> publishes a treatment. Diagnostic top scores are not recommendations; feedback does not refit automatically. / 仅<code>RECOMMEND</code>发布治疗建议；诊断性最高分不是推荐；反馈不触发自动重拟合。</li>
+</ol>
+<h3 id="section-7">B. Sharing study / 参数共享研究</h3>
+<ol>
+<li>Generate four-decision cohorts varying <code>kappa</code>, omitted interaction and N. / 改变即时效应的阶段差异、遗漏交互项和样本量，生成四决策轨迹。</li>
+<li>Fit the same Y basis with nine penalties <code>{0.1, 1, 3, 10, 30, 100, 300, 1000, 3000}</code> plus the shared endpoint; backward stage-specific Q is a separate comparator. / 固定Y特征基，比较九档惩罚和完全共享模型；反向递推分阶段Q单独作为对照。</li>
+<li>Select by five-fold patient-level sequential value scores: primary CV argmax, secondary one-SE. / 用患者级五折序贯价值评分选择，主方法为CV argmax，one-SE为次要方法。</li>
+<li>Use exact finite-state recursion for fitted policy values and a specified shifted baseline population. / 通过精确有限状态递推评价拟合策略及预设基线人群迁移；真值不参与可部署选择。</li>
+<li>Report regret, gains, loss tails, selected penalties and descriptive CV coverage. / 报告regret、价值增益、损失尾部、所选惩罚及描述性的CV覆盖率。</li>
+</ol>
+<h3 id="section-8">C. Learned Stack-11 / 学习权重的Stack-11</h3>
+<ol>
+<li>N=1,000; visits 0/6/12/18/24 months; four decisions, two actions, B24 benefit, known randomization, no death/censoring. / 每队列1,000人，五次观测、四次决策、两个动作，终点B24，已知随机赋值，无死亡/删失。</li>
+<li>Eleven learners: stage/shared Q with X/Y; pooled Y; nonlinear Q; random forest; shared/pooled nonlinear Q; boosted Q; DR forest. / 11类候选包含不同特征集的共享/分阶段Q、部分共享、非线性、森林、boosting及DR森林。</li>
+<li>Search 854 weight vectors using two repeats of five-fold patient-level CV. Stack uses weighted contrasts; vote uses action choices. / 两次五折CV搜索854个权重向量；stack保留治疗对比分值，vote使用动作选择。</li>
+<li>Evaluate each candidate&#39;s full policy with fitted-Q evaluation plus sequential augmentation; refit all learners on N=1,000 and apply chosen weights, constant across stages in this study. / 候选完整策略通过FQE与序贯增广评分；全样本重拟合后使用已选权重，本研究权重跨阶段不变。</li>
+<li>Evaluate on separate 8,000-particle assessment trees. Truth-selected reference weights use another selection tree. / 在独立8,000粒子评价树上评分；真值选择的参考组合使用另一棵选择树。</li>
+</ol>
+<p><strong>Target interpretation / 目标解释：</strong> Different learners can use different learned continuations at intermediate stages. Their contrasts may serve as features for constructing a policy whose complete B24 value is evaluated; the weighted sum is not automatically one causal treatment contrast with a valid CI. / 不同学习器在中间阶段可能使用不同的继续治疗策略。其对比分值可以用于构造策略，并评价该完整策略的B24价值，但加权和不自动成为具有有效置信区间的单一因果治疗效应。</p>
+<h2 id="section-9">5. Evidence and limitations / 研究证据与限制</h2>
+<div class="table-wrap" tabindex="0" role="region" aria-label="Scrollable discussion table"><table>
+<thead>
+<tr>
+<th>Study / 研究</th>
+<th>State / 状态</th>
+<th>Meaning / 含义</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Sharing development / 共享开发研究</td>
+<td>320/320; 20 per cell; zero reported failures; 4/8 predictions held. / 320个数据集完成，每格20次，报告零失败，4/8预测成立。</td>
+<td>Crossover depends on N; CV recovers 58–99% of the sharing-to-hindsight gap in stronger-heterogeneity cells. / 共享与分开估计的交叉点随N变化；较强异质性场景中CV恢复58–99%的可用差距。仍是开发证据。</td>
+</tr>
+<tr>
+<td>Mechanism probe / 机制探查</td>
+<td>84 large-N fits + 480 fresh datasets; 6/6 predictions held. / 84次大样本拟合加480个新数据集，6/6预测成立。</td>
+<td>Omission can amplify sharing&#39;s cost structurally. N=40,000 is a large-sample approximation, not zero estimation error. / 遗漏效应可结构性放大共享代价；40,000样本不等于估计误差为零。</td>
+</tr>
+<tr>
+<td>Sharing confirmation / 共享确认研究</td>
+<td>4,540 datasets / 24 cells frozen; not launched; expected output absent. / 已冻结4,540个数据集、24格，未启动，预定输出不存在。</td>
+<td>CV argmax and H3 tolerance 0.25 recorded; one small-N cell is a prespecified likely failure. / 主选择器和0.25损失频率界值已记录；有一格预期可能失败，应保留。</td>
+</tr>
+<tr>
+<td>Headroom screen / 组合潜力</td>
+<td>160/160; simulator-chosen weights. / 160个完成，权重由真值选择。</td>
+<td>Stack-11 headroom 0.022–0.060 in four worlds; Vote-11 qualifies in three. / Stack-11在四场景有潜力，Vote-11也在三场景达标；不能笼统说所有投票都无潜力。</td>
+</tr>
+<tr>
+<td>Learned Stack-11 / 学习权重研究</td>
+<td>1,680/1,680; zero fit failures; <strong>4/8 rejected, overall gate failed</strong>; 1/5 predictions held. / 全部完成，无拟合失败；<strong>总体检验未通过</strong>；仅1/5预测成立。</td>
+<td>Four mean gains, four non-inferiority failures; no universal or clinical claim. / 四场景有平均增益，四场景未证实非劣效；不支持普遍优越或临床效果。</td>
+</tr>
+<tr>
+<td>Breast fixture / 乳腺癌fixture</td>
+<td>80 fictional one-decision datasets; identical vote/single in 78/80. / 80个虚构单决策队列，78个投票与单模型相同。</td>
+<td>Engineering checks only; no multi-stage sharing or disease-efficacy evidence. / 仅验证工程边界，不能回答多阶段共享或乳腺癌疗效。</td>
+</tr>
+</tbody></table></div>
+<p><strong>Stack-11 results reconstructed from raw records / 从原始记录重建的结果：</strong></p>
+<div class="table-wrap" tabindex="0" role="region" aria-label="Scrollable discussion table"><table>
+<thead>
+<tr>
+<th>World / 场景</th>
+<th align="right">Gain vs hindsight-best fixed learner / 相对事后最佳固定学习器</th>
+<th align="right">Gain vs CV-selected single / 相对CV所选单模型</th>
+<th>Prespecified result / 预设结果</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Complementary / 互补效应</td>
+<td align="right">+0.02936</td>
+<td align="right">+0.05321</td>
+<td>Superiority null rejected after Holm / Holm后拒绝优越性检验的零假设</td>
+</tr>
+<tr>
+<td>Region specialists / 局部人群专长</td>
+<td align="right">+0.01807</td>
+<td align="right">+0.03978</td>
+<td>Same / 同上</td>
+</tr>
+<tr>
+<td>Stage specialists / 阶段专长</td>
+<td align="right">+0.00419</td>
+<td align="right">+0.02116</td>
+<td>Same / 同上</td>
+</tr>
+<tr>
+<td>Nonlinear / 非线性</td>
+<td align="right">+0.00371</td>
+<td align="right">+0.01010</td>
+<td>Same / 同上</td>
+</tr>
+<tr>
+<td>Shared / 共享效应</td>
+<td align="right">-0.01299</td>
+<td align="right">+0.00212</td>
+<td>Non-inferiority not established / 未证实非劣效</td>
+</tr>
+<tr>
+<td>Delayed / 延迟效应</td>
+<td align="right">-0.01082</td>
+<td align="right">-0.00451</td>
+<td>Same / 同上</td>
+</tr>
+<tr>
+<td>Near ties / 接近平局</td>
+<td align="right">-0.00860</td>
+<td align="right">+0.00131</td>
+<td>Same / 同上</td>
+</tr>
+<tr>
+<td>Stage varying / 阶段变化</td>
+<td align="right">-0.01596</td>
+<td align="right">-0.00012</td>
+<td>Same / 同上</td>
+</tr>
+</tbody></table></div>
+<p>Units are fictional benefit. The hindsight comparator has the best mean across datasets in each world; it is not a per-patient oracle. CV-single contrasts are secondary. / 单位为虚构benefit；事后对照是在每个场景按平均评价值选出的学习器，不是患者级oracle；CV单模型比较是次要结果。</p>
+<p>Failure to establish non-inferiority does not itself prove inferiority: the near-tie mean is within the 0.01 margin, but its test failed. / 未通过非劣效检验不等于证明更差；例如near-tie均值仍在0.01界内，但证据不足以通过检验。</p>
+<h3 id="section-10">Interpretation issues to discuss / 需要澄清的解释问题</h3>
+<ul>
+<li><strong>Numerical checks / 数值检查：</strong> <code>numerical_pass=false</code>. <code>near_ties/68</code> exceeds the oracle check by +3.072 MCSE; <code>stage_varying/49</code> by -3.144 MCSE. All direct/vectorized checks pass. / 有2次超过3-MCSE检查，所有直接与向量化计算一致。大量随机检查中出现超界具有可能性，但需要记录处理方式，不能写成“所有数值检查通过”。</li>
+<li><strong>Loss tail / 损失尾部：</strong> 11.9–27.6% of datasets lose more than 0.02 to the world&#39;s hindsight-best learner; selected CV scores are optimistic in every world. / 平均改善不等于损失风险较小，所有场景的所选CV分值均有平均乐观偏差。</li>
+<li><strong>Claim and testing / 论断与检验：</strong> The stored calculation uses eight contrasts with retrospectively selected best-mean comparators. Review comparator selection and multiplicity before stating “better than every algorithm.” / 在宣称“优于每个算法”前，需要审阅事后选择对照及多重比较的处理。改变主对照需新protocol和新数据，不能改写已失败的结果。</li>
+<li><strong>Meaning of sharing / 共享含义：</strong> <code>kappa=0</code> shares the immediate effect, not necessarily sequential Q contrasts. At <code>(x,y,state,prior)=(-1,-1,-1,0)</code>, exact contrasts are <code>[-0.399054, -0.403100, -0.415000, -0.450000]</code>. / κ=0只使即时效应跨阶段相同，继续治疗价值仍可导致Q对比不同；需要准确命名，或另设真正共享Q对比的控制场景。</li>
+<li><strong>Penalty scale / 惩罚尺度：</strong> The fit uses unnormalized <code>X&#39;X + penalty</code>; a fixed lambda becomes relatively weaker as N grows. Least pooled is not exactly unpenalized. / 现有损失未按样本量归一化，固定λ的相对惩罚会随N增长减弱；最少共享不等于完全无惩罚。建议后续敏感性研究。</li>
+<li><strong>Coverage / 覆盖率：</strong> Selected-CV intervals are descriptive. RA frozen-policy results do not validate Stack-11 or breast intervals. / 选择后的CV区间仅用于描述，旧RA的冻结策略结果不能直接证明Stack-11或乳腺癌区间有效；可靠覆盖率仍是未完成的研究目标。</li>
+<li><strong>Documentation / 文档：</strong> The historical architecture still says RA-only default and uses an older ensemble name; <code>CLAUDE.md</code> still lists learned Stack-11 as next. / 旧架构文档和部分状态说明已滞后，应以当前代码及结果为准。未发送的教授邮件中“任何数据驱动方法都无法通过事后最佳对照”的说法过于绝对。</li>
+</ul>
+<h2 id="section-11">6. Available and missing data / 现有与缺失数据</h2>
+<div class="table-wrap" tabindex="0" role="region" aria-label="Scrollable discussion table"><table>
+<thead>
+<tr>
+<th>Resource / 资源</th>
+<th>Available / 当前持有</th>
+<th>Missing / 仍缺或不能支持</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Synthetic cohorts / 模拟队列</td>
+<td>Complete histories, known assignment and truth. / 完整轨迹、已知赋值与真值。</td>
+<td>Real breast biology, confounding, toxicity and efficacy. / 真实乳腺癌生物学、混杂、毒性和疗效。</td>
+</tr>
+<tr>
+<td>SEER breast / SEER乳腺癌</td>
+<td>Incident-population marginal summaries. / 新发病例边际分布。</td>
+<td>Decision-time joint distribution; unresolved subtype-table total blocks subtype sampling. / 治疗决策时的联合分布；亚型表总和差异未解决，不能用于亚型采样。</td>
+</tr>
+<tr>
+<td>TCGA-BRCA</td>
+<td>Selected-cohort metadata, snapshot 1,098 cases. / 研究选样队列元数据，快照1,098例。</td>
+<td>Complete metastatic sequential treatment histories or US representativeness. / 完整转移性序贯治疗数据或美国人群代表性。</td>
+</tr>
+<tr>
+<td>GENIE BPC breast</td>
+<td>Guide/synopsis audited; published 1,130 patients. / 已审阅指南和字段字典，发布队列1,130人。</td>
+<td>No patient cohort integrated; access, line construction, missingness/support unknown. No doses; supplied regimen PFS censors at next regimen. / 未接入患者队列；权限、线次、缺失及支持度待查；无实际剂量，方案PFS在下一方案处删失。</td>
+</tr>
+<tr>
+<td>MSK-CHORD</td>
+<td>Twenty actual headers audited; dated ECOG/treatment/progression/marker schemas; original breast N=5,368. / 已审阅20个实际文件表头，含带时间的ECOG、治疗、进展及标志物；原报告乳腺癌5,368例。</td>
+<td>Eligible N unknown; no doses in inspected schema; sequencing time origin and retrospective summaries require handling. / 合格N未知；所查字段无剂量；需处理测序时间原点和含未来信息的汇总字段。</td>
+</tr>
+<tr>
+<td>Collaborator / trial / 合作方或试验</td>
+<td>No longitudinal extract supplied. / 尚无纵向数据提取。</td>
+<td>Dictionary, aggregate feasibility counts, appropriate records, clinical adjudication and access. / 字典、汇总可行性计数、患者数据、临床核验及访问条件。</td>
+</tr>
+<tr>
+<td>Mechanistic simulator / 机制模拟器</td>
+<td>Draft only. / 仅草案。</td>
+<td>Implementation, calibrated parameters and D1–D4. / 实现、校准参数及四项设计决策。</td>
+</tr>
+<tr>
+<td>PCPP / MatrAIx</td>
+<td>Presentation-only proposal. / 仅表达层的方案。</td>
+<td>Evidence/permission lifecycle and validated probabilities; optional for paper one. / 证据及权限生命周期未实现，不能生成临床概率；第一篇方法论文不依赖它。</td>
+</tr>
+</tbody></table></div>
+<p>The 18 brain/CNS files and cleanup archive were permanently deleted; breast resources and historical studies remain. / 18个脑/CNS文件及清理归档已永久删除，乳腺癌资源与历史研究保留。</p>
+<p>Demographics cannot supply treatment effects. MSK contributes to GENIE, so independent validation requires checking patient overlap. / 人口分布不能提供治疗效应；MSK参与GENIE，不能未经重叠核查就作为相互独立的验证队列。</p>
+<p><strong>Minimum collaborator request / 向合作方索取的最小信息：</strong></p>
+<ul>
+<li>Patient ID, site/calendar period, eligibility, diagnosis/metastasis dates, de novo/recurrent setting and adjudicated line. / 患者ID、机构和年代、入组条件、诊断及转移日期、初诊/复发转移和核验线次。</li>
+<li>Receptor/biomarker results with specimen, measurement and availability times; previous treatments and responses. / ER/PR/HER2及选定标志物，附取样、检测和可用时间；既往治疗与反应。</li>
+<li>Regimen components, starts/stops, intended/received exposure and change reasons; doses/units/routes/schedules if dose optimization is retained. / 方案组成、起止、计划和实际暴露、换药与停药原因；若研究剂量则还需剂量、单位、途径及周期。</li>
+<li>Predecision burden, sites, ECOG, organ function/comorbidity and treatment-choice reasons. / 决策前疾病负担、转移部位、ECOG、器官功能/合并症及选择治疗的原因。</li>
+<li>Dated progression/response, death, last known alive, contacts, toxicity and observation gaps; adjudication and missingness definitions. / 带时间的进展、反应、死亡、末次存活、随访、毒性和观察空档，以及结局核验和缺失定义。</li>
+<li>Unique-patient counts by decision/action/history, later-stage retention, events, missingness/freshness, cross-source overlap and proposed partitions. / 按决策—动作—历史分层的独立患者数、后续阶段留存、事件、缺失/时效、跨源重叠和拟议划分。总N不足以判断能否研究。</li>
+</ul>
+<h2 id="section-12">7. Decisions required / 需要形成结论的事项</h2>
+<h3 id="section-13">Research / 方法研究</h3>
+<div class="table-wrap" tabindex="0" role="region" aria-label="Scrollable discussion table"><table>
+<thead>
+<tr>
+<th>ID / priority</th>
+<th>Decision / 决策</th>
+<th>Current position / 当前建议</th>
+<th>Owner / 负责人</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>R1 / P0</td>
+<td>Primary paper / 主论文</td>
+<td>Sharing reliability first; ensemble as separate aim/paper, subject to explicit choice. / 建议共享可靠性为主，集成作为独立目标或论文；需明确排序。</td>
+<td>PI + professor / PI与教授</td>
+</tr>
+<tr>
+<td>R2 / P0</td>
+<td>Comparator and gate / 对照与标准</td>
+<td>Choose fixed, CV-selected or hindsight-best comparator; retain all references and the failed completed gate. / 明确固定、CV所选或事后最佳对照；保留所有参考及已失败的预设结果。</td>
+<td>Professor / 教授</td>
+</tr>
+<tr>
+<td>R3 / P0</td>
+<td>Stability and safety / 稳定性与安全</td>
+<td>Mean-loss and loss-frequency tolerances; clinical toxicity is separate. Sharing margins already recorded. / 确定均值损失和损失频率界值；毒性另行定义，共享确认研究界值已记录。</td>
+<td>Professor; oncologist for clinical margins / 教授及临床界值的医生</td>
+</tr>
+<tr>
+<td>R4 / P0</td>
+<td>Interval target / 区间目标</td>
+<td>Frozen learned-policy values and paired differences on independent audit patients first. / 优先研究冻结拟合策略价值与差值的独立审计区间，明确失败、宽度和覆盖率。</td>
+<td>Professor / 教授</td>
+</tr>
+<tr>
+<td>R5 / P1</td>
+<td>Confirmation / 确认研究</td>
+<td>Sharing confirmation frozen, unlaunched; discuss launch and interpretation caveats. / 共享确认研究已冻结未启动；讨论启动和解释问题，变更方法需新版本及随机种子。</td>
+<td>PI + professor / PI与教授</td>
+</tr>
+<tr>
+<td>R6 / P1</td>
+<td>New patients / 新患者</td>
+<td>Existing study tests one baseline shift; decide same-population, mechanism-shift and refit studies separately. / 现有仅一种基线分布迁移；同人群外测、机制迁移和更新重拟合需分别规定。</td>
+<td>Professor / 教授</td>
+</tr>
+</tbody></table></div>
+<h3 id="section-14">All twelve clinical decisions / 全部12项临床待决事项</h3>
+<div class="table-wrap" tabindex="0" role="region" aria-label="Scrollable discussion table"><table>
+<thead>
+<tr>
+<th>ID</th>
+<th>Item / 事项</th>
+<th>Owner / 主要负责人</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>C1</td>
+<td>Population and eligibility; HR+/HER2-negative metastatic is provisional. / 人群与入组；HR+/HER2阴性转移性只是候选。</td>
+<td>Oncologist + professor / 医生与教授</td>
+</tr>
+<tr>
+<td>C2</td>
+<td>Line transition; availability of at least two decisions. / 线次转换及能否支持至少两个决策。</td>
+<td>Oncologist / 医生</td>
+</tr>
+<tr>
+<td>C3</td>
+<td>Time zero and assignment window. / 时间零点及赋值窗口。</td>
+<td>Oncologist + professor / 医生与教授</td>
+</tr>
+<tr>
+<td>C4</td>
+<td>Action catalog/reference; regimen-only versus doses. / 动作目录和参考治疗；仅方案还是包括剂量。</td>
+<td>Oncologist / 医生</td>
+</tr>
+<tr>
+<td>C5</td>
+<td>Endpoint, direction and horizon. / 终点、方向及时间范围。</td>
+<td>Oncologist + professor / 医生与教授</td>
+</tr>
+<tr>
+<td>C6</td>
+<td>Progression, death, switching and other intercurrent events. / 进展、死亡、换药等伴发事件处理。</td>
+<td>Oncologist + professor / 医生与教授</td>
+</tr>
+<tr>
+<td>C7</td>
+<td>Confounding and observation model. / 混杂及观察/缺失模型。</td>
+<td>Professor + custodian / 教授与数据负责人</td>
+</tr>
+<tr>
+<td>C8</td>
+<td>Safety and measurement freshness. / 安全标准及检查时效。</td>
+<td>Oncologist / 医生</td>
+</tr>
+<tr>
+<td>C9</td>
+<td>Comparator and loss tolerance. / 主对照及可接受损失。</td>
+<td>Professor + oncologist / 教授与医生</td>
+</tr>
+<tr>
+<td>C10</td>
+<td>Sample size and stage/action/history support. / 样本量及各阶段动作历史的支持度。</td>
+<td>Professor + custodian / 教授与数据负责人</td>
+</tr>
+<tr>
+<td>C11</td>
+<td>Source and access. / 数据来源与访问。</td>
+<td>Custodian + PI / 数据负责人及PI</td>
+</tr>
+<tr>
+<td>C12</td>
+<td>Development, selection, audit and final partitions. / 开发、选择、审计和最终评价划分。</td>
+<td>Professor / 教授</td>
+</tr>
+</tbody></table></div>
+<p>Three reviews, authenticity verification and the missing workflow implementation are additional requirements. Completing the form alone cannot open scoring. / 还需三类审阅、真实性核验和工作流实现；填完表格本身不能使评分就绪。</p>
+<p><strong>Virtual-population D1–D4 / 虚拟人群四项设计决策：</strong> fictional or named/calibrated actions; regimen-line or cycle decisions; allowed dependencies; endpoint/horizon and toxicity handling. / 虚构或具名且校准的动作、线次或周期级决策、可用软件依赖、终点/范围与毒性处理。这四项不替代C1–C12；除非机制模拟成为主要目标，否则建议后置。</p>
+<h2 id="section-15">8. Priority order and meeting outputs / 优先级与会议产出</h2>
+<ol>
+<li><strong>P0 — Scientific claim and wording / 科学主张与表述。</strong> Record R1–R4. Retain the failed Stack-11 gate, two numerical flags and clinical closure. Write an objective results report now. / 明确R1–R4，保留失败检验、数值标记及临床关闭状态；事实结果报告无需等待选定偏好的解释。</li>
+<li><strong>P0 — Breast feasibility / 乳腺癌可行性。</strong> Obtain dictionaries and aggregate eligibility/support counts; identify one defensible decision and whether a second is possible. / 获取字典与汇总计数，确定一个合理决策点并核实第二阶段可能性。</li>
+<li><strong>P1 — Selected methods study / 选定的方法研究。</strong> Decide whether to launch sharing confirmation; plan independent-audit coverage and targeted robustness. / 决定是否启动共享确认研究，规划独立审计覆盖率及针对性稳健性评价。</li>
+<li><strong>P1 — Simulation interpretation / 模拟解释。</strong> Review Q-sharing, penalty normalization, continuation targets and numerical warnings through explicit follow-ups. / 通过明确的后续分析或修订处理Q共享、惩罚归一化、继续策略目标及数值警告。</li>
+<li><strong>P2 — Breast adapters / 乳腺癌适配。</strong> After target and data are known, implement history, endpoint, actions and safety for retrospective research. / 在临床目标与数据明确后实现历史、终点、动作和安全适配，先开展可审计的回顾性研究。</li>
+<li><strong>P3 — Mechanistic simulation and communication / 机制模拟与沟通。</strong> Keep simulated truth, observed history and communication profiles distinct. / 保持真值、可观测历史和沟通画像的边界。</li>
+</ol>
+<p><strong>Suggested 60-minute agenda / 建议60分钟议程：</strong> current state 5; architecture/workflows 10; evidence 15; clinical/data feasibility 15; decisions/owners 10; deliverables 5 minutes. / 现状5分钟、架构流程10分钟、研究证据15分钟、临床数据15分钟、决策责任人10分钟、交付项5分钟。</p>
+<p><strong>Meeting outputs / 会议应产出：</strong> one primary claim; comparator/margins; interval target; confirmation decision; named reviewers; concrete data request; dated action list. / 一个主研究主张、对照及界值、区间目标、确认研究决定、审阅人、具体数据请求和带日期的行动表。</p>
+<p>No email was sent and no confirmation study was launched in this review. / 本次未发送邮件，也未启动确认研究。</p>
+<h2 id="section-16">9. Verification and sources / 核验与来源</h2>
+<ul>
+<li><strong>12 targeted tests passed:</strong> eight routing and four baseline/import tests. / **12项针对性测试通过：**8项路由、4项基线/导入测试。</li>
+<li>Stack-11 summary matches reconstruction from all 1,680 records, excluding runtime/worker annotations; sizing-input checks pass. / 除运行时和worker标注外，Stack-11汇总与1,680条记录重建一致；样本量规划输入检查通过。</li>
+<li>Live default capabilities show <code>can_score=false</code> and 17 gates. / 实际默认能力查询显示不可评分及17项未满足要求。</li>
+<li>No full regression rerun. The repository lists 1,586 tests; that is not a new pass result. / 未重跑全套回归；仓库列出的1,586项不是本次全套通过声明。</li>
+</ul>
+<p>Sources / 来源：</p>
+<ul>
+<li><a href="../src/treatmentrx/orchestrator/__init__.py">Orchestrator / 编排</a>, <a href="../src/treatmentrx/diseases.py">registry / 注册</a>, <a href="TREATMENTRX_ARCHITECTURE_WORKFLOW_AND_PATIENT_SIMULATION.md">historical architecture / 历史架构</a>.</li>
+<li><a href="TERMINAL_SHARING_PROTOCOL_20261021.md">Sharing protocol / 共享方案</a>, <a href="TERMINAL_SHARING_RESULTS_20261021.md">results / 结果</a>, <a href="TERMINAL_SHARING_PROBE_RESULTS_20261021.md">probe / 探查</a>, <a href="TERMINAL_SHARING_CONFIRMATION_PROTOCOL_20261022.md">confirmation / 确认方案</a>, <a href="results/terminal_sharing_confirmation_manifest.json">manifest / 清单</a>.</li>
+<li><a href="TERMINAL_HEADROOM_RESULTS_20261022.md">Headroom / 潜力研究</a>, <a href="TERMINAL_HEADROOM_AMENDMENT_20261022.md">amendment / 修订</a>, <a href="TERMINAL_STACK_LEARNING_PROTOCOL_20261022.md">Stack-11 protocol / 方案</a>, <a href="../artifacts/terminal-stack-learning-v1/summary.json">stored summary / 汇总</a>, <a href="PROFESSOR_NOTE_STACK_RESULTS_20261022.md">unsent professor draft / 未发送邮件</a>.</li>
+<li><a href="../examples/breast_focus_protocol_v1.json">Clinical checklist / 临床待决项</a>, <a href="BREAST_SOURCE_FIELD_AUDIT_20261020.md">field audit / 字段审计</a>, <a href="BREAST_DATA_FEASIBILITY_20261020.md">data feasibility / 数据可行性</a>, <a href="BREAST_VIRTUAL_POPULATION_PROTOCOL_20261021.md">virtual-population draft / 虚拟人群草案</a>.</li>
+<li>Summary SHA-256 / 汇总校验：<code>2d55ea1f08a0b9cc8bfe07e8014fd3296d68770d5864525582eb14b127c39634</code>。</li>
+<li>Stored protocol SHA-256 / 保存方案校验：<code>20eeb05230cccf015668b65987fbde25f6b6832b767cb7283ef2f7a6f40ea66b</code>。</li>
+</ul>
+<footer>由配套 Markdown 生成，正文内容一致。<br>Source: TREATMENTRX_DISCUSSION_OUTLINE_BILINGUAL_20261023.md<br>SHA-256: 83d3907bd2f005cb172e342fd53e64e4c3ae1843a52d390f63c0ffe80f5c8915</footer></main></div></body></html>

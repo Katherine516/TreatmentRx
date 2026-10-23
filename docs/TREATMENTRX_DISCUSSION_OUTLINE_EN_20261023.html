@@ -1,0 +1,466 @@
+<!doctype html>
+<html lang="en">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="color-scheme" content="light"><meta name="description" content="TreatmentRx architecture, layer status, workflows, research evidence and decisions for discussion, October 23, 2026."><title>TreatmentRx discussion outline — English</title><style>
+:root{--ink:#172b3a;--muted:#536776;--navy:#122c3b;--teal:#127b78;--line:#dbe4e8;--paper:#fff;--wash:#f3f7f8}
+*{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:30px}body{margin:0;background:var(--wash);color:var(--ink);font:16px/1.7 -apple-system,BlinkMacSystemFont,"Segoe UI","Noto Sans SC","PingFang SC","Microsoft YaHei",sans-serif}
+a{color:#096c79;text-decoration-thickness:1px;text-underline-offset:3px}a:hover{color:#043f49}a:focus-visible,button:focus-visible{outline:3px solid #e6ac46;outline-offset:4px}
+.topbar{background:var(--navy);color:#fff;padding:18px 32px;display:flex;gap:20px;align-items:center;justify-content:space-between}.brand{font-weight:750;font-size:21px;letter-spacing:-.5px}.edition{font-size:12px;letter-spacing:1.3px;text-transform:uppercase;opacity:.78}.tools{display:flex;flex-wrap:wrap;gap:12px;align-items:center}.tools a,.tools button{color:#fff;border:1px solid #72909c;border-radius:6px;background:transparent;padding:7px 12px;font:inherit;font-size:13px;text-decoration:none;cursor:pointer}
+.layout{max-width:1580px;margin:auto;display:grid;grid-template-columns:270px minmax(0,1fr);gap:32px;padding:32px}.sidebar{position:sticky;top:26px;align-self:start;max-height:calc(100vh - 52px);overflow:auto;padding:12px 0 20px}.nav-label{font-size:11px;letter-spacing:1.8px;font-weight:750;color:var(--muted);margin:0 0 14px}.sidebar a{display:block;padding:9px 12px;border-left:2px solid var(--line);font-size:13px;line-height:1.5;text-decoration:none;color:var(--muted)}.sidebar a:hover{border-color:var(--teal);color:var(--teal);background:#e8f1f2}.sidebar .source{font-size:12px;margin-top:24px;color:var(--muted)}
+main{min-width:0;background:var(--paper);border:1px solid var(--line);border-radius:12px;padding:44px 48px;box-shadow:0 6px 30px #19374606}h1{font-size:34px;line-height:1.2;letter-spacing:-.8px;margin:0 0 22px;max-width:850px}h2{font-size:24px;line-height:1.35;margin:48px 0 20px;padding-top:24px;border-top:2px solid var(--line);letter-spacing:-.35px}h3{font-size:18px;line-height:1.5;margin:30px 0 14px}p{margin:12px 0 18px}strong{font-weight:700}ul,ol{padding-left:25px;margin:14px 0 24px}li{margin:9px 0;padding-left:3px}li::marker{color:var(--teal);font-weight:650}
+blockquote{border-left:4px solid var(--teal);background:#eff8f7;margin:24px 0;padding:16px 23px;border-radius:0 8px 8px 0}blockquote p{margin:8px 0}code{font: .86em/1.5 "SFMono-Regular",Consolas,monospace;background:#edf2f4;padding:2px 5px;border-radius:4px;overflow-wrap:anywhere}pre{padding:23px;background:var(--navy);color:#edf8fa;border-radius:8px;overflow:auto;font-size:12px;line-height:1.7}pre code{background:none;padding:0;color:inherit;white-space:pre;overflow-wrap:normal;font-size:inherit}
+.table-wrap{overflow-x:auto;margin:22px 0 30px;border:1px solid var(--line);border-radius:8px}table{border-collapse:collapse;width:100%;font-size:13px;line-height:1.65}th{background:#eaf2f4;text-align:left;color:#153e4b;font-weight:700}td,th{padding:13px 14px;border-bottom:1px solid var(--line);vertical-align:top;overflow-wrap:anywhere}tbody tr:last-child td{border-bottom:0}tbody tr:nth-child(even){background:#f8fafb}th:first-child{min-width:135px}td:first-child{font-weight:550}table code{font-size:11px}footer{border-top:1px solid var(--line);margin-top:40px;padding-top:18px;font-size:11px;color:var(--muted);overflow-wrap:anywhere}.skip{position:absolute;left:-9999px}.skip:focus{left:16px;top:10px;z-index:2;background:white;padding:10px}
+@media(min-width:1500px){main{padding:52px 60px}}@media(max-width:1050px){.layout{grid-template-columns:220px minmax(0,1fr);gap:20px;padding:24px}main{padding:32px 26px}.topbar{padding:16px 24px}}@media(max-width:760px){.layout{display:block;padding:16px}.sidebar{position:static;max-height:none;padding:4px 0 18px}.sidebar nav{display:grid;grid-template-columns:1fr 1fr;gap:2px}.sidebar .source{display:none}main{padding:28px 20px}h1{font-size:28px}h2{font-size:22px}.topbar{align-items:flex-start;padding:16px;flex-direction:column;gap:12px}table{min-width:640px}pre{font-size:11px}}
+@media print{@page{size:A4 landscape;margin:13mm}body{background:white;font-size:10pt;line-height:1.5}.topbar,.sidebar,.skip{display:none}.layout{display:block;max-width:none;padding:0}main{padding:0;border:0;box-shadow:none}h1{font-size:23pt}h2{font-size:16pt;margin-top:22pt;padding-top:12pt;break-after:avoid}h3{font-size:12pt;break-after:avoid}p,li{orphans:3;widows:3}.table-wrap{overflow:visible;border-radius:0}table{font-size:8.5pt;min-width:0}td,th{padding:7px 9px}thead{display:table-header-group}tr{break-inside:avoid}pre{white-space:pre-wrap;overflow:visible;background:#f2f5f6;color:#172b3a;font-size:8pt;break-inside:avoid}pre code{white-space:pre-wrap}blockquote{break-inside:avoid}a{color:inherit}footer{font-size:8pt}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style></head>
+<body><a class="skip" href="#content">Skip to content</a>
+<header class="topbar"><div><div class="brand">TreatmentRx</div><div class="edition">Discussion notes · 23 October 2026</div></div><div class="tools"><a href="TREATMENTRX_DISCUSSION_OUTLINE_EN_20261023.md">Markdown</a><button type="button" onclick="window.print()">Print / Save PDF</button></div></header>
+<div class="layout"><aside class="sidebar"><p class="nav-label">CONTENTS</p><nav aria-label="Contents"><a href="#section-2">1. Opening: what the project currently is</a>
+<a href="#section-3">2. Current architecture</a>
+<a href="#section-4">3. Layer-by-layer discussion</a>
+<a href="#section-5">4. Workflows to explain at the meeting</a>
+<a href="#section-9">5. Evidence to present, with its limits</a>
+<a href="#section-11">6. Data inventory and what we still need</a>
+<a href="#section-12">7. Decisions to leave the meeting with</a>
+<a href="#section-15">8. Recommended sequence and meeting outputs</a>
+<a href="#section-16">9. Review evidence and source index</a></nav><p class="source">Code and results reviewed<br>Repository snapshot <code>9757b81</code></p></aside>
+<main id="content"><h1 id="section-1">TreatmentRx discussion outline — English</h1>
+<p>Review date: October 23, 2026. Repository snapshot: <code>9757b81</code>.
+Audience: principal investigator, biostatistics professor, breast-oncology collaborator and data custodian.</p>
+<p>This outline reflects inspected code, protocols and stored results. It distinguishes implemented software, completed simulation evidence, draft designs and unresolved decisions. The research studies were not rerun for this review.</p>
+<h2 id="section-2">1. Opening: what the project currently is</h2>
+<p><strong>Suggested opening statement:</strong></p>
+<blockquote>
+<p>TreatmentRx is a research framework for sequential treatment-policy learning and evaluation. Our primary question is when sharing treatment-effect parameters across decision stages improves reliability under patient heterogeneity, model misspecification and population change. We also investigate whether a learned combination of complementary algorithms improves policy value. Breast cancer is the intended clinical application; its workflow is currently closed pending scientific, data and implementation requirements.</p>
+</blockquote>
+<ul>
+<li>The six-layer software architecture exists. Its executable patient-level reference is the legacy rheumatoid-arthritis (RA) workflow.</li>
+<li>Breast cancer became the <strong>only default registered disease on October 22</strong>, with status <code>target_closed</code>. Registration does not mean it can score a patient.</li>
+<li>The default registry currently reports <strong>17 open gates</strong>: 12 unresolved clinical decisions, three undocumented reviewer records, approval-authenticity verification and the absence of a breast workflow implementation.</li>
+<li>New research includes a pooling-strength study, a mechanism probe, an ensemble headroom screen and a completed learned-weight Stack-11 study.</li>
+<li>No eligible longitudinal breast treatment cohort has been integrated. There is no clinically validated breast recommendation, autonomous prescribing, online learning or LLM-based decision agent.</li>
+</ul>
+<p><strong>Discussion prompt:</strong> Is the main paper about the conditions favoring parameter sharing, about learning ensemble weights, or a coordinated program with separate primary claims?</p>
+<h2 id="section-3">2. Current architecture</h2>
+<pre><code class="language-text">PATIENT-LEVEL INTERFACE
+FHIR-style Bundle / PatientRecord
+  -&gt; parse and resolve disease
+  -&gt; readiness check
+       Default breast target: stop with open gates; no model scoring
+       Explicit legacy RA: run the six-layer reference below
+
+L1 Data -&gt; L2 Estimation -&gt; preliminary feasible-action filter
+        -&gt; L3 Decision -&gt; L4 Safety -&gt; L5 Explanation -&gt; L6 Feedback
+        -&gt; Recommendation + provenance + audit receipt
+
+OFFLINE RESEARCH
+Frozen protocol + seeded simulator
+  -&gt; observed trajectories -&gt; patient-level fitting / CV / selection
+  -&gt; freeze or refit the selected policy
+  -&gt; independent policy evaluation -&gt; stored records and summaries
+     Simulator truth is available only to evaluation/reference calculations.
+
+DATA / FUTURE BREAST APPLICATION
+SEER / TCGA context + GENIE / MSK dictionaries
+  -&gt; cohort feasibility and clinical specification
+  -&gt; breast history, endpoint and action adapters [not implemented]
+  -&gt; reviewed breast workflow [not available]
+</code></pre>
+<p>The orchestrator controls execution order; statistical and clinical logic lives in the corresponding layers. The HTTP service is transport. Research modules are separate from the serving path. The seven proposed virtual-population responsibilities are simulator components, not seven additional operational agents.</p>
+<p>Core contracts: <code>PatientRecord</code> / <code>StageRecord</code> -&gt; <code>PatientState</code> -&gt; <code>RegimeEstimate</code> -&gt; <code>Decision</code> -&gt; <code>SafeDecision</code> -&gt; <code>Recommendation</code> -&gt; <code>FeedbackReceipt</code>.</p>
+<h2 id="section-4">3. Layer-by-layer discussion</h2>
+<div class="table-wrap" tabindex="0" role="region" aria-label="Scrollable discussion table"><table>
+<thead>
+<tr>
+<th>Component</th>
+<th>Implemented current state</th>
+<th>Limitation / missing item</th>
+<th>Discussion decision</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Registry and orchestration</td>
+<td>Breast-only default, live readiness checks, unknown diagnoses rejected. Explicit <code>legacy_ra()</code> / <code>serve --legacy-ra</code> retains the RA reference.</td>
+<td>Breast has no action menu, estimand, model, safety library or workflow factory. The input may be parsed before the readiness rejection.</td>
+<td>What evidence and implementation are required to open a research-only breast workflow?</td>
+</tr>
+<tr>
+<td><strong>L1 — Data and history</strong></td>
+<td>Limited FHIR ingestion; RA contract; stage construction; measured/available timing; leakage checks; switching and event annotations; handcrafted features. A separate breast research-record checker exists.</td>
+<td>No GENIE/MSK patient-data adapter, reviewed breast line builder or accepted cohort. Structural validation does not establish clinical eligibility or confounding control.</td>
+<td>Fix population, time zero, allowable history and source-specific temporal rules.</td>
+</tr>
+<tr>
+<td><strong>L2 — Estimation</strong></td>
+<td>Legacy Q-Pooled and dWOLS-Shared; incompatible immediate-response dWOLS excluded before the final stage. Offline: shared/stage-specific Q, a nine-penalty pooling grid plus shared endpoint, and an 11-learner library.</td>
+<td>No breast-trained model. Current studies use fictional outcomes and mostly known randomization. Survival modules exist but are not an integrated breast endpoint.</td>
+<td>Choose the primary estimator comparison and endpoint; decide which nuisance/continuation models need new validation.</td>
+</tr>
+<tr>
+<td><strong>L3 — Decision and uncertainty</strong></td>
+<td>Legacy <code>PolicyScoreEnsemble</code>, simultaneous comparisons, candidate set and benefit threshold. Offline CV argmax/one-SE pooling selection; learned contrast stacking and weighted voting.</td>
+<td>Legacy weights are heuristic, not Bayesian posterior probabilities. Stack-11&#39;s overall gate failed. Selected CV score errors do not provide calibrated clinical intervals.</td>
+<td>Primary comparator, loss margin, interval target, multiplicity and whether the clinical output may abstain.</td>
+</tr>
+<tr>
+<td><strong>L4 — Safety and feasibility</strong></td>
+<td>Legacy composite drug/dose/route filtering, lab freshness, contraindication and block/review rules. No automatic promotion of an unsafe leader&#39;s runner-up.</td>
+<td>RA rules cannot serve breast patients. No reviewed oncology safety catalog, toxicity endpoint or dose-response evidence. Statistical value loss is not clinical toxicity.</td>
+<td>Define feasible regimens, required labs, toxicity handling and the clinician fallback.</td>
+</tr>
+<tr>
+<td><strong>L5 — Explanation and memory</strong></td>
+<td>Deterministic recommendation text, clinician/patient summaries, prototype evidence retrieval and episodic memory. Memory cannot change statistical outputs.</td>
+<td>No LLM calls or independent planning agents. No verified oncology evidence library or complete permission-controlled communication/preference profile.</td>
+<td>Keep deterministic rendering first; specify evidence provenance and any later presentation-only persona work.</td>
+</tr>
+<tr>
+<td><strong>L6 — Feedback and evaluation</strong></td>
+<td>Separate audit, action-policy and human–agent tracks; research studies, stored seeds/provenance, overrides and validation ladder. Automatic retraining disabled.</td>
+<td>In-memory feedback is not a durable clinical outcome system. No real-world clinician-action/outcome loop or prospective evaluation.</td>
+<td>Define actual actions/outcomes to collect, independent evaluation roles and rules for later model updates.</td>
+</tr>
+<tr>
+<td>Simulation and population support</td>
+<td>Exact finite-state references for the sharing study; particle-based terminal evaluations; seeded demographic utilities; fictional one-decision breast fixture.</td>
+<td>Breast mechanistic simulator remains a draft; demographics do not identify clinical effects. General early-stage conditional-reference precision remains unresolved.</td>
+<td>Decide whether a new mechanistic simulator is needed for the first paper or should follow the methods study.</td>
+</tr>
+</tbody></table></div>
+<h2 id="section-5">4. Workflows to explain at the meeting</h2>
+<h3 id="section-6">A. Current patient request</h3>
+<ol>
+<li>Parse the record and resolve its disease.</li>
+<li>The default breast route returns its open gates and stops before any scoring layer runs.</li>
+<li>Only an explicitly selected legacy RA workflow continues: validate history -&gt; estimate compatible targets -&gt; filter feasible alternatives -&gt; make the statistical decision -&gt; apply safety -&gt; compose explanation -&gt; record feedback.</li>
+<li>A public treatment recommendation exists only for <code>RECOMMEND</code>; a diagnostic top score is not an action recommendation. Feedback does not automatically refit the model.</li>
+</ol>
+<h3 id="section-7">B. Parameter-sharing study</h3>
+<ol>
+<li>Generate four-decision synthetic cohorts with controlled immediate-effect stage heterogeneity (<code>kappa</code>), an omitted interaction and sample size.</li>
+<li>Fit the same Y-tailoring basis over nine departure penalties <code>{0.1, 1, 3, 10, 30, 100, 300, 1000, 3000}</code>, plus an exactly fitted shared model; report backward stage-specific Q separately.</li>
+<li>Use five patient-level folds to choose pooling by sequential policy-value scores; CV argmax is the frozen primary selector and one-SE is secondary.</li>
+<li>Evaluate each fitted policy by exact finite-state recursion, including a prespecified shifted baseline population. Truth does not choose the deployable selector.</li>
+<li>Report regret, value differences, loss frequency, selected penalties and descriptive selected-score coverage.</li>
+</ol>
+<h3 id="section-8">C. Learned Stack-11 study</h3>
+<ol>
+<li>Use N=1,000, observations at months 0/6/12/18/24, four decisions, two actions, B24 benefit, known randomization, no death/censoring.</li>
+<li>Fit 11 learners: stage/shared Q with X or Y, pooled Q with Y, nonlinear Q, random-forest Q, shared/pooled nonlinear Q, boosted Q and a DR forest.</li>
+<li>Search 854 nonnegative weight vectors using two repeats of five-fold patient-level CV. Stacking takes the sign of the weighted treatment-contrast sum; voting combines action choices.</li>
+<li>Score each candidate&#39;s complete policy using policy-specific fitted-Q evaluation and sequential augmentation. Refit learners on all 1,000 patients and apply the selected weights, shared across stages in this study.</li>
+<li>Evaluate on separate 8,000-particle assessment trees. Simulator-selected combinations use a different selection tree and are references only.</li>
+</ol>
+<p><strong>Interpretation boundary:</strong> learners&#39; intermediate contrasts may use different learned continuations. Stack-11 can use them as inputs to a policy construction rule evaluated on common B24 value; their weighted sum is not automatically one identified patient-level causal contrast or a calibrated confidence interval.</p>
+<h2 id="section-9">5. Evidence to present, with its limits</h2>
+<div class="table-wrap" tabindex="0" role="region" aria-label="Scrollable discussion table"><table>
+<thead>
+<tr>
+<th>Study</th>
+<th>Verified/documented status</th>
+<th>Discussion meaning</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Sharing development</td>
+<td>320/320 datasets; 20 per cell; zero reported failures; exact policy values. Four of eight predictions held.</td>
+<td>A sharing-versus-separate crossover appears and moves with N. CV recovers 58–99% of the sharing-to-hindsight gap in the stronger-heterogeneity cells studied. Development evidence.</td>
+</tr>
+<tr>
+<td>Sharing mechanism probe</td>
+<td>84 large-N fits and 480 fresh datasets; zero reported failures; six predictions held.</td>
+<td>Supports a structural interaction between omitted modifiers and the cost of sharing. N=40,000 approximates a large-sample regime; it does not eliminate all estimation error.</td>
+</tr>
+<tr>
+<td>Sharing confirmation</td>
+<td>Manifest frozen for 4,540 datasets / 24 cells; marked not launched; expected output directory absent.</td>
+<td>CV argmax and the 0.25 H3 loss-frequency tolerance are already recorded. One small-N omitted-modifier cell is a prespecified likely failure. Decide launch and paper priority, not whether to hide that cell.</td>
+</tr>
+<tr>
+<td>Headroom screen</td>
+<td>160/160 datasets; simulator-selected weights.</td>
+<td>Stack-11 has approximately 0.022–0.060 mean headroom in four worlds. Vote-11 also qualifies in three worlds; “all voting has no room” is too broad.</td>
+</tr>
+<tr>
+<td>Learned Stack-11</td>
+<td>1,680/1,680 datasets; zero fit failures; <strong>4/8 hypotheses rejected; overall gate failed</strong>. One of five predictions held.</td>
+<td>Positive average gains in four worlds, but the four non-inferiority tests did not pass. No universal superiority or clinical claim.</td>
+</tr>
+<tr>
+<td>Breast engineering fixture</td>
+<td>80 fictional one-decision datasets; voting equals selected-single in 78/80.</td>
+<td>Checks software boundaries; cannot test multi-stage sharing or establish breast efficacy.</td>
+</tr>
+</tbody></table></div>
+<p>Stack-11 results reconstructed from the 1,680 stored records:</p>
+<div class="table-wrap" tabindex="0" role="region" aria-label="Scrollable discussion table"><table>
+<thead>
+<tr>
+<th>World</th>
+<th align="right">Gain vs hindsight-best fixed learner</th>
+<th align="right">Gain vs CV-selected single</th>
+<th>Prespecified result</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Complementary</td>
+<td align="right">+0.02936</td>
+<td align="right">+0.05321</td>
+<td>Superiority null rejected after Holm</td>
+</tr>
+<tr>
+<td>Region specialists</td>
+<td align="right">+0.01807</td>
+<td align="right">+0.03978</td>
+<td>Superiority null rejected after Holm</td>
+</tr>
+<tr>
+<td>Stage specialists</td>
+<td align="right">+0.00419</td>
+<td align="right">+0.02116</td>
+<td>Superiority null rejected after Holm</td>
+</tr>
+<tr>
+<td>Nonlinear</td>
+<td align="right">+0.00371</td>
+<td align="right">+0.01010</td>
+<td>Superiority null rejected after Holm</td>
+</tr>
+<tr>
+<td>Shared</td>
+<td align="right">-0.01299</td>
+<td align="right">+0.00212</td>
+<td>Non-inferiority not established</td>
+</tr>
+<tr>
+<td>Delayed</td>
+<td align="right">-0.01082</td>
+<td align="right">-0.00451</td>
+<td>Non-inferiority not established</td>
+</tr>
+<tr>
+<td>Near ties</td>
+<td align="right">-0.00860</td>
+<td align="right">+0.00131</td>
+<td>Non-inferiority not established</td>
+</tr>
+<tr>
+<td>Stage varying</td>
+<td align="right">-0.01596</td>
+<td align="right">-0.00012</td>
+<td>Non-inferiority not established</td>
+</tr>
+</tbody></table></div>
+<p>These are synthetic benefit units. The hindsight comparator is chosen by the highest mean assessment value within each world; it is not a patient-level oracle. The CV-single comparisons are secondary summaries. Non-inferiority failure is not, by itself, proof of inferiority: the near-tie mean is inside the 0.01 margin, but its test did not establish non-inferiority.</p>
+<h3 id="section-10">Points requiring careful interpretation</h3>
+<ul>
+<li><strong>Numerical status:</strong> <code>numerical_pass=false</code> for Stack-11. Two records exceed the three-MCSE oracle check: <code>near_ties/68</code> (+3.072 MCSE) and <code>stage_varying/49</code> (-3.144 MCSE). All direct-versus-vectorized checks pass. Stochastic exceedances are plausible across 1,680 checks, but disposition of the failures must be documented; “all numerical checks passed” would be false.</li>
+<li><strong>Reliability:</strong> 11.9–27.6% of Stack-11 datasets lose more than 0.02 to their world&#39;s hindsight-best fixed learner. A mean gain does not establish a small loss tail. Selected CV scores are optimistic in every world.</li>
+<li><strong>Hypothesis wording:</strong> the stored Holm calculation tests eight contrasts with retrospectively selected best-mean comparators. Review how this supports an “every individual learner” claim and any required comparator-selection/multiplicity treatment before publication. Changing the primary comparator requires a new prospective study, not relabeling this result.</li>
+<li><strong>Sharing terminology:</strong> <code>kappa=0</code> makes the immediate treatment effect stage-invariant, not necessarily the full sequential Q contrast. At <code>(x,y,state,prior)=(-1,-1,-1,0)</code>, exact optimal-continuation contrasts are <code>[-0.399054, -0.403100, -0.415000, -0.450000]</code>. Describe the generator accurately or add a genuinely shared-Q control in a separately specified study.</li>
+<li><strong>Penalty interpretation:</strong> the dial uses an unnormalized <code>X&#39;X + penalty</code> fit; a fixed lambda weakens relative to the data as N increases. The smallest lambda is “least pooled,” not exactly unpenalized. Review a normalized-loss sensitivity to separate sample-size effects from effective regularization.</li>
+<li><strong>Coverage scope:</strong> sharing-study naive selected-CV intervals are descriptive. Legacy RA frozen-policy inference results do not validate Stack-11 or breast intervals. Reliable interval coverage under the new primary question remains an open study aim.</li>
+<li><strong>Documentation:</strong> the historical architecture document still describes RA-only default registration and an older ensemble name. <code>CLAUDE.md</code> still says learned Stack-11 is the next study, although it has finished. Use current code and stored results for the meeting. The unsent professor draft&#39;s claim that no data-driven method can pass a hindsight-best comparison is too absolute.</li>
+</ul>
+<h2 id="section-11">6. Data inventory and what we still need</h2>
+<div class="table-wrap" tabindex="0" role="region" aria-label="Scrollable discussion table"><table>
+<thead>
+<tr>
+<th>Resource</th>
+<th>What is actually available here</th>
+<th>What it cannot yet supply / required next evidence</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Synthetic methods cohorts</td>
+<td>Complete simulated histories, known assignment and evaluation truth.</td>
+<td>Breast disease validity, real confounding, real toxicity or clinical efficacy.</td>
+</tr>
+<tr>
+<td>SEER breast summaries</td>
+<td>Incident-population demographic marginals.</td>
+<td>Decision-time joint population distribution; subtype sampling remains blocked by an unresolved table-total discrepancy.</td>
+</tr>
+<tr>
+<td>TCGA-BRCA metadata</td>
+<td>Selected research-cohort metadata; snapshot documents 1,098 cases.</td>
+<td>A complete metastatic sequential treatment-choice cohort or US representativeness.</td>
+</tr>
+<tr>
+<td>GENIE BPC breast</td>
+<td>Public guide and variable synopsis audited; published cohort 1,130.</td>
+<td>No patient-level breast cohort integrated. Need access, linkage, regimen-to-line rules, completeness and support. No administered doses; curated regimen PFS censors at the next regimen.</td>
+</tr>
+<tr>
+<td>MSK-CHORD</td>
+<td>Twenty released file headers audited, including dated ECOG, treatment, progression and marker schemas; original report lists 5,368 breast patients.</td>
+<td>Eligible subgroup N is unknown. No administered doses in inspected schema. Audit sequencing-based time origin and future-leaking global stage/metastasis summaries.</td>
+</tr>
+<tr>
+<td>Institutional collaborator / trial extract</td>
+<td>No longitudinal extract supplied.</td>
+<td>Dictionary and aggregate feasibility counts, then an appropriate patient-level extract; clinical annotations and permissions.</td>
+</tr>
+<tr>
+<td>Breast mechanistic simulator</td>
+<td>Draft virtual-population protocol.</td>
+<td>No implemented simulator or calibrated parameter distribution; D1–D4 unresolved.</td>
+</tr>
+<tr>
+<td>Communication profile / MatrAIx</td>
+<td>Proposed presentation-only testing.</td>
+<td>No implemented PCPP evidence/permission lifecycle or validated clinical probabilities. Optional, not a prerequisite for the methods paper.</td>
+</tr>
+</tbody></table></div>
+<p>The 18 brain/CNS acquisition files and their cleanup archive were permanently deleted; breast resources and historical research records remain. Demographic calibration cannot create treatment effects or confounding information. MSK contributes to GENIE: demonstrate patient disjointness before calling them independent validation cohorts.</p>
+<p><strong>Minimum data request to the collaborator/custodian:</strong></p>
+<ul>
+<li>Unique patient IDs, site/calendar period, eligibility, diagnosis and metastatic dates; de novo versus recurrent disease; reviewed treatment line.</li>
+<li>ER/PR/HER2 and other selected biomarkers, with specimen, measurement and result-availability dates; prior regimens and responses.</li>
+<li>Regimen components, start/stop dates, intended/received treatment, switching and discontinuation reasons; dose/unit/route/schedule if dose optimization is retained.</li>
+<li>Predecision disease burden, metastatic sites, ECOG, relevant organ function/comorbidity and recorded reasons for treatment choice; do not infer absence from missing fields.</li>
+<li>Dated response/progression, death, last known alive, follow-up contacts, toxicity and observation gaps; endpoint adjudication and missingness definitions.</li>
+<li>Aggregate eligible unique-patient counts by stage/action/history, later-stage retention, event counts, missingness/freshness, overlap across sources and candidate validation partitions. Total cohort N alone is insufficient.</li>
+</ul>
+<h2 id="section-12">7. Decisions to leave the meeting with</h2>
+<h3 id="section-13">Research decisions</h3>
+<div class="table-wrap" tabindex="0" role="region" aria-label="Scrollable discussion table"><table>
+<thead>
+<tr>
+<th>ID / priority</th>
+<th>Decision</th>
+<th>Current position / proposed discussion</th>
+<th>Owner</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>R1 / P0</td>
+<td>Primary paper question</td>
+<td>Recommend sharing reliability as the primary methods claim; Stack-11 as a separate aim or paper. Explicitly resolve the competition for confirmation effort.</td>
+<td>PI + professor</td>
+</tr>
+<tr>
+<td>R2 / P0</td>
+<td>Ensemble comparator and success criterion</td>
+<td>Decide fixed learner, CV-selected single or best-in-hindsight benchmark. Retain all as secondary references; the completed gate remains failed.</td>
+<td>Professor</td>
+</tr>
+<tr>
+<td>R3 / P0</td>
+<td>Meaning of stability and safety</td>
+<td>Define acceptable average loss and loss frequency; distinguish statistical loss from toxicity. Sharing confirmation already records its margins.</td>
+<td>Professor; oncologist for clinical margins</td>
+</tr>
+<tr>
+<td>R4 / P0</td>
+<td>Interval target and evaluation design</td>
+<td>Prefer frozen learned-policy value and paired differences on independent audit patients first; specify training/selection uncertainty, failures, widths and coverage.</td>
+<td>Professor</td>
+</tr>
+<tr>
+<td>R5 / P1</td>
+<td>Confirmation and follow-up</td>
+<td>Sharing confirmation is frozen, unlaunched. Resolve numerical/terminology caveats before publication; any altered method needs a versioned protocol and fresh seeds.</td>
+<td>PI + professor</td>
+</tr>
+<tr>
+<td>R6 / P1</td>
+<td>Meaning of new patients</td>
+<td>Existing sharing study covers one baseline-distribution shift. Decide additional same-population validation, response-mechanism shifts and later refitting studies separately.</td>
+<td>Professor</td>
+</tr>
+</tbody></table></div>
+<h3 id="section-14">All twelve unresolved clinical protocol items</h3>
+<div class="table-wrap" tabindex="0" role="region" aria-label="Scrollable discussion table"><table>
+<thead>
+<tr>
+<th>ID</th>
+<th>Item to decide</th>
+<th>Main owner</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>C1</td>
+<td>Population and eligibility; candidate HR+/HER2-negative metastatic setting remains provisional</td>
+<td>Oncologist + professor</td>
+</tr>
+<tr>
+<td>C2</td>
+<td>Treatment-line transition and whether at least two decisions are supportable</td>
+<td>Oncologist</td>
+</tr>
+<tr>
+<td>C3</td>
+<td>Time zero and assignment window</td>
+<td>Oncologist + professor</td>
+</tr>
+<tr>
+<td>C4</td>
+<td>Feasible action catalog and reference; regimen-only versus dose-specific scope</td>
+<td>Oncologist</td>
+</tr>
+<tr>
+<td>C5</td>
+<td>Endpoint, direction and horizon</td>
+<td>Oncologist + professor</td>
+</tr>
+<tr>
+<td>C6</td>
+<td>Progression, death, switching, discontinuation and other intercurrent events</td>
+<td>Oncologist + professor</td>
+</tr>
+<tr>
+<td>C7</td>
+<td>Confounding adjustment and observation/missingness model</td>
+<td>Professor + custodian</td>
+</tr>
+<tr>
+<td>C8</td>
+<td>Safety rules, required measurements and freshness</td>
+<td>Oncologist</td>
+</tr>
+<tr>
+<td>C9</td>
+<td>Primary comparator and acceptable loss</td>
+<td>Professor + oncologist</td>
+</tr>
+<tr>
+<td>C10</td>
+<td>Sample size and stage/action/history support</td>
+<td>Professor + custodian</td>
+</tr>
+<tr>
+<td>C11</td>
+<td>Data source and access</td>
+<td>Custodian + PI</td>
+</tr>
+<tr>
+<td>C12</td>
+<td>Development, selection, audit and final-evaluation partitions</td>
+<td>Professor</td>
+</tr>
+</tbody></table></div>
+<p>Also required: documented breast-oncologist, biostatistician and custodian reviews; verification of their authenticity; and an implemented breast workflow. Completing a checklist alone does not make the model ready.</p>
+<p><strong>Virtual-population D1–D4:</strong> fictional versus named/calibrated actions; regimen-line versus cycle-level decisions; allowed simulator dependencies; endpoint/horizon and toxicity treatment. These are separate from C1–C12 and should stay secondary unless simulation of breast mechanisms becomes a primary aim.</p>
+<h2 id="section-15">8. Recommended sequence and meeting outputs</h2>
+<ol>
+<li><strong>P0 — Agree on the scientific claim and evidence language.</strong> Record R1–R4; retain the Stack-11 failed gate, two numerical flags and clinical closure. Write an objective results report without waiting for a preferred interpretation.</li>
+<li><strong>P0 — Resolve breast feasibility.</strong> Obtain a source-specific dictionary and aggregate eligible/support counts; choose one clinically defensible decision and identify whether a second is possible.</li>
+<li><strong>P1 — Complete the selected methods study.</strong> Decide whether to launch the existing sharing confirmation. Plan calibrated independent-audit inference and targeted robustness work; do not treat the current CV interval as the answer.</li>
+<li><strong>P1 — Review simulation interpretation.</strong> Address Q-contrast sharing, penalty normalization, common-continuation interpretation and numerical reference disposition through explicit follow-up analyses/amendments.</li>
+<li><strong>P2 — Build breast adapters when the target/data are known.</strong> Implement and test history, endpoint, action and safety components; start with an auditable retrospective research workflow.</li>
+<li><strong>P3 — Consider mechanistic simulation and communication testing.</strong> Keep clinical truth, observed histories and presentation profiles separate.</li>
+</ol>
+<p>Suggested 60-minute agenda: current state (5 min), architecture/workflows (10), research evidence (15), clinical/data feasibility (15), decisions and owners (10), next deliverables (5).</p>
+<p>Leave with: one primary claim; comparator and margins; interval target; confirmation decision; named clinical/data reviewers; a concrete data request; and a dated action list. No email was sent and no confirmation study was launched during this review.</p>
+<h2 id="section-16">9. Review evidence and source index</h2>
+<p>Review checks: 8 routing tests and 4 baseline/import tests passed. The Stack-11 summary was reconstructed from all 1,680 records and matched, excluding wall-time/worker annotations. Sizing-input checks passed. Live default capabilities returned <code>can_score=false</code> and 17 gates. No full regression suite was rerun; the repository advertises 1,586 tests, which is not a new pass claim.</p>
+<ul>
+<li>Architecture: <a href="../src/treatmentrx/orchestrator/__init__.py">orchestrator</a>, <a href="../src/treatmentrx/diseases.py">registry</a>, <a href="TREATMENTRX_ARCHITECTURE_WORKFLOW_AND_PATIENT_SIMULATION.md">historical architecture</a>.</li>
+<li>Sharing: <a href="TERMINAL_SHARING_PROTOCOL_20261021.md">protocol</a>, <a href="TERMINAL_SHARING_RESULTS_20261021.md">results</a>, <a href="TERMINAL_SHARING_PROBE_RESULTS_20261021.md">probe</a>, <a href="TERMINAL_SHARING_CONFIRMATION_PROTOCOL_20261022.md">confirmation</a>, <a href="results/terminal_sharing_confirmation_manifest.json">launch manifest</a>.</li>
+<li>Ensemble: <a href="TERMINAL_HEADROOM_RESULTS_20261022.md">headroom</a>, <a href="TERMINAL_HEADROOM_AMENDMENT_20261022.md">family amendment</a>, <a href="TERMINAL_STACK_LEARNING_PROTOCOL_20261022.md">learned-weight protocol</a>, <a href="../artifacts/terminal-stack-learning-v1/summary.json">stored summary</a>, <a href="PROFESSOR_NOTE_STACK_RESULTS_20261022.md">unsent draft</a>.</li>
+<li>Breast: <a href="../examples/breast_focus_protocol_v1.json">clinical checklist</a>, <a href="BREAST_SOURCE_FIELD_AUDIT_20261020.md">field audit</a>, <a href="BREAST_DATA_FEASIBILITY_20261020.md">data feasibility</a>, <a href="BREAST_VIRTUAL_POPULATION_PROTOCOL_20261021.md">virtual-population draft</a>.</li>
+<li>Stack-11 summary SHA-256: <code>2d55ea1f08a0b9cc8bfe07e8014fd3296d68770d5864525582eb14b127c39634</code>.</li>
+<li>Stack-11 stored protocol SHA-256: <code>20eeb05230cccf015668b65987fbde25f6b6832b767cb7283ef2f7a6f40ea66b</code>.</li>
+</ul>
+<footer>Generated from the accompanying Markdown; body content preserved.<br>Source: TREATMENTRX_DISCUSSION_OUTLINE_EN_20261023.md<br>SHA-256: 4f600665ffda61fdcf935f08dd319681e2889bcfcedb969c500b8a758c481fbd</footer></main></div></body></html>
