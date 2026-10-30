@@ -347,7 +347,24 @@ Keep the default breast route closed, existing studies unchanged and the new wor
 | 4 | Tables and sampled narrative templates | Every statement derives from the correct patient's observed event history; disabling templates changes no numerical output |
 | 5, separate | Optional extension worlds (death and loss to follow-up, confounded assignment) or clinical feasibility report | No automatic promotion to clinical calibration; additional inputs/evidence explicitly checked |
 
-Proposed minimal files, not implemented:
+**Demo status (2026-10-30).** A working-defaults demo implements most of Steps 1b–2 and the policy side of Step 3, with fictional parameters and nothing frozen. It lives in `simulation/breast_agents/` (persona, world, engine, policies, exports, narratives) and runs with `python -m treatmentrx.feedback.breast_agent_demo`. It has:
+- persona agents drawn from the declared dependency graph;
+- worlds W0–W4 and the two decisions;
+- exact policy values, checked against an independent forward reference to about 1e-15;
+- the best same-information policy and a privileged oracle;
+- sampled patients that agree with the exact values within Monte Carlo error;
+- deterministic patient stories;
+- role-adherence and observed/truth boundary tests (`tests/test_breast_agents.py`).
+
+Not yet built:
+- a separate one-decision fixture (Step 1);
+- the all-inert persona check;
+- an exact value for U (sampled only);
+- learners trained on observed data: the regularized learner, and the library and Stack-11 adapter.
+
+Under these fictional parameters the best same-information policy raises R24 from 0.490 to 0.535 in W1, and hiding fitness (W4) costs only 0.0003, because activity and reported symptoms stand in for it. None of these numbers is evidence.
+
+Proposed minimal files (the demo implements `simulation/breast_agents/`; the study runner and world configuration remain to do):
 
 ```text
 simulation/breast_agents/
