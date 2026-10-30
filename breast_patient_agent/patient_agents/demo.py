@@ -1,6 +1,6 @@
 """Breast patient-agent demo: persona agents, two decisions, who recovers by 24 months.
 
-Opt-in research demo of `docs/BREAST_PATIENT_AGENT_SIMULATION_PLAN_20261023.md`
+Opt-in research demo of `breast_patient_agent/docs/BREAST_PATIENT_AGENT_SIMULATION_PLAN_20261023.md`
 at its working defaults. Every number is fictional; it shows how the simulator
 and policies behave, not how any real patient or treatment would. Nothing here
 is registered as a disease workflow or reachable from serving.
@@ -12,8 +12,8 @@ import json
 import math
 import statistics
 
-from treatmentrx.simulation.breast_agents import engine, exports, narratives, policies
-from treatmentrx.simulation.breast_agents.world import LEDGER, WORLDS, World
+from patient_agents import engine, exports, narratives, policies
+from patient_agents.world import LEDGER, WORLDS, World
 
 DEFAULT_SEED = 20261030
 
@@ -32,8 +32,8 @@ def policy_table(world):
 
 def integrity(world, sample_policy=policies.SIMPLE):
     """Exact tables against the independent forward reference, on every class."""
-    from treatmentrx.simulation.breast_agents import persona as personas
-    from treatmentrx.simulation.breast_agents.world import TRAIT_CELLS, miss_probability
+    from patient_agents import persona as personas
+    from patient_agents.world import TRAIT_CELLS, miss_probability
     worst, seen = 0., set()
     for persona in personas.distribution():
         reporting = persona.reporting if world.noisy else "typical"

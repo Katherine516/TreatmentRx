@@ -12,8 +12,8 @@ import math
 import statistics
 import unittest
 
-from treatmentrx.simulation.breast_agents import engine, exports, narratives, persona as personas, policies
-from treatmentrx.simulation.breast_agents.world import TRAIT_CELLS, World, miss_probability, trait_distribution
+from patient_agents import engine, exports, narratives, persona as personas, policies
+from patient_agents.world import TRAIT_CELLS, World, miss_probability, trait_distribution
 
 SEED = 7
 
@@ -43,7 +43,7 @@ class PersonaTests(unittest.TestCase):
 
 class ExactEngineTests(unittest.TestCase):
     def test_tables_match_the_independent_forward_reference(self):
-        from treatmentrx.feedback.breast_agent_demo import integrity
+        from patient_agents.demo import integrity
         for name in ("W1", "W2", "W3"):
             with self.subTest(world=name):
                 self.assertLess(integrity(World(name)), 1e-12)
@@ -159,7 +159,7 @@ class BoundaryTests(unittest.TestCase):
             self.assertEqual("full function: recovered" in text, bool(trace.outcome["recovered"]))
 
     def test_the_demo_runs_and_reports_fiction(self):
-        from treatmentrx.feedback.breast_agent_demo import render, run
+        from patient_agents.demo import render, run
         result = run("W0", 40, SEED, 2)
         self.assertTrue(result["fictional"])
         self.assertAlmostEqual(result["policies"][-2]["gain_vs_reference"], 0., places=12)

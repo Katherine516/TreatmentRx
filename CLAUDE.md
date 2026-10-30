@@ -20,7 +20,7 @@ translating prose; do not translate raw data or quoted source material in place.
 ## Commands
 
 ```bash
-PYTHONPATH=src python3 -m unittest discover -s tests    # 1615 tests, optional research tests need terminal-research extras
+PYTHONPATH=src python3 -m unittest discover -s tests    # 1599 tests, optional research tests need terminal-research extras
 PYTHONPATH=src python3 -m treatmentrx.cli demo          # one patient end to end
 PYTHONPATH=src python3 -m treatmentrx.cli evaluate      # estimator scorecard
 PYTHONPATH=src python3 -m treatmentrx.cli regimens      # synthetic dose-aware study + HTML case; research-only
@@ -99,9 +99,8 @@ PYTHONPATH=src python3 -m treatmentrx.feedback.benefit_stability       # assignm
 PYTHONPATH=src python3 -m treatmentrx.feedback.patient_benefit_study   # three-stage fictional patient-benefit world
 PYTHONPATH=src python3 -m treatmentrx.feedback.oncology_readiness --profile breast_hr_positive_her2_negative_metastatic
 #   draft oncology data contract; registers nothing
-PYTHONPATH=src python3 -m treatmentrx.feedback.breast_agent_demo --world W1
-#   fictional patient-agent demo (plan docs/BREAST_PATIENT_AGENT_SIMULATION_PLAN_20261023.md):
-#   personas, two decisions, exact policy values, who recovers by 24 months (~10s); W0-W4, --ledger
+PYTHONPATH=src:breast_patient_agent python3 -m patient_agents.demo --world W1
+#   fictional patient-agent demo; a sub-project with its own tests and docs (breast_patient_agent/README.md)
 PYTHONPATH=src python3 -m treatmentrx.feedback.contrast_revision       # dose-contrast selection
 PYTHONPATH=src python3 -m treatmentrx.feedback.profile_audit_sizing    # prospective audit sizing
 PYTHONPATH=src python3 -m treatmentrx.feedback.switching_revision      # boundary-aware continuation
@@ -247,6 +246,10 @@ treatmentrx/
                  legacy reference; closed or unknown diagnoses fail closed
   service.py     HTTP transport only, no clinical logic
 ```
+
+`breast_patient_agent/` is a self-contained sub-project (the fictional patient-agent
+simulation: its `patient_agents` package, tests and plan). It imports only the
+seeded streams from this package, and nothing here imports it.
 
 There was previously a second package (`precisionrx_agent`) implementing the same
 agent. It is gone. If you are tempted to add a parallel path, don't — the fork

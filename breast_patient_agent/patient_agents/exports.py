@@ -7,7 +7,7 @@ sidecar, for evaluation only.
 """
 from __future__ import annotations
 
-from treatmentrx.simulation.breast_agents.world import World, visible
+from patient_agents.world import World, visible
 
 LATENT_FIELDS = ("traits", "states", "steps", "hidden_persona")
 

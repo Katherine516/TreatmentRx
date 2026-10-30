@@ -282,7 +282,7 @@ Matching survival or response rates under usual care does not validate what happ
 
 ## 8. Resource priorities, reduced to the first question
 
-These are candidate uses, not accepted datasets. Descriptions draw on the source checks in the October 23 plan and October 26 review; access, release contents and patient-level completeness still require verification. The broader inventory remains in [the longitudinal catalog](BREAST_LONGITUDINAL_DATA_CATALOG_20261020.md); previously audited gaps are in [the field audit](BREAST_SOURCE_FIELD_AUDIT_20261020.md).
+These are candidate uses, not accepted datasets. Descriptions draw on the source checks in the October 23 plan and October 26 review; access, release contents and patient-level completeness still require verification. The broader inventory remains in [the longitudinal catalog](../../docs/BREAST_LONGITUDINAL_DATA_CATALOG_20261020.md); previously audited gaps are in [the field audit](../../docs/BREAST_SOURCE_FIELD_AUDIT_20261020.md).
 
 | Priority | Resource | Immediate task and limit |
 | --- | --- | --- |
@@ -335,7 +335,7 @@ Compute a same-observed-history benchmark in a declared finite policy class. A h
 
 ## 10. Implementation sequence and acceptance checks
 
-Keep the default breast route closed, existing studies unchanged and the new work opt-in. Reuse `simulation/population/streams.py` and exact-world testing patterns. Existing RA observation/feature filters are not breast models.
+Keep the default breast route closed, existing studies unchanged and the new work opt-in. Reuse TreatmentRx's `simulation/population/streams.py` and exact-world testing patterns; the sub-project depends on the main package only for those streams. Existing RA observation/feature filters are not breast models.
 
 | Step | Deliverable | Acceptance check |
 | --- | --- | --- |
@@ -347,14 +347,14 @@ Keep the default breast route closed, existing studies unchanged and the new wor
 | 4 | Tables and sampled narrative templates | Every statement derives from the correct patient's observed event history; disabling templates changes no numerical output |
 | 5, separate | Optional extension worlds (death and loss to follow-up, confounded assignment) or clinical feasibility report | No automatic promotion to clinical calibration; additional inputs/evidence explicitly checked |
 
-**Demo status (2026-10-30).** A working-defaults demo implements most of Steps 1b–2 and the policy side of Step 3, with fictional parameters and nothing frozen. It lives in `simulation/breast_agents/` (persona, world, engine, policies, exports, narratives) and runs with `python -m treatmentrx.feedback.breast_agent_demo`. It has:
+**Demo status (2026-10-30).** A working-defaults demo implements most of Steps 1b–2 and the policy side of Step 3, with fictional parameters and nothing frozen. It is a self-contained sub-project in `breast_patient_agent/`: the `patient_agents` package (persona, world, engine, policies, exports, narratives, demo), its tests and these documents; see `breast_patient_agent/README.md` for how to run it. It has:
 - persona agents drawn from the declared dependency graph;
 - worlds W0–W4 and the two decisions;
 - exact policy values, checked against an independent forward reference to about 1e-15;
 - the best same-information policy and a privileged oracle;
 - sampled patients that agree with the exact values within Monte Carlo error;
 - deterministic patient stories;
-- role-adherence and observed/truth boundary tests (`tests/test_breast_agents.py`).
+- role-adherence and observed/truth boundary tests.
 
 Not yet built:
 - a separate one-decision fixture (Step 1);
@@ -364,19 +364,18 @@ Not yet built:
 
 Under these fictional parameters the best same-information policy raises R24 from 0.490 to 0.535 in W1, and hiding fitness (W4) costs only 0.0003, because activity and reported symptoms stand in for it. None of these numbers is evidence.
 
-Proposed minimal files (the demo implements `simulation/breast_agents/`; the study runner and world configuration remain to do):
+Proposed minimal files (the demo implements most of `patient_agents/`; the study runner and world configuration remain to do), all inside the `breast_patient_agent/` sub-project:
 
 ```text
-simulation/breast_agents/
+patient_agents/
   contracts.py      state, action, event and observation definitions
   persona.py        attribute schema, dependency-graph tables and role grid
   world.py          population, transitions and common care rules
   engine.py         time/event handling and rollouts
   exports.py        observed histories; evaluator-only truth kept separate
   narratives.py     deterministic rendering, added last
-feedback/
-  breast_agent_study.py
-examples/
+  study.py          the prespecified study runner (to do)
+config/
   breast_agent_world_v1.json
 ```
 

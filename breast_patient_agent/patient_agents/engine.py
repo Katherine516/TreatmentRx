@@ -23,8 +23,8 @@ from collections import defaultdict
 from dataclasses import dataclass
 from functools import lru_cache
 
-from treatmentrx.simulation.breast_agents import persona as personas
-from treatmentrx.simulation.breast_agents.world import (
+from patient_agents import persona as personas
+from patient_agents.world import (
     ACTIONS1, ACTIONS2, MONTHS, STEPS, VERSION, adjuvant_multiplier, apply_burden, apply_function,
     attendance, burden_change, exposure, function_change, initial_states, miss_probability, observation1,
     observation2, outcome, recurrence, toxicity_next, trait_distribution, visible,
