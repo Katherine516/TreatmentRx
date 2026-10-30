@@ -23,8 +23,12 @@ breast_patient_agent/
     exports.py     what care records see versus the hidden truth
     narratives.py  deterministic patient stories
     demo.py        the runnable demo
+    datasets.py    clinician (logging) policies and the observed records they produce
+    learners.py    regularized backward Q-learning from those records
+    learning.py    learning study: learned policies valued exactly against the benchmark
   tests/
     test_patient_agents.py
+    test_learning.py
 ```
 
 The package imports only the seeded random streams from TreatmentRx
@@ -47,10 +51,26 @@ about 10 seconds.
 PYTHONPATH=src:breast_patient_agent python3 -m unittest discover -s breast_patient_agent/tests
 ```
 
-These 16 tests are separate from the main TreatmentRx suite. They check that the
+These 25 tests are separate from the main TreatmentRx suite. They check that the
 exact values agree with an independent forward calculation, sampled patients
 agree with the exact values, each persona attribute does only what its role
-declares, and policies never see hidden truth.
+declares, policies never see hidden truth, training records hold only observed
+fields with the clinician's true propensities, and a logging clinician's exact
+value matches its samples.
+
+## Learning from data
+
+```bash
+PYTHONPATH=src:breast_patient_agent python3 -m patient_agents.learning --replicates 20 --jobs 8
+```
+
+Two fictional clinicians generate training records: one randomizes 50:50 at
+each decision, the other follows a confounded standard of care using only what
+it records, with every action kept at 10% or more. A ridge-penalized backward
+Q-learner (penalty chosen by 5-fold CV, never by the benchmark) is fitted to each
+training cohort, and the resulting policy is valued exactly, so regret against
+the best same-information policy carries no evaluation noise. Options:
+`--worlds`, `--clinicians`, `--replicates`, `--patients`, `--jobs`, `--json PATH`.
 
 ## What the demo shows
 

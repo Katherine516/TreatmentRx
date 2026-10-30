@@ -360,9 +360,20 @@ Not yet built:
 - a separate one-decision fixture (Step 1);
 - the all-inert persona check;
 - an exact value for U (sampled only);
-- learners trained on observed data: the regularized learner, and the library and Stack-11 adapter.
+- the library and Stack-11 adapter.
 
 Under these fictional parameters the best same-information policy raises R24 from 0.490 to 0.535 in W1, and hiding fitness (W4) costs only 0.0003, because activity and reported symptoms stand in for it. None of these numbers is evidence.
+
+**Learning from data (2026-10-30, working defaults, not frozen).** `datasets.py` adds two logging clinicians, randomized 50:50 and a confounded standard of care that uses only recorded fields with every action kept at 10% or more; records carry only observed fields and the logged propensities. `learners.py` is a ridge-penalized backward Q-learner (linear, every history feature interacted with the action, penalty by 5-fold CV), and `learning.py` values each learned policy exactly. Over 20 training cohorts per cell, regret against the best same-information policy was:
+
+| N | W0 | W1 | W2 | W3 | W4 |
+| --- | --- | --- | --- | --- | --- |
+| 1,000, randomized | .017 | .011 | .015 | .013 | .012 |
+| 1,000, standard of care | .015 | .016 | .017 | .016 | .016 |
+| 4,000, randomized | .010 | .006 | .007 | .007 | .006 |
+| 4,000, standard of care | .012 | .010 | .009 | .008 | .009 |
+
+The learned policy beat the fixed reference in every cohort of W1–W4, but at N = 1,000 it beat the simple observed rule in at most 1 of 20 cohorts in each of W1–W4, and at N = 4,000 in at most 4 of 20. The simple rule already captures about 90% of the available gain (0.531 of 0.535 in W1), leaving 0.004 of headroom above it. In W0, where the fixed reference is optimal, learning costs 0.010–0.017. In W1–W4 the confounded clinician's data cost a further 0.001–0.005 of regret. As configured, this world rewards the obvious rule and leaves little room to tell learners apart; a world meant for the learner-combination gate needs more headroom above the simple rule.
 
 Proposed minimal files (the demo implements most of `patient_agents/`; the study runner and world configuration remain to do), all inside the `breast_patient_agent/` sub-project:
 

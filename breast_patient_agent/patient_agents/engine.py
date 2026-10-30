@@ -197,6 +197,13 @@ def info2(first, a1, obs2):
     return dict(first, a1=a1, obs2=obs2)
 
 
+def _actions(policy, stage, info):
+    """(action, probability) pairs; a stochastic logging policy is valued exactly too."""
+    if getattr(policy, "stochastic", False):
+        return [(a, p) for a, p in policy.probabilities(stage, info).items() if p]
+    return [((policy.first(info) if stage == 1 else policy.second(info)), 1.)]
+
+
 def evaluate(world, policy, group=None):
     """Exact expected outcomes over all patients, overall or by a persona grouping."""
     totals = defaultdict(lambda: [0.]*(1 + len(OUTCOMES)))
@@ -204,11 +211,11 @@ def evaluate(world, policy, group=None):
         acc = totals[g]
         for o1, by_a1 in table.items():
             first = info1(seen, o1, truth)
-            a1 = policy.first(first)
-            for o2, by_a2 in by_a1[a1].items():
-                entry = by_a2[policy.second(info2(first, a1, o2))]
-                for i, v in enumerate(entry):
-                    acc[i] += weight*v
+            for a1, p1 in _actions(policy, 1, first):
+                for o2, by_a2 in by_a1[a1].items():
+                    for a2, p2 in _actions(policy, 2, info2(first, a1, o2)):
+                        for i, v in enumerate(by_a2[a2]):
+                            acc[i] += weight*p1*p2*v
     return {g: dict(share=t[0], **{name: t[i + 1]/t[0] for i, name in enumerate(OUTCOMES)})
             for g, t in totals.items()}
 
@@ -302,6 +309,21 @@ class Trace:
     outcome: dict
 
 
+def _choose(policy, stage, info, eligible, pathway, uniform):
+    """(action, probability it had). Ineligible patients follow the common pathway.
+
+    A stochastic policy, such as a logging clinician, draws from its own
+    probabilities with an assignment stream that no clinical draw shares.
+    """
+    if not eligible:
+        return pathway, 1.
+    if getattr(policy, "stochastic", False):
+        probabilities = policy.probabilities(stage, info)
+        action = personas.draw(probabilities, uniform)
+        return action, probabilities[action]
+    return (policy.first(info) if stage == 1 else policy.second(info)), 1.
+
+
 def simulate_patient(world, policy, seed, index, persona=None, traits=None):
     """Draw and follow one patient. Draws are keyed by patient, step and event,
     never by policy, so every policy meets the same patient and the same luck."""
@@ -325,14 +347,14 @@ def simulate_patient(world, policy, seed, index, persona=None, traits=None):
             o1 = personas.draw(observation1(world, reporting, state), u("observation", 1, "decision1"))
             first = info1(seen, o1, truth)
             eligible = not state[4]
-            a1 = policy.first(first) if eligible else "continue"
-            decisions.append(dict(decision=1, month=month, action=a1, eligible=eligible))
+            a1, p1 = _choose(policy, 1, first, eligible, "continue", u("assignment", 1, "decision1"))
+            decisions.append(dict(decision=1, month=month, action=a1, eligible=eligible, propensity=p1))
             observed.append(dict(decision=1, response=o1[0], toxicity=o1[1], symptoms=o1[2]))
         if step == "adjuvant_1":
             o2 = personas.draw(observation2(world, reporting, state), u("observation", 2, "decision2"))
             eligible = not state[4]
-            a2 = policy.second(info2(first, a1, o2)) if eligible else "standard"
-            decisions.append(dict(decision=2, month=month, action=a2, eligible=eligible))
+            a2, p2 = _choose(policy, 2, info2(first, a1, o2), eligible, "standard", u("assignment", 2, "decision2"))
+            decisions.append(dict(decision=2, month=month, action=a2, eligible=eligible, propensity=p2))
             observed.append(dict(decision=2, residual=o2[0], toxicity=o2[1], symptoms=o2[2]))
         if phase == "preop":
             action = a1 if step != "preop_1" else "continue"
