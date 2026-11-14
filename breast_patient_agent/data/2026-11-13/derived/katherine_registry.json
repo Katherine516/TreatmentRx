@@ -1,0 +1,6445 @@
+{
+ "adverse_event_frequency_threshold_percent": 5.0,
+ "adverse_event_note": "AE(s): SE Population. All-cause mortality: ITT population.1 participant randomized to trastuzumab arm was untreated, later re-randomized to T-DM1 arm \\& received treatment. Another participant in trastuzumab arm received 13 cycles of trastuzumab \\& 1 of T-DM1. Both these participants were included in the trastuzumab ITT population \\& T-DM1 safety analysis (SA). 1 participant in T-DM1 arm received 9 cycles of trastuzumab \\& included in trastuzumab SA.",
+ "adverse_event_time_frame": "From signing of informed consent till the end of follow-up (up to approximately 131 months)",
+ "adverse_event_totals": [
+  {
+   "arm": "Trastuzumab",
+   "deaths": 126,
+   "deaths_at_risk": 743,
+   "other_affected": 633,
+   "other_at_risk": 720,
+   "serious_affected": 58,
+   "serious_at_risk": 720
+  },
+  {
+   "arm": "Trastuzumab Emtansine",
+   "deaths": 94,
+   "deaths_at_risk": 743,
+   "other_affected": 719,
+   "other_at_risk": 740,
+   "serious_affected": 94,
+   "serious_at_risk": 740
+  }
+ ],
+ "adverse_events": [
+  {
+   "affected": 1,
+   "arm": "Trastuzumab",
+   "at_risk": 720,
+   "organ_system": "Cardiac disorders",
+   "proportion": 0.001388888888888889,
+   "serious": true,
+   "term": "ATRIAL FIBRILLATION"
+  },
+  {
+   "affected": 0,
+   "arm": "Trastuzumab Emtansine",
+   "at_risk": 740,
+   "organ_system": "Cardiac disorders",
+   "proportion": 0.0,
+   "serious": true,
+   "term": "ATRIAL FIBRILLATION"
+  },
+  {
+   "affected": 3,
+   "arm": "Trastuzumab",
+   "at_risk": 720,
+   "organ_system": "Cardiac disorders",
+   "proportion": 0.004166666666666667,
+   "serious": true,
+   "term": "CARDIAC FAILURE"
+  },
+  {
+   "affected": 2,
+   "arm": "Trastuzumab Emtansine",
+   "at_risk": 740,
+   "organ_system": "Cardiac disorders",
+   "proportion": 0.002702702702702703,
+   "serious": true,
+   "term": "CARDIAC FAILURE"
+  },
+  {
+   "affected": 1,
+   "arm": "Trastuzumab",
+   "at_risk": 720,
+   "organ_system": "Cardiac disorders",
+   "proportion": 0.001388888888888889,
+   "serious": true,
+   "term": "CARDIOGENIC SHOCK"
+  },
+  {
+   "affected": 0,
+   "arm": "Trastuzumab Emtansine",
+   "at_risk": 740,
+   "organ_system": "Cardiac disorders",
+   "proportion": 0.0,
+   "serious": true,
+   "term": "CARDIOGENIC SHOCK"
+  },
+  {
+   "affected": 1,
+   "arm": "Trastuzumab",
+   "at_risk": 720,
+   "organ_system": "Cardiac disorders",
+   "proportion": 0.001388888888888889,
+   "serious": true,
+   "term": "PERICARDITIS"
+  },
+  {
+   "affected": 0,
+   "arm": "Trastuzumab Emtansine",
+   "at_risk": 740,
+   "organ_system": "Cardiac disorders",
+   "proportion": 0.0,
+   "serious": true,
+   "term": "PERICARDITIS"
+  },
+  {
+   "affected": 0,
+   "arm": "Trastuzumab",
+   "at_risk": 720,
+   "organ_system": "Eye disorders",
+   "proportion": 0.0,
+   "serious": true,
+   "term": "VISION BLURRED"
+  },
+  {
+   "affected": 1,
+   "arm": "Trastuzumab Emtansine",
+   "at_risk": 740,
+   "organ_system": "Eye disorders",
+   "proportion": 0.0013513513513513514,
+   "serious": true,
+   "term": "VISION BLURRED"
+  },
+  {
+   "affected": 1,
+   "arm": "Trastuzumab",
+   "at_risk": 720,
+   "organ_system": "Gastrointestinal disorders",
+   "proportion": 0.001388888888888889,
+   "serious": true,
+   "term": "ABDOMINAL PAIN"
+  },
+  {
+   "affected": 3,
+   "arm": "Trastuzumab Emtansine",
+   "at_risk": 740,
+   "organ_system": "Gastrointestinal disorders",
+   "proportion": 0.004054054054054054,
+   "serious": true,
+   "term": "ABDOMINAL PAIN"
+  },
+  {
+   "affected": 0,
+   "arm": "Trastuzumab",
+   "at_risk": 720,
+   "organ_system": "Gastrointestinal disorders",
+   "proportion": 0.0,
+   "serious": true,
+   "term": "COLITIS"
+  },
+  {
+   "affected": 1,
+   "arm": "Trastuzumab Emtansine",
+   "at_risk": 740,
+   "organ_system": "Gastrointestinal disorders",
+   "proportion": 0.0013513513513513514,
+   "serious": true,
+   "term": "COLITIS"
+  },
+  {
+   "affected": 1,
+   "arm": "Trastuzumab",
+   "at_risk": 720,
+   "organ_system": "Gastrointestinal disorders",
+   "proportion": 0.001388888888888889,
+   "serious": true,
+   "term": "DIARRHOEA"
+  },
+  {
+   "affected": 1,
+   "arm": "Trastuzumab Emtansine",
+   "at_risk": 740,
+   "organ_system": "Gastrointestinal disorders",
+   "proportion": 0.0013513513513513514,
+   "serious": true,
+   "term": "DIARRHOEA"
+  },
+  {
+   "affected": 1,
+   "arm": "Trastuzumab",
+   "at_risk": 720,
+   "organ_system": "Gastrointestinal disorders",
+   "proportion": 0.001388888888888889,
+   "serious": true,
+   "term": "HAEMORRHOIDS"
+  },
+  {
+   "affected": 0,
+   "arm": "Trastuzumab Emtansine",
+   "at_risk": 740,
+   "organ_system": "Gastrointestinal disorders",
+   "proportion": 0.0,
+   "serious": true,
+   "term": "HAEMORRHOIDS"
+  },
+  {
+   "affected": 0,
+   "arm": "Trastuzumab",
+   "at_risk": 720,
+   "organ_system": "Gastrointestinal disorders",
+   "proportion": 0.0,
+   "serious": true,
+   "term": "ILEAL PERFORATION"
+  },
+  {
+   "affected": 1,
+   "arm": "Trastuzumab Emtansine",
+   "at_risk": 740,
+   "organ_system": "Gastrointestinal disorders",
+   "proportion": 0.0013513513513513514,
+   "serious": true,
+   "term": "ILEAL PERFORATION"
+  },
+  {
+   "affected": 0,
+   "arm": "Trastuzumab",
+   "at_risk": 720,
+   "organ_system": "Gastrointestinal disorders",
+   "proportion": 0.0,
+   "serious": true,
+   "term": "IMPAIRED GASTRIC EMPTYING"
+  },
+  {
+   "affected": 1,
+   "arm": "Trastuzumab Emtansine",
+   "at_risk": 740,
+   "organ_system": "Gastrointestinal disorders",
+   "proportion": 0.0013513513513513514,
+   "serious": true,
+   "term": "IMPAIRED GASTRIC EMPTYING"
+  },
+  {
+   "affected": 0,
+   "arm": "Trastuzumab",
+   "at_risk": 720,
+   "organ_system": "Gastrointestinal disorders",
+   "proportion": 0.0,
+   "serious": true,
+   "term": "LARGE INTESTINAL OBSTRUCTION"
+  },
+  {
+   "affected": 1,
+   "arm": "Trastuzumab Emtansine",
+   "at_risk": 740,
+   "organ_system": "Gastrointestinal disorders",
+   "proportion": 0.0013513513513513514,
+   "serious": true,
+   "term": "LARGE INTESTINAL OBSTRUCTION"
+  },
+  {
+   "affected": 1,
+   "arm": "Trastuzumab",
+   "at_risk": 720,
+   "organ_system": "Gastrointestinal disorders",
+   "proportion": 0.001388888888888889,
+   "serious": true,
+   "term": "NAUSEA"
+  },
+  {
+   "affected": 1,
+   "arm": "Trastuzumab Emtansine",
+   "at_risk": 740,
+   "organ_system": "Gastrointestinal disorders",
+   "proportion": 0.0013513513513513514,
+   "serious": true,
+   "term": "NAUSEA"
+  },
+  {
+   "affected": 1,
+   "arm": "Trastuzumab",
+   "at_risk": 720,
+   "organ_system": "Gastrointestinal disorders",
+   "proportion": 0.001388888888888889,
+   "serious": true,
+   "term": "PANCREATITIS"
+  },
+  {
+   "affected": 0,
+   "arm": "Trastuzumab Emtansine",
+   "at_risk": 740,
+   "organ_system": "Gastrointestinal disorders",
+   "proportion": 0.0,
+   "serious": true,
+   "term": "PANCREATITIS"
+  },
+  {
+   "affected": 2,
+   "arm": "Trastuzumab",
+   "at_risk": 720,
+   "organ_system": "Gastrointestinal disorders",
+   "proportion": 0.002777777777777778,
+   "serious": true,
+   "term": "VOMITING"
+  },
+  {
+   "affected": 3,
+   "arm": "Trastuzumab Emtansine",
+   "at_risk": 740,
+   "organ_system": "Gastrointestinal disorders",
+   "proportion": 0.004054054054054054,
+   "serious": true,
+   "term": "VOMITING"
+  },
+  {
+   "affected": 1,
+   "arm": "Trastuzumab",
+   "at_risk": 720,
+   "organ_system": "General disorders",
+   "proportion": 0.001388888888888889,
+   "serious": true,
+   "term": "INFLUENZA LIKE ILLNESS"
+  },
+  {
+   "affected": 0,
+   "arm": "Trastuzumab Emtansine",
+   "at_risk": 740,
+   "organ_system": "General disorders",
+   "proportion": 0.0,
+   "serious": true,
+   "term": "INFLUENZA LIKE ILLNESS"
+  },
+  {
+   "affected": 1,
+   "arm": "Trastuzumab",
+   "at_risk": 720,
+   "organ_system": "General disorders",
+   "proportion": 0.001388888888888889,
+   "serious": true,
+   "term": "NON-CARDIAC CHEST PAIN"
+  },
+  {
+   "affected": 3,
+   "arm": "Trastuzumab Emtansine",
+   "at_risk": 740,
+   "organ_system": "General disorders",
+   "proportion": 0.004054054054054054,
+   "serious": true,
+   "term": "NON-CARDIAC CHEST PAIN"
+  },
+  {
+   "affected": 0,
+   "arm": "Trastuzumab",
+   "at_risk": 720,
+   "organ_system": "General disorders",
+   "proportion": 0.0,
+   "serious": true,
+   "term": "PYREXIA"
+  },
+  {
+   "affected": 1,
+   "arm": "Trastuzumab Emtansine",
+   "at_risk": 740,
+   "organ_system": "General disorders",
+   "proportion": 0.0013513513513513514,
+   "serious": true,
+   "term": "PYREXIA"
+  },
+  {
+   "affected": 1,
+   "arm": "Trastuzumab",
+   "at_risk": 720,
+   "organ_system": "General disorders",
+   "proportion": 0.001388888888888889,
+   "serious": true,
+   "term": "SYSTEMIC INFLAMMATORY RESPONSE SYNDROME"
+  },
+  {
+   "affected": 0,
+   "arm": "Trastuzumab Emtansine",
+   "at_risk": 740,
+   "organ_system": "General disorders",
+   "proportion": 0.0,
+   "serious": true,
+   "term": "SYSTEMIC INFLAMMATORY RESPONSE SYNDROME"
+  },
+  {
+   "affected": 1,
+   "arm": "Trastuzumab",
+   "at_risk": 720,
+   "organ_system": "Hepatobiliary disorders",
+   "proportion": 0.001388888888888889,
+   "serious": true,
+   "term": "CHOLECYSTITIS"
+  },
+  {
+   "affected": 1,
+   "arm": "Trastuzumab Emtansine",
+   "at_risk": 740,
+   "organ_system": "Hepatobiliary disorders",
+   "proportion": 0.0013513513513513514,
+   "serious": true,
+   "term": "CHOLECYSTITIS"
+  },
+  {
+   "affected": 1,
+   "arm": "Trastuzumab",
+   "at_risk": 720,
+   "organ_system": "Hepatobiliary disorders",
+   "proportion": 0.001388888888888889,
+   "serious": true,
+   "term": "GALLBLADDER POLYP"
+  },
+  {
+   "affected": 0,
+   "arm": "Trastuzumab Emtansine",
+   "at_risk": 740,
+   "organ_system": "Hepatobiliary disorders",
+   "proportion": 0.0,
+   "serious": true,
+   "term": "GALLBLADDER POLYP"
+  },
+  {
+   "affected": 0,
+   "arm": "Trastuzumab",
+   "at_risk": 720,
+   "organ_system": "Hepatobiliary disorders",
+   "proportion": 0.0,
+   "serious": true,
+   "term": "HEPATIC CYST"
+  },
+  {
+   "affected": 1,
+   "arm": "Trastuzumab Emtansine",
+   "at_risk": 740,
+   "organ_system": "Hepatobiliary disorders",
+   "proportion": 0.0013513513513513514,
+   "serious": true,
+   "term": "HEPATIC CYST"
+  },
+  {
+   "affected": 0,
+   "arm": "Trastuzumab",
+   "at_risk": 720,
+   "organ_system": "Hepatobiliary disorders",
+   "proportion": 0.0,
+   "serious": true,
+   "term": "HEPATITIS"
+  },
+  {
+   "affected": 1,
+   "arm": "Trastuzumab Emtansine",
+   "at_risk": 740,
+   "organ_system": "Hepatobiliary disorders",
+   "proportion": 0.0013513513513513514,
+   "serious": true,
+   "term": "HEPATITIS"
+  },
+  {
+   "affected": 0,
+   "arm": "Trastuzumab",
+   "at_risk": 720,
+   "organ_system": "Hepatobiliary disorders",
+   "proportion": 0.0,
+   "serious": true,
+   "term": "NODULAR REGENERATIVE HYPERPLASIA"
+  },
+  {
+   "affected": 2,
+   "arm": "Trastuzumab Emtansine",
+   "at_risk": 740,
+   "organ_system": "Hepatobiliary disorders",
+   "proportion": 0.002702702702702703,
+   "serious": true,
+   "term": "NODULAR REGENERATIVE HYPERPLASIA"
+  },
+  {
+   "affected": 0,
+   "arm": "Trastuzumab",
+   "at_risk": 720,
+   "organ_system": "Immune system disorders",
+   "proportion": 0.0,
+   "serious": true,
+   "term": "HYPERSENSITIVITY"
+  },
+  {
+   "affected": 4,
+   "arm": "Trastuzumab Emtansine",
+   "at_risk": 740,
+   "organ_system": "Immune system disorders",
+   "proportion": 0.005405405405405406,
+   "serious": true,
+   "term": "HYPERSENSITIVITY"
+  },
+  {
+   "affected": 0,
+   "arm": "Trastuzumab",
+   "at_risk": 720,
+   "organ_system": "Infections and infestations",
+   "proportion": 0.0,
+   "serious": true,
+   "term": "ABSCESS INTESTINAL"
+  },
+  {
+   "affected": 1,
+   "arm": "Trastuzumab Emtansine",
+   "at_risk": 740,
+   "organ_system": "Infections and infestations",
+   "proportion": 0.0013513513513513514,
+   "serious": true,
+   "term": "ABSCESS INTESTINAL"
+  },
+  {
+   "affected": 0,
+   "arm": "Trastuzumab",
+   "at_risk": 720,
+   "organ_system": "Infections and infestations",
+   "proportion": 0.0,
+   "serious": true,
+   "term": "APPENDICITIS"
+  },
+  {
+   "affected": 2,
+   "arm": "Trastuzumab Emtansine",
+   "at_risk": 740,
+   "organ_system": "Infections and infestations",
+   "proportion": 0.002702702702702703,
+   "serious": true,
+   "term": "APPENDICITIS"
+  },
+  {
+   "affected": 1,
+   "arm": "Trastuzumab",
+   "at_risk": 720,
+   "organ_system": "Infections and infestations",
+   "proportion": 0.001388888888888889,
+   "serious": true,
+   "term": "BRONCHITIS"
+  },
+  {
+   "affected": 3,
+   "arm": "Trastuzumab Emtansine",
+   "at_risk": 740,
+   "organ_system": "Infections and infestations",
+   "proportion": 0.004054054054054054,
+   "serious": true,
+   "term": "BRONCHITIS"
+  },
+  {
+   "affected": 2,
+   "arm": "Trastuzumab",
+   "at_risk": 720,
+   "organ_system": "Infections and infestations",
+   "proportion": 0.002777777777777778,
+   "serious": true,
+   "term": "CELLULITIS"
+  },
+  {
+   "affected": 1,
+   "arm": "Trastuzumab Emtansine",
+   "at_risk": 740,
+   "organ_system": "Infections and infestations",
+   "proportion": 0.0013513513513513514,
+   "serious": true,
+   "term": "CELLULITIS"
+  },
+  {
+   "affected": 1,
+   "arm": "Trastuzumab",
+   "at_risk": 720,
+   "organ_system": "Infections and infestations",
+   "proportion": 0.001388888888888889,
+   "serious": true,
+   "term": "CYSTITIS"
+  },
+  {
+   "affected": 0,
+   "arm": "Trastuzumab Emtansine",
+   "at_risk": 740,
+   "organ_system": "Infections and infestations",
+   "proportion": 0.0,
+   "serious": true,
+   "term": "CYSTITIS"
+  },
+  {
+   "affected": 0,
+   "arm": "Trastuzumab",
+   "at_risk": 720,
+   "organ_system": "Infections and infestations",
+   "proportion": 0.0,
+   "serious": true,
+   "term": "DEVICE RELATED INFECTION"
+  },
+  {
+   "affected": 5,
+   "arm": "Trastuzumab Emtansine",
+   "at_risk": 740,
+   "organ_system": "Infections and infestations",
+   "proportion": 0.006756756756756757,
+   "serious": true,
+   "term": "DEVICE RELATED INFECTION"
+  },
+  {
+   "affected": 0,
+   "arm": "Trastuzumab",
+   "at_risk": 720,
+   "organ_system": "Infections and infestations",
+   "proportion": 0.0,
+   "serious": true,
+   "term": "DIVERTICULITIS"
+  },
+  {
+   "affected": 1,
+   "arm": "Trastuzumab Emtansine",
+   "at_risk": 740,
+   "organ_system": "Infections and infestations",
+   "proportion": 0.0013513513513513514,
+   "serious": true,
+   "term": "DIVERTICULITIS"
+  },
+  {
+   "affected": 1,
+   "arm": "Trastuzumab",
+   "at_risk": 720,
+   "organ_system": "Infections and infestations",
+   "proportion": 0.001388888888888889,
+   "serious": true,
+   "term": "ENTEROCOLITIS INFECTIOUS"
+  },
+  {
+   "affected": 0,
+   "arm": "Trastuzumab Emtansine",
+   "at_risk": 740,
+   "organ_system": "Infections and infestations",
+   "proportion": 0.0,
+   "serious": true,
+   "term": "ENTEROCOLITIS INFECTIOUS"
+  },
+  {
+   "affected": 0,
+   "arm": "Trastuzumab",
+   "at_risk": 720,
+   "organ_system": "Infections and infestations",
+   "proportion": 0.0,
+   "serious": true,
+   "term": "GASTROENTERITIS"
+  },
+  {
+   "affected": 2,
+   "arm": "Trastuzumab Emtansine",
+   "at_risk": 740,
+   "organ_system": "Infections and infestations",
+   "proportion": 0.002702702702702703,
+   "serious": true,
+   "term": "GASTROENTERITIS"
+  },
+  {
+   "affected": 1,
+   "arm": "Trastuzumab",
+   "at_risk": 720,
+   "organ_system": "Infections and infestations",
+   "proportion": 0.001388888888888889,
+   "serious": true,
+   "term": "IMPLANT SITE CELLULITIS"
+  },
+  {
+   "affected": 0,
+   "arm": "Trastuzumab Emtansine",
+   "at_risk": 740,
+   "organ_system": "Infections and infestations",
+   "proportion": 0.0,
+   "serious": true,
+   "term": "IMPLANT SITE CELLULITIS"
+  },
+  {
+   "affected": 0,
+   "arm": "Trastuzumab",
+   "at_risk": 720,
+   "organ_system": "Infections and infestations",
+   "proportion": 0.0,
+   "serious": true,
+   "term": "INFECTED SEROMA"
+  },
+  {
+   "affected": 1,
+   "arm": "Trastuzumab Emtansine",
+   "at_risk": 740,
+   "organ_system": "Infections and infestations",
+   "proportion": 0.0013513513513513514,
+   "serious": true,
+   "term": "INFECTED SEROMA"
+  },
+  {
+   "affected": 0,
+   "arm": "Trastuzumab",
+   "at_risk": 720,
+   "organ_system": "Infections and infestations",
+   "proportion": 0.0,
+   "serious": true,
+   "term": "INFLUENZA"
+  },
+  {
+   "affected": 1,
+   "arm": "Trastuzumab Emtansine",
+   "at_risk": 740,
+   "organ_system": "Infections and infestations",
+   "proportion": 0.0013513513513513514,
+   "serious": true,
+   "term": "INFLUENZA"
+  },
+  {
+   "affected": 6,
+   "arm": "Trastuzumab",
+   "at_risk": 720,
+   "organ_system": "Infections and infestations",
+   "proportion": 0.008333333333333333,
+   "serious": true,
+   "term": "MASTITIS"
+  },
+  {
+   "affected": 8,
+   "arm": "Trastuzumab Emtansine",
+   "at_risk": 740,
+   "organ_system": "Infections and infestations",
+   "proportion": 0.010810810810810811,
+   "serious": true,
+   "term": "MASTITIS"
+  },
+  {
+   "affected": 1,
+   "arm": "Trastuzumab",
+   "at_risk": 720,
+   "organ_system": "Infections and infestations",
+   "proportion": 0.001388888888888889,
+   "serious": true,
+   "term": "PERIRECTAL ABSCESS"
+  },
+  {
+   "affected": 0,
+   "arm": "Trastuzumab Emtansine",
+   "at_risk": 740,
+   "organ_system": "Infections and infestations",
+   "proportion": 0.0,
+   "serious": true,
+   "term": "PERIRECTAL ABSCESS"
+  },
+  {
+   "affected": 2,
+   "arm": "Trastuzumab",
+   "at_risk": 720,
+   "organ_system": "Infections and infestations",
+   "proportion": 0.002777777777777778,
+   "serious": true,
+   "term": "PNEUMONIA"
+  },
+  {
+   "affected": 6,
+   "arm": "Trastuzumab Emtansine",
+   "at_risk": 740,
+   "organ_system": "Infections and infestations",
+   "proportion": 0.008108108108108109,
+   "serious": true,
+   "term": "PNEUMONIA"
+  },
+  {
+   "affected": 1,
+   "arm": "Trastuzumab",
+   "at_risk": 720,
+   "organ_system": "Infections and infestations",
+   "proportion": 0.001388888888888889,
+   "serious": true,
+   "term": "SKIN INFECTION"
+  },
+  {
+   "affected": 2,
+   "arm": "Trastuzumab Emtansine",
+   "at_risk": 740,
+   "organ_system": "Infections and infestations",
+   "proportion": 0.002702702702702703,
+   "serious": true,
+   "term": "SKIN INFECTION"
+  },
+  {
+   "affected": 0,
+   "arm": "Trastuzumab",
+   "at_risk": 720,
+   "organ_system": "Infections and infestations",
+   "proportion": 0.0,
+   "serious": true,
+   "term": "STAPHYLOCOCCAL BACTERAEMIA"
+  },
+  {
+   "affected": 1,
+   "arm": "Trastuzumab Emtansine",
+   "at_risk": 740,
+   "organ_system": "Infections and infestations",
+   "proportion": 0.0013513513513513514,
+   "serious": true,
+   "term": "STAPHYLOCOCCAL BACTERAEMIA"
+  },
+  {
+   "affected": 0,
+   "arm": "Trastuzumab",
+   "at_risk": 720,
+   "organ_system": "Infections and infestations",
+   "proportion": 0.0,
+   "serious": true,
+   "term": "TONSILLITIS"
+  },
+  {
+   "affected": 1,
+   "arm": "Trastuzumab Emtansine",
+   "at_risk": 740,
+   "organ_system": "Infections and infestations",
+   "proportion": 0.0013513513513513514,
+   "serious": true,
+   "term": "TONSILLITIS"
+  },
+  {
+   "affected": 2,
+   "arm": "Trastuzumab",
+   "at_risk": 720,
+   "organ_system": "Infections and infestations",
+   "proportion": 0.002777777777777778,
+   "serious": true,
+   "term": "URINARY TRACT INFECTION"
+  },
+  {
+   "affected": 1,
+   "arm": "Trastuzumab Emtansine",
+   "at_risk": 740,
+   "organ_system": "Infections and infestations",
+   "proportion": 0.0013513513513513514,
+   "serious": true,
+   "term": "URINARY TRACT INFECTION"
+  },
+  {
+   "affected": 0,
+   "arm": "Trastuzumab",
+   "at_risk": 720,
+   "organ_system": "Infections and infestations",
+   "proportion": 0.0,
+   "serious": true,
+   "term": "VASCULAR DEVICE INFECTION"
+  },
+  {
+   "affected": 1,
+   "arm": "Trastuzumab Emtansine",
+   "at_risk": 740,
+   "organ_system": "Infections and infestations",
+   "proportion": 0.0013513513513513514,
+   "serious": true,
+   "term": "VASCULAR DEVICE INFECTION"
+  },
+  {
+   "affected": 1,
+   "arm": "Trastuzumab",
+   "at_risk": 720,
+   "organ_system": "Infections and infestations",
+   "proportion": 0.001388888888888889,
+   "serious": true,
+   "term": "VESTIBULAR NEURONITIS"
+  },
+  {
+   "affected": 0,
+   "arm": "Trastuzumab Emtansine",
+   "at_risk": 740,
+   "organ_system": "Infections and infestations",
+   "proportion": 0.0,
+   "serious": true,
+   "term": "VESTIBULAR NEURONITIS"
+  },
+  {
+   "affected": 0,
+   "arm": "Trastuzumab",
+   "at_risk": 720,
+   "organ_system": "Infections and infestations",
+   "proportion": 0.0,
+   "serious": true,
+   "term": "VULVITIS"
+  },
+  {
+   "affected": 1,
+   "arm": "Trastuzumab Emtansine",
+   "at_risk": 740,
+   "organ_system": "Infections and infestations",
+   "proportion": 0.0013513513513513514,
+   "serious": true,
+   "term": "VULVITIS"
+  },
+  {
+   "affected": 2,
+   "arm": "Trastuzumab",
+   "at_risk": 720,
+   "organ_system": "Infections and infestations",
+   "proportion": 0.002777777777777778,
+   "serious": true,
+   "term": "WOUND INFECTION"
+  },
+  {
+   "affected": 1,
+   "arm": "Trastuzumab Emtansine",
+   "at_risk": 740,
+   "organ_system": "Infections and infestations",
+   "proportion": 0.0013513513513513514,
+   "serious": true,
+   "term": "WOUND INFECTION"
+  },
+  {
+   "affected": 1,
+   "arm": "Trastuzumab",
+   "at_risk": 720,
+   "organ_system": "Injury, poisoning and procedural complications",
+   "proportion": 0.001388888888888889,
+   "serious": true,
+   "term": "ANKLE FRACTURE"
+  },
+  {
+   "affected": 0,
+   "arm": "Trastuzumab Emtansine",
+   "at_risk": 740,
+   "organ_system": "Injury, poisoning and procedural complications",
+   "proportion": 0.0,
+   "serious": true,
+   "term": "ANKLE FRACTURE"
+  },
+  {
+   "affected": 1,
+   "arm": "Trastuzumab",
+   "at_risk": 720,
+   "organ_system": "Injury, poisoning and procedural complications",
+   "proportion": 0.001388888888888889,
+   "serious": true,
+   "term": "FEMUR FRACTURE"
+  },
+  {
+   "affected": 0,
+   "arm": "Trastuzumab Emtansine",
+   "at_risk": 740,
+   "organ_system": "Injury, poisoning and procedural complications",
+   "proportion": 0.0,
+   "serious": true,
+   "term": "FEMUR FRACTURE"
+  },
+  {
+   "affected": 0,
+   "arm": "Trastuzumab",
+   "at_risk": 720,
+   "organ_system": "Injury, poisoning and procedural complications",
+   "proportion": 0.0,
+   "serious": true,
+   "term": "POST PROCEDURAL HAEMORRHAGE"
+  },
+  {
+   "affected": 1,
+   "arm": "Trastuzumab Emtansine",
+   "at_risk": 740,
+   "organ_system": "Injury, poisoning and procedural complications",
+   "proportion": 0.0013513513513513514,
+   "serious": true,
+   "term": "POST PROCEDURAL HAEMORRHAGE"
+  },
+  {
+   "affected": 0,
+   "arm": "Trastuzumab",
+   "at_risk": 720,
+   "organ_system": "Injury, poisoning and procedural complications",
+   "proportion": 0.0,
+   "serious": true,
+   "term": "RADIATION PNEUMONITIS"
+  },
+  {
+   "affected": 2,
+   "arm": "Trastuzumab Emtansine",
+   "at_risk": 740,
+   "organ_system": "Injury, poisoning and procedural complications",
+   "proportion": 0.002702702702702703,
+   "serious": true,
+   "term": "RADIATION PNEUMONITIS"
+  },
+  {
+   "affected": 1,
+   "arm": "Trastuzumab",
+   "at_risk": 720,
+   "organ_system": "Injury, poisoning and procedural complications",
+   "proportion": 0.001388888888888889,
+   "serious": true,
+   "term": "RADIUS FRACTURE"
+  },
+  {
+   "affected": 0,
+   "arm": "Trastuzumab Emtansine",
+   "at_risk": 740,
+   "organ_system": "Injury, poisoning and procedural complications",
+   "proportion": 0.0,
+   "serious": true,
+   "term": "RADIUS FRACTURE"
+  },
+  {
+   "affected": 2,
+   "arm": "Trastuzumab",
+   "at_risk": 720,
+   "organ_system": "Injury, poisoning and procedural complications",
+   "proportion": 0.002777777777777778,
+   "serious": true,
+   "term": "SEROMA"
+  },
+  {
+   "affected": 0,
+   "arm": "Trastuzumab Emtansine",
+   "at_risk": 740,
+   "organ_system": "Injury, poisoning and procedural complications",
+   "proportion": 0.0,
+   "serious": true,
+   "term": "SEROMA"
+  },
+  {
+   "affected": 0,
+   "arm": "Trastuzumab",
+   "at_risk": 720,
+   "organ_system": "Injury, poisoning and procedural complications",
+   "proportion": 0.0,
+   "serious": true,
+   "term": "TIBIA FRACTURE"
+  },
+  {
+   "affected": 2,
+   "arm": "Trastuzumab Emtansine",
+   "at_risk": 740,
+   "organ_system": "Injury, poisoning and procedural complications",
+   "proportion": 0.002702702702702703,
+   "serious": true,
+   "term": "TIBIA FRACTURE"
+  },
+  {
+   "affected": 1,
+   "arm": "Trastuzumab",
+   "at_risk": 720,
+   "organ_system": "Injury, poisoning and procedural complications",
+   "proportion": 0.001388888888888889,
+   "serious": true,
+   "term": "ULNA FRACTURE"
+  },
+  {
+   "affected": 0,
+   "arm": "Trastuzumab Emtansine",
+   "at_risk": 740,
+   "organ_system": "Injury, poisoning and procedural complications",
+   "proportion": 0.0,
+   "serious": true,
+   "term": "ULNA FRACTURE"
+  },
+  {
+   "affected": 1,
+   "arm": "Trastuzumab",
+   "at_risk": 720,
+   "organ_system": "Injury, poisoning and procedural complications",
+   "proportion": 0.001388888888888889,
+   "serious": true,
+   "term": "WOUND COMPLICATION"
+  },
+  {
+   "affected": 0,
+   "arm": "Trastuzumab Emtansine",
+   "at_risk": 740,
+   "organ_system": "Injury, poisoning and procedural complications",
+   "proportion": 0.0,
+   "serious": true,
+   "term": "WOUND COMPLICATION"
+  },
+  {
+   "affected": 1,
+   "arm": "Trastuzumab",
+   "at_risk": 720,
+   "organ_system": "Injury, poisoning and procedural complications",
+   "proportion": 0.001388888888888889,
+   "serious": true,
+   "term": "WOUND DEHISCENCE"
+  },
+  {
+   "affected": 3,
+   "arm": "Trastuzumab Emtansine",
+   "at_risk": 740,
+   "organ_system": "Injury, poisoning and procedural complications",
+   "proportion": 0.004054054054054054,
+   "serious": true,
+   "term": "WOUND DEHISCENCE"
+  },
+  {
+   "affected": 1,
+   "arm": "Trastuzumab",
+   "at_risk": 720,
+   "organ_system": "Injury, poisoning and procedural complications",
+   "proportion": 0.001388888888888889,
+   "serious": true,
+   "term": "WRIST FRACTURE"
+  },
+  {
+   "affected": 0,
+   "arm": "Trastuzumab Emtansine",
+   "at_risk": 740,
+   "organ_system": "Injury, poisoning and procedural complications",
+   "proportion": 0.0,
+   "serious": true,
+   "term": "WRIST FRACTURE"
+  },
+  {
+   "affected": 0,
+   "arm": "Trastuzumab",
+   "at_risk": 720,
+   "organ_system": "Investigations",
+   "proportion": 0.0,
+   "serious": true,
+   "term": "ASPARTATE AMINOTRANSFERASE INCREASED"
+  },
+  {
+   "affected": 1,
+   "arm": "Trastuzumab Emtansine",
+   "at_risk": 740,
+   "organ_system": "Investigations",
+   "proportion": 0.0013513513513513514,
+   "serious": true,
+   "term": "ASPARTATE AMINOTRANSFERASE INCREASED"
+  },
+  {
+   "affected": 1,
+   "arm": "Trastuzumab",
+   "at_risk": 720,
+   "organ_system": "Investigations",
+   "proportion": 0.001388888888888889,
+   "serious": true,
+   "term": "EJECTION FRACTION DECREASED"
+  },
+  {
+   "affected": 0,
+   "arm": "Trastuzumab Emtansine",
+   "at_risk": 740,
+   "organ_system": "Investigations",
+   "proportion": 0.0,
+   "serious": true,
+   "term": "EJECTION FRACTION DECREASED"
+  },
+  {
+   "affected": 0,
+   "arm": "Trastuzumab",
+   "at_risk": 720,
+   "organ_system": "Investigations",
+   "proportion": 0.0,
+   "serious": true,
+   "term": "PLATELET COUNT DECREASED"
+  },
+  {
+   "affected": 10,
+   "arm": "Trastuzumab Emtansine",
+   "at_risk": 740,
+   "organ_system": "Investigations",
+   "proportion": 0.013513513513513514,
+   "serious": true,
+   "term": "PLATELET COUNT DECREASED"
+  },
+  {
+   "affected": 0,
+   "arm": "Trastuzumab",
+   "at_risk": 720,
+   "organ_system": "Investigations",
+   "proportion": 0.0,
+   "serious": true,
+   "term": "TROPONIN T INCREASED"
+  },
+  {
+   "affected": 1,
+   "arm": "Trastuzumab Emtansine",
+   "at_risk": 740,
+   "organ_system": "Investigations",
+   "proportion": 0.0013513513513513514,
+   "serious": true,
+   "term": "TROPONIN T INCREASED"
+  },
+  {
+   "affected": 1,
+   "arm": "Trastuzumab",
+   "at_risk": 720,
+   "organ_system": "Metabolism and nutrition disorders",
+   "proportion": 0.001388888888888889,
+   "serious": true,
+   "term": "HYPERGLYCAEMIA"
+  },
+  {
+   "affected": 0,
+   "arm": "Trastuzumab Emtansine",
+   "at_risk": 740,
+   "organ_system": "Metabolism and nutrition disorders",
+   "proportion": 0.0,
+   "serious": true,
+   "term": "HYPERGLYCAEMIA"
+  },
+  {
+   "affected": 1,
+   "arm": "Trastuzumab",
+   "at_risk": 720,
+   "organ_system": "Musculoskeletal and connective tissue disorders",
+   "proportion": 0.001388888888888889,
+   "serious": true,
+   "term": "BACK PAIN"
+  },
+  {
+   "affected": 0,
+   "arm": "Trastuzumab Emtansine",
+   "at_risk": 740,
+   "organ_system": "Musculoskeletal and connective tissue disorders",
+   "proportion": 0.0,
+   "serious": true,
+   "term": "BACK PAIN"
+  },
+  {
+   "affected": 1,
+   "arm": "Trastuzumab",
+   "at_risk": 720,
+   "organ_system": "Musculoskeletal and connective tissue disorders",
+   "proportion": 0.001388888888888889,
+   "serious": true,
+   "term": "MUSCULAR WEAKNESS"
+  },
+  {
+   "affected": 0,
+   "arm": "Trastuzumab Emtansine",
+   "at_risk": 740,
+   "organ_system": "Musculoskeletal and connective tissue disorders",
+   "proportion": 0.0,
+   "serious": true,
+   "term": "MUSCULAR WEAKNESS"
+  },
+  {
+   "affected": 0,
+   "arm": "Trastuzumab",
+   "at_risk": 720,
+   "organ_system": "Neoplasms benign, malignant and unspecified (incl cysts and polyps)",
+   "proportion": 0.0,
+   "serious": true,
+   "term": "COLON CANCER STAGE I"
+  },
+  {
+   "affected": 1,
+   "arm": "Trastuzumab Emtansine",
+   "at_risk": 740,
+   "organ_system": "Neoplasms benign, malignant and unspecified (incl cysts and polyps)",
+   "proportion": 0.0013513513513513514,
+   "serious": true,
+   "term": "COLON CANCER STAGE I"
+  },
+  {
+   "affected": 1,
+   "arm": "Trastuzumab",
+   "at_risk": 720,
+   "organ_system": "Neoplasms benign, malignant and unspecified (incl cysts and polyps)",
+   "proportion": 0.001388888888888889,
+   "serious": true,
+   "term": "ENDOMETRIAL ADENOCARCINOMA"
+  },
+  {
+   "affected": 0,
+   "arm": "Trastuzumab Emtansine",
+   "at_risk": 740,
+   "organ_system": "Neoplasms benign, malignant and unspecified (incl cysts and polyps)",
+   "proportion": 0.0,
+   "serious": true,
+   "term": "ENDOMETRIAL ADENOCARCINOMA"
+  },
+  {
+   "affected": 1,
+   "arm": "Trastuzumab",
+   "at_risk": 720,
+   "organ_system": "Neoplasms benign, malignant and unspecified (incl cysts and polyps)",
+   "proportion": 0.001388888888888889,
+   "serious": true,
+   "term": "INTRADUCTAL PROLIFERATIVE BREAST LESION"
+  },
+  {
+   "affected": 0,
+   "arm": "Trastuzumab Emtansine",
+   "at_risk": 740,
+   "organ_system": "Neoplasms benign, malignant and unspecified (incl cysts and polyps)",
+   "proportion": 0.0,
+   "serious": true,
+   "term": "INTRADUCTAL PROLIFERATIVE BREAST LESION"
+  },
+  {
+   "affected": 0,
+   "arm": "Trastuzumab",
+   "at_risk": 720,
+   "organ_system": "Neoplasms benign, malignant and unspecified (incl cysts and polyps)",
+   "proportion": 0.0,
+   "serious": true,
+   "term": "PITUITARY TUMOUR BENIGN"
+  },
+  {
+   "affected": 1,
+   "arm": "Trastuzumab Emtansine",
+   "at_risk": 740,
+   "organ_system": "Neoplasms benign, malignant and unspecified (incl cysts and polyps)",
+   "proportion": 0.0013513513513513514,
+   "serious": true,
+   "term": "PITUITARY TUMOUR BENIGN"
+  },
+  {
+   "affected": 0,
+   "arm": "Trastuzumab",
+   "at_risk": 720,
+   "organ_system": "Nervous system disorders",
+   "proportion": 0.0,
+   "serious": true,
+   "term": "DIZZINESS"
+  },
+  {
+   "affected": 1,
+   "arm": "Trastuzumab Emtansine",
+   "at_risk": 740,
+   "organ_system": "Nervous system disorders",
+   "proportion": 0.0013513513513513514,
+   "serious": true,
+   "term": "DIZZINESS"
+  },
+  {
+   "affected": 0,
+   "arm": "Trastuzumab",
+   "at_risk": 720,
+   "organ_system": "Nervous system disorders",
+   "proportion": 0.0,
+   "serious": true,
+   "term": "HAEMORRHAGE INTRACRANIAL"
+  },
+  {
+   "affected": 1,
+   "arm": "Trastuzumab Emtansine",
+   "at_risk": 740,
+   "organ_system": "Nervous system disorders",
+   "proportion": 0.0013513513513513514,
+   "serious": true,
+   "term": "HAEMORRHAGE INTRACRANIAL"
+  },
+  {
+   "affected": 0,
+   "arm": "Trastuzumab",
+   "at_risk": 720,
+   "organ_system": "Nervous system disorders",
+   "proportion": 0.0,
+   "serious": true,
+   "term": "NEURALGIA"
+  },
+  {
+   "affected": 1,
+   "arm": "Trastuzumab Emtansine",
+   "at_risk": 740,
+   "organ_system": "Nervous system disorders",
+   "proportion": 0.0013513513513513514,
+   "serious": true,
+   "term": "NEURALGIA"
+  },
+  {
+   "affected": 0,
+   "arm": "Trastuzumab",
+   "at_risk": 720,
+   "organ_system": "Nervous system disorders",
+   "proportion": 0.0,
+   "serious": true,
+   "term": "PERIPHERAL MOTOR NEUROPATHY"
+  },
+  {
+   "affected": 2,
+   "arm": "Trastuzumab Emtansine",
+   "at_risk": 740,
+   "organ_system": "Nervous system disorders",
+   "proportion": 0.002702702702702703,
+   "serious": true,
+   "term": "PERIPHERAL MOTOR NEUROPATHY"
+  },
+  {
+   "affected": 0,
+   "arm": "Trastuzumab",
+   "at_risk": 720,
+   "organ_system": "Nervous system disorders",
+   "proportion": 0.0,
+   "serious": true,
+   "term": "PERIPHERAL SENSORY NEUROPATHY"
+  },
+  {
+   "affected": 3,
+   "arm": "Trastuzumab Emtansine",
+   "at_risk": 740,
+   "organ_system": "Nervous system disorders",
+   "proportion": 0.004054054054054054,
+   "serious": true,
+   "term": "PERIPHERAL SENSORY NEUROPATHY"
+  },
+  {
+   "affected": 0,
+   "arm": "Trastuzumab",
+   "at_risk": 720,
+   "organ_system": "Nervous system disorders",
+   "proportion": 0.0,
+   "serious": true,
+   "term": "SYNCOPE"
+  },
+  {
+   "affected": 2,
+   "arm": "Trastuzumab Emtansine",
+   "at_risk": 740,
+   "organ_system": "Nervous system disorders",
+   "proportion": 0.002702702702702703,
+   "serious": true,
+   "term": "SYNCOPE"
+  },
+  {
+   "affected": 0,
+   "arm": "Trastuzumab",
+   "at_risk": 720,
+   "organ_system": "Psychiatric disorders",
+   "proportion": 0.0,
+   "serious": true,
+   "term": "ANXIETY"
+  },
+  {
+   "affected": 1,
+   "arm": "Trastuzumab Emtansine",
+   "at_risk": 740,
+   "organ_system": "Psychiatric disorders",
+   "proportion": 0.0013513513513513514,
+   "serious": true,
+   "term": "ANXIETY"
+  },
+  {
+   "affected": 0,
+   "arm": "Trastuzumab",
+   "at_risk": 720,
+   "organ_system": "Psychiatric disorders",
+   "proportion": 0.0,
+   "serious": true,
+   "term": "SUICIDAL IDEATION"
+  },
+  {
+   "affected": 1,
+   "arm": "Trastuzumab Emtansine",
+   "at_risk": 740,
+   "organ_system": "Psychiatric disorders",
+   "proportion": 0.0013513513513513514,
+   "serious": true,
+   "term": "SUICIDAL IDEATION"
+  },
+  {
+   "affected": 0,
+   "arm": "Trastuzumab",
+   "at_risk": 720,
+   "organ_system": "Renal and urinary disorders",
+   "proportion": 0.0,
+   "serious": true,
+   "term": "ACUTE KIDNEY INJURY"
+  },
+  {
+   "affected": 1,
+   "arm": "Trastuzumab Emtansine",
+   "at_risk": 740,
+   "organ_system": "Renal and urinary disorders",
+   "proportion": 0.0013513513513513514,
+   "serious": true,
+   "term": "ACUTE KIDNEY INJURY"
+  },
+  {
+   "affected": 1,
+   "arm": "Trastuzumab",
+   "at_risk": 720,
+   "organ_system": "Renal and urinary disorders",
+   "proportion": 0.001388888888888889,
+   "serious": true,
+   "term": "BLADDER PAIN"
+  },
+  {
+   "affected": 0,
+   "arm": "Trastuzumab Emtansine",
+   "at_risk": 740,
+   "organ_system": "Renal and urinary disorders",
+   "proportion": 0.0,
+   "serious": true,
+   "term": "BLADDER PAIN"
+  },
+  {
+   "affected": 0,
+   "arm": "Trastuzumab",
+   "at_risk": 720,
+   "organ_system": "Reproductive system and breast disorders",
+   "proportion": 0.0,
+   "serious": true,
+   "term": "HEAVY MENSTRUAL BLEEDING"
+  },
+  {
+   "affected": 1,
+   "arm": "Trastuzumab Emtansine",
+   "at_risk": 740,
+   "organ_system": "Reproductive system and breast disorders",
+   "proportion": 0.0013513513513513514,
+   "serious": true,
+   "term": "HEAVY MENSTRUAL BLEEDING"
+  },
+  {
+   "affected": 1,
+   "arm": "Trastuzumab",
+   "at_risk": 720,
+   "organ_system": "Reproductive system and breast disorders",
+   "proportion": 0.001388888888888889,
+   "serious": true,
+   "term": "OVARIAN CYST"
+  },
+  {
+   "affected": 0,
+   "arm": "Trastuzumab Emtansine",
+   "at_risk": 740,
+   "organ_system": "Reproductive system and breast disorders",
+   "proportion": 0.0,
+   "serious": true,
+   "term": "OVARIAN CYST"
+  },
+  {
+   "affected": 1,
+   "arm": "Trastuzumab",
+   "at_risk": 720,
+   "organ_system": "Reproductive system and breast disorders",
+   "proportion": 0.001388888888888889,
+   "serious": true,
+   "term": "UTERINE HAEMORRHAGE"
+  },
+  {
+   "affected": 0,
+   "arm": "Trastuzumab Emtansine",
+   "at_risk": 740,
+   "organ_system": "Reproductive system and breast disorders",
+   "proportion": 0.0,
+   "serious": true,
+   "term": "UTERINE HAEMORRHAGE"
+  },
+  {
+   "affected": 1,
+   "arm": "Trastuzumab",
+   "at_risk": 720,
+   "organ_system": "Reproductive system and breast disorders",
+   "proportion": 0.001388888888888889,
+   "serious": true,
+   "term": "UTERINE OBSTRUCTION"
+  },
+  {
+   "affected": 0,
+   "arm": "Trastuzumab Emtansine",
+   "at_risk": 740,
+   "organ_system": "Reproductive system and breast disorders",
+   "proportion": 0.0,
+   "serious": true,
+   "term": "UTERINE OBSTRUCTION"
+  },
+  {
+   "affected": 1,
+   "arm": "Trastuzumab",
+   "at_risk": 720,
+   "organ_system": "Reproductive system and breast disorders",
+   "proportion": 0.001388888888888889,
+   "serious": true,
+   "term": "UTERINE PROLAPSE"
+  },
+  {
+   "affected": 0,
+   "arm": "Trastuzumab Emtansine",
+   "at_risk": 740,
+   "organ_system": "Reproductive system and breast disorders",
+   "proportion": 0.0,
+   "serious": true,
+   "term": "UTERINE PROLAPSE"
+  },
+  {
+   "affected": 0,
+   "arm": "Trastuzumab",
+   "at_risk": 720,
+   "organ_system": "Respiratory, thoracic and mediastinal disorders",
+   "proportion": 0.0,
+   "serious": true,
+   "term": "CHRONIC OBSTRUCTIVE PULMONARY DISEASE"
+  },
+  {
+   "affected": 1,
+   "arm": "Trastuzumab Emtansine",
+   "at_risk": 740,
+   "organ_system": "Respiratory, thoracic and mediastinal disorders",
+   "proportion": 0.0013513513513513514,
+   "serious": true,
+   "term": "CHRONIC OBSTRUCTIVE PULMONARY DISEASE"
+  },
+  {
+   "affected": 1,
+   "arm": "Trastuzumab",
+   "at_risk": 720,
+   "organ_system": "Respiratory, thoracic and mediastinal disorders",
+   "proportion": 0.001388888888888889,
+   "serious": true,
+   "term": "DYSPNOEA"
+  },
+  {
+   "affected": 0,
+   "arm": "Trastuzumab Emtansine",
+   "at_risk": 740,
+   "organ_system": "Respiratory, thoracic and mediastinal disorders",
+   "proportion": 0.0,
+   "serious": true,
+   "term": "DYSPNOEA"
+  },
+  {
+   "affected": 0,
+   "arm": "Trastuzumab",
+   "at_risk": 720,
+   "organ_system": "Respiratory, thoracic and mediastinal disorders",
+   "proportion": 0.0,
+   "serious": true,
+   "term": "EPISTAXIS"
+  },
+  {
+   "affected": 2,
+   "arm": "Trastuzumab Emtansine",
+   "at_risk": 740,
+   "organ_system": "Respiratory, thoracic and mediastinal disorders",
+   "proportion": 0.002702702702702703,
+   "serious": true,
+   "term": "EPISTAXIS"
+  },
+  {
+   "affected": 0,
+   "arm": "Trastuzumab",
+   "at_risk": 720,
+   "organ_system": "Respiratory, thoracic and mediastinal disorders",
+   "proportion": 0.0,
+   "serious": true,
+   "term": "PLEURAL EFFUSION"
+  },
+  {
+   "affected": 1,
+   "arm": "Trastuzumab Emtansine",
+   "at_risk": 740,
+   "organ_system": "Respiratory, thoracic and mediastinal disorders",
+   "proportion": 0.0013513513513513514,
+   "serious": true,
+   "term": "PLEURAL EFFUSION"
+  },
+  {
+   "affected": 0,
+   "arm": "Trastuzumab",
+   "at_risk": 720,
+   "organ_system": "Respiratory, thoracic and mediastinal disorders",
+   "proportion": 0.0,
+   "serious": true,
+   "term": "PNEUMONITIS"
+  },
+  {
+   "affected": 2,
+   "arm": "Trastuzumab Emtansine",
+   "at_risk": 740,
+   "organ_system": "Respiratory, thoracic and mediastinal disorders",
+   "proportion": 0.002702702702702703,
+   "serious": true,
+   "term": "PNEUMONITIS"
+  },
+  {
+   "affected": 0,
+   "arm": "Trastuzumab",
+   "at_risk": 720,
+   "organ_system": "Respiratory, thoracic and mediastinal disorders",
+   "proportion": 0.0,
+   "serious": true,
+   "term": "PULMONARY FIBROSIS"
+  },
+  {
+   "affected": 1,
+   "arm": "Trastuzumab Emtansine",
+   "at_risk": 740,
+   "organ_system": "Respiratory, thoracic and mediastinal disorders",
+   "proportion": 0.0013513513513513514,
+   "serious": true,
+   "term": "PULMONARY FIBROSIS"
+  },
+  {
+   "affected": 1,
+   "arm": "Trastuzumab",
+   "at_risk": 720,
+   "organ_system": "Skin and subcutaneous tissue disorders",
+   "proportion": 0.001388888888888889,
+   "serious": true,
+   "term": "PHOTOSENSITIVITY REACTION"
+  },
+  {
+   "affected": 0,
+   "arm": "Trastuzumab Emtansine",
+   "at_risk": 740,
+   "organ_system": "Skin and subcutaneous tissue disorders",
+   "proportion": 0.0,
+   "serious": true,
+   "term": "PHOTOSENSITIVITY REACTION"
+  },
+  {
+   "affected": 1,
+   "arm": "Trastuzumab",
+   "at_risk": 720,
+   "organ_system": "Skin and subcutaneous tissue disorders",
+   "proportion": 0.001388888888888889,
+   "serious": true,
+   "term": "TELANGIECTASIA"
+  },
+  {
+   "affected": 0,
+   "arm": "Trastuzumab Emtansine",
+   "at_risk": 740,
+   "organ_system": "Skin and subcutaneous tissue disorders",
+   "proportion": 0.0,
+   "serious": true,
+   "term": "TELANGIECTASIA"
+  },
+  {
+   "affected": 3,
+   "arm": "Trastuzumab",
+   "at_risk": 720,
+   "organ_system": "Vascular disorders",
+   "proportion": 0.004166666666666667,
+   "serious": true,
+   "term": "EMBOLISM"
+  },
+  {
+   "affected": 1,
+   "arm": "Trastuzumab Emtansine",
+   "at_risk": 740,
+   "organ_system": "Vascular disorders",
+   "proportion": 0.0013513513513513514,
+   "serious": true,
+   "term": "EMBOLISM"
+  },
+  {
+   "affected": 1,
+   "arm": "Trastuzumab",
+   "at_risk": 720,
+   "organ_system": "Vascular disorders",
+   "proportion": 0.001388888888888889,
+   "serious": true,
+   "term": "HAEMATOMA"
+  },
+  {
+   "affected": 0,
+   "arm": "Trastuzumab Emtansine",
+   "at_risk": 740,
+   "organ_system": "Vascular disorders",
+   "proportion": 0.0,
+   "serious": true,
+   "term": "HAEMATOMA"
+  },
+  {
+   "affected": 1,
+   "arm": "Trastuzumab",
+   "at_risk": 720,
+   "organ_system": "Vascular disorders",
+   "proportion": 0.001388888888888889,
+   "serious": true,
+   "term": "HYPERTENSION"
+  },
+  {
+   "affected": 1,
+   "arm": "Trastuzumab Emtansine",
+   "at_risk": 740,
+   "organ_system": "Vascular disorders",
+   "proportion": 0.0013513513513513514,
+   "serious": true,
+   "term": "HYPERTENSION"
+  },
+  {
+   "affected": 60,
+   "arm": "Trastuzumab",
+   "at_risk": 720,
+   "organ_system": "Blood and lymphatic system disorders",
+   "proportion": 0.08333333333333333,
+   "serious": false,
+   "term": "ANAEMIA"
+  },
+  {
+   "affected": 74,
+   "arm": "Trastuzumab Emtansine",
+   "at_risk": 740,
+   "organ_system": "Blood and lymphatic system disorders",
+   "proportion": 0.1,
+   "serious": false,
+   "term": "ANAEMIA"
+  },
+  {
+   "affected": 13,
+   "arm": "Trastuzumab",
+   "at_risk": 720,
+   "organ_system": "Eye disorders",
+   "proportion": 0.018055555555555554,
+   "serious": false,
+   "term": "LACRIMATION INCREASED"
+  },
+  {
+   "affected": 41,
+   "arm": "Trastuzumab Emtansine",
+   "at_risk": 740,
+   "organ_system": "Eye disorders",
+   "proportion": 0.05540540540540541,
+   "serious": false,
+   "term": "LACRIMATION INCREASED"
+  },
+  {
+   "affected": 42,
+   "arm": "Trastuzumab",
+   "at_risk": 720,
+   "organ_system": "Gastrointestinal disorders",
+   "proportion": 0.058333333333333334,
+   "serious": false,
+   "term": "ABDOMINAL PAIN"
+  },
+  {
+   "affected": 55,
+   "arm": "Trastuzumab Emtansine",
+   "at_risk": 740,
+   "organ_system": "Gastrointestinal disorders",
+   "proportion": 0.07432432432432433,
+   "serious": false,
+   "term": "ABDOMINAL PAIN"
+  },
+  {
+   "affected": 59,
+   "arm": "Trastuzumab",
+   "at_risk": 720,
+   "organ_system": "Gastrointestinal disorders",
+   "proportion": 0.08194444444444444,
+   "serious": false,
+   "term": "CONSTIPATION"
+  },
+  {
+   "affected": 125,
+   "arm": "Trastuzumab Emtansine",
+   "at_risk": 740,
+   "organ_system": "Gastrointestinal disorders",
+   "proportion": 0.16891891891891891,
+   "serious": false,
+   "term": "CONSTIPATION"
+  },
+  {
+   "affected": 89,
+   "arm": "Trastuzumab",
+   "at_risk": 720,
+   "organ_system": "Gastrointestinal disorders",
+   "proportion": 0.12361111111111112,
+   "serious": false,
+   "term": "DIARRHOEA"
+  },
+  {
+   "affected": 91,
+   "arm": "Trastuzumab Emtansine",
+   "at_risk": 740,
+   "organ_system": "Gastrointestinal disorders",
+   "proportion": 0.12297297297297298,
+   "serious": false,
+   "term": "DIARRHOEA"
+  },
+  {
+   "affected": 9,
+   "arm": "Trastuzumab",
+   "at_risk": 720,
+   "organ_system": "Gastrointestinal disorders",
+   "proportion": 0.0125,
+   "serious": false,
+   "term": "DRY MOUTH"
+  },
+  {
+   "affected": 100,
+   "arm": "Trastuzumab Emtansine",
+   "at_risk": 740,
+   "organ_system": "Gastrointestinal disorders",
+   "proportion": 0.13513513513513514,
+   "serious": false,
+   "term": "DRY MOUTH"
+  },
+  {
+   "affected": 93,
+   "arm": "Trastuzumab",
+   "at_risk": 720,
+   "organ_system": "Gastrointestinal disorders",
+   "proportion": 0.12916666666666668,
+   "serious": false,
+   "term": "NAUSEA"
+  },
+  {
+   "affected": 308,
+   "arm": "Trastuzumab Emtansine",
+   "at_risk": 740,
+   "organ_system": "Gastrointestinal disorders",
+   "proportion": 0.41621621621621624,
+   "serious": false,
+   "term": "NAUSEA"
+  },
+  {
+   "affected": 25,
+   "arm": "Trastuzumab",
+   "at_risk": 720,
+   "organ_system": "Gastrointestinal disorders",
+   "proportion": 0.034722222222222224,
+   "serious": false,
+   "term": "STOMATITIS"
+  },
+  {
+   "affected": 80,
+   "arm": "Trastuzumab Emtansine",
+   "at_risk": 740,
+   "organ_system": "Gastrointestinal disorders",
+   "proportion": 0.10810810810810811,
+   "serious": false,
+   "term": "STOMATITIS"
+  },
+  {
+   "affected": 37,
+   "arm": "Trastuzumab",
+   "at_risk": 720,
+   "organ_system": "Gastrointestinal disorders",
+   "proportion": 0.05138888888888889,
+   "serious": false,
+   "term": "VOMITING"
+  },
+  {
+   "affected": 107,
+   "arm": "Trastuzumab Emtansine",
+   "at_risk": 740,
+   "organ_system": "Gastrointestinal disorders",
+   "proportion": 0.1445945945945946,
+   "serious": false,
+   "term": "VOMITING"
+  },
+  {
+   "affected": 14,
+   "arm": "Trastuzumab",
+   "at_risk": 720,
+   "organ_system": "General disorders",
+   "proportion": 0.019444444444444445,
+   "serious": false,
+   "term": "CHILLS"
+  },
+  {
+   "affected": 39,
+   "arm": "Trastuzumab Emtansine",
+   "at_risk": 740,
+   "organ_system": "General disorders",
+   "proportion": 0.052702702702702706,
+   "serious": false,
+   "term": "CHILLS"
+  },
+  {
+   "affected": 243,
+   "arm": "Trastuzumab",
+   "at_risk": 720,
+   "organ_system": "General disorders",
+   "proportion": 0.3375,
+   "serious": false,
+   "term": "FATIGUE"
+  },
+  {
+   "affected": 363,
+   "arm": "Trastuzumab Emtansine",
+   "at_risk": 740,
+   "organ_system": "General disorders",
+   "proportion": 0.4905405405405405,
+   "serious": false,
+   "term": "FATIGUE"
+  },
+  {
+   "affected": 86,
+   "arm": "Trastuzumab",
+   "at_risk": 720,
+   "organ_system": "General disorders",
+   "proportion": 0.11944444444444445,
+   "serious": false,
+   "term": "INFLUENZA LIKE ILLNESS"
+  },
+  {
+   "affected": 100,
+   "arm": "Trastuzumab Emtansine",
+   "at_risk": 740,
+   "organ_system": "General disorders",
+   "proportion": 0.13513513513513514,
+   "serious": false,
+   "term": "INFLUENZA LIKE ILLNESS"
+  },
+  {
+   "affected": 52,
+   "arm": "Trastuzumab",
+   "at_risk": 720,
+   "organ_system": "General disorders",
+   "proportion": 0.07222222222222222,
+   "serious": false,
+   "term": "OEDEMA PERIPHERAL"
+  },
+  {
+   "affected": 29,
+   "arm": "Trastuzumab Emtansine",
+   "at_risk": 740,
+   "organ_system": "General disorders",
+   "proportion": 0.03918918918918919,
+   "serious": false,
+   "term": "OEDEMA PERIPHERAL"
+  },
+  {
+   "affected": 92,
+   "arm": "Trastuzumab",
+   "at_risk": 720,
+   "organ_system": "General disorders",
+   "proportion": 0.12777777777777777,
+   "serious": false,
+   "term": "PAIN"
+  },
+  {
+   "affected": 90,
+   "arm": "Trastuzumab Emtansine",
+   "at_risk": 740,
+   "organ_system": "General disorders",
+   "proportion": 0.12162162162162163,
+   "serious": false,
+   "term": "PAIN"
+  },
+  {
+   "affected": 29,
+   "arm": "Trastuzumab",
+   "at_risk": 720,
+   "organ_system": "General disorders",
+   "proportion": 0.04027777777777778,
+   "serious": false,
+   "term": "PYREXIA"
+  },
+  {
+   "affected": 76,
+   "arm": "Trastuzumab Emtansine",
+   "at_risk": 740,
+   "organ_system": "General disorders",
+   "proportion": 0.10270270270270271,
+   "serious": false,
+   "term": "PYREXIA"
+  },
+  {
+   "affected": 53,
+   "arm": "Trastuzumab",
+   "at_risk": 720,
+   "organ_system": "Infections and infestations",
+   "proportion": 0.07361111111111111,
+   "serious": false,
+   "term": "UPPER RESPIRATORY TRACT INFECTION"
+  },
+  {
+   "affected": 59,
+   "arm": "Trastuzumab Emtansine",
+   "at_risk": 740,
+   "organ_system": "Infections and infestations",
+   "proportion": 0.07972972972972973,
+   "serious": false,
+   "term": "UPPER RESPIRATORY TRACT INFECTION"
+  },
+  {
+   "affected": 37,
+   "arm": "Trastuzumab",
+   "at_risk": 720,
+   "organ_system": "Infections and infestations",
+   "proportion": 0.05138888888888889,
+   "serious": false,
+   "term": "URINARY TRACT INFECTION"
+  },
+  {
+   "affected": 64,
+   "arm": "Trastuzumab Emtansine",
+   "at_risk": 740,
+   "organ_system": "Infections and infestations",
+   "proportion": 0.08648648648648649,
+   "serious": false,
+   "term": "URINARY TRACT INFECTION"
+  },
+  {
+   "affected": 199,
+   "arm": "Trastuzumab",
+   "at_risk": 720,
+   "organ_system": "Injury, poisoning and procedural complications",
+   "proportion": 0.2763888888888889,
+   "serious": false,
+   "term": "RADIATION SKIN INJURY"
+  },
+  {
+   "affected": 186,
+   "arm": "Trastuzumab Emtansine",
+   "at_risk": 740,
+   "organ_system": "Injury, poisoning and procedural complications",
+   "proportion": 0.25135135135135134,
+   "serious": false,
+   "term": "RADIATION SKIN INJURY"
+  },
+  {
+   "affected": 41,
+   "arm": "Trastuzumab",
+   "at_risk": 720,
+   "organ_system": "Investigations",
+   "proportion": 0.05694444444444444,
+   "serious": false,
+   "term": "ALANINE AMINOTRANSFERASE INCREASED"
+  },
+  {
+   "affected": 172,
+   "arm": "Trastuzumab Emtansine",
+   "at_risk": 740,
+   "organ_system": "Investigations",
+   "proportion": 0.23243243243243245,
+   "serious": false,
+   "term": "ALANINE AMINOTRANSFERASE INCREASED"
+  },
+  {
+   "affected": 40,
+   "arm": "Trastuzumab",
+   "at_risk": 720,
+   "organ_system": "Investigations",
+   "proportion": 0.05555555555555555,
+   "serious": false,
+   "term": "ASPARTATE AMINOTRANSFERASE INCREASED"
+  },
+  {
+   "affected": 210,
+   "arm": "Trastuzumab Emtansine",
+   "at_risk": 740,
+   "organ_system": "Investigations",
+   "proportion": 0.28378378378378377,
+   "serious": false,
+   "term": "ASPARTATE AMINOTRANSFERASE INCREASED"
+  },
+  {
+   "affected": 13,
+   "arm": "Trastuzumab",
+   "at_risk": 720,
+   "organ_system": "Investigations",
+   "proportion": 0.018055555555555554,
+   "serious": false,
+   "term": "BLOOD ALKALINE PHOSPHATASE INCREASED"
+  },
+  {
+   "affected": 61,
+   "arm": "Trastuzumab Emtansine",
+   "at_risk": 740,
+   "organ_system": "Investigations",
+   "proportion": 0.08243243243243244,
+   "serious": false,
+   "term": "BLOOD ALKALINE PHOSPHATASE INCREASED"
+  },
+  {
+   "affected": 2,
+   "arm": "Trastuzumab",
+   "at_risk": 720,
+   "organ_system": "Investigations",
+   "proportion": 0.002777777777777778,
+   "serious": false,
+   "term": "BLOOD BILIRUBIN INCREASED"
+  },
+  {
+   "affected": 49,
+   "arm": "Trastuzumab Emtansine",
+   "at_risk": 740,
+   "organ_system": "Investigations",
+   "proportion": 0.06621621621621622,
+   "serious": false,
+   "term": "BLOOD BILIRUBIN INCREASED"
+  },
+  {
+   "affected": 36,
+   "arm": "Trastuzumab",
+   "at_risk": 720,
+   "organ_system": "Investigations",
+   "proportion": 0.05,
+   "serious": false,
+   "term": "NEUTROPHIL COUNT DECREASED"
+  },
+  {
+   "affected": 61,
+   "arm": "Trastuzumab Emtansine",
+   "at_risk": 740,
+   "organ_system": "Investigations",
+   "proportion": 0.08243243243243244,
+   "serious": false,
+   "term": "NEUTROPHIL COUNT DECREASED"
+  },
+  {
+   "affected": 17,
+   "arm": "Trastuzumab",
+   "at_risk": 720,
+   "organ_system": "Investigations",
+   "proportion": 0.02361111111111111,
+   "serious": false,
+   "term": "PLATELET COUNT DECREASED"
+  },
+  {
+   "affected": 206,
+   "arm": "Trastuzumab Emtansine",
+   "at_risk": 740,
+   "organ_system": "Investigations",
+   "proportion": 0.27837837837837837,
+   "serious": false,
+   "term": "PLATELET COUNT DECREASED"
+  },
+  {
+   "affected": 41,
+   "arm": "Trastuzumab",
+   "at_risk": 720,
+   "organ_system": "Investigations",
+   "proportion": 0.05694444444444444,
+   "serious": false,
+   "term": "WHITE BLOOD CELL COUNT DECREASED"
+  },
+  {
+   "affected": 61,
+   "arm": "Trastuzumab Emtansine",
+   "at_risk": 740,
+   "organ_system": "Investigations",
+   "proportion": 0.08243243243243244,
+   "serious": false,
+   "term": "WHITE BLOOD CELL COUNT DECREASED"
+  },
+  {
+   "affected": 16,
+   "arm": "Trastuzumab",
+   "at_risk": 720,
+   "organ_system": "Metabolism and nutrition disorders",
+   "proportion": 0.022222222222222223,
+   "serious": false,
+   "term": "DECREASED APPETITE"
+  },
+  {
+   "affected": 65,
+   "arm": "Trastuzumab Emtansine",
+   "at_risk": 740,
+   "organ_system": "Metabolism and nutrition disorders",
+   "proportion": 0.08783783783783784,
+   "serious": false,
+   "term": "DECREASED APPETITE"
+  },
+  {
+   "affected": 14,
+   "arm": "Trastuzumab",
+   "at_risk": 720,
+   "organ_system": "Metabolism and nutrition disorders",
+   "proportion": 0.019444444444444445,
+   "serious": false,
+   "term": "HYPOKALAEMIA"
+  },
+  {
+   "affected": 48,
+   "arm": "Trastuzumab Emtansine",
+   "at_risk": 740,
+   "organ_system": "Metabolism and nutrition disorders",
+   "proportion": 0.06486486486486487,
+   "serious": false,
+   "term": "HYPOKALAEMIA"
+  },
+  {
+   "affected": 158,
+   "arm": "Trastuzumab",
+   "at_risk": 720,
+   "organ_system": "Musculoskeletal and connective tissue disorders",
+   "proportion": 0.21944444444444444,
+   "serious": false,
+   "term": "ARTHRALGIA"
+  },
+  {
+   "affected": 202,
+   "arm": "Trastuzumab Emtansine",
+   "at_risk": 740,
+   "organ_system": "Musculoskeletal and connective tissue disorders",
+   "proportion": 0.27297297297297296,
+   "serious": false,
+   "term": "ARTHRALGIA"
+  },
+  {
+   "affected": 66,
+   "arm": "Trastuzumab",
+   "at_risk": 720,
+   "organ_system": "Musculoskeletal and connective tissue disorders",
+   "proportion": 0.09166666666666666,
+   "serious": false,
+   "term": "BACK PAIN"
+  },
+  {
+   "affected": 53,
+   "arm": "Trastuzumab Emtansine",
+   "at_risk": 740,
+   "organ_system": "Musculoskeletal and connective tissue disorders",
+   "proportion": 0.07162162162162163,
+   "serious": false,
+   "term": "BACK PAIN"
+  },
+  {
+   "affected": 35,
+   "arm": "Trastuzumab",
+   "at_risk": 720,
+   "organ_system": "Musculoskeletal and connective tissue disorders",
+   "proportion": 0.04861111111111111,
+   "serious": false,
+   "term": "BONE PAIN"
+  },
+  {
+   "affected": 51,
+   "arm": "Trastuzumab Emtansine",
+   "at_risk": 740,
+   "organ_system": "Musculoskeletal and connective tissue disorders",
+   "proportion": 0.06891891891891892,
+   "serious": false,
+   "term": "BONE PAIN"
+  },
+  {
+   "affected": 45,
+   "arm": "Trastuzumab",
+   "at_risk": 720,
+   "organ_system": "Musculoskeletal and connective tissue disorders",
+   "proportion": 0.0625,
+   "serious": false,
+   "term": "MUSCLE SPASMS"
+  },
+  {
+   "affected": 33,
+   "arm": "Trastuzumab Emtansine",
+   "at_risk": 740,
+   "organ_system": "Musculoskeletal and connective tissue disorders",
+   "proportion": 0.0445945945945946,
+   "serious": false,
+   "term": "MUSCLE SPASMS"
+  },
+  {
+   "affected": 80,
+   "arm": "Trastuzumab",
+   "at_risk": 720,
+   "organ_system": "Musculoskeletal and connective tissue disorders",
+   "proportion": 0.1111111111111111,
+   "serious": false,
+   "term": "MYALGIA"
+  },
+  {
+   "affected": 113,
+   "arm": "Trastuzumab Emtansine",
+   "at_risk": 740,
+   "organ_system": "Musculoskeletal and connective tissue disorders",
+   "proportion": 0.1527027027027027,
+   "serious": false,
+   "term": "MYALGIA"
+  },
+  {
+   "affected": 71,
+   "arm": "Trastuzumab",
+   "at_risk": 720,
+   "organ_system": "Musculoskeletal and connective tissue disorders",
+   "proportion": 0.09861111111111111,
+   "serious": false,
+   "term": "PAIN IN EXTREMITY"
+  },
+  {
+   "affected": 87,
+   "arm": "Trastuzumab Emtansine",
+   "at_risk": 740,
+   "organ_system": "Musculoskeletal and connective tissue disorders",
+   "proportion": 0.11756756756756757,
+   "serious": false,
+   "term": "PAIN IN EXTREMITY"
+  },
+  {
+   "affected": 57,
+   "arm": "Trastuzumab",
+   "at_risk": 720,
+   "organ_system": "Nervous system disorders",
+   "proportion": 0.07916666666666666,
+   "serious": false,
+   "term": "DIZZINESS"
+  },
+  {
+   "affected": 69,
+   "arm": "Trastuzumab Emtansine",
+   "at_risk": 740,
+   "organ_system": "Nervous system disorders",
+   "proportion": 0.09324324324324325,
+   "serious": false,
+   "term": "DIZZINESS"
+  },
+  {
+   "affected": 11,
+   "arm": "Trastuzumab",
+   "at_risk": 720,
+   "organ_system": "Nervous system disorders",
+   "proportion": 0.015277777777777777,
+   "serious": false,
+   "term": "DYSGEUSIA"
+  },
+  {
+   "affected": 57,
+   "arm": "Trastuzumab Emtansine",
+   "at_risk": 740,
+   "organ_system": "Nervous system disorders",
+   "proportion": 0.07702702702702703,
+   "serious": false,
+   "term": "DYSGEUSIA"
+  },
+  {
+   "affected": 124,
+   "arm": "Trastuzumab",
+   "at_risk": 720,
+   "organ_system": "Nervous system disorders",
+   "proportion": 0.17222222222222222,
+   "serious": false,
+   "term": "HEADACHE"
+  },
+  {
+   "affected": 209,
+   "arm": "Trastuzumab Emtansine",
+   "at_risk": 740,
+   "organ_system": "Nervous system disorders",
+   "proportion": 0.28243243243243243,
+   "serious": false,
+   "term": "HEADACHE"
+  },
+  {
+   "affected": 40,
+   "arm": "Trastuzumab",
+   "at_risk": 720,
+   "organ_system": "Nervous system disorders",
+   "proportion": 0.05555555555555555,
+   "serious": false,
+   "term": "PARAESTHESIA"
+  },
+  {
+   "affected": 56,
+   "arm": "Trastuzumab Emtansine",
+   "at_risk": 740,
+   "organ_system": "Nervous system disorders",
+   "proportion": 0.07567567567567568,
+   "serious": false,
+   "term": "PARAESTHESIA"
+  },
+  {
+   "affected": 50,
+   "arm": "Trastuzumab",
+   "at_risk": 720,
+   "organ_system": "Nervous system disorders",
+   "proportion": 0.06944444444444445,
+   "serious": false,
+   "term": "PERIPHERAL SENSORY NEUROPATHY"
+  },
+  {
+   "affected": 136,
+   "arm": "Trastuzumab Emtansine",
+   "at_risk": 740,
+   "organ_system": "Nervous system disorders",
+   "proportion": 0.1837837837837838,
+   "serious": false,
+   "term": "PERIPHERAL SENSORY NEUROPATHY"
+  },
+  {
+   "affected": 42,
+   "arm": "Trastuzumab",
+   "at_risk": 720,
+   "organ_system": "Psychiatric disorders",
+   "proportion": 0.058333333333333334,
+   "serious": false,
+   "term": "ANXIETY"
+  },
+  {
+   "affected": 27,
+   "arm": "Trastuzumab Emtansine",
+   "at_risk": 740,
+   "organ_system": "Psychiatric disorders",
+   "proportion": 0.03648648648648649,
+   "serious": false,
+   "term": "ANXIETY"
+  },
+  {
+   "affected": 44,
+   "arm": "Trastuzumab",
+   "at_risk": 720,
+   "organ_system": "Psychiatric disorders",
+   "proportion": 0.06111111111111111,
+   "serious": false,
+   "term": "DEPRESSION"
+  },
+  {
+   "affected": 41,
+   "arm": "Trastuzumab Emtansine",
+   "at_risk": 740,
+   "organ_system": "Psychiatric disorders",
+   "proportion": 0.05540540540540541,
+   "serious": false,
+   "term": "DEPRESSION"
+  },
+  {
+   "affected": 86,
+   "arm": "Trastuzumab",
+   "at_risk": 720,
+   "organ_system": "Psychiatric disorders",
+   "proportion": 0.11944444444444445,
+   "serious": false,
+   "term": "INSOMNIA"
+  },
+  {
+   "affected": 101,
+   "arm": "Trastuzumab Emtansine",
+   "at_risk": 740,
+   "organ_system": "Psychiatric disorders",
+   "proportion": 0.13648648648648648,
+   "serious": false,
+   "term": "INSOMNIA"
+  },
+  {
+   "affected": 41,
+   "arm": "Trastuzumab",
+   "at_risk": 720,
+   "organ_system": "Reproductive system and breast disorders",
+   "proportion": 0.05694444444444444,
+   "serious": false,
+   "term": "BREAST PAIN"
+  },
+  {
+   "affected": 52,
+   "arm": "Trastuzumab Emtansine",
+   "at_risk": 740,
+   "organ_system": "Reproductive system and breast disorders",
+   "proportion": 0.07027027027027027,
+   "serious": false,
+   "term": "BREAST PAIN"
+  },
+  {
+   "affected": 86,
+   "arm": "Trastuzumab",
+   "at_risk": 720,
+   "organ_system": "Respiratory, thoracic and mediastinal disorders",
+   "proportion": 0.11944444444444445,
+   "serious": false,
+   "term": "COUGH"
+  },
+  {
+   "affected": 100,
+   "arm": "Trastuzumab Emtansine",
+   "at_risk": 740,
+   "organ_system": "Respiratory, thoracic and mediastinal disorders",
+   "proportion": 0.13513513513513514,
+   "serious": false,
+   "term": "COUGH"
+  },
+  {
+   "affected": 52,
+   "arm": "Trastuzumab",
+   "at_risk": 720,
+   "organ_system": "Respiratory, thoracic and mediastinal disorders",
+   "proportion": 0.07222222222222222,
+   "serious": false,
+   "term": "DYSPNOEA"
+  },
+  {
+   "affected": 62,
+   "arm": "Trastuzumab Emtansine",
+   "at_risk": 740,
+   "organ_system": "Respiratory, thoracic and mediastinal disorders",
+   "proportion": 0.08378378378378379,
+   "serious": false,
+   "term": "DYSPNOEA"
+  },
+  {
+   "affected": 25,
+   "arm": "Trastuzumab",
+   "at_risk": 720,
+   "organ_system": "Respiratory, thoracic and mediastinal disorders",
+   "proportion": 0.034722222222222224,
+   "serious": false,
+   "term": "EPISTAXIS"
+  },
+  {
+   "affected": 158,
+   "arm": "Trastuzumab Emtansine",
+   "at_risk": 740,
+   "organ_system": "Respiratory, thoracic and mediastinal disorders",
+   "proportion": 0.21351351351351353,
+   "serious": false,
+   "term": "EPISTAXIS"
+  },
+  {
+   "affected": 33,
+   "arm": "Trastuzumab",
+   "at_risk": 720,
+   "organ_system": "Respiratory, thoracic and mediastinal disorders",
+   "proportion": 0.04583333333333333,
+   "serious": false,
+   "term": "OROPHARYNGEAL PAIN"
+  },
+  {
+   "affected": 37,
+   "arm": "Trastuzumab Emtansine",
+   "at_risk": 740,
+   "organ_system": "Respiratory, thoracic and mediastinal disorders",
+   "proportion": 0.05,
+   "serious": false,
+   "term": "OROPHARYNGEAL PAIN"
+  },
+  {
+   "affected": 21,
+   "arm": "Trastuzumab",
+   "at_risk": 720,
+   "organ_system": "Skin and subcutaneous tissue disorders",
+   "proportion": 0.029166666666666667,
+   "serious": false,
+   "term": "DERMATITIS ACNEIFORM"
+  },
+  {
+   "affected": 39,
+   "arm": "Trastuzumab Emtansine",
+   "at_risk": 740,
+   "organ_system": "Skin and subcutaneous tissue disorders",
+   "proportion": 0.052702702702702706,
+   "serious": false,
+   "term": "DERMATITIS ACNEIFORM"
+  },
+  {
+   "affected": 36,
+   "arm": "Trastuzumab",
+   "at_risk": 720,
+   "organ_system": "Skin and subcutaneous tissue disorders",
+   "proportion": 0.05,
+   "serious": false,
+   "term": "DRY SKIN"
+  },
+  {
+   "affected": 48,
+   "arm": "Trastuzumab Emtansine",
+   "at_risk": 740,
+   "organ_system": "Skin and subcutaneous tissue disorders",
+   "proportion": 0.06486486486486487,
+   "serious": false,
+   "term": "DRY SKIN"
+  },
+  {
+   "affected": 42,
+   "arm": "Trastuzumab",
+   "at_risk": 720,
+   "organ_system": "Skin and subcutaneous tissue disorders",
+   "proportion": 0.058333333333333334,
+   "serious": false,
+   "term": "PRURITUS"
+  },
+  {
+   "affected": 52,
+   "arm": "Trastuzumab Emtansine",
+   "at_risk": 740,
+   "organ_system": "Skin and subcutaneous tissue disorders",
+   "proportion": 0.07027027027027027,
+   "serious": false,
+   "term": "PRURITUS"
+  },
+  {
+   "affected": 26,
+   "arm": "Trastuzumab",
+   "at_risk": 720,
+   "organ_system": "Skin and subcutaneous tissue disorders",
+   "proportion": 0.03611111111111111,
+   "serious": false,
+   "term": "RASH MACULO-PAPULAR"
+  },
+  {
+   "affected": 43,
+   "arm": "Trastuzumab Emtansine",
+   "at_risk": 740,
+   "organ_system": "Skin and subcutaneous tissue disorders",
+   "proportion": 0.05810810810810811,
+   "serious": false,
+   "term": "RASH MACULO-PAPULAR"
+  },
+  {
+   "affected": 144,
+   "arm": "Trastuzumab",
+   "at_risk": 720,
+   "organ_system": "Vascular disorders",
+   "proportion": 0.2,
+   "serious": false,
+   "term": "HOT FLUSH"
+  },
+  {
+   "affected": 94,
+   "arm": "Trastuzumab Emtansine",
+   "at_risk": 740,
+   "organ_system": "Vascular disorders",
+   "proportion": 0.12702702702702703,
+   "serious": false,
+   "term": "HOT FLUSH"
+  },
+  {
+   "affected": 34,
+   "arm": "Trastuzumab",
+   "at_risk": 720,
+   "organ_system": "Vascular disorders",
+   "proportion": 0.04722222222222222,
+   "serious": false,
+   "term": "HYPERTENSION"
+  },
+  {
+   "affected": 42,
+   "arm": "Trastuzumab Emtansine",
+   "at_risk": 740,
+   "organ_system": "Vascular disorders",
+   "proportion": 0.05675675675675676,
+   "serious": false,
+   "term": "HYPERTENSION"
+  },
+  {
+   "affected": 48,
+   "arm": "Trastuzumab",
+   "at_risk": 720,
+   "organ_system": "Vascular disorders",
+   "proportion": 0.06666666666666667,
+   "serious": false,
+   "term": "LYMPHOEDEMA"
+  },
+  {
+   "affected": 36,
+   "arm": "Trastuzumab Emtansine",
+   "at_risk": 740,
+   "organ_system": "Vascular disorders",
+   "proportion": 0.04864864864864865,
+   "serious": false,
+   "term": "LYMPHOEDEMA"
+  }
+ ],
+ "flow": [
+  {
+   "arm": "Trastuzumab",
+   "count": 743.0,
+   "kind": "milestone",
+   "label": "STARTED"
+  },
+  {
+   "arm": "Trastuzumab Emtansine",
+   "count": 743.0,
+   "kind": "milestone",
+   "label": "STARTED"
+  },
+  {
+   "arm": "Trastuzumab",
+   "count": 720.0,
+   "kind": "milestone",
+   "label": "Safety-evaluable (SE) Population"
+  },
+  {
+   "arm": "Trastuzumab Emtansine",
+   "count": 740.0,
+   "kind": "milestone",
+   "label": "Safety-evaluable (SE) Population"
+  },
+  {
+   "arm": "Trastuzumab",
+   "count": 0.0,
+   "kind": "milestone",
+   "label": "COMPLETED"
+  },
+  {
+   "arm": "Trastuzumab Emtansine",
+   "count": 0.0,
+   "kind": "milestone",
+   "label": "COMPLETED"
+  },
+  {
+   "arm": "Trastuzumab",
+   "count": 743.0,
+   "kind": "milestone",
+   "label": "NOT COMPLETED"
+  },
+  {
+   "arm": "Trastuzumab Emtansine",
+   "count": 743.0,
+   "kind": "milestone",
+   "label": "NOT COMPLETED"
+  },
+  {
+   "arm": "Trastuzumab",
+   "count": 126.0,
+   "kind": "not completed",
+   "label": "Death"
+  },
+  {
+   "arm": "Trastuzumab Emtansine",
+   "count": 94.0,
+   "kind": "not completed",
+   "label": "Death"
+  },
+  {
+   "arm": "Trastuzumab",
+   "count": 51.0,
+   "kind": "not completed",
+   "label": "Lost to Follow-up"
+  },
+  {
+   "arm": "Trastuzumab Emtansine",
+   "count": 50.0,
+   "kind": "not completed",
+   "label": "Lost to Follow-up"
+  },
+  {
+   "arm": "Trastuzumab",
+   "count": 9.0,
+   "kind": "not completed",
+   "label": "Other"
+  },
+  {
+   "arm": "Trastuzumab Emtansine",
+   "count": 7.0,
+   "kind": "not completed",
+   "label": "Other"
+  },
+  {
+   "arm": "Trastuzumab",
+   "count": 1.0,
+   "kind": "not completed",
+   "label": "Physician Decision"
+  },
+  {
+   "arm": "Trastuzumab Emtansine",
+   "count": 7.0,
+   "kind": "not completed",
+   "label": "Physician Decision"
+  },
+  {
+   "arm": "Trastuzumab",
+   "count": 115.0,
+   "kind": "not completed",
+   "label": "Withdrawal by Subject"
+  },
+  {
+   "arm": "Trastuzumab Emtansine",
+   "count": 90.0,
+   "kind": "not completed",
+   "label": "Withdrawal by Subject"
+  },
+  {
+   "arm": "Trastuzumab",
+   "count": 441.0,
+   "kind": "not completed",
+   "label": "Follow-up Terminated by Sponsor"
+  },
+  {
+   "arm": "Trastuzumab Emtansine",
+   "count": 495.0,
+   "kind": "not completed",
+   "label": "Follow-up Terminated by Sponsor"
+  }
+ ],
+ "nct_id": "NCT01772472",
+ "outcomes": [
+  {
+   "analyses": [
+    {
+     "ci_percent": 95.0,
+     "groups": [
+      "Trastuzumab",
+      "Trastuzumab Emtansine"
+     ],
+     "lower": 0.44,
+     "method": "Log Rank",
+     "p_value": "<0.0001",
+     "parameter": "Hazard Ratio (HR)",
+     "upper": 0.66,
+     "value": 0.54
+    }
+   ],
+   "dispersion": "95% Confidence Interval",
+   "measure": "Invasive Disease-free Survival (IDFS) Rate at 3 Years",
+   "parameter": "NUMBER",
+   "population": "ITT population included all participants who were randomized to the study regardless of whether they received any study treatment.",
+   "rows": [
+    {
+     "arm": "Trastuzumab",
+     "category": null,
+     "class": null,
+     "lower": 73.96,
+     "n": 743.0,
+     "spread": null,
+     "upper": 80.28,
+     "value": 77.12
+    },
+    {
+     "arm": "Trastuzumab Emtansine",
+     "category": null,
+     "class": null,
+     "lower": 86.07,
+     "n": 743.0,
+     "spread": null,
+     "upper": 90.81,
+     "value": 88.44
+    }
+   ],
+   "time_frame": "At Year 3",
+   "type": "PRIMARY",
+   "unit": "percentage of participants"
+  },
+  {
+   "analyses": [
+    {
+     "ci_percent": 95.0,
+     "groups": [
+      "Trastuzumab",
+      "Trastuzumab Emtansine"
+     ],
+     "lower": 0.44,
+     "method": "Log Rank",
+     "p_value": "<0.0001",
+     "parameter": "Hazard Ratio (HR)",
+     "upper": 0.66,
+     "value": 0.54
+    }
+   ],
+   "dispersion": "95% Confidence Interval",
+   "measure": "IDFS Rate at 7 Years",
+   "parameter": "NUMBER",
+   "population": "ITT population included all participants who were randomized to the study regardless of whether they received any study treatment.",
+   "rows": [
+    {
+     "arm": "Trastuzumab",
+     "category": null,
+     "class": null,
+     "lower": 63.53,
+     "n": 743.0,
+     "spread": null,
+     "upper": 70.68,
+     "value": 67.11
+    },
+    {
+     "arm": "Trastuzumab Emtansine",
+     "category": null,
+     "class": null,
+     "lower": 77.86,
+     "n": 743.0,
+     "spread": null,
+     "upper": 83.78,
+     "value": 80.82
+    }
+   ],
+   "time_frame": "At Year 7",
+   "type": "OTHER_PRE_SPECIFIED",
+   "unit": "percentage of participants"
+  },
+  {
+   "analyses": [
+    {
+     "ci_percent": 95.0,
+     "groups": [
+      "Trastuzumab",
+      "Trastuzumab Emtansine"
+     ],
+     "lower": 0.44,
+     "method": "Log Rank",
+     "p_value": "<.0001",
+     "parameter": "Hazard Ratio (HR)",
+     "upper": 0.66,
+     "value": 0.54
+    }
+   ],
+   "dispersion": "95% Confidence Interval",
+   "measure": "IDFS Rate at 8 Years",
+   "parameter": "NUMBER",
+   "population": "ITT population included all participants who were randomized to the study regardless of whether they received any study treatment.",
+   "rows": [
+    {
+     "arm": "Trastuzumab",
+     "category": null,
+     "class": null,
+     "lower": 60.9,
+     "n": 743.0,
+     "spread": null,
+     "upper": 68.23,
+     "value": 64.57
+    },
+    {
+     "arm": "Trastuzumab Emtansine",
+     "category": null,
+     "class": null,
+     "lower": 76.03,
+     "n": 743.0,
+     "spread": null,
+     "upper": 82.19,
+     "value": 79.11
+    }
+   ],
+   "time_frame": "At Year 8",
+   "type": "OTHER_PRE_SPECIFIED",
+   "unit": "percentage of participants"
+  },
+  {
+   "analyses": [
+    {
+     "ci_percent": 95.0,
+     "groups": [
+      "Trastuzumab",
+      "Trastuzumab Emtansine"
+     ],
+     "lower": 0.46,
+     "method": "Log Rank",
+     "p_value": "<.0001",
+     "parameter": "Hazard Ratio (HR)",
+     "upper": 0.69,
+     "value": 0.57
+    }
+   ],
+   "dispersion": "95% Confidence Interval",
+   "measure": "IDFS Including Second Primary Non-breast Cancer (SPNBC) Rate at 3 Years",
+   "parameter": "NUMBER",
+   "population": "ITT population included all participants who were randomized to the study regardless of whether they received any study treatment.",
+   "rows": [
+    {
+     "arm": "Trastuzumab",
+     "category": null,
+     "class": null,
+     "lower": 73.82,
+     "n": 743.0,
+     "spread": null,
+     "upper": 80.15,
+     "value": 76.98
+    },
+    {
+     "arm": "Trastuzumab Emtansine",
+     "category": null,
+     "class": null,
+     "lower": 85.45,
+     "n": 743.0,
+     "spread": null,
+     "upper": 90.29,
+     "value": 87.87
+    }
+   ],
+   "time_frame": "At Year 3",
+   "type": "SECONDARY",
+   "unit": "percentage of participants"
+  },
+  {
+   "analyses": [
+    {
+     "ci_percent": 95.0,
+     "groups": [
+      "Trastuzumab",
+      "Trastuzumab Emtansine"
+     ],
+     "lower": 0.46,
+     "method": "Log Rank",
+     "p_value": "<0.0001",
+     "parameter": "Hazard Ratio (HR)",
+     "upper": 0.69,
+     "value": 0.57
+    }
+   ],
+   "dispersion": "95% Confidence Interval",
+   "measure": "IDFS Including SPNBC Rate at 7 Years",
+   "parameter": "NUMBER",
+   "population": "ITT population included all participants who were randomized to the study regardless of whether they received any study treatment.",
+   "rows": [
+    {
+     "arm": "Trastuzumab",
+     "category": null,
+     "class": null,
+     "lower": 62.59,
+     "n": 743.0,
+     "spread": null,
+     "upper": 69.8,
+     "value": 66.19
+    },
+    {
+     "arm": "Trastuzumab Emtansine",
+     "category": null,
+     "class": null,
+     "lower": 76.79,
+     "n": 743.0,
+     "spread": null,
+     "upper": 82.82,
+     "value": 79.81
+    }
+   ],
+   "time_frame": "At Year 7",
+   "type": "SECONDARY",
+   "unit": "percentage of participants"
+  },
+  {
+   "analyses": [
+    {
+     "ci_percent": 95.0,
+     "groups": [
+      "Trastuzumab",
+      "Trastuzumab Emtansine"
+     ],
+     "lower": 0.46,
+     "method": "Log Rank",
+     "p_value": "<.0001",
+     "parameter": "Hazard Ratio (HR)",
+     "upper": 0.69,
+     "value": 0.57
+    }
+   ],
+   "dispersion": "95% Confidence Interval",
+   "measure": "IDFS Including SPNBC Rate at 8 Years",
+   "parameter": "NUMBER",
+   "population": "ITT population included all participants who were randomized to the study regardless of whether they received any study treatment.",
+   "rows": [
+    {
+     "arm": "Trastuzumab",
+     "category": null,
+     "class": null,
+     "lower": 59.96,
+     "n": 743.0,
+     "spread": null,
+     "upper": 67.34,
+     "value": 63.65
+    },
+    {
+     "arm": "Trastuzumab Emtansine",
+     "category": null,
+     "class": null,
+     "lower": 74.6,
+     "n": 743.0,
+     "spread": null,
+     "upper": 80.92,
+     "value": 77.76
+    }
+   ],
+   "time_frame": "At Year 8",
+   "type": "SECONDARY",
+   "unit": "percentage of participants"
+  },
+  {
+   "analyses": [
+    {
+     "ci_percent": 95.0,
+     "groups": [
+      "Trastuzumab",
+      "Trastuzumab Emtansine"
+     ],
+     "lower": 0.48,
+     "method": "Log Rank",
+     "p_value": "<0.0001",
+     "parameter": "Hazard Ratio (HR)",
+     "upper": 0.7,
+     "value": 0.58
+    }
+   ],
+   "dispersion": "95% Confidence Interval",
+   "measure": "Disease-free Survival (DFS) Rate at 3 Years",
+   "parameter": "NUMBER",
+   "population": "ITT population included all participants who were randomized to the study regardless of whether they received any study treatment.",
+   "rows": [
+    {
+     "arm": "Trastuzumab",
+     "category": null,
+     "class": null,
+     "lower": 73.82,
+     "n": 743.0,
+     "spread": null,
+     "upper": 80.15,
+     "value": 76.98
+    },
+    {
+     "arm": "Trastuzumab Emtansine",
+     "category": null,
+     "class": null,
+     "lower": 85.15,
+     "n": 743.0,
+     "spread": null,
+     "upper": 90.03,
+     "value": 87.59
+    }
+   ],
+   "time_frame": "At Year 3",
+   "type": "SECONDARY",
+   "unit": "percentage of participants"
+  },
+  {
+   "analyses": [
+    {
+     "ci_percent": 95.0,
+     "groups": [
+      "Trastuzumab",
+      "Trastuzumab Emtansine"
+     ],
+     "lower": 0.48,
+     "method": "Log Rank",
+     "p_value": "<0.0001",
+     "parameter": "Hazard Ratio (HR)",
+     "upper": 0.7,
+     "value": 0.58
+    }
+   ],
+   "dispersion": "95% Confidence Interval",
+   "measure": "DFS Rate at 7 Years",
+   "parameter": "NUMBER",
+   "population": "ITT population included all participants who were randomized to the study regardless of whether they received any study treatment.",
+   "rows": [
+    {
+     "arm": "Trastuzumab",
+     "category": null,
+     "class": null,
+     "lower": 62.42,
+     "n": 743.0,
+     "spread": null,
+     "upper": 69.64,
+     "value": 66.03
+    },
+    {
+     "arm": "Trastuzumab Emtansine",
+     "category": null,
+     "class": null,
+     "lower": 76.33,
+     "n": 743.0,
+     "spread": null,
+     "upper": 82.42,
+     "value": 79.37
+    }
+   ],
+   "time_frame": "At Year 7",
+   "type": "SECONDARY",
+   "unit": "percentage of participants"
+  },
+  {
+   "analyses": [
+    {
+     "ci_percent": 95.0,
+     "groups": [
+      "Trastuzumab",
+      "Trastuzumab Emtansine"
+     ],
+     "lower": 0.48,
+     "method": "Log Rank",
+     "p_value": "<.0001",
+     "parameter": "Hazard Ratio (HR)",
+     "upper": 0.7,
+     "value": 0.58
+    }
+   ],
+   "dispersion": "95% Confidence Interval",
+   "measure": "DFS Rate at 8 Years",
+   "parameter": "NUMBER",
+   "population": "ITT population included all participants who were randomized to the study regardless of whether they received any study treatment.",
+   "rows": [
+    {
+     "arm": "Trastuzumab",
+     "category": null,
+     "class": null,
+     "lower": 59.8,
+     "n": 743.0,
+     "spread": null,
+     "upper": 67.18,
+     "value": 63.49
+    },
+    {
+     "arm": "Trastuzumab Emtansine",
+     "category": null,
+     "class": null,
+     "lower": 73.95,
+     "n": 743.0,
+     "spread": null,
+     "upper": 80.33,
+     "value": 77.14
+    }
+   ],
+   "time_frame": "At Year 8",
+   "type": "SECONDARY",
+   "unit": "percentage of participants"
+  },
+  {
+   "analyses": [
+    {
+     "ci_percent": 95.0,
+     "groups": [
+      "Trastuzumab",
+      "Trastuzumab Emtansine"
+     ],
+     "lower": 0.53,
+     "method": "Log Rank",
+     "p_value": "0.0082",
+     "parameter": "Hazard Ratio (HR)",
+     "upper": 0.91,
+     "value": 0.7
+    }
+   ],
+   "dispersion": "95% Confidence Interval",
+   "measure": "Overall Survival (OS) Rate at 5 Years",
+   "parameter": "NUMBER",
+   "population": "ITT population included all participants who were randomized to the study regardless of whether they received any study treatment.",
+   "rows": [
+    {
+     "arm": "Trastuzumab",
+     "category": null,
+     "class": null,
+     "lower": 85.2,
+     "n": 743.0,
+     "spread": null,
+     "upper": 90.22,
+     "value": 87.71
+    },
+    {
+     "arm": "Trastuzumab Emtansine",
+     "category": null,
+     "class": null,
+     "lower": 89.3,
+     "n": 743.0,
+     "spread": null,
+     "upper": 93.5,
+     "value": 91.4
+    }
+   ],
+   "time_frame": "At Year 5",
+   "type": "SECONDARY",
+   "unit": "percentage of participants"
+  },
+  {
+   "analyses": [
+    {
+     "ci_percent": 95.0,
+     "groups": [
+      "Trastuzumab",
+      "Trastuzumab Emtansine"
+     ],
+     "lower": 0.53,
+     "method": "Log Rank",
+     "p_value": "0.0082",
+     "parameter": "Hazard Ratio (HR)",
+     "upper": 0.91,
+     "value": 0.7
+    }
+   ],
+   "dispersion": "95% Confidence Interval",
+   "measure": "OS Rate at 7 Years",
+   "parameter": "NUMBER",
+   "population": "ITT population included all participants who were randomized to the study regardless of whether they received any study treatment.",
+   "rows": [
+    {
+     "arm": "Trastuzumab",
+     "category": null,
+     "class": null,
+     "lower": 81.59,
+     "n": 743.0,
+     "spread": null,
+     "upper": 87.17,
+     "value": 84.38
+    },
+    {
+     "arm": "Trastuzumab Emtansine",
+     "category": null,
+     "class": null,
+     "lower": 86.72,
+     "n": 743.0,
+     "spread": null,
+     "upper": 91.43,
+     "value": 89.07
+    }
+   ],
+   "time_frame": "At Year 7",
+   "type": "SECONDARY",
+   "unit": "percentage of participants"
+  },
+  {
+   "analyses": [
+    {
+     "ci_percent": 95.0,
+     "groups": [
+      "Trastuzumab",
+      "Trastuzumab Emtansine"
+     ],
+     "lower": 0.53,
+     "method": "Log Rank",
+     "p_value": "0.0082",
+     "parameter": "Hazard Ratio (HR)",
+     "upper": 0.91,
+     "value": 0.7
+    }
+   ],
+   "dispersion": "95% Confidence Interval",
+   "measure": "OS Rate at 8 Years",
+   "parameter": "NUMBER",
+   "population": "ITT population included all participants who were randomized to the study regardless of whether they received any study treatment.",
+   "rows": [
+    {
+     "arm": "Trastuzumab",
+     "category": null,
+     "class": null,
+     "lower": 78.94,
+     "n": 743.0,
+     "spread": null,
+     "upper": 84.89,
+     "value": 81.91
+    },
+    {
+     "arm": "Trastuzumab Emtansine",
+     "category": null,
+     "class": null,
+     "lower": 84.62,
+     "n": 743.0,
+     "spread": null,
+     "upper": 89.7,
+     "value": 87.16
+    }
+   ],
+   "time_frame": "At Year 8",
+   "type": "SECONDARY",
+   "unit": "percentage of participants"
+  },
+  {
+   "analyses": [
+    {
+     "ci_percent": 95.0,
+     "groups": [
+      "Trastuzumab",
+      "Trastuzumab Emtansine"
+     ],
+     "lower": 0.47,
+     "method": "Log Rank",
+     "p_value": "<0.0001",
+     "parameter": "Hazard Ratio (HR)",
+     "upper": 0.76,
+     "value": 0.6
+    }
+   ],
+   "dispersion": "95% Confidence Interval",
+   "measure": "Distant Recurrence-free Interval (DRFI) Rate at 3 Years",
+   "parameter": "NUMBER",
+   "population": "ITT population included all participants who were randomized to the study regardless of whether they received any study treatment.",
+   "rows": [
+    {
+     "arm": "Trastuzumab",
+     "category": null,
+     "class": null,
+     "lower": 80.43,
+     "n": 743.0,
+     "spread": null,
+     "upper": 86.08,
+     "value": 83.26
+    },
+    {
+     "arm": "Trastuzumab Emtansine",
+     "category": null,
+     "class": null,
+     "lower": 87.72,
+     "n": 743.0,
+     "spread": null,
+     "upper": 92.19,
+     "value": 89.95
+    }
+   ],
+   "time_frame": "At Year 3",
+   "type": "SECONDARY",
+   "unit": "percentage of participants"
+  },
+  {
+   "analyses": [
+    {
+     "ci_percent": 95.0,
+     "groups": [
+      "Trastuzumab",
+      "Trastuzumab Emtansine"
+     ],
+     "lower": 0.47,
+     "method": "Log Rank",
+     "p_value": "<0.0001",
+     "parameter": "Hazard Ratio (HR)",
+     "upper": 0.76,
+     "value": 0.6
+    }
+   ],
+   "dispersion": "95% Confidence Interval",
+   "measure": "DRFI Rate at 7 Years",
+   "parameter": "NUMBER",
+   "population": "ITT population included all participants who were randomized to the study regardless of whether they received any study treatment.",
+   "rows": [
+    {
+     "arm": "Trastuzumab",
+     "category": null,
+     "class": null,
+     "lower": 72.95,
+     "n": 743.0,
+     "spread": null,
+     "upper": 79.48,
+     "value": 76.22
+    },
+    {
+     "arm": "Trastuzumab Emtansine",
+     "category": null,
+     "class": null,
+     "lower": 81.82,
+     "n": 743.0,
+     "spread": null,
+     "upper": 87.27,
+     "value": 84.55
+    }
+   ],
+   "time_frame": "At Year 7",
+   "type": "SECONDARY",
+   "unit": "percentage of participants"
+  },
+  {
+   "analyses": [
+    {
+     "ci_percent": 95.0,
+     "groups": [
+      "Trastuzumab",
+      "Trastuzumab Emtansine"
+     ],
+     "lower": 0.47,
+     "method": "Log Rank",
+     "p_value": "<.0001",
+     "parameter": "Hazard Ratio (HR)",
+     "upper": 0.76,
+     "value": 0.6
+    }
+   ],
+   "dispersion": "95% Confidence Interval",
+   "measure": "DRFI Rate at 8 Years",
+   "parameter": "NUMBER",
+   "population": "ITT population included all participants who were randomized to the study regardless of whether they received any study treatment.",
+   "rows": [
+    {
+     "arm": "Trastuzumab",
+     "category": null,
+     "class": null,
+     "lower": 70.9,
+     "n": 743.0,
+     "spread": null,
+     "upper": 77.65,
+     "value": 74.28
+    },
+    {
+     "arm": "Trastuzumab Emtansine",
+     "category": null,
+     "class": null,
+     "lower": 81.03,
+     "n": 743.0,
+     "spread": null,
+     "upper": 86.62,
+     "value": 83.82
+    }
+   ],
+   "time_frame": "At Year 8",
+   "type": "SECONDARY",
+   "unit": "percentage of participants"
+  },
+  {
+   "analyses": [],
+   "dispersion": null,
+   "measure": "Percentage of Participants With Adverse Events (AEs) and Serious Adverse Events (SAEs)",
+   "parameter": "NUMBER",
+   "population": "SE population included all randomized participants who received any amount of study treatment.",
+   "rows": [
+    {
+     "arm": "Trastuzumab",
+     "category": null,
+     "class": "AEs",
+     "lower": null,
+     "n": 720.0,
+     "spread": null,
+     "upper": null,
+     "value": 93.3
+    },
+    {
+     "arm": "Trastuzumab Emtansine",
+     "category": null,
+     "class": "AEs",
+     "lower": null,
+     "n": 740.0,
+     "spread": null,
+     "upper": null,
+     "value": 98.8
+    },
+    {
+     "arm": "Trastuzumab",
+     "category": null,
+     "class": "SAEs",
+     "lower": null,
+     "n": 720.0,
+     "spread": null,
+     "upper": null,
+     "value": 8.1
+    },
+    {
+     "arm": "Trastuzumab Emtansine",
+     "category": null,
+     "class": "SAEs",
+     "lower": null,
+     "n": 740.0,
+     "spread": null,
+     "upper": null,
+     "value": 12.7
+    }
+   ],
+   "time_frame": "From signing of informed consent till end of follow up (up to approximately 131 months)",
+   "type": "SECONDARY",
+   "unit": "percentage of participants"
+  },
+  {
+   "analyses": [],
+   "dispersion": null,
+   "measure": "Percentage of Participants With Cardiac Events as Adjudicated by the Cardiac Review Committee",
+   "parameter": "NUMBER",
+   "population": "SE population included all randomized participants who received any amount of study treatment.",
+   "rows": [
+    {
+     "arm": "Trastuzumab",
+     "category": null,
+     "class": null,
+     "lower": null,
+     "n": 720.0,
+     "spread": null,
+     "upper": null,
+     "value": 4.2
+    },
+    {
+     "arm": "Trastuzumab Emtansine",
+     "category": null,
+     "class": null,
+     "lower": null,
+     "n": 740.0,
+     "spread": null,
+     "upper": null,
+     "value": 3.1
+    }
+   ],
+   "time_frame": "Up to approximately 126 months",
+   "type": "SECONDARY",
+   "unit": "percentage of participants"
+  },
+  {
+   "analyses": [],
+   "dispersion": null,
+   "measure": "Percentage of Participants With Hepatotoxicity Events as Adjudicated by the Hepatic Review Committee",
+   "parameter": "NUMBER",
+   "population": "SE population included all randomized participants who received any amount of study treatment.",
+   "rows": [
+    {
+     "arm": "Trastuzumab",
+     "category": null,
+     "class": null,
+     "lower": null,
+     "n": 720.0,
+     "spread": null,
+     "upper": null,
+     "value": 0.1
+    },
+    {
+     "arm": "Trastuzumab Emtansine",
+     "category": null,
+     "class": null,
+     "lower": null,
+     "n": 740.0,
+     "spread": null,
+     "upper": null,
+     "value": 0.5
+    }
+   ],
+   "time_frame": "Up to approximately 64 months",
+   "type": "SECONDARY",
+   "unit": "percentage of participants"
+  },
+  {
+   "analyses": [],
+   "dispersion": null,
+   "measure": "Number of Participants Who Discontinued Treatment Due to AEs",
+   "parameter": "COUNT_OF_PARTICIPANTS",
+   "population": "SE population included all randomized participants who received any amount of study treatment.",
+   "rows": [
+    {
+     "arm": "Trastuzumab",
+     "category": null,
+     "class": null,
+     "lower": null,
+     "n": 720.0,
+     "spread": null,
+     "upper": null,
+     "value": 15.0
+    },
+    {
+     "arm": "Trastuzumab Emtansine",
+     "category": null,
+     "class": null,
+     "lower": null,
+     "n": 740.0,
+     "spread": null,
+     "upper": null,
+     "value": 134.0
+    }
+   ],
+   "time_frame": "Up to approximately 9.6 months",
+   "type": "SECONDARY",
+   "unit": "Participants"
+  },
+  {
+   "analyses": [],
+   "dispersion": null,
+   "measure": "Number of Participants With AEs and SAEs Leading to Death",
+   "parameter": "COUNT_OF_PARTICIPANTS",
+   "population": "SE population included all randomized participants who received any amount of study treatment.",
+   "rows": [
+    {
+     "arm": "Trastuzumab",
+     "category": null,
+     "class": null,
+     "lower": null,
+     "n": 720.0,
+     "spread": null,
+     "upper": null,
+     "value": 0.0
+    },
+    {
+     "arm": "Trastuzumab Emtansine",
+     "category": null,
+     "class": null,
+     "lower": null,
+     "n": 740.0,
+     "spread": null,
+     "upper": null,
+     "value": 1.0
+    }
+   ],
+   "time_frame": "From signing of informed consent till end of follow up (up to approximately 131 months)",
+   "type": "SECONDARY",
+   "unit": "Participants"
+  },
+  {
+   "analyses": [],
+   "dispersion": "Standard Deviation",
+   "measure": "Change From Baseline in European Organization for Research and Treatment of Cancer (EORTC) Quality of Life Questionnaire - Core 30 (QLQ-C30)",
+   "parameter": "MEAN",
+   "population": "ITT population included all participants who were randomized to the study regardless of whether they received any study treatment. Overall number analyzed is the number of participants with data available for analysis. Number analyzed per timepoint are unique number of participants out of all the assessed participants with data available for analysis at the specified timepoint. Different participants may have contributed data for each timepoint.",
+   "rows": [
+    {
+     "arm": "Trastuzumab",
+     "category": null,
+     "class": "Baseline: Appetite Loss",
+     "lower": null,
+     "n": 624.0,
+     "spread": 17.4,
+     "upper": null,
+     "value": 7.9
+    },
+    {
+     "arm": "Trastuzumab Emtansine",
+     "category": null,
+     "class": "Baseline: Appetite Loss",
+     "lower": null,
+     "n": 645.0,
+     "spread": 16.4,
+     "upper": null,
+     "value": 7.1
+    },
+    {
+     "arm": "Trastuzumab",
+     "category": null,
+     "class": "Change at Cycle 5: Appetite Loss",
+     "lower": null,
+     "n": 558.0,
+     "spread": 18.7,
+     "upper": null,
+     "value": 1.0
+    },
+    {
+     "arm": "Trastuzumab Emtansine",
+     "category": null,
+     "class": "Change at Cycle 5: Appetite Loss",
+     "lower": null,
+     "n": 571.0,
+     "spread": 23.7,
+     "upper": null,
+     "value": 6.5
+    },
+    {
+     "arm": "Trastuzumab",
+     "category": null,
+     "class": "Change at Cycle 11: Appetite Loss",
+     "lower": null,
+     "n": 496.0,
+     "spread": 17.2,
+     "upper": null,
+     "value": -0.5
+    },
+    {
+     "arm": "Trastuzumab Emtansine",
+     "category": null,
+     "class": "Change at Cycle 11: Appetite Loss",
+     "lower": null,
+     "n": 496.0,
+     "spread": 20.2,
+     "upper": null,
+     "value": 2.9
+    },
+    {
+     "arm": "Trastuzumab",
+     "category": null,
+     "class": "Change at FU Month 6: Appetite Loss",
+     "lower": null,
+     "n": 410.0,
+     "spread": 18.3,
+     "upper": null,
+     "value": -1.6
+    },
+    {
+     "arm": "Trastuzumab Emtansine",
+     "category": null,
+     "class": "Change at FU Month 6: Appetite Loss",
+     "lower": null,
+     "n": 462.0,
+     "spread": 19.9,
+     "upper": null,
+     "value": -1.7
+    },
+    {
+     "arm": "Trastuzumab",
+     "category": null,
+     "class": "Change at FU Month 12: Appetite Loss",
+     "lower": null,
+     "n": 384.0,
+     "spread": 20.3,
+     "upper": null,
+     "value": 0.5
+    },
+    {
+     "arm": "Trastuzumab Emtansine",
+     "category": null,
+     "class": "Change at FU Month 12: Appetite Loss",
+     "lower": null,
+     "n": 430.0,
+     "spread": 20.1,
+     "upper": null,
+     "value": -1.9
+    },
+    {
+     "arm": "Trastuzumab",
+     "category": null,
+     "class": "Baseline: Constipation",
+     "lower": null,
+     "n": 624.0,
+     "spread": 20.2,
+     "upper": null,
+     "value": 9.8
+    },
+    {
+     "arm": "Trastuzumab Emtansine",
+     "category": null,
+     "class": "Baseline: Constipation",
+     "lower": null,
+     "n": 645.0,
+     "spread": 19.0,
+     "upper": null,
+     "value": 9.5
+    },
+    {
+     "arm": "Trastuzumab",
+     "category": null,
+     "class": "Change at Cycle 5: Constipation",
+     "lower": null,
+     "n": 558.0,
+     "spread": 22.4,
+     "upper": null,
+     "value": 1.0
+    },
+    {
+     "arm": "Trastuzumab Emtansine",
+     "category": null,
+     "class": "Change at Cycle 5: Constipation",
+     "lower": null,
+     "n": 571.0,
+     "spread": 22.6,
+     "upper": null,
+     "value": 4.6
+    },
+    {
+     "arm": "Trastuzumab",
+     "category": null,
+     "class": "Change at Cycle 11: Constipation",
+     "lower": null,
+     "n": 496.0,
+     "spread": 23.6,
+     "upper": null,
+     "value": 3.4
+    },
+    {
+     "arm": "Trastuzumab Emtansine",
+     "category": null,
+     "class": "Change at Cycle 11: Constipation",
+     "lower": null,
+     "n": 496.0,
+     "spread": 23.1,
+     "upper": null,
+     "value": 7.3
+    },
+    {
+     "arm": "Trastuzumab",
+     "category": null,
+     "class": "Change at FU Month 6: Constipation",
+     "lower": null,
+     "n": 410.0,
+     "spread": 23.7,
+     "upper": null,
+     "value": 4.1
+    },
+    {
+     "arm": "Trastuzumab Emtansine",
+     "category": null,
+     "class": "Change at FU Month 6: Constipation",
+     "lower": null,
+     "n": 462.0,
+     "spread": 23.3,
+     "upper": null,
+     "value": 3.7
+    },
+    {
+     "arm": "Trastuzumab",
+     "category": null,
+     "class": "Change at FU Month 12: Constipation",
+     "lower": null,
+     "n": 384.0,
+     "spread": 23.2,
+     "upper": null,
+     "value": 3.2
+    },
+    {
+     "arm": "Trastuzumab Emtansine",
+     "category": null,
+     "class": "Change at FU Month 12: Constipation",
+     "lower": null,
+     "n": 430.0,
+     "spread": 24.6,
+     "upper": null,
+     "value": 4.3
+    },
+    {
+     "arm": "Trastuzumab",
+     "category": null,
+     "class": "Baseline: Diarrhea",
+     "lower": null,
+     "n": 624.0,
+     "spread": 17.6,
+     "upper": null,
+     "value": 8.8
+    },
+    {
+     "arm": "Trastuzumab Emtansine",
+     "category": null,
+     "class": "Baseline: Diarrhea",
+     "lower": null,
+     "n": 645.0,
+     "spread": 14.9,
+     "upper": null,
+     "value": 6.4
+    },
+    {
+     "arm": "Trastuzumab",
+     "category": null,
+     "class": "Change at Cycle 5: Diarrhea",
+     "lower": null,
+     "n": 558.0,
+     "spread": 19.3,
+     "upper": null,
+     "value": -1.6
+    },
+    {
+     "arm": "Trastuzumab Emtansine",
+     "category": null,
+     "class": "Change at Cycle 5: Diarrhea",
+     "lower": null,
+     "n": 571.0,
+     "spread": 19.5,
+     "upper": null,
+     "value": -1.5
+    },
+    {
+     "arm": "Trastuzumab",
+     "category": null,
+     "class": "Change at Cycle 11: Diarrhea",
+     "lower": null,
+     "n": 496.0,
+     "spread": 21.4,
+     "upper": null,
+     "value": -0.4
+    },
+    {
+     "arm": "Trastuzumab Emtansine",
+     "category": null,
+     "class": "Change at Cycle 11: Diarrhea",
+     "lower": null,
+     "n": 496.0,
+     "spread": 17.5,
+     "upper": null,
+     "value": -2.4
+    },
+    {
+     "arm": "Trastuzumab",
+     "category": null,
+     "class": "Change at FU Month 6: Diarrhea",
+     "lower": null,
+     "n": 410.0,
+     "spread": 18.5,
+     "upper": null,
+     "value": -3.4
+    },
+    {
+     "arm": "Trastuzumab Emtansine",
+     "category": null,
+     "class": "Change at FU Month 6: Diarrhea",
+     "lower": null,
+     "n": 462.0,
+     "spread": 18.3,
+     "upper": null,
+     "value": -1.9
+    },
+    {
+     "arm": "Trastuzumab",
+     "category": null,
+     "class": "Change at FU Month 12: Diarrhea",
+     "lower": null,
+     "n": 384.0,
+     "spread": 18.9,
+     "upper": null,
+     "value": -2.8
+    },
+    {
+     "arm": "Trastuzumab Emtansine",
+     "category": null,
+     "class": "Change at FU Month 12: Diarrhea",
+     "lower": null,
+     "n": 430.0,
+     "spread": 18.4,
+     "upper": null,
+     "value": -1.6
+    },
+    {
+     "arm": "Trastuzumab",
+     "category": null,
+     "class": "Baseline: Dyspnea",
+     "lower": null,
+     "n": 624.0,
+     "spread": 20.7,
+     "upper": null,
+     "value": 12.7
+    },
+    {
+     "arm": "Trastuzumab Emtansine",
+     "category": null,
+     "class": "Baseline: Dyspnea",
+     "lower": null,
+     "n": 645.0,
+     "spread": 18.8,
+     "upper": null,
+     "value": 11.0
+    },
+    {
+     "arm": "Trastuzumab",
+     "category": null,
+     "class": "Change at Cycle 5: Dyspnea",
+     "lower": null,
+     "n": 558.0,
+     "spread": 21.9,
+     "upper": null,
+     "value": 2.3
+    },
+    {
+     "arm": "Trastuzumab Emtansine",
+     "category": null,
+     "class": "Change at Cycle 5: Dyspnea",
+     "lower": null,
+     "n": 571.0,
+     "spread": 22.4,
+     "upper": null,
+     "value": 4.1
+    },
+    {
+     "arm": "Trastuzumab",
+     "category": null,
+     "class": "Change at Cycle 11: Dyspnea",
+     "lower": null,
+     "n": 496.0,
+     "spread": 21.2,
+     "upper": null,
+     "value": 2.8
+    },
+    {
+     "arm": "Trastuzumab Emtansine",
+     "category": null,
+     "class": "Change at Cycle 11: Dyspnea",
+     "lower": null,
+     "n": 496.0,
+     "spread": 20.4,
+     "upper": null,
+     "value": 2.7
+    },
+    {
+     "arm": "Trastuzumab",
+     "category": null,
+     "class": "Change at FU Month 6: Dyspnea",
+     "lower": null,
+     "n": 410.0,
+     "spread": 22.8,
+     "upper": null,
+     "value": 3.3
+    },
+    {
+     "arm": "Trastuzumab Emtansine",
+     "category": null,
+     "class": "Change at FU Month 6: Dyspnea",
+     "lower": null,
+     "n": 462.0,
+     "spread": 22.7,
+     "upper": null,
+     "value": 3.8
+    },
+    {
+     "arm": "Trastuzumab",
+     "category": null,
+     "class": "Change at FU Month 12: Dyspnea",
+     "lower": null,
+     "n": 384.0,
+     "spread": 24.9,
+     "upper": null,
+     "value": 3.9
+    },
+    {
+     "arm": "Trastuzumab Emtansine",
+     "category": null,
+     "class": "Change at FU Month 12: Dyspnea",
+     "lower": null,
+     "n": 430.0,
+     "spread": 22.4,
+     "upper": null,
+     "value": 5.3
+    },
+    {
+     "arm": "Trastuzumab",
+     "category": null,
+     "class": "Baseline: Fatigue",
+     "lower": null,
+     "n": 624.0,
+     "spread": 21.1,
+     "upper": null,
+     "value": 29.2
+    },
+    {
+     "arm": "Trastuzumab Emtansine",
+     "category": null,
+     "class": "Baseline: Fatigue",
+     "lower": null,
+     "n": 645.0,
+     "spread": 20.0,
+     "upper": null,
+     "value": 28.0
+    },
+    {
+     "arm": "Trastuzumab",
+     "category": null,
+     "class": "Change at Cycle 5: Fatigue",
+     "lower": null,
+     "n": 558.0,
+     "spread": 20.1,
+     "upper": null,
+     "value": 1.1
+    },
+    {
+     "arm": "Trastuzumab Emtansine",
+     "category": null,
+     "class": "Change at Cycle 5: Fatigue",
+     "lower": null,
+     "n": 571.0,
+     "spread": 19.7,
+     "upper": null,
+     "value": 5.5
+    },
+    {
+     "arm": "Trastuzumab",
+     "category": null,
+     "class": "Change at Cycle 11: Fatigue",
+     "lower": null,
+     "n": 496.0,
+     "spread": 20.5,
+     "upper": null,
+     "value": 1.1
+    },
+    {
+     "arm": "Trastuzumab Emtansine",
+     "category": null,
+     "class": "Change at Cycle 11: Fatigue",
+     "lower": null,
+     "n": 496.0,
+     "spread": 21.3,
+     "upper": null,
+     "value": 3.8
+    },
+    {
+     "arm": "Trastuzumab",
+     "category": null,
+     "class": "Change at FU Month 6: Fatigue",
+     "lower": null,
+     "n": 410.0,
+     "spread": 21.9,
+     "upper": null,
+     "value": -1.4
+    },
+    {
+     "arm": "Trastuzumab Emtansine",
+     "category": null,
+     "class": "Change at FU Month 6: Fatigue",
+     "lower": null,
+     "n": 462.0,
+     "spread": 22.2,
+     "upper": null,
+     "value": -0.1
+    },
+    {
+     "arm": "Trastuzumab",
+     "category": null,
+     "class": "Change at FU Month 12: Fatigue",
+     "lower": null,
+     "n": 384.0,
+     "spread": 23.3,
+     "upper": null,
+     "value": -0.1
+    },
+    {
+     "arm": "Trastuzumab Emtansine",
+     "category": null,
+     "class": "Change at FU Month 12: Fatigue",
+     "lower": null,
+     "n": 430.0,
+     "spread": 22.1,
+     "upper": null,
+     "value": -0.1
+    },
+    {
+     "arm": "Trastuzumab",
+     "category": null,
+     "class": "Baseline: Financial Difficulties",
+     "lower": null,
+     "n": 604.0,
+     "spread": 33.3,
+     "upper": null,
+     "value": 28.6
+    },
+    {
+     "arm": "Trastuzumab Emtansine",
+     "category": null,
+     "class": "Baseline: Financial Difficulties",
+     "lower": null,
+     "n": 635.0,
+     "spread": 31.9,
+     "upper": null,
+     "value": 27.6
+    },
+    {
+     "arm": "Trastuzumab",
+     "category": null,
+     "class": "Change at Cycle 5: Financial Difficulties",
+     "lower": null,
+     "n": 530.0,
+     "spread": 26.5,
+     "upper": null,
+     "value": -3.1
+    },
+    {
+     "arm": "Trastuzumab Emtansine",
+     "category": null,
+     "class": "Change at Cycle 5: Financial Difficulties",
+     "lower": null,
+     "n": 548.0,
+     "spread": 28.0,
+     "upper": null,
+     "value": -3.0
+    },
+    {
+     "arm": "Trastuzumab",
+     "category": null,
+     "class": "Change at Cycle 11: Financial Difficulties",
+     "lower": null,
+     "n": 472.0,
+     "spread": 27.6,
+     "upper": null,
+     "value": -5.1
+    },
+    {
+     "arm": "Trastuzumab Emtansine",
+     "category": null,
+     "class": "Change at Cycle 11: Financial Difficulties",
+     "lower": null,
+     "n": 480.0,
+     "spread": 28.7,
+     "upper": null,
+     "value": -1.7
+    },
+    {
+     "arm": "Trastuzumab",
+     "category": null,
+     "class": "Change at FU Month 6: Financial Difficulties",
+     "lower": null,
+     "n": 393.0,
+     "spread": 28.3,
+     "upper": null,
+     "value": -8.4
+    },
+    {
+     "arm": "Trastuzumab Emtansine",
+     "category": null,
+     "class": "Change at FU Month 6: Financial Difficulties",
+     "lower": null,
+     "n": 444.0,
+     "spread": 30.6,
+     "upper": null,
+     "value": -6.5
+    },
+    {
+     "arm": "Trastuzumab",
+     "category": null,
+     "class": "Change at FU Month 12: Financial Difficulties",
+     "lower": null,
+     "n": 367.0,
+     "spread": 30.5,
+     "upper": null,
+     "value": -10.9
+    },
+    {
+     "arm": "Trastuzumab Emtansine",
+     "category": null,
+     "class": "Change at FU Month 12: Financial Difficulties",
+     "lower": null,
+     "n": 413.0,
+     "spread": 31.0,
+     "upper": null,
+     "value": -7.3
+    },
+    {
+     "arm": "Trastuzumab",
+     "category": null,
+     "class": "Baseline: Insomnia",
+     "lower": null,
+     "n": 624.0,
+     "spread": 30.8,
+     "upper": null,
+     "value": 30.6
+    },
+    {
+     "arm": "Trastuzumab Emtansine",
+     "category": null,
+     "class": "Baseline: Insomnia",
+     "lower": null,
+     "n": 645.0,
+     "spread": 29.2,
+     "upper": null,
+     "value": 30.6
+    },
+    {
+     "arm": "Trastuzumab",
+     "category": null,
+     "class": "Change at Cycle 5: Insomnia",
+     "lower": null,
+     "n": 558.0,
+     "spread": 28.4,
+     "upper": null,
+     "value": 1.9
+    },
+    {
+     "arm": "Trastuzumab Emtansine",
+     "category": null,
+     "class": "Change at Cycle 5: Insomnia",
+     "lower": null,
+     "n": 571.0,
+     "spread": 29.7,
+     "upper": null,
+     "value": 1.3
+    },
+    {
+     "arm": "Trastuzumab",
+     "category": null,
+     "class": "Change at Cycle 11: Insomnia",
+     "lower": null,
+     "n": 494.0,
+     "spread": 29.9,
+     "upper": null,
+     "value": 2.4
+    },
+    {
+     "arm": "Trastuzumab Emtansine",
+     "category": null,
+     "class": "Change at Cycle 11: Insomnia",
+     "lower": null,
+     "n": 494.0,
+     "spread": 30.3,
+     "upper": null,
+     "value": 1.5
+    },
+    {
+     "arm": "Trastuzumab",
+     "category": null,
+     "class": "Change at FU Month 6: Insomnia",
+     "lower": null,
+     "n": 410.0,
+     "spread": 31.3,
+     "upper": null,
+     "value": 1.8
+    },
+    {
+     "arm": "Trastuzumab Emtansine",
+     "category": null,
+     "class": "Change at FU Month 6: Insomnia",
+     "lower": null,
+     "n": 462.0,
+     "spread": 32.1,
+     "upper": null,
+     "value": -0.9
+    },
+    {
+     "arm": "Trastuzumab",
+     "category": null,
+     "class": "Change at FU Month 12: Insomnia",
+     "lower": null,
+     "n": 384.0,
+     "spread": 30.4,
+     "upper": null,
+     "value": 0.3
+    },
+    {
+     "arm": "Trastuzumab Emtansine",
+     "category": null,
+     "class": "Change at FU Month 12: Insomnia",
+     "lower": null,
+     "n": 430.0,
+     "spread": 31.7,
+     "upper": null,
+     "value": 0.7
+    },
+    {
+     "arm": "Trastuzumab",
+     "category": null,
+     "class": "Baseline: Nausea/Vomiting",
+     "lower": null,
+     "n": 624.0,
+     "spread": 9.0,
+     "upper": null,
+     "value": 3.3
+    },
+    {
+     "arm": "Trastuzumab Emtansine",
+     "category": null,
+     "class": "Baseline: Nausea/Vomiting",
+     "lower": null,
+     "n": 645.0,
+     "spread": 8.0,
+     "upper": null,
+     "value": 2.8
+    },
+    {
+     "arm": "Trastuzumab",
+     "category": null,
+     "class": "Change at Cycle 5: Nausea/Vomiting",
+     "lower": null,
+     "n": 558.0,
+     "spread": 11.2,
+     "upper": null,
+     "value": 1.5
+    },
+    {
+     "arm": "Trastuzumab Emtansine",
+     "category": null,
+     "class": "Change at Cycle 5: Nausea/Vomiting",
+     "lower": null,
+     "n": 571.0,
+     "spread": 12.5,
+     "upper": null,
+     "value": 3.2
+    },
+    {
+     "arm": "Trastuzumab",
+     "category": null,
+     "class": "Change at Cycle 11: Nausea/Vomiting",
+     "lower": null,
+     "n": 496.0,
+     "spread": 12.8,
+     "upper": null,
+     "value": 1.3
+    },
+    {
+     "arm": "Trastuzumab Emtansine",
+     "category": null,
+     "class": "Change at Cycle 11: Nausea/Vomiting",
+     "lower": null,
+     "n": 496.0,
+     "spread": 11.8,
+     "upper": null,
+     "value": 3.0
+    },
+    {
+     "arm": "Trastuzumab",
+     "category": null,
+     "class": "Change at FU Month 6: Nausea/Vomiting",
+     "lower": null,
+     "n": 410.0,
+     "spread": 10.4,
+     "upper": null,
+     "value": 0.8
+    },
+    {
+     "arm": "Trastuzumab Emtansine",
+     "category": null,
+     "class": "Change at FU Month 6: Nausea/Vomiting",
+     "lower": null,
+     "n": 462.0,
+     "spread": 11.1,
+     "upper": null,
+     "value": 0.2
+    },
+    {
+     "arm": "Trastuzumab",
+     "category": null,
+     "class": "Change at FU Month 12: Nausea/Vomiting",
+     "lower": null,
+     "n": 384.0,
+     "spread": 10.5,
+     "upper": null,
+     "value": 0.4
+    },
+    {
+     "arm": "Trastuzumab Emtansine",
+     "category": null,
+     "class": "Change at FU Month 12: Nausea/Vomiting",
+     "lower": null,
+     "n": 430.0,
+     "spread": 10.9,
+     "upper": null,
+     "value": 1.2
+    },
+    {
+     "arm": "Trastuzumab",
+     "category": null,
+     "class": "Baseline: Pain",
+     "lower": null,
+     "n": 624.0,
+     "spread": 22.2,
+     "upper": null,
+     "value": 22.2
+    },
+    {
+     "arm": "Trastuzumab Emtansine",
+     "category": null,
+     "class": "Baseline: Pain",
+     "lower": null,
+     "n": 645.0,
+     "spread": 22.8,
+     "upper": null,
+     "value": 22.6
+    },
+    {
+     "arm": "Trastuzumab",
+     "category": null,
+     "class": "Change at Cycle 5: Pain",
+     "lower": null,
+     "n": 558.0,
+     "spread": 23.2,
+     "upper": null,
+     "value": 0.0
+    },
+    {
+     "arm": "Trastuzumab Emtansine",
+     "category": null,
+     "class": "Change at Cycle 5: Pain",
+     "lower": null,
+     "n": 571.0,
+     "spread": 23.9,
+     "upper": null,
+     "value": 1.8
+    },
+    {
+     "arm": "Trastuzumab",
+     "category": null,
+     "class": "Change at Cycle 11: Pain",
+     "lower": null,
+     "n": 496.0,
+     "spread": 23.1,
+     "upper": null,
+     "value": 0.1
+    },
+    {
+     "arm": "Trastuzumab Emtansine",
+     "category": null,
+     "class": "Change at Cycle 11: Pain",
+     "lower": null,
+     "n": 496.0,
+     "spread": 24.4,
+     "upper": null,
+     "value": 2.1
+    },
+    {
+     "arm": "Trastuzumab",
+     "category": null,
+     "class": "Change at FU Month 6: Pain",
+     "lower": null,
+     "n": 410.0,
+     "spread": 24.6,
+     "upper": null,
+     "value": -0.3
+    },
+    {
+     "arm": "Trastuzumab Emtansine",
+     "category": null,
+     "class": "Change at FU Month 6: Pain",
+     "lower": null,
+     "n": 462.0,
+     "spread": 24.3,
+     "upper": null,
+     "value": -0.5
+    },
+    {
+     "arm": "Trastuzumab",
+     "category": null,
+     "class": "Change at FU Month 12: Pain",
+     "lower": null,
+     "n": 384.0,
+     "spread": 25.6,
+     "upper": null,
+     "value": -1.2
+    },
+    {
+     "arm": "Trastuzumab Emtansine",
+     "category": null,
+     "class": "Change at FU Month 12: Pain",
+     "lower": null,
+     "n": 430.0,
+     "spread": 25.4,
+     "upper": null,
+     "value": -0.8
+    },
+    {
+     "arm": "Trastuzumab",
+     "category": null,
+     "class": "Baseline: Cognitive Functioning",
+     "lower": null,
+     "n": 624.0,
+     "spread": 20.2,
+     "upper": null,
+     "value": 83.3
+    },
+    {
+     "arm": "Trastuzumab Emtansine",
+     "category": null,
+     "class": "Baseline: Cognitive Functioning",
+     "lower": null,
+     "n": 645.0,
+     "spread": 19.0,
+     "upper": null,
+     "value": 84.4
+    },
+    {
+     "arm": "Trastuzumab",
+     "category": null,
+     "class": "Change at Cycle 5: Cognitive Functioning",
+     "lower": null,
+     "n": 558.0,
+     "spread": 18.4,
+     "upper": null,
+     "value": -3.8
+    },
+    {
+     "arm": "Trastuzumab Emtansine",
+     "category": null,
+     "class": "Change at Cycle 5: Cognitive Functioning",
+     "lower": null,
+     "n": 571.0,
+     "spread": 18.7,
+     "upper": null,
+     "value": -4.5
+    },
+    {
+     "arm": "Trastuzumab",
+     "category": null,
+     "class": "Change at Cycle 11: Cognitive Functioning",
+     "lower": null,
+     "n": 496.0,
+     "spread": 21.3,
+     "upper": null,
+     "value": -5.4
+    },
+    {
+     "arm": "Trastuzumab Emtansine",
+     "category": null,
+     "class": "Change at Cycle 11: Cognitive Functioning",
+     "lower": null,
+     "n": 496.0,
+     "spread": 19.6,
+     "upper": null,
+     "value": -5.3
+    },
+    {
+     "arm": "Trastuzumab",
+     "category": null,
+     "class": "Change at FU Month 6: Cognitive Functioning",
+     "lower": null,
+     "n": 410.0,
+     "spread": 22.0,
+     "upper": null,
+     "value": -4.1
+    },
+    {
+     "arm": "Trastuzumab Emtansine",
+     "category": null,
+     "class": "Change at FU Month 6: Cognitive Functioning",
+     "lower": null,
+     "n": 462.0,
+     "spread": 21.6,
+     "upper": null,
+     "value": -6.1
+    },
+    {
+     "arm": "Trastuzumab",
+     "category": null,
+     "class": "Change at FU Month 12: Cognitive Functioning",
+     "lower": null,
+     "n": 384.0,
+     "spread": 22.2,
+     "upper": null,
+     "value": -4.9
+    },
+    {
+     "arm": "Trastuzumab Emtansine",
+     "category": null,
+     "class": "Change at FU Month 12: Cognitive Functioning",
+     "lower": null,
+     "n": 430.0,
+     "spread": 21.7,
+     "upper": null,
+     "value": -6.9
+    },
+    {
+     "arm": "Trastuzumab",
+     "category": null,
+     "class": "Baseline: Emotional Functioning",
+     "lower": null,
+     "n": 624.0,
+     "spread": 22.0,
+     "upper": null,
+     "value": 75.0
+    },
+    {
+     "arm": "Trastuzumab Emtansine",
+     "category": null,
+     "class": "Baseline: Emotional Functioning",
+     "lower": null,
+     "n": 645.0,
+     "spread": 21.2,
+     "upper": null,
+     "value": 75.2
+    },
+    {
+     "arm": "Trastuzumab",
+     "category": null,
+     "class": "Change at Cycle 5: Emotional Functioning",
+     "lower": null,
+     "n": 558.0,
+     "spread": 20.0,
+     "upper": null,
+     "value": -0.4
+    },
+    {
+     "arm": "Trastuzumab Emtansine",
+     "category": null,
+     "class": "Change at Cycle 5: Emotional Functioning",
+     "lower": null,
+     "n": 571.0,
+     "spread": 21.3,
+     "upper": null,
+     "value": -1.3
+    },
+    {
+     "arm": "Trastuzumab",
+     "category": null,
+     "class": "Change at Cycle 11: Emotional Functioning",
+     "lower": null,
+     "n": 496.0,
+     "spread": 21.3,
+     "upper": null,
+     "value": -1.0
+    },
+    {
+     "arm": "Trastuzumab Emtansine",
+     "category": null,
+     "class": "Change at Cycle 11: Emotional Functioning",
+     "lower": null,
+     "n": 496.0,
+     "spread": 22.0,
+     "upper": null,
+     "value": 0.1
+    },
+    {
+     "arm": "Trastuzumab",
+     "category": null,
+     "class": "Change at FU Month 6: Emotional Functioning",
+     "lower": null,
+     "n": 410.0,
+     "spread": 22.0,
+     "upper": null,
+     "value": -2.9
+    },
+    {
+     "arm": "Trastuzumab Emtansine",
+     "category": null,
+     "class": "Change at FU Month 6: Emotional Functioning",
+     "lower": null,
+     "n": 462.0,
+     "spread": 23.3,
+     "upper": null,
+     "value": -0.8
+    },
+    {
+     "arm": "Trastuzumab",
+     "category": null,
+     "class": "Change at FU Month 12: Emotional Functioning",
+     "lower": null,
+     "n": 384.0,
+     "spread": 22.7,
+     "upper": null,
+     "value": -2.0
+    },
+    {
+     "arm": "Trastuzumab Emtansine",
+     "category": null,
+     "class": "Change at FU Month 12: Emotional Functioning",
+     "lower": null,
+     "n": 430.0,
+     "spread": 23.5,
+     "upper": null,
+     "value": -1.6
+    },
+    {
+     "arm": "Trastuzumab",
+     "category": null,
+     "class": "Baseline: Physical Functioning",
+     "lower": null,
+     "n": 624.0,
+     "spread": 15.3,
+     "upper": null,
+     "value": 84.5
+    },
+    {
+     "arm": "Trastuzumab Emtansine",
+     "category": null,
+     "class": "Baseline: Physical Functioning",
+     "lower": null,
+     "n": 645.0,
+     "spread": 14.1,
+     "upper": null,
+     "value": 85.8
+    },
+    {
+     "arm": "Trastuzumab",
+     "category": null,
+     "class": "Change at Cycle 5: Physical Functioning",
+     "lower": null,
+     "n": 558.0,
+     "spread": 12.9,
+     "upper": null,
+     "value": 0.3
+    },
+    {
+     "arm": "Trastuzumab Emtansine",
+     "category": null,
+     "class": "Change at Cycle 5: Physical Functioning",
+     "lower": null,
+     "n": 571.0,
+     "spread": 12.7,
+     "upper": null,
+     "value": -1.6
+    },
+    {
+     "arm": "Trastuzumab",
+     "category": null,
+     "class": "Change at Cycle 11: Physical Functioning",
+     "lower": null,
+     "n": 496.0,
+     "spread": 14.2,
+     "upper": null,
+     "value": 1.9
+    },
+    {
+     "arm": "Trastuzumab Emtansine",
+     "category": null,
+     "class": "Change at Cycle 11: Physical Functioning",
+     "lower": null,
+     "n": 496.0,
+     "spread": 14.6,
+     "upper": null,
+     "value": -0.6
+    },
+    {
+     "arm": "Trastuzumab",
+     "category": null,
+     "class": "Change at FU Month 6: Physical Functioning",
+     "lower": null,
+     "n": 410.0,
+     "spread": 15.4,
+     "upper": null,
+     "value": 2.8
+    },
+    {
+     "arm": "Trastuzumab Emtansine",
+     "category": null,
+     "class": "Change at FU Month 6: Physical Functioning",
+     "lower": null,
+     "n": 462.0,
+     "spread": 15.1,
+     "upper": null,
+     "value": 0.7
+    },
+    {
+     "arm": "Trastuzumab",
+     "category": null,
+     "class": "Change at FU Month 12: Physical Functioning",
+     "lower": null,
+     "n": 384.0,
+     "spread": 14.5,
+     "upper": null,
+     "value": 2.7
+    },
+    {
+     "arm": "Trastuzumab Emtansine",
+     "category": null,
+     "class": "Change at FU Month 12: Physical Functioning",
+     "lower": null,
+     "n": 430.0,
+     "spread": 14.5,
+     "upper": null,
+     "value": 0.8
+    },
+    {
+     "arm": "Trastuzumab",
+     "category": null,
+     "class": "Baseline: Role Functioning",
+     "lower": null,
+     "n": 624.0,
+     "spread": 25.0,
+     "upper": null,
+     "value": 77.5
+    },
+    {
+     "arm": "Trastuzumab Emtansine",
+     "category": null,
+     "class": "Baseline: Role Functioning",
+     "lower": null,
+     "n": 645.0,
+     "spread": 23.3,
+     "upper": null,
+     "value": 78.6
+    },
+    {
+     "arm": "Trastuzumab",
+     "category": null,
+     "class": "Change at Cycle 5: Role Functioning",
+     "lower": null,
+     "n": 558.0,
+     "spread": 24.3,
+     "upper": null,
+     "value": 2.0
+    },
+    {
+     "arm": "Trastuzumab Emtansine",
+     "category": null,
+     "class": "Change at Cycle 5: Role Functioning",
+     "lower": null,
+     "n": 571.0,
+     "spread": 24.1,
+     "upper": null,
+     "value": -0.2
+    },
+    {
+     "arm": "Trastuzumab",
+     "category": null,
+     "class": "Change at Cycle 11: Role Functioning",
+     "lower": null,
+     "n": 496.0,
+     "spread": 24.3,
+     "upper": null,
+     "value": 4.0
+    },
+    {
+     "arm": "Trastuzumab Emtansine",
+     "category": null,
+     "class": "Change at Cycle 11: Role Functioning",
+     "lower": null,
+     "n": 496.0,
+     "spread": 24.5,
+     "upper": null,
+     "value": 0.6
+    },
+    {
+     "arm": "Trastuzumab",
+     "category": null,
+     "class": "Change at FU Month 6: Role Functioning",
+     "lower": null,
+     "n": 410.0,
+     "spread": 25.8,
+     "upper": null,
+     "value": 7.4
+    },
+    {
+     "arm": "Trastuzumab Emtansine",
+     "category": null,
+     "class": "Change at FU Month 6: Role Functioning",
+     "lower": null,
+     "n": 462.0,
+     "spread": 26.7,
+     "upper": null,
+     "value": 3.6
+    },
+    {
+     "arm": "Trastuzumab",
+     "category": null,
+     "class": "Change at FU Month 12: Role Functioning",
+     "lower": null,
+     "n": 384.0,
+     "spread": 27.5,
+     "upper": null,
+     "value": 8.0
+    },
+    {
+     "arm": "Trastuzumab Emtansine",
+     "category": null,
+     "class": "Change at FU Month 12: Role Functioning",
+     "lower": null,
+     "n": 430.0,
+     "spread": 25.5,
+     "upper": null,
+     "value": 4.6
+    },
+    {
+     "arm": "Trastuzumab",
+     "category": null,
+     "class": "Baseline: Social Functioning",
+     "lower": null,
+     "n": 624.0,
+     "spread": 24.1,
+     "upper": null,
+     "value": 77.1
+    },
+    {
+     "arm": "Trastuzumab Emtansine",
+     "category": null,
+     "class": "Baseline: Social Functioning",
+     "lower": null,
+     "n": 645.0,
+     "spread": 23.2,
+     "upper": null,
+     "value": 76.8
+    },
+    {
+     "arm": "Trastuzumab",
+     "category": null,
+     "class": "Change at Cycle 5: Social Functioning",
+     "lower": null,
+     "n": 558.0,
+     "spread": 22.5,
+     "upper": null,
+     "value": 4.0
+    },
+    {
+     "arm": "Trastuzumab Emtansine",
+     "category": null,
+     "class": "Change at Cycle 5: Social Functioning",
+     "lower": null,
+     "n": 571.0,
+     "spread": 23.8,
+     "upper": null,
+     "value": 1.6
+    },
+    {
+     "arm": "Trastuzumab",
+     "category": null,
+     "class": "Change at Cycle 11: Social Functioning",
+     "lower": null,
+     "n": 496.0,
+     "spread": 24.0,
+     "upper": null,
+     "value": 5.8
+    },
+    {
+     "arm": "Trastuzumab Emtansine",
+     "category": null,
+     "class": "Change at Cycle 11: Social Functioning",
+     "lower": null,
+     "n": 496.0,
+     "spread": 23.6,
+     "upper": null,
+     "value": 2.5
+    },
+    {
+     "arm": "Trastuzumab",
+     "category": null,
+     "class": "Change at FU Month 6: Social Functioning",
+     "lower": null,
+     "n": 410.0,
+     "spread": 23.7,
+     "upper": null,
+     "value": 8.5
+    },
+    {
+     "arm": "Trastuzumab Emtansine",
+     "category": null,
+     "class": "Change at FU Month 6: Social Functioning",
+     "lower": null,
+     "n": 462.0,
+     "spread": 26.1,
+     "upper": null,
+     "value": 6.5
+    },
+    {
+     "arm": "Trastuzumab",
+     "category": null,
+     "class": "Change at FU Month 12: Social Functioning",
+     "lower": null,
+     "n": 384.0,
+     "spread": 25.1,
+     "upper": null,
+     "value": 9.5
+    },
+    {
+     "arm": "Trastuzumab Emtansine",
+     "category": null,
+     "class": "Change at FU Month 12: Social Functioning",
+     "lower": null,
+     "n": 430.0,
+     "spread": 26.4,
+     "upper": null,
+     "value": 7.4
+    },
+    {
+     "arm": "Trastuzumab",
+     "category": null,
+     "class": "Baseline: Global Health Status",
+     "lower": null,
+     "n": 624.0,
+     "spread": 19.3,
+     "upper": null,
+     "value": 71.2
+    },
+    {
+     "arm": "Trastuzumab Emtansine",
+     "category": null,
+     "class": "Baseline: Global Health Status",
+     "lower": null,
+     "n": 645.0,
+     "spread": 18.0,
+     "upper": null,
+     "value": 71.4
+    },
+    {
+     "arm": "Trastuzumab",
+     "category": null,
+     "class": "Change at Cycle 5: Global Health Status",
+     "lower": null,
+     "n": 558.0,
+     "spread": 18.9,
+     "upper": null,
+     "value": 0.6
+    },
+    {
+     "arm": "Trastuzumab Emtansine",
+     "category": null,
+     "class": "Change at Cycle 5: Global Health Status",
+     "lower": null,
+     "n": 571.0,
+     "spread": 19.6,
+     "upper": null,
+     "value": -1.9
+    },
+    {
+     "arm": "Trastuzumab",
+     "category": null,
+     "class": "Change at Cycle 11: Global Health Status",
+     "lower": null,
+     "n": 496.0,
+     "spread": 17.8,
+     "upper": null,
+     "value": 1.7
+    },
+    {
+     "arm": "Trastuzumab Emtansine",
+     "category": null,
+     "class": "Change at Cycle 11: Global Health Status",
+     "lower": null,
+     "n": 496.0,
+     "spread": 19.9,
+     "upper": null,
+     "value": -0.5
+    },
+    {
+     "arm": "Trastuzumab",
+     "category": null,
+     "class": "Change at FU Month 6: Global Health Status",
+     "lower": null,
+     "n": 410.0,
+     "spread": 19.3,
+     "upper": null,
+     "value": 2.5
+    },
+    {
+     "arm": "Trastuzumab Emtansine",
+     "category": null,
+     "class": "Change at FU Month 6: Global Health Status",
+     "lower": null,
+     "n": 462.0,
+     "spread": 19.2,
+     "upper": null,
+     "value": 2.0
+    },
+    {
+     "arm": "Trastuzumab",
+     "category": null,
+     "class": "Change at FU Month 12: Global Health Status",
+     "lower": null,
+     "n": 384.0,
+     "spread": 19.5,
+     "upper": null,
+     "value": 3.2
+    },
+    {
+     "arm": "Trastuzumab Emtansine",
+     "category": null,
+     "class": "Change at FU Month 12: Global Health Status",
+     "lower": null,
+     "n": 430.0,
+     "spread": 20.1,
+     "upper": null,
+     "value": 2.8
+    }
+   ],
+   "time_frame": "Baseline, Cycles 5 &11, Follow-up (FU) Month 6, FU Month 12 (1 cycle = 21 days)",
+   "type": "SECONDARY",
+   "unit": "score on a scale"
+  },
+  {
+   "analyses": [],
+   "dispersion": "Standard Deviation",
+   "measure": "Change From Baseline in EORTC Quality of Life Questionnaire - Breast Cancer (QLQ-BR23)",
+   "parameter": "MEAN",
+   "population": "ITT population included all participants who were randomized to the study regardless of whether they received any study treatment. Overall number analyzed is the number of participants with data available for analysis. Number analyzed per timepoint are unique number of participants out of all the assessed participants with data available for analysis at the specified timepoint. Different participants may have contributed data for each timepoint.",
+   "rows": [
+    {
+     "arm": "Trastuzumab",
+     "category": null,
+     "class": "Baseline: Body Image",
+     "lower": null,
+     "n": 622.0,
+     "spread": 28.5,
+     "upper": null,
+     "value": 69.8
+    },
+    {
+     "arm": "Trastuzumab Emtansine",
+     "category": null,
+     "class": "Baseline: Body Image",
+     "lower": null,
+     "n": 645.0,
+     "spread": 28.5,
+     "upper": null,
+     "value": 67.5
+    },
+    {
+     "arm": "Trastuzumab",
+     "category": null,
+     "class": "Change at Cycle 5: Body Image",
+     "lower": null,
+     "n": 555.0,
+     "spread": 20.5,
+     "upper": null,
+     "value": 1.5
+    },
+    {
+     "arm": "Trastuzumab Emtansine",
+     "category": null,
+     "class": "Change at Cycle 5: Body Image",
+     "lower": null,
+     "n": 571.0,
+     "spread": 22.7,
+     "upper": null,
+     "value": 4.6
+    },
+    {
+     "arm": "Trastuzumab",
+     "category": null,
+     "class": "Change at Cycle 11: Body Image",
+     "lower": null,
+     "n": 493.0,
+     "spread": 24.4,
+     "upper": null,
+     "value": 3.4
+    },
+    {
+     "arm": "Trastuzumab Emtansine",
+     "category": null,
+     "class": "Change at Cycle 11: Body Image",
+     "lower": null,
+     "n": 495.0,
+     "spread": 23.9,
+     "upper": null,
+     "value": 5.7
+    },
+    {
+     "arm": "Trastuzumab",
+     "category": null,
+     "class": "Change at FU Month 6: Body Image",
+     "lower": null,
+     "n": 409.0,
+     "spread": 25.1,
+     "upper": null,
+     "value": 3.6
+    },
+    {
+     "arm": "Trastuzumab Emtansine",
+     "category": null,
+     "class": "Change at FU Month 6: Body Image",
+     "lower": null,
+     "n": 462.0,
+     "spread": 25.8,
+     "upper": null,
+     "value": 7.8
+    },
+    {
+     "arm": "Trastuzumab",
+     "category": null,
+     "class": "Change at FU Month 12: Body Image",
+     "lower": null,
+     "n": 383.0,
+     "spread": 27.1,
+     "upper": null,
+     "value": 6.2
+    },
+    {
+     "arm": "Trastuzumab Emtansine",
+     "category": null,
+     "class": "Change at FU Month 12: Body Image",
+     "lower": null,
+     "n": 428.0,
+     "spread": 27.2,
+     "upper": null,
+     "value": 6.1
+    },
+    {
+     "arm": "Trastuzumab",
+     "category": null,
+     "class": "Baseline: FP",
+     "lower": null,
+     "n": 622.0,
+     "spread": 31.2,
+     "upper": null,
+     "value": 51.3
+    },
+    {
+     "arm": "Trastuzumab Emtansine",
+     "category": null,
+     "class": "Baseline: FP",
+     "lower": null,
+     "n": 645.0,
+     "spread": 31.7,
+     "upper": null,
+     "value": 50.1
+    },
+    {
+     "arm": "Trastuzumab",
+     "category": null,
+     "class": "Change at Cycle 5: FP",
+     "lower": null,
+     "n": 555.0,
+     "spread": 28.3,
+     "upper": null,
+     "value": 2.6
+    },
+    {
+     "arm": "Trastuzumab Emtansine",
+     "category": null,
+     "class": "Change at Cycle 5: FP",
+     "lower": null,
+     "n": 571.0,
+     "spread": 29.9,
+     "upper": null,
+     "value": 6.5
+    },
+    {
+     "arm": "Trastuzumab",
+     "category": null,
+     "class": "Change at Cycle 11: FP",
+     "lower": null,
+     "n": 493.0,
+     "spread": 30.0,
+     "upper": null,
+     "value": 6.3
+    },
+    {
+     "arm": "Trastuzumab Emtansine",
+     "category": null,
+     "class": "Change at Cycle 11: FP",
+     "lower": null,
+     "n": 495.0,
+     "spread": 31.4,
+     "upper": null,
+     "value": 6.1
+    },
+    {
+     "arm": "Trastuzumab",
+     "category": null,
+     "class": "Change at FU Month 6: FP",
+     "lower": null,
+     "n": 409.0,
+     "spread": 33.5,
+     "upper": null,
+     "value": 7.7
+    },
+    {
+     "arm": "Trastuzumab Emtansine",
+     "category": null,
+     "class": "Change at FU Month 6: FP",
+     "lower": null,
+     "n": 462.0,
+     "spread": 34.6,
+     "upper": null,
+     "value": 8.1
+    },
+    {
+     "arm": "Trastuzumab",
+     "category": null,
+     "class": "Change at FU Month 12: FP",
+     "lower": null,
+     "n": 383.0,
+     "spread": 31.1,
+     "upper": null,
+     "value": 8.1
+    },
+    {
+     "arm": "Trastuzumab Emtansine",
+     "category": null,
+     "class": "Change at FU Month 12: FP",
+     "lower": null,
+     "n": 428.0,
+     "spread": 33.0,
+     "upper": null,
+     "value": 8.2
+    },
+    {
+     "arm": "Trastuzumab",
+     "category": null,
+     "class": "Baseline: Sexual Enjoyment",
+     "lower": null,
+     "n": 218.0,
+     "spread": 28.8,
+     "upper": null,
+     "value": 50.9
+    },
+    {
+     "arm": "Trastuzumab Emtansine",
+     "category": null,
+     "class": "Baseline: Sexual Enjoyment",
+     "lower": null,
+     "n": 241.0,
+     "spread": 28.5,
+     "upper": null,
+     "value": 52.3
+    },
+    {
+     "arm": "Trastuzumab",
+     "category": null,
+     "class": "Change at Cycle 5: Sexual Enjoyment",
+     "lower": null,
+     "n": 147.0,
+     "spread": 26.4,
+     "upper": null,
+     "value": 2.3
+    },
+    {
+     "arm": "Trastuzumab Emtansine",
+     "category": null,
+     "class": "Change at Cycle 5: Sexual Enjoyment",
+     "lower": null,
+     "n": 172.0,
+     "spread": 24.6,
+     "upper": null,
+     "value": -1.9
+    },
+    {
+     "arm": "Trastuzumab",
+     "category": null,
+     "class": "Change at Cycle 11: Sexual Enjoyment",
+     "lower": null,
+     "n": 128.0,
+     "spread": 27.5,
+     "upper": null,
+     "value": 4.4
+    },
+    {
+     "arm": "Trastuzumab Emtansine",
+     "category": null,
+     "class": "Change at Cycle 11: Sexual Enjoyment",
+     "lower": null,
+     "n": 137.0,
+     "spread": 24.5,
+     "upper": null,
+     "value": 4.4
+    },
+    {
+     "arm": "Trastuzumab",
+     "category": null,
+     "class": "Change at FU Month 6: Sexual Enjoyment",
+     "lower": null,
+     "n": 104.0,
+     "spread": 28.1,
+     "upper": null,
+     "value": 3.2
+    },
+    {
+     "arm": "Trastuzumab Emtansine",
+     "category": null,
+     "class": "Change at FU Month 6: Sexual Enjoyment",
+     "lower": null,
+     "n": 126.0,
+     "spread": 27.5,
+     "upper": null,
+     "value": 0.3
+    },
+    {
+     "arm": "Trastuzumab",
+     "category": null,
+     "class": "Change at FU Month 12: Sexual Enjoyment",
+     "lower": null,
+     "n": 95.0,
+     "spread": 26.0,
+     "upper": null,
+     "value": 5.6
+    },
+    {
+     "arm": "Trastuzumab Emtansine",
+     "category": null,
+     "class": "Change at FU Month 12: Sexual Enjoyment",
+     "lower": null,
+     "n": 114.0,
+     "spread": 26.2,
+     "upper": null,
+     "value": 1.8
+    },
+    {
+     "arm": "Trastuzumab",
+     "category": null,
+     "class": "Baseline: Sexual Function",
+     "lower": null,
+     "n": 550.0,
+     "spread": 23.6,
+     "upper": null,
+     "value": 20.2
+    },
+    {
+     "arm": "Trastuzumab Emtansine",
+     "category": null,
+     "class": "Baseline: Sexual Function",
+     "lower": null,
+     "n": 564.0,
+     "spread": 23.4,
+     "upper": null,
+     "value": 22.0
+    },
+    {
+     "arm": "Trastuzumab",
+     "category": null,
+     "class": "Change at Cycle 5: Sexual Function",
+     "lower": null,
+     "n": 456.0,
+     "spread": 20.0,
+     "upper": null,
+     "value": 3.3
+    },
+    {
+     "arm": "Trastuzumab Emtansine",
+     "category": null,
+     "class": "Change at Cycle 5: Sexual Function",
+     "lower": null,
+     "n": 466.0,
+     "spread": 20.0,
+     "upper": null,
+     "value": 2.3
+    },
+    {
+     "arm": "Trastuzumab",
+     "category": null,
+     "class": "Change at Cycle 11: Sexual Function",
+     "lower": null,
+     "n": 393.0,
+     "spread": 20.8,
+     "upper": null,
+     "value": 3.1
+    },
+    {
+     "arm": "Trastuzumab Emtansine",
+     "category": null,
+     "class": "Change at Cycle 11: Sexual Function",
+     "lower": null,
+     "n": 382.0,
+     "spread": 20.3,
+     "upper": null,
+     "value": 1.9
+    },
+    {
+     "arm": "Trastuzumab",
+     "category": null,
+     "class": "Change at FU Month 6: Sexual Function",
+     "lower": null,
+     "n": 321.0,
+     "spread": 23.9,
+     "upper": null,
+     "value": 5.1
+    },
+    {
+     "arm": "Trastuzumab Emtansine",
+     "category": null,
+     "class": "Change at FU Month 6: Sexual Function",
+     "lower": null,
+     "n": 360.0,
+     "spread": 23.1,
+     "upper": null,
+     "value": 4.3
+    },
+    {
+     "arm": "Trastuzumab",
+     "category": null,
+     "class": "Change at FU Month 12: Sexual Function",
+     "lower": null,
+     "n": 289.0,
+     "spread": 23.7,
+     "upper": null,
+     "value": 5.9
+    },
+    {
+     "arm": "Trastuzumab Emtansine",
+     "category": null,
+     "class": "Change at FU Month 12: Sexual Function",
+     "lower": null,
+     "n": 319.0,
+     "spread": 22.7,
+     "upper": null,
+     "value": 5.2
+    },
+    {
+     "arm": "Trastuzumab",
+     "category": null,
+     "class": "Baseline: Arm Symptoms",
+     "lower": null,
+     "n": 622.0,
+     "spread": 21.1,
+     "upper": null,
+     "value": 24.6
+    },
+    {
+     "arm": "Trastuzumab Emtansine",
+     "category": null,
+     "class": "Baseline: Arm Symptoms",
+     "lower": null,
+     "n": 645.0,
+     "spread": 21.0,
+     "upper": null,
+     "value": 24.5
+    },
+    {
+     "arm": "Trastuzumab",
+     "category": null,
+     "class": "Change at Cycle 5: Arm Symptoms",
+     "lower": null,
+     "n": 555.0,
+     "spread": 20.9,
+     "upper": null,
+     "value": -2.8
+    },
+    {
+     "arm": "Trastuzumab Emtansine",
+     "category": null,
+     "class": "Change at Cycle 5: Arm Symptoms",
+     "lower": null,
+     "n": 571.0,
+     "spread": 23.0,
+     "upper": null,
+     "value": -2.6
+    },
+    {
+     "arm": "Trastuzumab",
+     "category": null,
+     "class": "Change at Cycle 11: Arm Symptoms",
+     "lower": null,
+     "n": 493.0,
+     "spread": 21.2,
+     "upper": null,
+     "value": -2.6
+    },
+    {
+     "arm": "Trastuzumab Emtansine",
+     "category": null,
+     "class": "Change at Cycle 11: Arm Symptoms",
+     "lower": null,
+     "n": 495.0,
+     "spread": 24.2,
+     "upper": null,
+     "value": 0.2
+    },
+    {
+     "arm": "Trastuzumab",
+     "category": null,
+     "class": "Change at FU Month 6: Arm Symptoms",
+     "lower": null,
+     "n": 409.0,
+     "spread": 23.5,
+     "upper": null,
+     "value": -3.0
+    },
+    {
+     "arm": "Trastuzumab Emtansine",
+     "category": null,
+     "class": "Change at FU Month 6: Arm Symptoms",
+     "lower": null,
+     "n": 462.0,
+     "spread": 24.2,
+     "upper": null,
+     "value": -1.3
+    },
+    {
+     "arm": "Trastuzumab",
+     "category": null,
+     "class": "Change at FU Month 12: Arm Symptoms",
+     "lower": null,
+     "n": 383.0,
+     "spread": 22.8,
+     "upper": null,
+     "value": -5.7
+    },
+    {
+     "arm": "Trastuzumab Emtansine",
+     "category": null,
+     "class": "Change at FU Month 12: Arm Symptoms",
+     "lower": null,
+     "n": 428.0,
+     "spread": 22.6,
+     "upper": null,
+     "value": -1.5
+    },
+    {
+     "arm": "Trastuzumab",
+     "category": null,
+     "class": "Baseline: Breast Symptoms",
+     "lower": null,
+     "n": 622.0,
+     "spread": 19.1,
+     "upper": null,
+     "value": 22.7
+    },
+    {
+     "arm": "Trastuzumab Emtansine",
+     "category": null,
+     "class": "Baseline: Breast Symptoms",
+     "lower": null,
+     "n": 645.0,
+     "spread": 17.9,
+     "upper": null,
+     "value": 21.4
+    },
+    {
+     "arm": "Trastuzumab",
+     "category": null,
+     "class": "Change at Cycle 5: Breast Symptoms",
+     "lower": null,
+     "n": 555.0,
+     "spread": 20.3,
+     "upper": null,
+     "value": -1.1
+    },
+    {
+     "arm": "Trastuzumab Emtansine",
+     "category": null,
+     "class": "Change at Cycle 5: Breast Symptoms",
+     "lower": null,
+     "n": 571.0,
+     "spread": 19.1,
+     "upper": null,
+     "value": -1.1
+    },
+    {
+     "arm": "Trastuzumab",
+     "category": null,
+     "class": "Change at Cycle 11: Breast Symptoms",
+     "lower": null,
+     "n": 493.0,
+     "spread": 19.8,
+     "upper": null,
+     "value": -3.7
+    },
+    {
+     "arm": "Trastuzumab Emtansine",
+     "category": null,
+     "class": "Change at Cycle 11: Breast Symptoms",
+     "lower": null,
+     "n": 495.0,
+     "spread": 19.5,
+     "upper": null,
+     "value": -0.6
+    },
+    {
+     "arm": "Trastuzumab",
+     "category": null,
+     "class": "Change at FU Month 6: Breast Function",
+     "lower": null,
+     "n": 409.0,
+     "spread": 20.0,
+     "upper": null,
+     "value": -6.5
+    },
+    {
+     "arm": "Trastuzumab Emtansine",
+     "category": null,
+     "class": "Change at FU Month 6: Breast Function",
+     "lower": null,
+     "n": 462.0,
+     "spread": 19.7,
+     "upper": null,
+     "value": -2.2
+    },
+    {
+     "arm": "Trastuzumab",
+     "category": null,
+     "class": "Change at Follow-up Month 12: Breast Function",
+     "lower": null,
+     "n": 383.0,
+     "spread": 19.9,
+     "upper": null,
+     "value": -8.3
+    },
+    {
+     "arm": "Trastuzumab Emtansine",
+     "category": null,
+     "class": "Change at Follow-up Month 12: Breast Function",
+     "lower": null,
+     "n": 428.0,
+     "spread": 19.2,
+     "upper": null,
+     "value": -3.8
+    },
+    {
+     "arm": "Trastuzumab",
+     "category": null,
+     "class": "Baseline: Systemic Therapy Side Effects (SE)",
+     "lower": null,
+     "n": 622.0,
+     "spread": 13.7,
+     "upper": null,
+     "value": 16.7
+    },
+    {
+     "arm": "Trastuzumab Emtansine",
+     "category": null,
+     "class": "Baseline: Systemic Therapy Side Effects (SE)",
+     "lower": null,
+     "n": 645.0,
+     "spread": 14.1,
+     "upper": null,
+     "value": 16.9
+    },
+    {
+     "arm": "Trastuzumab",
+     "category": null,
+     "class": "Change at Cycle 5: Systemic Therapy SE",
+     "lower": null,
+     "n": 555.0,
+     "spread": 13.0,
+     "upper": null,
+     "value": 0.7
+    },
+    {
+     "arm": "Trastuzumab Emtansine",
+     "category": null,
+     "class": "Change at Cycle 5: Systemic Therapy SE",
+     "lower": null,
+     "n": 571.0,
+     "spread": 15.3,
+     "upper": null,
+     "value": 5.5
+    },
+    {
+     "arm": "Trastuzumab",
+     "category": null,
+     "class": "Change at Cycle 11: Systemic Therapy SE",
+     "lower": null,
+     "n": 493.0,
+     "spread": 12.2,
+     "upper": null,
+     "value": 1.2
+    },
+    {
+     "arm": "Trastuzumab Emtansine",
+     "category": null,
+     "class": "Change at Cycle 11: Systemic Therapy SE",
+     "lower": null,
+     "n": 495.0,
+     "spread": 15.4,
+     "upper": null,
+     "value": 4.2
+    },
+    {
+     "arm": "Trastuzumab",
+     "category": null,
+     "class": "Change at FU Month 6: Systemic Therapy SE",
+     "lower": null,
+     "n": 409.0,
+     "spread": 13.9,
+     "upper": null,
+     "value": 1.9
+    },
+    {
+     "arm": "Trastuzumab Emtansine",
+     "category": null,
+     "class": "Change at FU Month 6: Systemic Therapy SE",
+     "lower": null,
+     "n": 462.0,
+     "spread": 15.3,
+     "upper": null,
+     "value": 1.1
+    },
+    {
+     "arm": "Trastuzumab",
+     "category": null,
+     "class": "Change at FU Month 12: Systemic Therapy SE",
+     "lower": null,
+     "n": 383.0,
+     "spread": 13.9,
+     "upper": null,
+     "value": 1.3
+    },
+    {
+     "arm": "Trastuzumab Emtansine",
+     "category": null,
+     "class": "Change at FU Month 12: Systemic Therapy SE",
+     "lower": null,
+     "n": 428.0,
+     "spread": 16.3,
+     "upper": null,
+     "value": 1.4
+    },
+    {
+     "arm": "Trastuzumab",
+     "category": null,
+     "class": "Baseline: Upset by Hair Loss Item",
+     "lower": null,
+     "n": 77.0,
+     "spread": 35.6,
+     "upper": null,
+     "value": 40.3
+    },
+    {
+     "arm": "Trastuzumab Emtansine",
+     "category": null,
+     "class": "Baseline: Upset by Hair Loss Item",
+     "lower": null,
+     "n": 96.0,
+     "spread": 38.4,
+     "upper": null,
+     "value": 50.7
+    },
+    {
+     "arm": "Trastuzumab",
+     "category": null,
+     "class": "Change at Cycle 5: Upset by Hair Loss Item",
+     "lower": null,
+     "n": 13.0,
+     "spread": 38.1,
+     "upper": null,
+     "value": -5.1
+    },
+    {
+     "arm": "Trastuzumab Emtansine",
+     "category": null,
+     "class": "Change at Cycle 5: Upset by Hair Loss Item",
+     "lower": null,
+     "n": 17.0,
+     "spread": 39.3,
+     "upper": null,
+     "value": -17.6
+    },
+    {
+     "arm": "Trastuzumab",
+     "category": null,
+     "class": "Change at Cycle 11: Upset by Hair Loss Item",
+     "lower": null,
+     "n": 14.0,
+     "spread": 45.0,
+     "upper": null,
+     "value": -28.6
+    },
+    {
+     "arm": "Trastuzumab Emtansine",
+     "category": null,
+     "class": "Change at Cycle 11: Upset by Hair Loss Item",
+     "lower": null,
+     "n": 14.0,
+     "spread": 33.9,
+     "upper": null,
+     "value": -14.3
+    },
+    {
+     "arm": "Trastuzumab",
+     "category": null,
+     "class": "Change at FU Month 6: Upset by Hair Loss Item",
+     "lower": null,
+     "n": 25.0,
+     "spread": 47.0,
+     "upper": null,
+     "value": -12.0
+    },
+    {
+     "arm": "Trastuzumab Emtansine",
+     "category": null,
+     "class": "Change at FU Month 6: Upset by Hair Loss Item",
+     "lower": null,
+     "n": 22.0,
+     "spread": 42.1,
+     "upper": null,
+     "value": -15.2
+    },
+    {
+     "arm": "Trastuzumab",
+     "category": null,
+     "class": "Change at FU Month 12: Upset by Hair Loss Item",
+     "lower": null,
+     "n": 23.0,
+     "spread": 37.5,
+     "upper": null,
+     "value": -2.9
+    },
+    {
+     "arm": "Trastuzumab Emtansine",
+     "category": null,
+     "class": "Change at FU Month 12: Upset by Hair Loss Item",
+     "lower": null,
+     "n": 21.0,
+     "spread": 41.6,
+     "upper": null,
+     "value": -14.3
+    }
+   ],
+   "time_frame": "Baseline, Cycles 5 &11, Follow-up (FU) Month 6, FU Month 12 (1 cycle = 21 days)",
+   "type": "SECONDARY",
+   "unit": "score on a scale"
+  },
+  {
+   "analyses": [],
+   "dispersion": "Geometric Coefficient of Variation",
+   "measure": "Serum Concentrations of Trastuzumab Emtansine",
+   "parameter": "GEOMETRIC_MEAN",
+   "population": "Pharmacokinetic (PK)-evaluable population included all participants who received at least 1 dose of trastuzumab emtansine and had at least one evaluable post dose PK sample. Overall number analyzed is the number of participants with data available for analysis. Number analyzed per timepoint are unique number of participants out of all the assessed participants with data available for analysis at the specified timepoint. Different participants may have contributed data for each timepoint.",
+   "rows": [
+    {
+     "arm": "Trastuzumab Emtansine",
+     "category": null,
+     "class": "Pre-infusion on Cycle 1",
+     "lower": null,
+     "n": 406.0,
+     "spread": null,
+     "upper": null,
+     "value": null
+    },
+    {
+     "arm": "Trastuzumab Emtansine",
+     "category": null,
+     "class": "15-30 minutes post-infusion on Cycle 1",
+     "lower": null,
+     "n": 402.0,
+     "spread": 101.8,
+     "upper": null,
+     "value": 63.0
+    },
+    {
+     "arm": "Trastuzumab Emtansine",
+     "category": null,
+     "class": "2 hours post-infusion on Cycle 1",
+     "lower": null,
+     "n": 388.0,
+     "spread": 60.0,
+     "upper": null,
+     "value": 67.4
+    },
+    {
+     "arm": "Trastuzumab Emtansine",
+     "category": null,
+     "class": "Pre-infusion on Cycle 2",
+     "lower": null,
+     "n": 383.0,
+     "spread": 110.7,
+     "upper": null,
+     "value": 1.69
+    },
+    {
+     "arm": "Trastuzumab Emtansine",
+     "category": null,
+     "class": "Pre-infusion on Cycle 4",
+     "lower": null,
+     "n": 379.0,
+     "spread": 95.7,
+     "upper": null,
+     "value": 1.73
+    },
+    {
+     "arm": "Trastuzumab Emtansine",
+     "category": null,
+     "class": "15-30 minutes post-infusion on Cycle 4",
+     "lower": null,
+     "n": 375.0,
+     "spread": 59.4,
+     "upper": null,
+     "value": 68.5
+    },
+    {
+     "arm": "Trastuzumab Emtansine",
+     "category": null,
+     "class": "2 hours post-infusion on Cycle 4",
+     "lower": null,
+     "n": 358.0,
+     "spread": 71.0,
+     "upper": null,
+     "value": 66.4
+    },
+    {
+     "arm": "Trastuzumab Emtansine",
+     "category": null,
+     "class": "Pre-infusion on Cycle 5",
+     "lower": null,
+     "n": 336.0,
+     "spread": 99.3,
+     "upper": null,
+     "value": 1.67
+    },
+    {
+     "arm": "Trastuzumab Emtansine",
+     "category": null,
+     "class": "Treatment Completion/Discontinuation",
+     "lower": null,
+     "n": 323.0,
+     "spread": 265.3,
+     "upper": null,
+     "value": 0.323
+    }
+   ],
+   "time_frame": "Pre-infusion on Cycles 1, 2, 4 and 5; 15-30 minutes and 2 hours post-infusion on Cycles 1 and 4; treatment discontinuation/completion visit (up to approximately 64 months) (1 cycle = 21 days)",
+   "type": "SECONDARY",
+   "unit": "micrograms per milliliter (ug/mL)"
+  },
+  {
+   "analyses": [],
+   "dispersion": "Geometric Coefficient of Variation",
+   "measure": "Plasma Concentrations of Deacetyl Mercapto 1-Oxopropyl Maytansine (DM1)",
+   "parameter": "GEOMETRIC_MEAN",
+   "population": "PK-evaluable population included all participants who received atleast 1 dose of trastuzumab emtansine and had at least one evaluable post dose PK sample. Overall number analyzed is the number of participants with data available for analysis. Number analyzed per timepoint are unique number of participants out of all the assessed participants with data available for analysis at the specified timepoint. Different participants may have contributed data for each timepoint.",
+   "rows": [
+    {
+     "arm": "Trastuzumab Emtansine",
+     "category": null,
+     "class": "Pre-infusion on Cycle 1",
+     "lower": null,
+     "n": 401.0,
+     "spread": null,
+     "upper": null,
+     "value": null
+    },
+    {
+     "arm": "Trastuzumab Emtansine",
+     "category": null,
+     "class": "15-30 minutes post-infusion on Cycle 1",
+     "lower": null,
+     "n": 397.0,
+     "spread": 57.4,
+     "upper": null,
+     "value": 4.21
+    },
+    {
+     "arm": "Trastuzumab Emtansine",
+     "category": null,
+     "class": "2 hours post-infusion on Cycle 1",
+     "lower": null,
+     "n": 387.0,
+     "spread": 38.2,
+     "upper": null,
+     "value": 3.44
+    },
+    {
+     "arm": "Trastuzumab Emtansine",
+     "category": null,
+     "class": "Pre-infusion on Cycle 4",
+     "lower": null,
+     "n": 361.0,
+     "spread": null,
+     "upper": null,
+     "value": 0.372
+    },
+    {
+     "arm": "Trastuzumab Emtansine",
+     "category": null,
+     "class": "15-30 minutes post-infusion on Cycle 4",
+     "lower": null,
+     "n": 359.0,
+     "spread": 48.8,
+     "upper": null,
+     "value": 4.81
+    },
+    {
+     "arm": "Trastuzumab Emtansine",
+     "category": null,
+     "class": "2 hours post-infusion on Cycle 4",
+     "lower": null,
+     "n": 347.0,
+     "spread": 41.0,
+     "upper": null,
+     "value": 3.7
+    }
+   ],
+   "time_frame": "Pre-infusion, 15-30 minutes and 2 hour post-infusion on Cycles 1 and 4 (1 cycle = 21 days)",
+   "type": "SECONDARY",
+   "unit": "nanograms per milliliter (ng/mL)"
+  },
+  {
+   "analyses": [],
+   "dispersion": "Geometric Coefficient of Variation",
+   "measure": "Serum Concentrations of Trastuzumab",
+   "parameter": "GEOMETRIC_MEAN",
+   "population": "PK-evaluable population included all participants who received at least 1 dose of trastuzumab and had at least one evaluable post dose PK sample. Overall number analyzed is the number of participants with data available for analysis. Number analyzed per timepoint are unique number of participants out of all the assessed participants with data available for analysis at the specified timepoint. Different participants may have contributed data for each timepoint.",
+   "rows": [
+    {
+     "arm": "Trastuzumab",
+     "category": null,
+     "class": "Pre-infusion on Cycle 1",
+     "lower": null,
+     "n": 388.0,
+     "spread": null,
+     "upper": null,
+     "value": null
+    },
+    {
+     "arm": "Trastuzumab",
+     "category": null,
+     "class": "15-30 minutes post-infusion on Cycle 1",
+     "lower": null,
+     "n": 384.0,
+     "spread": 43.1,
+     "upper": null,
+     "value": 208.0
+    },
+    {
+     "arm": "Trastuzumab",
+     "category": null,
+     "class": "Pre-infusion on Cycle 4",
+     "lower": null,
+     "n": 361.0,
+     "spread": 60.6,
+     "upper": null,
+     "value": 64.8
+    },
+    {
+     "arm": "Trastuzumab",
+     "category": null,
+     "class": "15-30 minutes post-infusion on Cycle 4",
+     "lower": null,
+     "n": 355.0,
+     "spread": 47.2,
+     "upper": null,
+     "value": 218.0
+    },
+    {
+     "arm": "Trastuzumab",
+     "category": null,
+     "class": "Treatment Completion/Discontinuation",
+     "lower": null,
+     "n": 325.0,
+     "spread": 86.3,
+     "upper": null,
+     "value": 58.7
+    }
+   ],
+   "time_frame": "Pre-infusion and 15-30 minutes post-infusion on Cycles 1 and 4; Treatment completion/discontinuation visit (up to approximately 64 months) (1 cycle = 21 days)",
+   "type": "SECONDARY",
+   "unit": "ug/mL"
+  },
+  {
+   "analyses": [],
+   "dispersion": "Geometric Coefficient of Variation",
+   "measure": "Serum Concentrations of Total Trastuzumab",
+   "parameter": "GEOMETRIC_MEAN",
+   "population": "PK-evaluable population included all participants who received at least 1 dose of trastuzumab and had at least one evaluable post dose PK sample. Overall number analyzed is the number of participants with data available for analysis. Number analyzed per timepoint are unique number of participants out of all the assessed participants with data available for analysis at the specified timepoint. Different participants may have contributed data for each timepoint.",
+   "rows": [
+    {
+     "arm": "Trastuzumab",
+     "category": null,
+     "class": "Pre-infusion on Cycle 1",
+     "lower": null,
+     "n": 390.0,
+     "spread": null,
+     "upper": null,
+     "value": null
+    },
+    {
+     "arm": "Trastuzumab",
+     "category": null,
+     "class": "15-30 minutes post-infusion on Cycle 1",
+     "lower": null,
+     "n": 418.0,
+     "spread": 154.7,
+     "upper": null,
+     "value": 71.8
+    },
+    {
+     "arm": "Trastuzumab",
+     "category": null,
+     "class": "2 hours post-infusion on Cycle 1",
+     "lower": null,
+     "n": 50.0,
+     "spread": 74.3,
+     "upper": null,
+     "value": 81.4
+    },
+    {
+     "arm": "Trastuzumab",
+     "category": null,
+     "class": "Pre-infusion on Cycle 2",
+     "lower": null,
+     "n": 42.0,
+     "spread": 256.8,
+     "upper": null,
+     "value": 7.93
+    },
+    {
+     "arm": "Trastuzumab",
+     "category": null,
+     "class": "Pre-infusion on Cycle 4",
+     "lower": null,
+     "n": 391.0,
+     "spread": 78.0,
+     "upper": null,
+     "value": 13.7
+    },
+    {
+     "arm": "Trastuzumab",
+     "category": null,
+     "class": "15-30 minutes post-infusion on Cycle 4",
+     "lower": null,
+     "n": 361.0,
+     "spread": 46.5,
+     "upper": null,
+     "value": 76.9
+    },
+    {
+     "arm": "Trastuzumab",
+     "category": null,
+     "class": "2 hours post-infusion on Cycle 4",
+     "lower": null,
+     "n": 37.0,
+     "spread": 34.0,
+     "upper": null,
+     "value": 81.5
+    },
+    {
+     "arm": "Trastuzumab",
+     "category": null,
+     "class": "Pre-infusion on Cycle 5",
+     "lower": null,
+     "n": 31.0,
+     "spread": 125.0,
+     "upper": null,
+     "value": 8.9
+    }
+   ],
+   "time_frame": "Pre-infusion on Day 1 of Cycles 1, 2, 4, and 5; 15-30 minutes and 2 hours post-infusion on Day 1 of Cycles 1 and 4 (1 cycle = 21 days)",
+   "type": "SECONDARY",
+   "unit": "ug/mL"
+  },
+  {
+   "analyses": [],
+   "dispersion": "Full Range",
+   "measure": "Median Duration of Trastuzumab Emtansine Exposure",
+   "parameter": "MEDIAN",
+   "population": "SE population included all randomized participants who received any amount of study treatment.",
+   "rows": [
+    {
+     "arm": "Trastuzumab Emtansine",
+     "category": null,
+     "class": null,
+     "lower": 1.0,
+     "n": 740.0,
+     "spread": null,
+     "upper": 12.0,
+     "value": 10.0
+    }
+   ],
+   "time_frame": "Up to 12 months",
+   "type": "SECONDARY",
+   "unit": "months"
+  },
+  {
+   "analyses": [],
+   "dispersion": null,
+   "measure": "Number of Participants With Positive Anti-drug Antibodies (ADAs) to Trastuzumab Emtansine",
+   "parameter": "COUNT_OF_PARTICIPANTS",
+   "population": "SE Population included all randomized participants who received any amount of study treatment. Overall number analyzed is the number of participants with data available for analysis. Number analyzed is the number of participants with data available for analysis at the specified timepoint.",
+   "rows": [
+    {
+     "arm": "Trastuzumab Emtansine",
+     "category": null,
+     "class": "Baseline",
+     "lower": null,
+     "n": 410.0,
+     "spread": null,
+     "upper": null,
+     "value": 17.0
+    },
+    {
+     "arm": "Trastuzumab Emtansine",
+     "category": null,
+     "class": "Post-baseline",
+     "lower": null,
+     "n": 401.0,
+     "spread": null,
+     "upper": null,
+     "value": 16.0
+    }
+   ],
+   "time_frame": "Baseline (Day1 of Cycle1) and Post Baseline (Day 1 of Cycle 4 up to 3-4 months after last dose of the drug [up to approximately 13.6 months])",
+   "type": "SECONDARY",
+   "unit": "Participants"
+  },
+  {
+   "analyses": [],
+   "dispersion": null,
+   "measure": "Number of Participants With Positive ADAs to Trastuzumab",
+   "parameter": "COUNT_OF_PARTICIPANTS",
+   "population": "SE Population included all randomized participants who received any amount of study treatment. Overall number analyzed is the number of participants with data available for analysis. Number analyzed is the number of participants with data available for analysis at the specified timepoint.",
+   "rows": [
+    {
+     "arm": "Trastuzumab",
+     "category": null,
+     "class": "Baseline",
+     "lower": null,
+     "n": 386.0,
+     "spread": null,
+     "upper": null,
+     "value": 11.0
+    },
+    {
+     "arm": "Trastuzumab",
+     "category": null,
+     "class": "Post-baseline",
+     "lower": null,
+     "n": 392.0,
+     "spread": null,
+     "upper": null,
+     "value": 15.0
+    }
+   ],
+   "time_frame": "Baseline (Day1 of Cycle1) and Post Baseline (Day 1 of Cycle 4 up to 3-4 months after last dose of the drug [up to approximately 13.6 months])",
+   "type": "SECONDARY",
+   "unit": "Participants"
+  }
+ ],
+ "raw_sha256": "682cc5f3b763021cb27e76f163aeab2e529ae8229d47f3bca4d421a93b188445",
+ "source": "https://clinicaltrials.gov/api/v2/studies/NCT01772472",
+ "title": "A Study of Trastuzumab Emtansine Versus Trastuzumab as Adjuvant Therapy in Patients With HER2-Positive Breast Cancer Who Have Residual Tumor in the Breast or Axillary Lymph Nodes Following Preoperative Therapy (KATHERINE)"
+}
