@@ -71,6 +71,38 @@ class ExactEngineTests(unittest.TestCase):
         self.assertLessEqual(hidden, seen + 1e-12)
 
 
+class HeadroomWorldTests(unittest.TestCase):
+    """The H worlds add two declared escalation mechanisms and nothing else."""
+
+    def test_escalation_mechanisms_act_only_in_headroom_worlds(self):
+        from patient_agents.world import Traits, escalation_decline, recurrence
+        slow = Traits("low", "high", "slow")
+        state = (2, 0, 0, 2, 0, "high")
+        for name in ("W0", "W1", "W2", "W3", "W4"):
+            self.assertEqual(escalation_decline(World(name), slow, state, "escalated", "adjuvant"), 0.)
+        self.assertGreater(escalation_decline(World("H1"), slow, state, "escalated", "adjuvant"), 0.)
+        self.assertEqual(escalation_decline(World("H1"), slow, state, "standard", "adjuvant"), 0.)
+        for sensitivity, more in (("low", True), ("high", False)):
+            traits = Traits(sensitivity, "low", "fast")
+            gain = {w: recurrence(World(w), traits, state, "standard", "adjuvant")[1]
+                    - recurrence(World(w), traits, state, "escalated", "adjuvant")[1] for w in ("W1", "H1")}
+            self.assertEqual(gain["H1"] > gain["W1"], more)
+
+    def test_headroom_tables_match_the_forward_reference(self):
+        from patient_agents.demo import integrity
+        self.assertLess(integrity(World("H1")), 1e-12)
+
+    def test_information_orders_the_headroom_benchmarks(self):
+        from patient_agents.persona import ATTRIBUTES
+        value = lambda world, policy: engine.evaluate(world, policy)["all"]["r24"]
+        blind = World("H1", conceal=tuple(ATTRIBUTES))
+        values = [value(w, engine.optimal_policy(w)) for w in (blind, World("H4"), World("H1"))]
+        values.append(value(World("H1"), engine.optimal_policy(World("H1"), privileged=True)))
+        for less, more in zip(values, values[1:]):
+            self.assertLessEqual(less, more + 1e-12)
+        self.assertLessEqual(value(World("H1"), policies.SIMPLE), values[2])
+
+
 class AgentTests(unittest.TestCase):
     def test_sampled_agents_agree_with_exact_values(self):
         world, n = World("W3"), 1500

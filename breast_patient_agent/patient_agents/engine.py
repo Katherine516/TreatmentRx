@@ -26,7 +26,8 @@ from functools import lru_cache
 from patient_agents import persona as personas
 from patient_agents.world import (
     ACTIONS1, ACTIONS2, MONTHS, STEPS, VERSION, adjuvant_multiplier, apply_burden, apply_function,
-    attendance, burden_change, exposure, function_change, initial_states, miss_probability, observation1,
+    attendance, burden_change, escalation_decline, exposure, function_change, initial_states, miss_probability,
+    observation1,
     observation2, outcome, recurrence, toxicity_next, trait_distribution, visible,
 )
 from treatmentrx.simulation.population.streams import stream
@@ -73,13 +74,14 @@ def surgery_branches(traits, state):
 
 def post_branches(world, traits, state, adjuvant, phase):
     multiplier = adjuvant_multiplier(state, adjuvant, phase)
+    decline = escalation_decline(world, traits, state, adjuvant, phase)
     for x_new, px in toxicity_next(traits, state[2], multiplier).items():
         if not px:
             continue
         for recurred, pr in recurrence(world, traits, state, adjuvant, phase).items():
             if not pr:
                 continue
-            for fmove, pf in function_change(traits, state[3], x_new).items():
+            for fmove, pf in function_change(traits, state[3], x_new, decline).items():
                 if pf:
                     b0, b, _, f, e, risk = state
                     yield (px*pr*pf, (b0, b, x_new, apply_function(f, fmove), 1 if recurred else e, risk),
@@ -380,7 +382,8 @@ def simulate_patient(world, policy, seed, index, persona=None, traits=None):
             multiplier = adjuvant_multiplier(state, a2, phase)
             x_new = personas.draw(toxicity_next(traits, state[2], multiplier), u("clinical", k, "toxicity"))
             recurred = personas.draw(recurrence(world, traits, state, a2, phase), u("clinical", k, "recurrence"))
-            fmove = personas.draw(function_change(traits, state[3], x_new), u("clinical", k, "function"))
+            decline = escalation_decline(world, traits, state, a2, phase)
+            fmove = personas.draw(function_change(traits, state[3], x_new, decline), u("clinical", k, "function"))
             b0, b, _, f, e, risk = state
             detail = dict(recurred=bool(recurred and not e), adjuvant=a2 if phase == "adjuvant" else None)
             state = (b0, b, x_new, apply_function(f, fmove), 1 if recurred else e, risk)

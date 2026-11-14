@@ -375,6 +375,37 @@ Under these fictional parameters the best same-information policy raises R24 fro
 
 The learned policy beat the fixed reference in every cohort of W1–W4, but at N = 1,000 it beat the simple observed rule in at most 1 of 20 cohorts in each of W1–W4, and at N = 4,000 in at most 4 of 20. The simple rule already captures about 90% of the available gain (0.531 of 0.535 in W1), leaving 0.004 of headroom above it. In W0, where the fixed reference is optimal, learning costs 0.010–0.017. In W1–W4 the confounded clinician's data cost a further 0.001–0.005 of regret. As configured, this world rewards the obvious rule and leaves little room to tell learners apart; a world meant for the learner-combination gate needs more headroom above the simple rule.
 
+**Headroom worlds: targets fixed before tuning (2026-10-30).** Two worlds are added for the learner-combination gate; W0–W4 stay unchanged. H1 has every modifier visible; H4 has the same mechanics with fitness hidden. They keep W1's mechanics and add two declared, fictional mechanisms:
+- *Who benefits from escalation.* For high residual risk, escalated adjuvant helps tumors that responded poorly before surgery (low sensitivity) much more than those that responded well. Sensitivity is never observed; the decision-1 scan response is its proxy, so the right stage-2 choice depends on decision-1 and decision-2 observations together.
+- *Who is harmed by escalation.* Escalated adjuvant adds lasting function decline for patients with high toxicity susceptibility or slow recovery. Those traits follow age, comorbidity, fitness and activity, so the right choice also depends on the persona.
+
+Targets, all computed exactly, before any learner is run:
+
+| | Target | Why |
+| --- | --- | --- |
+| T1 | H1: best same-information policy beats the simple observed rule by at least 0.020 | Twice the plan's gain worth detecting (D10), so the gap is not just learner noise |
+| T2 | H1: best same-information policy beats every fixed policy by at least 0.030 | Personalization pays overall |
+| T3 | Best same-information value in H1 minus that in H4 at least 0.010 | Hiding fitness has a real cost |
+| T4 | H1: the best persona-blind policy (observations only) is at least 0.010 below the best same-information policy | The headroom needs the persona, not only the observations |
+
+Guardrails: W0–W4 values unchanged; tumor sensitivity still independent of the persona; H1 and H4 pass the forward-reference check. At most three tuning rounds; every round's parameters and results are recorded here. If the targets are not met after round three, the shortfall is reported and the worlds are not used for the gate.
+
+**Headroom rounds and outcome (2026-10-30).** Escalation benefit is the recurrence multiplier for high risk with low sensitivity (high sensitivity and low risk stayed at .95); harm is the extra function decline per adjuvant step.
+
+| Round | Benefit | Harm: susceptible / slow | T1 (≥.020) | T2 (≥.030) | T3 (≥.010) | T4 (≥.010) | Privileged − best |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| 1 | .35 | .20 / .10 | .0052 | .0345 | .0007 | .0022 | .0100 |
+| 2 | .35 | .30 / .30 | .0119 | .0237 | .0032 | .0064 | .0123 |
+| 3 | .25 | .15 / .45 | .0145 | .0284 | .0057 | .0095 | .0138 |
+
+**The targets were not met.** Round 3 is kept in code (H1, H4) with the ledger marked accordingly; by the rule above, these worlds are not used for the learner-combination gate. W0–W4 are unchanged, and both H worlds pass the forward-reference check (2e-15).
+
+Why the ceiling is low: even the privileged oracle gains only .044 over the fixed reference in H1. Escalation matters only for patients with residual disease. Function has three levels, fast recoverers undo most harm during follow-up, and a single preoperative scan is a weak proxy for sensitivity. Two binary decisions on this endpoint leave little to personalize. Raising harm moved value from the best policy to the fixed ones, so T1 and T2 trade against each other.
+
+Descriptive only, not the gate: the ridge backward Q-learner at N = 1,000 (20 cohorts) had regret .015–.017 in H1 and H4, about equal to the whole headroom. It beat the simple rule in 9/20 (randomized) and 5/20 (standard of care) H1 cohorts. Its contrast is additive in the history, so it cannot represent the residual-by-persona interaction that drives the headroom.
+
+Options, for discussion rather than more tuning: more decisions, as in the professor's four-visit design; a finer function scale; or a decision that affects every patient.
+
 Proposed minimal files (the demo implements most of `patient_agents/`; the study runner and world configuration remain to do), all inside the `breast_patient_agent/` sub-project:
 
 ```text

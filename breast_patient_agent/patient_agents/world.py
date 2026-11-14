@@ -18,7 +18,7 @@ from dataclasses import dataclass
 from itertools import product
 
 VERSION = "breast-agent-demo-v1"
-WORLDS = ("W0", "W1", "W2", "W3", "W4")
+WORLDS = ("W0", "W1", "W2", "W3", "W4", "H1", "H4")
 DESCRIPTIONS = {
     "W0": "No useful personalization: lowering intensity saves no toxicity and escalation prevents no "
           "recurrence, so the fixed reference is best for everyone.",
@@ -29,6 +29,9 @@ DESCRIPTIONS = {
     "W3": "As W1, plus lifestyle and adherence: limited support and low fitness cause missed treatment, "
           "lowering delivered exposure.",
     "W4": "As W1, but fitness is hidden from the policy: what an unobserved modifier costs.",
+    "H1": "Headroom world: as W1, plus escalation that mostly helps poor preoperative responders and "
+          "costs lasting function in susceptible or slow-recovering patients; every modifier observed.",
+    "H4": "As H1, but fitness is hidden from the policy.",
 }
 ACTIONS1 = ("continue", "lower")
 ACTIONS2 = ("standard", "escalated")
@@ -57,6 +60,10 @@ LEDGER = (
          status="fictional"),
     dict(name="missed treatment (W3 only)", value="limited support .18, good .04; x.6 if fitness high",
          status="fictional"),
+    dict(name="escalation benefit (H worlds)", value="recurrence x.25 high risk with low sensitivity, x.95 with "
+         "high sensitivity, x.95 low risk", status="fictional; tuning round 3 of 3, headroom targets not met"),
+    dict(name="escalation harm (H worlds)", value="extra function decline per adjuvant step: .15 if high "
+         "susceptibility, +.45 if slow recovery", status="fictional; tuning round 3 of 3, headroom targets not met"),
     dict(name="observation (W2 only)", value="response misread .20; symptom reports shifted half the time by "
          "reporting style", status="fictional"),
 )
@@ -64,6 +71,9 @@ RESPONSE = {"high": .55, "low": .20}
 PROGRESSION = {"high": .02, "low": .07}
 SEVERE = {"high": .45, "low": .08}
 RECOVER = {"fast": .50, "slow": .10}
+# Headroom worlds only (plan Section 10): who escalation helps, and who it harms.
+ESCALATION_BENEFIT = {"low": .25, "high": .95, "low risk": .95}
+ESCALATION_HARM = {"susceptible": .15, "slow": .45}
 RECURRENCE = {
     "adjuvant": {"low": .015, ("high", "high"): .06, ("high", "low"): .10},
     "followup": {"low": .03, ("high", "high"): .11, ("high", "low"): .18},
@@ -72,11 +82,18 @@ RECURRENCE = {
 
 @dataclass(frozen=True)
 class World:
+    """A world by name. `conceal` hides further persona attributes from policies,
+    which values restricted-information benchmarks without changing the mechanics."""
     name: str
+    conceal: tuple = ()
 
     def __post_init__(self):
         if self.name not in WORLDS:
             raise ValueError(f"world must be one of {WORLDS}")
+
+    @property
+    def headroom(self):
+        return self.name.startswith("H")
 
     @property
     def personalized(self):
@@ -93,7 +110,8 @@ class World:
     @property
     def hidden(self):
         # Reporting style is never visible: it only colors what patients report.
-        return ("fitness", "reporting") if self.name == "W4" else ("reporting",)
+        base = ("fitness", "reporting") if self.name in ("W4", "H4") else ("reporting",)
+        return base + tuple(a for a in self.conceal if a not in base)
 
     @property
     def description(self):
@@ -104,7 +122,7 @@ class World:
         modifier = "prognostic" if self.name == "W0" else "effect modifier"
         return dict(
             age_band=modifier, comorbidity=modifier,
-            fitness=("hidden effect modifier" if self.name == "W4" else
+            fitness=("hidden effect modifier" if "fitness" in self.hidden else
                      "effect modifier and adherence driver" if self.adherence else modifier),
             activity=modifier,
             support="adherence driver" if self.adherence else "inert",
@@ -200,10 +218,21 @@ def recurrence(world, traits, state, adjuvant, phase):
         return {1: 0., 0: 1.}
     base = RECURRENCE[phase]["low" if risk == "low" else ("high", traits.sensitivity)]
     multiplier = 1.
-    if world.personalized and adjuvant == "escalated":
+    if world.headroom and adjuvant == "escalated":
+        multiplier = ESCALATION_BENEFIT["low risk" if risk == "low" else traits.sensitivity]
+    elif world.personalized and adjuvant == "escalated":
         multiplier = .90 if risk == "low" else .45 if traits.sensitivity == "low" else .80
     hazard = base * multiplier
     return {1: hazard, 0: 1 - hazard}
+
+
+def escalation_decline(world, traits, state, adjuvant, phase):
+    """Extra function decline per adjuvant step from escalation; headroom worlds only."""
+    b0, b, x, f, e, risk = state
+    if not world.headroom or adjuvant != "escalated" or phase != "adjuvant" or e or not risk:
+        return 0.
+    return (ESCALATION_HARM["susceptible"]*(traits.susceptibility == "high")
+            + ESCALATION_HARM["slow"]*(traits.recovery == "slow"))
 
 
 def adjuvant_multiplier(state, adjuvant, phase):
