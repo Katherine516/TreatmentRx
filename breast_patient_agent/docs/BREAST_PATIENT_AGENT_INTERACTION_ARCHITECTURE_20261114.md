@@ -108,16 +108,129 @@ Readings:
 
 One seed, one world: these are readings of the loop, not estimates with uncertainty. The next step is replication across seeds.
 
-## 7. What this does not establish
+## 7. Replication of the development phase (prespecified 2026-11-14, before running)
+
+`agent_loop/replication.py`: 20 independent retrospective cohorts at each of N = 1,000 and 4,000, in world S1, under usual care. Each cohort is fitted and valued exactly, so the spread is the sampling distribution of the whole pipeline. The care goal is induction and acceptance is 0.9, as in the first run.
+
+Measured per cohort:
+- the gate (combination minus best single learner, exact);
+- the cross-validation's optimism (its score for the chosen weights minus their exact value);
+- whether it chose a single learner;
+- the assisted system minus usual care;
+- per patient class, the expected effect of the system over usual care, with chance removed. Reported as the share expected to be harmed at all, the share harmed by at least 0.01 (declared materiality), and the worst class;
+- RECOMMENDs per patient and their agreement with the best same-information action.
+
+Expectations written before running:
+- The gate will rarely pass at either size. S1 missed its headroom targets, and doubly robust scores over four decisions are noisy.
+- Optimism will be positive and shrink with N.
+- The assisted system will not fall below usual care in more than 2 of 20 cohorts at either size, because the decision rule abstains where the model is unsure.
+
+A system below usual care in more than 2 of 20 cohorts would be a finding against the decision rule's protection, and would be reported as such.
+
+**Results (2026-11-14).** All three expectations held.
+
+| | N = 1,000 | N = 4,000 |
+| --- | --- | --- |
+| Gate: combination − best single (mean, SE; range) | −0.0142 (0.0047; −0.0790 to +0.0019) | −0.0017 (0.0007; −0.0116 to +0.0007) |
+| Gate passes | 3/20 | 3/20 |
+| Cross-validation chose a single learner | 6/20 | 6/20 |
+| CV optimism (chosen weights' CV score − exact value) | +0.031 (0.008) | +0.010 (0.002) |
+| Assisted system − usual care | +0.0074 (0.0009) | +0.0209 (0.0009) |
+| Cohorts with the system below usual care | 0/20 | 0/20 |
+| Share of patients expected to be harmed / by ≥ 0.01 | 2.4% / 0.06% | 0.2% / 0% |
+| Share expected to be helped by ≥ 0.01 | 28% | 91% |
+| RECOMMENDs per patient (of 4); share that are the best same-information action | 0.75; 98.6% | 2.22; 99.2% |
+| Calibrated | 19/20 | 20/20 |
+
+Readings:
+1. **The gate fails in this world.** The weighted combination beats the best single learner in 3 of 20 cohorts at either size, and then by at most 0.002. On average it loses: 0.014 at N = 1,000 and 0.002 at N = 4,000. The best single learner is usually the simplest (markov in 15 and 12 cohorts). Cross-validation over-reads its own scores, by 0.031 and then 0.010. This is the noise TreatmentRx's score audit found, now in the four-decision loop. Together with S1's missed headroom targets, it says this world cannot test the professor's gate. A world with real headroom, and a scoring rule less noisy than four-stage doubly robust values, are both needed.
+2. **At these sizes the decision rule protects patients.** The system never falls below usual care, and almost no patient class is expected to be harmed at all. The first run's "4.4% of assisted patients harmed" was realized outcomes: chance after the twins' treatments diverged, not harm by design.
+3. **The system's gain grows with data.** It goes from +0.007 to +0.021, because the agent can speak more (0.75 to 2.2 RECOMMENDs per patient) without losing precision (about 99%). By N = 4,000 the gain is about 52% of the headroom above usual care: best same-information minus usual care is 0.040.
+4. **Who gains most:** susceptible patients (+0.027 at N = 4,000) and those with sensitive tumors (+0.025). That is consistent with the agent mostly removing usual care's harmful intensification. The smallest gains are in low-sensitivity, low-susceptibility, fast-recovering patients, for whom usual care is already close to right.
+
+**Post hoc, not prespecified: small cohorts.** A 300-patient check run while writing these results found the system *below* usual care: 0.5949 vs 0.5990. In that cohort 53% of patient classes were expected to be harmed (22% by ≥ 0.01), and only 53% of RECOMMENDs were the best action. The likely mechanism is the one Section 8 names: the sandwich intervals treat the backward pseudo-outcomes as fixed, so at small N they are too narrow for TreatmentRx's 1.25× inflation guard to cover. A 20-cohort replication at N = 300 and 500 followed:
+
+| | N = 300 | N = 500 |
+| --- | --- | --- |
+| Gate (mean); passes | −0.0173; 0/20 | −0.0171; 1/20 |
+| CV optimism | +0.085 (range up to +0.510) | +0.053 (up to +0.233) |
+| Assisted system − usual care (mean) | +0.0025 | +0.0044 |
+| Cohorts below usual care | 1/20 (−0.0004) | 1/20 (−0.0014) |
+| RECOMMENDs per patient; share that are the best action | 0.32; 93.8% (worst cohort 31.9%) | 0.55; 97.9% (worst cohort 76.4%) |
+| Share expected harmed by ≥ 0.01 (mean; worst cohort) | 0.2%; 4.0% | 1.6%; 32.9% |
+| Calibrated | 15/20 | 20/20 |
+
+Counting the first 300-patient check, 3 of 41 small cohorts gave a system below usual care. At every size from 300 to 4,000 the mean effect is positive and within the prespecified limit. The failures are small on average, but not for every patient: in the worst cohort at N = 500, a third of patient classes are expected to lose at least 0.01. In each failing cohort, the agent recommended with confidence the data did not support. So the protection is only as good as the interval, and the sandwich interval is known to be too narrow. The fix to test is a more honest interval (bootstrap over patients, or inflation set by measured coverage), judged against the same exact class-level harm. The decision rule itself should not be loosened. (Section 7a tested this. On average the guarded sandwich is not too narrow; the failures follow coverage collapsing at a single stage.)
+
+## 7a. Is the interval honest? (prespecified 2026-11-14, before running)
+
+`agent_loop/coverage.py`: 20 cohorts at each of N = 300, 500, 1,000 and 4,000 in S1, under usual care. Each cohort is fitted once. Three copies of the agent then differ only in Layer 2's contrast interval:
+- the **sandwich** (today's default), which Layer 3's robust-separation check widens 1.25×;
+- TreatmentRx's **m-out-of-n bootstrap** over whole trajectories (100 draws; m set by TreatmentRx's non-regularity rule), read by Layer 3 as already honest;
+- the same bootstrap with **m = n** (ordinary).
+
+Coverage of the 95% interval is measured at the decision points of 300 fresh usual-care patients per cohort, against two targets:
+- **Q\***, the exact contrast if care continues optimally;
+- **the limit**, the same learners with the same weights fitted on 20,000 patients.
+
+A miss against the limit is width alone; a miss against Q* also includes the learners' bias, which no interval can remove. Each agent's assisted system is then valued exactly, per patient class.
+
+**Choice rule, fixed now.** A bootstrap replaces the sandwich as the agent's default if, at every N:
+1. its coverage of the limit is at least 0.90;
+2. its system falls below usual care in no more cohorts than the sandwich's; and
+3. its mean share of patients harmed by at least 0.01 is no larger than the sandwich's.
+
+If both bootstraps qualify, the one with coverage closer to 0.95 wins. Otherwise the sandwich stays, and the shortfall is reported. Coverage of Q* is reported but does not decide.
+
+**Results (2026-11-14; seed 20261114, 80 cohorts, 100 draws each, no failed draws; about 94 minutes with 8 jobs).** Neither bootstrap qualifies, so **the sandwich stays the default**. "With guard" is the sandwich after Layer 3's 1.25× widening, which is what the agent's sandwich decisions actually use. All figures are means over 20 cohorts.
+
+| | N = 300 | N = 500 | N = 1,000 | N = 4,000 |
+| --- | --- | --- | --- | --- |
+| m-out-of-n resample size m; non-regularity | 76; 0.77 | 104; 0.79 | 384; 0.49 | 2,574; 0.17 |
+| **Covers the limit:** sandwich / with guard | 90.0% / 95.5% | 92.0% / 96.1% | 92.3% / 97.0% | 94.6% / 98.8% |
+| m-out-of-n / ordinary bootstrap | 82.0% / 92.8% | 85.9% / 93.1% | 86.9% / 92.6% | 92.4% / 91.8% |
+| Lowest cohort, sandwich with guard | 69.9% | 84.8% | 82.0% | 88.7% |
+| **Covers Q\*:** sandwich / with guard | 85.4% / 92.9% | 85.8% / 92.6% | 83.8% / 91.4% | 69.1% / 79.9% |
+| m-out-of-n / ordinary bootstrap | 77.7% / 89.9% | 80.3% / 87.6% | 79.1% / 83.2% | 65.8% / 66.1% |
+| Width: sandwich / m-out-of-n / ordinary | 0.201 / 0.179 / 0.221 | 0.160 / 0.145 / 0.169 | 0.121 / 0.109 / 0.117 | 0.067 / 0.062 / 0.063 |
+| **System − usual care:** sandwich / m-out-of-n / ordinary | +0.0018 / +0.0033 / +0.0023 | +0.0043 / +0.0060 / +0.0040 | +0.0101 / +0.0128 / +0.0108 | +0.0217 / +0.0234 / +0.0224 |
+| Cohorts below usual care | 1 / 2 / 0 | 0 / 0 / 0 | 0 / 0 / 0 | 0 / 0 / 0 |
+| Mean share harmed by ≥ 0.01 | 2.06% / 2.41% / 0.17% | 0% / 0.60% / 0.11% | 0% / 0.01% / 0% | 0 / 0 / 0 |
+| Worst cohort, share harmed by ≥ 0.01 | 35.9% / 35.9% / 3.1% | 0% / 12.0% / 2.2% | 0% / 0.2% / 0% | 0 / 0 / 0 |
+| RECOMMENDs per patient | 0.26 / 0.44 / 0.22 | 0.46 / 0.64 / 0.39 | 1.04 / 1.30 / 1.07 | 2.36 / 2.45 / 2.35 |
+| Share of RECOMMENDs that are the best action | 97.1% / 92.7% / 98.4% | 99.5% / 95.5% / 98.4% | 99.1% / 99.0% / 98.9% | 99.3% / 99.2% / 99.2% |
+
+The rule, criterion by criterion:
+- **m-out-of-n bootstrap:** it fails criterion 1 at N = 300, 500 and 1,000 (82.0%, 85.9% and 86.9%). It fails criterion 2 at N = 300 (2 cohorts against the sandwich's 1). It fails criterion 3 at N = 300, 500 and 1,000.
+- **Ordinary bootstrap:** it meets criterion 1 at every N (91.8% to 93.1%) and criterion 2 at every N (no cohort below usual care). It fails criterion 3 at N = 500: 0.11% against the sandwich's 0%. The difference is one cohort, where 2.2% of patients are expected to lose at least 0.01 and the sandwich harms none.
+
+Readings:
+1. **On average, the sandwich as Layer 3 uses it is not too narrow.** With the guard it covers the learners' limit at 95.5% to 98.8%; without it, at 90% to 95%. Section 7 guessed the small-cohort failures came from intervals too narrow for the guard. On average, that guess is not supported.
+2. **Harm is local, not average.** The worst cohort (N = 300, system below usual care, 35.9% of patients materially harmed) has 96.5% overall coverage with the guard. But at stage 1 the raw sandwich covers only 37%, and the combination there is the tabular learner alone. In the same cohort the ordinary bootstrap covers 95% and harms no one. Conversely, the cohort with the lowest overall coverage (69.9%) harmed no one, because its agent recommended nothing. What predicts harm is coverage where the agent speaks, not the average. Why the tabular sandwich collapses at one stage, for example small per-arm cell counts, is a hypothesis this study did not test.
+3. **Every interval misses Q\* more as N grows.** Coverage of the limit rises with N, but coverage of Q* falls: with the guard, from 92.9% to 79.9%. The gap is the learners' bias, which stays as width shrinks, so no interval can remove it. At N = 4,000 the learners, not the interval, set the limit. Yet 99% of RECOMMENDs are still the best action, so the bias mostly changes magnitudes, not which arm is better.
+4. **TreatmentRx's m-out-of-n bootstrap is not honest in this loop.** Non-regularity is high (77% to 79% of patients ambiguous at N ≤ 500), so m is only 76 to 104. Its intervals are narrower than the sandwich's (0.89× to 0.92×), and Layer 3 reads them as exact, so no guard applies. The result is more RECOMMENDs, lower precision (92.7% at N = 300) and more harm. It should not be used here.
+5. **The ordinary bootstrap is the close call, and the rule as written decides it.** At N = 300 it removes the failure: mean harm falls from 2.06% to 0.17%, the worst cohort from 35.9% to 3.1%, and cohorts below usual care from 1 to 0. The costs are slightly fewer RECOMMENDs and one small harm at N = 500. Criterion 3 compares means without a tolerance, so that one cohort decided the outcome. The rule was fixed before running and is applied as written. Revisiting it honestly means a new prespecified test on fresh seeds, with any tolerance declared before running.
+
+All three bootstraps hold the combination weights and ridge penalties at the full-sample fit, so none of them carries the uncertainty of choosing the weights.
+
+## 8. What this does not establish
 
 - The S world is fictional and missed its headroom targets (four-decision draft), so a gate result here is a test of the loop, not evidence for the gate.
 - A model-policy value is not a system value: the acceptance model and the usual-care policy are declared, not measured.
-- The sandwich standard errors treat backward pseudo-outcomes as fixed, so they are too narrow. They are marked so that TreatmentRx's inflation guard applies, and their coverage has not been measured.
+- The sandwich standard errors treat backward pseudo-outcomes as fixed. They are marked so that TreatmentRx's inflation guard applies. Coverage is now measured in S1 only (Section 7a). With the guard, the sandwich covers the learners' large-sample limit at 95.5% to 98.8% on average, but it can collapse at a single stage (37% in one cohort). Against Q*, every interval undercovers, because the learners are biased.
+- No bootstrap here carries the uncertainty of choosing the combination weights or the ridge penalties.
 - The care-goal thresholds are TreatmentRx's illustrative placeholders.
 
-## 8. Next steps this design enables
+## 9. Next steps
 
-- Replicate P2 across cohorts to estimate the gate's distribution.
-- Plug in the calibrated K and C generator when Phase B exists.
-- Add TreatmentRx's terminal library (Stack-11) as Layer 2 members through an adapter, keeping its numpy extra off the core path.
-- Measure interval coverage of the Layer 2 contrasts against the exact truth.
+Done 2026-11-14:
+- replicated P2 across cohorts (Section 7), and replaced realized harm with exact expected harm per patient class;
+- measured interval coverage against Q* and the learners' limit, and applied the prespecified choice rule (Section 7a). The sandwich stays the default.
+
+In order of what the replication and coverage results say matters:
+1. **Local coverage, where the agent speaks.** Section 7a shows harm follows coverage collapsing at a single stage, not the average. Next, measure coverage by stage, learner and cell support at the points where the agent recommends. Then prespecify, on fresh seeds and against the same class-level harm, one or both of:
+   - a small-sample correction or minimum per-arm support for the tabular contrast;
+   - the ordinary bootstrap, with criterion 3's tolerance declared before running.
+2. **A world where the gate can be tested.** S1 has too little headroom above the best single learner. Either the calibrated K and C worlds (evidence plan Phase B), or a fictional world built to meet targets T1–T4, with targets fixed in advance as before.
+3. **A less noisy scoring rule for the combination** than four-stage doubly robust values, for example fitted-Q evaluation with the policy frozen, as in TreatmentRx's score-audit follow-up.
+4. Add TreatmentRx's terminal library (Stack-11) as Layer 2 members through an adapter, keeping its numpy extra off the core path.

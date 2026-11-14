@@ -65,8 +65,119 @@ class SystemPolicy:
         return self.assisted.probabilities(obs, self.agent.recommend(obs))
 
 
+def optimal_q(world):
+    """Exact Q*: {(visible persona, states, actions): {action: expected B24}} at every history.
+
+    Q*(h, a) is the expected B24 of taking `a` at history h and following the best
+    same-information policy afterwards: the quantity backward Q-learning
+    estimates. The recursion is `sequential.optimal_policy`'s; the values per
+    action are divided by the probability mass of the history, so they are
+    conditional expectations, not mass-weighted sums.
+    """
+    q = {}
+
+    def solve(key, classes, states, actions, likelihood):
+        if len(actions) == seq.DECISIONS:
+            return sum(likelihood) * seq.benefit(states[-1])
+        values = {}
+        for a in seq.ACTIONS:
+            values[a] = sum(solve(key, classes, states + (s2,), actions + (a,), l2)
+                            for s2, l2 in seq._step(world.name, classes, likelihood, states[-1], a).items())
+        mass = sum(likelihood)
+        q[(key[0], states, actions)] = {a: v / mass for a, v in values.items()}
+        return max(values["standard"], values["intensified"])
+
+    for key, classes in seq.groups(world).items():
+        for s0, likelihood in seq._starts(classes).items():
+            solve(key, classes, (s0,), (), likelihood)
+    return q
+
+
 def value(world, policy):
     return seq.evaluate(world, policy)["b24"]
+
+
+def class_values(world, policy):
+    """Expected B24 for every patient class under a same-information policy.
+
+    A class is (visible persona, hidden traits, comorbidity): everything that
+    distinguishes one patient from another before chance. The tree walk is the
+    engine's, but the leaves add into one total per class instead of one sum, so
+    `sum(weight * value)` equals `value(world, policy)` exactly. Returns
+    {class: (weight, expected B24)}.
+    """
+    out = {}
+    for key, classes in seq.groups(world).items():
+        totals = [0.0] * len(classes)
+
+        def walk(states, actions, likelihood, weight):
+            if len(actions) == seq.DECISIONS:
+                b = seq.benefit(states[-1])
+                for c, l in enumerate(likelihood):
+                    if l:
+                        totals[c] += weight * l * b
+                return
+            for a, p in seq._actions(policy, seq.info(key, states, actions)):
+                for s2, l2 in seq._step(world.name, classes, likelihood, states[-1], a).items():
+                    walk(states + (s2,), actions + (a,), l2, weight * p)
+
+        for s0, likelihood in seq._starts(classes).items():
+            walk((s0,), (), likelihood, 1.0)
+        for c, (traits, comorbidity, w) in enumerate(classes):
+            out[(key[0], traits, comorbidity)] = (w, totals[c] / w)
+    return out
+
+
+MATERIAL = 0.01  # declared: a change of at least 0.01 in expected B24 (0-1 scale) counts as material
+
+
+def individual_effects(treated, control, tolerance=1e-9):
+    """Expected effect of one policy over another, class by class (both from `class_values`).
+
+    The share of patients (by class weight) whose *expected* B24 falls is the
+    harm the system does by design, with chance removed; the realized twin
+    comparison in the trial includes chance after the twins diverge.
+    """
+    rows = sorted(((treated[k][0], treated[k][1] - control[k][1], k) for k in treated),
+                  key=lambda r: (r[1], repr(r[2])))
+    total = sum(w for w, _, _ in rows)
+    harmed = [r for r in rows if r[1] < -tolerance]
+    helped = [r for r in rows if r[1] > tolerance]
+
+    def quantile(q):
+        acc = 0.0
+        for w, d, _ in sorted(rows, key=lambda r: r[1]):
+            acc += w
+            if acc >= q * total:
+                return d
+        return rows[-1][1]
+
+    by_trait = {}
+    for w, d, (_, traits, _) in rows:
+        for name in ("sensitivity", "susceptibility", "recovery"):
+            level = getattr(traits, name)
+            slot = by_trait.setdefault("{}={}".format(name, level), [0.0, 0.0, 0.0])
+            slot[0] += w
+            slot[1] += w * d
+            slot[2] += w * (d < -tolerance)
+    worst = min(rows, key=lambda r: r[1])
+    return {
+        "mean": sum(w * d for w, d, _ in rows) / total,
+        "share_harmed": sum(w for w, _, _ in harmed) / total,
+        "share_helped": sum(w for w, _, _ in helped) / total,
+        "share_harmed_material": sum(w for w, d, _ in rows if d <= -MATERIAL) / total,
+        "share_helped_material": sum(w for w, d, _ in rows if d >= MATERIAL) / total,
+        "mean_loss_among_harmed": (sum(w * d for w, d, _ in harmed) / sum(w for w, _, _ in harmed)) if harmed else 0.0,
+        "quantiles": {"5%": quantile(.05), "50%": quantile(.5), "95%": quantile(.95)},
+        "worst_class": {"effect": worst[1], "persona": dict(worst[2][0]), "traits": vars(worst[2][1]),
+                        "comorbidity": worst[2][2], "weight": worst[0] / total},
+        "by_trait": {k: {"share": s / total, "mean_effect": m / s, "share_harmed": h / s}
+                     for k, (s, m, h) in sorted(by_trait.items())},
+    }
+
+
+def total(values):
+    return sum(w * v for w, v in values.values())
 
 
 def benchmarks(world):

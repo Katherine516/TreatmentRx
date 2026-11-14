@@ -2,7 +2,9 @@
 
     Layer 1  intake        protocol checks (allowlist, hidden-field denylist,
                            ranges) and the support cell used for OOD
-    Layer 2  estimation    `learners.fit_agent`: library and weighted combination
+    Layer 2  estimation    `learners.fit_agent`: library and weighted combination;
+                           its contrast interval is the sandwich (default) or
+                           TreatmentRx's m-out-of-n bootstrap (`interval=`)
     Layer 3  decision      **TreatmentRx's `DecisionLayer.assess_contrasts`**,
                            unchanged: simultaneous candidate set, the sandwich
                            inflation guard, the care-goal minimum-benefit bar on
@@ -27,6 +29,7 @@ paired with is fictional.
 """
 from __future__ import annotations
 
+from dataclasses import replace
 from types import SimpleNamespace
 
 from agent_loop import learners, protocol, rules
@@ -38,6 +41,11 @@ from treatmentrx.estimation.inference import (DEFAULT_ALPHA, ContrastTest, norma
                                               simultaneous_alpha)
 
 VERSION = "treatmentrx-research-agent-v1"
+INTERVALS = ("sandwich", "bootstrap", "bootstrap_ordinary")
+# Starts with "m-out-of-n", which TreatmentRx's ContrastTest reads as already honest: no 1.25x inflation.
+BOOTSTRAP_CAVEAT = ("m-out-of-n bootstrap percentile interval over whole trajectories (TreatmentRx's procedure; "
+                    "m = n for the ordinary variant); the combination weights and ridge penalties are held at the "
+                    "full-sample fit.")
 MIN_SUPPORT = 10
 CALIBRATION_LIMIT = 0.05
 
@@ -69,8 +77,12 @@ class FeedbackStore:
 
 
 class TreatmentRxResearchAgent:
-    def __init__(self, care_goal=CareGoal.INDUCTION, min_support=MIN_SUPPORT, names=learners.LEARNERS):
+    def __init__(self, care_goal=CareGoal.INDUCTION, min_support=MIN_SUPPORT, names=learners.LEARNERS,
+                 interval="sandwich", replicates=100, seed=17):
+        if interval not in INTERVALS:
+            raise ValueError("interval must be one of {}".format(INTERVALS))
         self.care_goal, self.min_support, self.names = care_goal, min_support, names
+        self.interval, self.replicates, self.seed = interval, replicates, seed
         self.decision_layer = DecisionLayer()
         self.store = FeedbackStore()
         self.fit = None
@@ -81,7 +93,15 @@ class TreatmentRxResearchAgent:
     def refit(self):
         if not self.store.trajectories:
             raise ValueError("no completed trajectories to learn from")
-        self.fit = learners.fit_agent(self.store.trajectories, self.names)
+        fit = learners.fit_agent(self.store.trajectories, self.names)
+        if self.interval == "bootstrap":
+            basis, distribution = learners.bootstrap(fit, self.store.trajectories, self.replicates, self.seed)
+            fit = replace(fit, basis=basis, bootstrap=distribution)
+        elif self.interval == "bootstrap_ordinary":
+            basis, distribution = learners.bootstrap(fit, self.store.trajectories, self.replicates, self.seed,
+                                                     ordinary=True)
+            fit = replace(fit, basis=basis, bootstrap_ordinary=distribution)
+        self.fit = fit
         self.round += 1
         self._cache = {}
         return self.fit
@@ -107,7 +127,7 @@ class TreatmentRxResearchAgent:
         if decided is None:
             decided = self._decide(observation)
             self._cache[key] = decided
-        agent = {"version": VERSION, "model_round": self.round,
+        agent = {"version": VERSION, "model_round": self.round, "interval": self.interval,
                  "weights": dict(self.fit.combination.weights) if self.fit else {}}
         return protocol.recommendation(observation["patient"], observation["decision"], agent=agent, **decided)
 
@@ -127,14 +147,24 @@ class TreatmentRxResearchAgent:
         alpha = simultaneous_alpha(len(ACTIONS), DEFAULT_ALPHA)
         contrasts = {}
         if len(allowed) > 1:
-            difference, se = model.contrast(observation)  # intensified minus standard
             other = "standard" if leader == learners.TREATED else learners.TREATED
             sign = 1.0 if leader == learners.TREATED else -1.0
-            margin = normal_critical_value(alpha) * se
+            if self.interval != "sandwich":
+                loading = self.fit.basis.loading(observation)
+                distribution = self.fit.bootstrap if self.interval == "bootstrap" else self.fit.bootstrap_ordinary
+                difference = sum(l * p for l, p in zip(loading, distribution.point) if l)
+                se = distribution.standard_error(loading)
+                low, high = distribution.interval(loading, alpha)  # intensified minus standard
+                lower, upper = (low, high) if sign > 0 else (-high, -low)
+                caveat = BOOTSTRAP_CAVEAT
+            else:
+                difference, se = model.contrast(observation)  # intensified minus standard
+                margin = normal_critical_value(alpha) * se
+                lower, upper = sign * difference - margin, sign * difference + margin
+                caveat = learners.CAVEAT
             contrasts[other] = ContrastTest(arm=leader, comparator=other, difference=sign * difference,
-                                            standard_error=se, lower=sign * difference - margin,
-                                            upper=sign * difference + margin, alpha=alpha,
-                                            caveat=learners.CAVEAT, conservative=False)
+                                            standard_error=se, lower=lower, upper=upper, alpha=alpha,
+                                            caveat=caveat, conservative=False)
         support = self.fit.support.get((observation["decision"],) + learners.cell(observation), 0)
         uncertainty = Uncertainty(aleatoric=0.0, epistemic=contrasts[next(iter(contrasts))].standard_error
                                   if contrasts else 0.0, model=0.0,

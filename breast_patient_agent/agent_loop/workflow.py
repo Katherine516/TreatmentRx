@@ -103,6 +103,8 @@ def p2_development(world, agent, usual, assisted, bench):
     models = exact_models(world, agent, agent.names)
     best_single = max(agent.names, key=lambda n: models[n])
     mass, precision = exact.status_mass(world, agent)
+    system = exact.class_values(world, exact.SystemPolicy(agent, assisted))
+    usual_classes = exact.class_values(world, exact.UsualCarePolicy(usual))
     return {
         "trajectories": fit.n_trajectories,
         "weights": dict(fit.combination.weights),
@@ -114,8 +116,9 @@ def p2_development(world, agent, usual, assisted, bench):
         "exact_value": models,
         "gate": {"combination_minus_best_single": models["combination"] - models[best_single],
                  "best_single": best_single},
-        "exact_usual_care": exact.value(world, exact.UsualCarePolicy(usual)),
-        "exact_system": exact.value(world, exact.SystemPolicy(agent, assisted)),
+        "exact_usual_care": exact.total(usual_classes),
+        "exact_system": exact.total(system),
+        "exact_system_effect_by_class": exact.individual_effects(system, usual_classes),
         "regret_vs_best_same_information": bench["best same-information"] - models["combination"],
         "status_per_patient_if_followed": mass,
         "recommend_matches_best_action": precision,
@@ -282,6 +285,12 @@ def render(out):
                   p2["gate"]["combination_minus_best_single"], p2["gate"]["best_single"]),
               "  regret vs best same-information: {:.4f}".format(p2["regret_vs_best_same_information"]),
               "  exact: usual care {:.4f}; assisted system {:.4f}".format(p2["exact_usual_care"], p2["exact_system"]),
+              "  expected effect by patient class: harmed {} (by >= .01: {}), helped {} (by >= .01: {}); worst class {:+.4f}".format(
+                  _pct(p2["exact_system_effect_by_class"]["share_harmed"]),
+                  _pct(p2["exact_system_effect_by_class"]["share_harmed_material"]),
+                  _pct(p2["exact_system_effect_by_class"]["share_helped"]),
+                  _pct(p2["exact_system_effect_by_class"]["share_helped_material"]),
+                  p2["exact_system_effect_by_class"]["worst_class"]["effect"]),
               "  statuses per patient if followed: " + ", ".join("{} {:.2f}".format(k, v) for k, v in p2["status_per_patient_if_followed"].items()),
               "  RECOMMENDs matching the best same-information action: {}".format(_pct(p2["recommend_matches_best_action"]))]
     lines += ["", "P3 silent deployment: {} patients".format(p3["patients"]),
@@ -292,7 +301,7 @@ def render(out):
     lines += ["", "P4 in-silico trial: {} assisted, {} usual care".format(p4["patients"]["assisted"], p4["patients"]["usual"]),
               "  observed difference {:+.4f} (95% {:+.4f} to {:+.4f}); exact system effect {:+.4f}".format(
                   p4["observed_difference"], lo, hi, p4["exact_system_effect"]),
-              "  assisted patients vs their usual-care twin: helped {}, harmed {}".format(
+              "  realized outcomes vs usual-care twin (includes chance after divergence): helped {}, harmed {}".format(
                   _pct(p4["assisted_patients_helped_vs_twin"]), _pct(p4["assisted_patients_harmed_vs_twin"])),
               "  assisted orders by source: " + ", ".join("{} {}".format(k, v) for k, v in sorted(p4["assisted_order_sources"].items()))]
     for r in out["P5"]:

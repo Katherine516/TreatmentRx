@@ -167,10 +167,79 @@ class AgentTests(unittest.TestCase):
         followed = sum(o["source"] == "followed" for orders in run.orders.values() for o in orders)
         self.assertGreater(followed, 0, "the system must actually act on some recommendations")
 
+    def test_contrast_basis_reproduces_the_combination(self):
+        weights = tuple((n, .25) for n in learners.LEARNERS)
+        combination = learners.Combination(self.agent.fit.library, weights)
+        basis = learners.ContrastBasis(self.agent.fit.library, weights)
+        params = basis.params(self.agent.fit.library)
+        for obs in self.observations[:200]:
+            via_basis = sum(l * p for l, p in zip(basis.loading(obs), params))
+            self.assertAlmostEqual(via_basis, combination.contrast(obs)[0], places=12)
+            self.assertAlmostEqual(combination.difference(obs), combination.contrast(obs)[0], places=12)
+
+    def test_bootstrap_agents_use_treatmentrx_procedure(self):
+        from treatmentrx.estimation.inference import BootstrapDistribution
+        for interval in ("bootstrap", "bootstrap_ordinary"):
+            agent = TreatmentRxResearchAgent(interval=interval, replicates=8)
+            agent.store.trajectories = list(self.agent.store.trajectories)
+            agent.refit()
+            distribution = agent.fit.bootstrap if interval == "bootstrap" else agent.fit.bootstrap_ordinary
+            self.assertIsInstance(distribution, BootstrapDistribution)
+            self.assertEqual(distribution.replicates, 8)
+            if interval == "bootstrap_ordinary":
+                self.assertEqual(distribution.m, distribution.n)
+            else:
+                self.assertLessEqual(distribution.m, distribution.n)
+            for obs in self.observations[:60]:
+                rec = protocol.check_recommendation(agent.recommend(obs))
+                self.assertEqual(rec["agent"]["interval"], interval)
+                if rec["contrast"] is not None:
+                    self.assertLessEqual(rec["contrast"]["lower"], rec["contrast"]["upper"])
+
     def test_combination_grid_contains_every_single_learner(self):
         singles = self.agent.fit.single_learner_cv
         self.assertEqual(set(singles), set(learners.LEARNERS))
         self.assertGreaterEqual(self.agent.fit.cv_values[self.agent.fit.combination.weights], max(singles.values()))
+
+
+class ClassValueTests(unittest.TestCase):
+    def test_class_values_sum_to_the_exact_value(self):
+        values = exact.class_values(WORLD, seq.SIMPLE)
+        self.assertAlmostEqual(exact.total(values), exact.value(WORLD, seq.SIMPLE), places=12)
+
+    def test_a_policy_against_itself_has_no_effect(self):
+        values = exact.class_values(WORLD, seq.SIMPLE)
+        effect = exact.individual_effects(values, values)
+        self.assertEqual((effect["mean"], effect["share_harmed"], effect["share_helped"]), (0.0, 0.0, 0.0))
+
+    def test_intensifying_everyone_in_the_null_world_harms_every_class(self):
+        world = seq.World("S0")
+        always = exact.class_values(world, seq.FixedSequence(("intensified",) * seq.DECISIONS))
+        never = exact.class_values(world, seq.REFERENCE)
+        effect = exact.individual_effects(always, never)
+        self.assertAlmostEqual(effect["share_harmed"], 1.0)
+        self.assertEqual(effect["share_helped"], 0.0)
+        self.assertLess(effect["worst_class"]["effect"], 0.0)
+
+
+class OptimalQTests(unittest.TestCase):
+    def test_exact_q_reproduces_the_best_policy_and_its_value(self):
+        """The engine breaks ties on mass-weighted values with an absolute 1e-12 margin, so at histories of
+        mass around 1e-8 it calls a per-patient difference of up to 2e-4 a tie (8 of 220,224 histories in S1,
+        value effect about 1e-12). Agreement is therefore checked at a material per-patient margin."""
+        q = exact.optimal_q(WORLD)
+        best = seq.optimal_policy(WORLD)
+        disagreements = 0
+        for key, values in q.items():
+            if abs(values["intensified"] - values["standard"]) > 1e-3:
+                choice = "intensified" if values["intensified"] > values["standard"] else "standard"
+                disagreements += choice != best.table[(key[0], None, key[1], key[2])]
+        self.assertEqual(disagreements, 0)
+        root = 0.0
+        for key, classes in seq.groups(WORLD).items():
+            for s0, likelihood in seq._starts(classes).items():
+                root += sum(likelihood) * max(q[(key[0], (s0,), ())].values())
+        self.assertAlmostEqual(root, exact.value(WORLD, best), places=12)
 
 
 class BoundaryTests(unittest.TestCase):

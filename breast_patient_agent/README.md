@@ -41,6 +41,8 @@ breast_patient_agent/
     treatmentrx_agent.py  six-layer research agent; Layer 3 is TreatmentRx's DecisionLayer
     exact.py              exact values of model policies, usual care and the assisted system
     workflow.py           phases P1-P5 and the command-line study
+    replication.py        the development phase over many cohorts: the gate's distribution
+    coverage.py           are the contrast intervals honest, and what does the interval do to patients
   data/
     2026-11-13/    manifest.json (tracked), raw/ (git-ignored), derived/ aggregate tables (tracked)
   tests/
@@ -74,6 +76,25 @@ disease, and the breast workflow stays closed. Options: `--history`, `--shadow`,
 `--json PATH`, `--transcript DIR` (one JSONL transcript per cohort). Design:
 `docs/BREAST_PATIENT_AGENT_INTERACTION_ARCHITECTURE_20261114.md`.
 
+```bash
+PYTHONPATH=src:breast_patient_agent python3 -m agent_loop.replication --replicates 20 --sizes 1000 4000 --jobs 8
+```
+
+Repeats the development phase on independent cohorts and values everything exactly: the
+gate, the cross-validation's optimism, the assisted system against usual care, and the
+expected effect of the system for every patient class (the share expected to be harmed,
+with chance removed).
+
+```bash
+PYTHONPATH=src:breast_patient_agent python3 -m agent_loop.coverage --sizes 300 500 1000 4000 --replicates 20 --jobs 8
+```
+
+Measures the coverage of the agent's contrast intervals (sandwich, or TreatmentRx's m-out-of-n
+bootstrap, `TreatmentRxResearchAgent(interval=...)`) against the exact Q* and against the
+learners' own large-sample limit, and values the assisted system with each interval. The full
+run takes about 94 minutes with 8 jobs. Its result, which keeps the sandwich as the default,
+is in Section 7a of the design doc.
+
 ## Run
 
 From the repository root:
@@ -90,7 +111,7 @@ about 10 seconds.
 PYTHONPATH=src:breast_patient_agent python3 -m unittest discover -s breast_patient_agent/tests
 ```
 
-These 69 tests are separate from the main TreatmentRx suite. They check that the
+These 75 tests are separate from the main TreatmentRx suite. They check that the
 exact values agree with an independent forward calculation, sampled patients
 agree with the exact values, each persona attribute does only what its role
 declares, policies never see hidden truth, training records hold only observed

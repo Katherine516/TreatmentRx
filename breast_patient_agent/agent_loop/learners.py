@@ -124,6 +124,12 @@ class RidgeStage:
         x = design(self.phi(observation), action == TREATED)
         return sum(b * v for b, v in zip(self.beta, x) if v)
 
+    def difference(self, observation):
+        """The contrast alone, with no standard error (a bootstrap draw has no sandwich)."""
+        phi = self.phi(observation)
+        half = len(phi)
+        return sum(b * v for b, v in zip(self.beta[half:], phi) if v)
+
     def contrast(self, observation):
         phi = self.phi(observation)
         z = [0.0] * len(phi) + phi
@@ -145,12 +151,16 @@ def _sandwich(rows, y, beta, gram, penalty):
     return matmul(matmul(a_inv, meat), a_inv)
 
 
-def fit_ridge(kind, observations, actions, y, keys, columns):
+def fit_ridge(kind, observations, actions, y, keys, columns, penalty=None, covariance=True):
+    """One stage. `penalty=None` chooses it by cross-validation; a bootstrap refit passes the full-sample
+    penalty and skips the sandwich, which it does not use."""
     rows = [design(features(kind, o, columns), a == TREATED) for o, a in zip(observations, actions)]
-    penalty = choose_penalty(rows, y, keys)
+    if penalty is None:
+        penalty = choose_penalty(rows, y, keys)
     gram, rhs = moments(rows, y)
     beta = ridge_solve(gram, rhs, penalty)
-    return RidgeStage(kind, columns, tuple(beta), _sandwich(rows, y, beta, gram, penalty), penalty)
+    return RidgeStage(kind, columns, tuple(beta), _sandwich(rows, y, beta, gram, penalty) if covariance else None,
+                      penalty)
 
 
 @dataclass(frozen=True)
@@ -166,6 +176,9 @@ class TabularStage:
     def q(self, observation, action):
         return self._arm(observation, action)[0]
 
+    def difference(self, observation):
+        return self.q(observation, TREATED) - self.q(observation, "standard")
+
     def contrast(self, observation):
         q1, w1, v1 = self._arm(observation, TREATED)
         q0, w0, v0 = self._arm(observation, "standard")
@@ -174,8 +187,8 @@ class TabularStage:
         return q1 - q0, math.sqrt(w1 * w1 * v1 + w0 * w0 * v0 + shrunk * shrunk * base_var)
 
 
-def fit_tabular(observations, actions, y, keys):
-    base = fit_ridge("markov", observations, actions, y, keys, ())
+def fit_tabular(observations, actions, y, keys, penalty=None, covariance=True):
+    base = fit_ridge("markov", observations, actions, y, keys, (), penalty, covariance)
     sums = {}
     for o, a, t in zip(observations, actions, y):
         n, s, ss = sums.get((cell(o), a), (0, 0.0, 0.0))
@@ -203,17 +216,18 @@ class Learner:
         return max(self.q(observation, a) for a in _feasible(observation))
 
 
-def fit_learner(name, trajectories, columns):
+def fit_learner(name, trajectories, columns, penalties=None, covariance=True):
     keys = [t.key for t in trajectories]
     stages = [None] * DECISIONS
     target = [t.y for t in trajectories]
     for k in reversed(range(DECISIONS)):
         observations = [t.observations[k] for t in trajectories]
         actions = [t.actions[k] for t in trajectories]
+        penalty = None if penalties is None else penalties[k]
         if name == "tabular":
-            stages[k] = fit_tabular(observations, actions, target, keys)
+            stages[k] = fit_tabular(observations, actions, target, keys, penalty, covariance)
         else:
-            stages[k] = fit_ridge(name, observations, actions, target, keys, columns)
+            stages[k] = fit_ridge(name, observations, actions, target, keys, columns, penalty, covariance)
         if k:
             fitted = Learner(name, tuple(stages))
             target = [fitted.value(t.observations[k]) for t in trajectories]
@@ -223,6 +237,16 @@ def fit_learner(name, trajectories, columns):
 def fit_library(trajectories, names=LEARNERS):
     columns = persona_columns(trajectories)
     return {name: fit_learner(name, trajectories, columns) for name in names}
+
+
+def penalties(learner):
+    return [stage.base.penalty if isinstance(stage, TabularStage) else stage.penalty for stage in learner.stages]
+
+
+def refit_library(trajectories, library, columns):
+    """The library refitted on a resample with the full-sample penalties and persona columns."""
+    return {name: fit_learner(name, trajectories, columns, penalties(learner), covariance=False)
+            for name, learner in library.items()}
 
 
 @dataclass(frozen=True)
@@ -237,6 +261,11 @@ class Combination:
 
     def q(self, observation, action):
         return sum(w * self.learners[n].q(observation, action) for n, w in self.weights if w)
+
+    def difference(self, observation):
+        """The contrast alone, for libraries fitted without a sandwich."""
+        k = observation["decision"]
+        return sum(w * self.learners[n].stages[k].difference(observation) for n, w in self.weights if w)
 
     def contrast(self, observation):
         parts = [(w, self.learners[n].contrast(observation)) for n, w in self.weights if w]
@@ -329,6 +358,113 @@ def expected_calibration_error(pairs, bins=10):
     return error
 
 
+def _cells():
+    """Every (disease, function, function fell) cell a history can be in."""
+    return [(d, f, fell) for d in (0, 1, 2) for f in range(4) for fell in (0, 1) if not (fell and f == 3)]
+
+
+def _probe(decision, cell_key):
+    """A minimal observation in a given cell, enough for the markov and tabular stages."""
+    d, f, fell = cell_key
+    name = ("controlled", "active", "advanced")[d]
+    current = {"month": 0, "disease": name, "function": f}
+    history = [current] if decision == 0 else [{"month": 0, "disease": name, "function": f + fell}, current]
+    return {"decision": decision, "history": history, "orders": [], "persona": {}}
+
+
+class ContrastBasis:
+    """The combination's contrast as one linear function of one flat parameter vector.
+
+    Every ridge learner's contrast at stage k is phi_j(h) . b1_jk, its blip
+    coefficients; the tabular learner's depends only on (stage, cell), so it is
+    one parameter per cell. The combination's contrast at h is therefore
+    loading(h) . params(library). That is the form TreatmentRx's m-out-of-n
+    bootstrap needs: the refits are paid once, and any history's interval is a
+    dot product per draw.
+    """
+
+    def __init__(self, library, weights):
+        self.weights = dict(weights)
+        self.linear = [n for n in library if n != "tabular" and self.weights.get(n)]
+        self.tabular = "tabular" in library and bool(self.weights.get("tabular"))
+        self.columns = {n: library[n].stages[0].columns for n in self.linear}
+        self.widths = {n: len(library[n].stages[0].beta) // 2 for n in self.linear}
+        self.cells = _cells() if self.tabular else []
+        self.offsets, offset = {}, 0
+        for k in range(DECISIONS):
+            for n in self.linear:
+                self.offsets[(k, n)] = offset
+                offset += self.widths[n]
+            if self.tabular:
+                self.offsets[(k, "tabular")] = offset
+                offset += len(self.cells)
+        self.size = offset
+
+    def params(self, library):
+        out = []
+        for k in range(DECISIONS):
+            for n in self.linear:
+                beta = library[n].stages[k].beta
+                out.extend(beta[len(beta) // 2:])
+            if self.tabular:
+                stage = library["tabular"].stages[k]
+                out.extend(stage.difference(_probe(k, c)) for c in self.cells)
+        return out
+
+    def loading(self, observation):
+        k = observation["decision"]
+        out = [0.0] * self.size
+        for n in self.linear:
+            start = self.offsets[(k, n)]
+            for i, v in enumerate(features(n, observation, self.columns[n])):
+                out[start + i] = self.weights[n] * v
+        if self.tabular:
+            out[self.offsets[(k, "tabular")] + self.cells.index(cell(observation))] = self.weights["tabular"]
+        return out
+
+
+def non_regularity(combination, trajectories, alpha=0.05):
+    """TreatmentRx's definition: the share of patients whose terminal-stage contrast is ambiguous.
+
+    The `max` in the pseudo-outcome is where the ordinary bootstrap breaks; this
+    measures how much of the cohort sits near a tie, with the terminal-stage
+    sandwich, and so sets the m-out-of-n resample size.
+    """
+    from treatmentrx.estimation.inference import normal_critical_value
+    z = normal_critical_value(alpha)
+    ambiguous = total = 0
+    for t in trajectories:
+        o = t.observations[-1]
+        if len(_feasible(o)) < 2:
+            continue
+        total += 1
+        difference, se = combination.contrast(o)
+        ambiguous += abs(difference) <= z * se
+    return ambiguous / total if total else 0.0
+
+
+def bootstrap(fit, trajectories, replicates=100, seed=17, ordinary=False):
+    """m-out-of-n bootstrap of the combination's contrast parameters (TreatmentRx's procedure).
+
+    Each draw resamples whole trajectories and reruns the backward recursion,
+    pseudo-outcomes included, which the sandwich cannot do. Held at the
+    full-sample values, and so not propagated: the combination weights, the
+    penalties and the persona columns. `ordinary=True` sets the non-regularity
+    to zero, which TreatmentRx's procedure turns into the ordinary bootstrap
+    (m = n).
+    """
+    from treatmentrx.estimation.inference import m_out_of_n_bootstrap
+    trajectories = sorted(trajectories, key=lambda t: t.key)
+    basis = ContrastBasis(fit.library, fit.combination.weights)
+    columns = fit.library["persona"].stages[0].columns if "persona" in fit.library else ()  # only persona reads them
+    used = {n: fit.library[n] for n in fit.library if dict(fit.combination.weights).get(n)}
+    distribution = m_out_of_n_bootstrap(
+        lambda sample: basis.params(refit_library(sample, used, columns)),
+        trajectories, basis.params(fit.library), 0.0 if ordinary else non_regularity(fit.combination, trajectories),
+        replicates=replicates, seed=seed)
+    return basis, distribution
+
+
 @dataclass(frozen=True)
 class AgentFit:
     """Everything Layer 2 hands Layer 3 after one refit."""
@@ -339,6 +475,9 @@ class AgentFit:
     calibration_error: float
     support: dict = field(hash=False)
     n_trajectories: int
+    basis: object = field(default=None, hash=False, compare=False)
+    bootstrap: object = field(default=None, hash=False, compare=False)
+    bootstrap_ordinary: object = field(default=None, hash=False, compare=False)
 
     def single(self, name):
         return tuple((m, 1.0 if m == name else 0.0) for m in self.library)

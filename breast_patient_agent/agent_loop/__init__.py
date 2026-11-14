@@ -17,4 +17,6 @@ every world number is fictional.
     treatmentrx_agent  the six-layer research agent; Layer 3 is TreatmentRx's own rule
     exact              exact valuation of model policies and of the assisted system
     workflow           phases P1-P5 and the command-line study
+    replication        the development phase over many cohorts, valued exactly
+    coverage           interval honesty against Q* and the large-sample limit
 """
