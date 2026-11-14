@@ -1,0 +1,219 @@
+from __future__ import annotations
+
+import unittest
+
+from agent_loop import clinicians, exact, learners, protocol, rules
+from agent_loop.environment import Cohort, Oracle
+from agent_loop.treatmentrx_agent import TreatmentRxResearchAgent
+from agent_loop.workflow import learn_from, run_cohort
+from patient_agents import sequential as seq
+from treatmentrx.decision import DecisionLayer
+
+WORLD = seq.World("S1")
+USUAL = clinicians.UsualCare()
+
+
+def usual_run(label, n, seed=7):
+    cohort = Cohort(WORLD, label, seed, n)
+    return run_cohort(cohort, {p.patient_id: "usual" for p in cohort.patients}, USUAL)
+
+
+class ProtocolTests(unittest.TestCase):
+    def setUp(self):
+        self.obs = Cohort(WORLD, "protocol", 1, 3).observations()[0]
+
+    def test_emitted_observations_pass_intake(self):
+        protocol.check_observation(self.obs, seq.ACTIONS)
+
+    def test_hidden_truth_is_rejected_anywhere(self):
+        for path in (("traits",), ("persona", "sensitivity"), ("history", 0, "b24_true")):
+            message = protocol.observation(self.obs["patient"], 0, 0, self.obs["persona"], self.obs["history"], [])
+            target = message
+            for step in path[:-1]:
+                target = target[step]
+            target[path[-1]] = "x"
+            with self.assertRaises(protocol.ProtocolError, msg=str(path)):
+                protocol.check_observation(message, seq.ACTIONS)
+
+    def test_unexpected_fields_are_errors_not_dropped(self):
+        message = dict(self.obs, note="free text")
+        with self.assertRaises(protocol.ProtocolError):
+            protocol.check_observation(message, seq.ACTIONS)
+
+    def test_an_action_is_named_exactly_when_recommending(self):
+        rec = protocol.recommendation("P", 0, "equipoise", "standard", "standard", ["standard"], {}, None, {},
+                                      "", "", {})
+        with self.assertRaises(protocol.ProtocolError):
+            protocol.check_recommendation(rec)
+
+
+class EnvironmentTests(unittest.TestCase):
+    def test_same_draws_as_the_engine_sampler(self):
+        cohort = Cohort(WORLD, "crn", 3, 25)
+        while not cohort.done:
+            orders = {}
+            for o in cohort.observations():
+                inf = dict(persona=tuple(o["persona"].items()), truth=None,
+                           states=tuple((protocol.DISEASE.index(h["disease"]), h["function"]) for h in o["history"]),
+                           actions=tuple(x["action"] for x in o["orders"]))
+                orders[o["patient"]] = protocol.order(o["patient"], o["decision"], seq.SIMPLE.act(inf), "usual_care", 1.0)
+            cohort.apply(orders)
+        oracle = Oracle(cohort)
+        for i, p in enumerate(cohort.patients):
+            trace = seq.simulate_patient(WORLD, seq.SIMPLE, cohort.seed, i)
+            self.assertEqual(oracle.history(p.patient_id), (trace.states, trace.actions))
+            self.assertAlmostEqual(cohort.outcomes()[i]["b24"], trace.b24, places=12)
+
+    def test_cohorts_are_reproducible_and_labels_differ(self):
+        a, b, c = Cohort(WORLD, "x", 1, 30), Cohort(WORLD, "x", 1, 30), Cohort(WORLD, "y", 1, 30)
+        self.assertEqual(a.observations(), b.observations())
+        self.assertNotEqual(a.observations(), c.observations())
+
+    def test_usual_care_value_matches_its_exact_value(self):
+        run = usual_run("mc", 3000)
+        oracle = Oracle(run.cohort)
+        values = [oracle.true_b24(pid) for pid in run.outcomes]
+        mean = sum(values) / len(values)
+        sd = (sum((v - mean) ** 2 for v in values) / (len(values) - 1)) ** .5
+        truth = exact.value(WORLD, exact.UsualCarePolicy(USUAL))
+        self.assertLess(abs(mean - truth), 4 * sd / len(values) ** .5)
+
+
+class ClinicianTests(unittest.TestCase):
+    def test_orders_carry_their_exact_propensity_and_respect_rules(self):
+        run = usual_run("clin", 300)
+        for pid, orders in run.orders.items():
+            for o, obs in zip(orders, run.observations[pid]):
+                p = USUAL.probabilities(obs)
+                self.assertAlmostEqual(sum(p.values()), 1.0)
+                self.assertAlmostEqual(o["propensity"], p[o["action"]])
+                self.assertIn(o["action"], rules.feasible(obs)[0])
+
+    def test_assisted_care_mixture(self):
+        obs = Cohort(WORLD, "mix", 2, 1).observations()[0]
+        assisted = clinicians.AssistedCare(USUAL, acceptance=.8)
+        rec = protocol.recommendation(obs["patient"], 0, "recommend", "intensified", "intensified",
+                                      ["intensified"], {}, None, {}, "", "", {})
+        base = USUAL.probabilities(obs)
+        p = assisted.probabilities(obs, rec)
+        self.assertAlmostEqual(p["intensified"], .8 + .2 * base["intensified"])
+        followed = assisted.order(obs, rec, u_accept=.1, u_choice=.99)
+        self.assertEqual((followed["action"], followed["source"]), ("intensified", "followed"))
+        fallback = assisted.order(obs, rec, u_accept=.95, u_choice=.0)
+        self.assertEqual((fallback["action"], fallback["source"]), ("standard", "usual_care"))
+        self.assertAlmostEqual(fallback["propensity"], p["standard"])
+
+
+class AgentTests(unittest.TestCase):
+    @classmethod
+    def setUpClass(cls):
+        cls.agent = TreatmentRxResearchAgent()
+        learn_from(cls.agent, "train", usual_run("train", 600))
+        cls.agent.refit()
+        cls.observations = [o for r in (usual_run("probe", 120),) for obs in r.observations.values() for o in obs]
+
+    def test_layer_three_is_treatmentrx_decision_layer(self):
+        self.assertIsInstance(self.agent.decision_layer, DecisionLayer)
+
+    def test_recommendations_obey_protocol_status_and_safety(self):
+        threshold = None
+        for obs in self.observations:
+            rec = protocol.check_recommendation(self.agent.recommend(obs))
+            allowed, removed = rules.feasible(obs)
+            self.assertIn(rec["top_scored"], allowed)
+            self.assertEqual(set(rec["removed"]), set(removed))
+            if rec["status"] == "recommend":
+                self.assertEqual(rec["action"], rec["top_scored"])
+                self.assertTrue(rec["contrast"]["robustly_distinguishable"])
+                threshold = self.agent.decision_layer.goal_thresholds.decide(
+                    None, self.agent.care_goal, observed_gap=0.0, lower_bound=0.0).threshold
+                self.assertGreater(rec["contrast"]["lower"], threshold)
+            if len(allowed) == 1:
+                self.assertNotEqual(rec["status"], "recommend", "no contrast, no recommendation")
+
+    def test_intake_refuses_hidden_truth(self):
+        leaked = dict(self.observations[0], truth="low")
+        with self.assertRaises(protocol.ProtocolError):
+            self.agent.recommend(leaked)
+
+    def test_unsupported_histories_go_to_review(self):
+        cells = {(o["decision"],) + learners.cell(o) for o in self.observations}
+        rare = [o for o in self.observations if self.agent.fit.support.get((o["decision"],) + learners.cell(o), 0)
+                < self.agent.min_support]
+        for obs in rare:
+            self.assertEqual(self.agent.recommend(obs)["status"], "review")
+        self.assertTrue(cells)
+
+    def test_refitting_the_same_store_is_deterministic(self):
+        twin = TreatmentRxResearchAgent()
+        twin.store.trajectories = list(self.agent.store.trajectories)
+        twin.refit()
+        self.assertEqual(twin.fit.combination.weights, self.agent.fit.combination.weights)
+        for obs in self.observations[:40]:
+            a, b = self.agent.recommend(obs), twin.recommend(obs)
+            self.assertEqual((a["status"], a["top_scored"], a["q_values"]), (b["status"], b["top_scored"], b["q_values"]))
+
+    def test_assisted_system_messages_agree_with_its_exact_value(self):
+        """Decision D5: thousands of agents exchanging real messages match the exact system value."""
+        assisted = clinicians.AssistedCare(USUAL, acceptance=.9)
+        cohort = Cohort(WORLD, "system", 11, 2000)
+        run = run_cohort(cohort, {p.patient_id: "assisted" for p in cohort.patients}, USUAL, self.agent, assisted)
+        oracle = Oracle(cohort)
+        values = [oracle.true_b24(pid) for pid in run.outcomes]
+        mean = sum(values) / len(values)
+        sd = (sum((v - mean) ** 2 for v in values) / (len(values) - 1)) ** .5
+        truth = exact.value(WORLD, exact.SystemPolicy(self.agent, assisted))
+        self.assertLess(abs(mean - truth), 4 * sd / len(values) ** .5)
+        followed = sum(o["source"] == "followed" for orders in run.orders.values() for o in orders)
+        self.assertGreater(followed, 0, "the system must actually act on some recommendations")
+
+    def test_combination_grid_contains_every_single_learner(self):
+        singles = self.agent.fit.single_learner_cv
+        self.assertEqual(set(singles), set(learners.LEARNERS))
+        self.assertGreaterEqual(self.agent.fit.cv_values[self.agent.fit.combination.weights], max(singles.values()))
+
+
+class BoundaryTests(unittest.TestCase):
+    """The dependency direction of the design (decision D1)."""
+
+    ROOT = __import__("pathlib").Path(__file__).resolve().parents[1]
+
+    def _imports(self, folder):
+        import re
+        found = {}
+        for path in sorted(folder.rglob("*.py")):
+            for line in path.read_text(encoding="utf-8").splitlines():
+                m = re.match(r"\s*(?:from|import)\s+([\w.]+)", line)
+                if m:
+                    found.setdefault(m.group(1), set()).add(path.name)
+        return found
+
+    def test_patient_agents_import_only_streams_and_linalg_from_treatmentrx(self):
+        allowed = {"treatmentrx.simulation.population.streams", "treatmentrx.estimation.linalg"}
+        used = {m for m in self._imports(self.ROOT / "patient_agents") if m.split(".")[0] == "treatmentrx"}
+        self.assertLessEqual(used, allowed)
+        self.assertFalse(any(m.startswith("agent_loop") for m in self._imports(self.ROOT / "patient_agents")))
+
+    def test_treatmentrx_imports_neither_sub_project_package(self):
+        used = self._imports(self.ROOT.parent / "src" / "treatmentrx")
+        self.assertFalse([m for m in used if m.split(".")[0] in ("patient_agents", "agent_loop")])
+
+
+class NullWorldTests(unittest.TestCase):
+    def test_agent_rarely_intensifies_where_intensifying_only_harms(self):
+        world = seq.World("S0")
+        cohort = Cohort(world, "null", 5, 600)
+        run = run_cohort(cohort, {p.patient_id: "usual" for p in cohort.patients}, USUAL)
+        agent = TreatmentRxResearchAgent()
+        learn_from(agent, "null", run)
+        agent.refit()
+        probe = Cohort(world, "null-probe", 5, 200)
+        recommended_intensified = 0
+        for obs in probe.observations():
+            rec = agent.recommend(obs)
+            recommended_intensified += rec["action"] == "intensified"
+        self.assertEqual(recommended_intensified, 0, "a RECOMMEND to intensify in the null world is an error")
+
+
+if __name__ == "__main__":
+    unittest.main()
