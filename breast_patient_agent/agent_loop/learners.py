@@ -25,14 +25,17 @@ forced to combine.
 
 What it does not guarantee. The contrast standard errors are HC0 sandwiches on
 each stage regression with the pseudo-outcomes treated as fixed, so they are
-too narrow; they are labelled so TreatmentRx's inflation guard applies. The
+too narrow; they are labelled so TreatmentRx's inflation guard applies.
+`sandwich="hc3"` divides each residual by one minus its ridge leverage, which
+corrects the small-sample shortfall of a ridge stage but not what the tabular
+cells miss: the variability of the later-stage fits and of the shrinkage. The
 combination's standard error is the weighted sum of the members' (TreatmentRx's
 conservative upper bound for a model average). Doubly robust values with four
 decisions are noisy at N = 1,000; the exact benchmark is what judges them.
 """
 from __future__ import annotations
 
-from dataclasses import dataclass, field
+from dataclasses import dataclass, field, replace
 from itertools import product
 import math
 
@@ -137,7 +140,19 @@ class RidgeStage:
         return difference, math.sqrt(max(quadratic_form(z, self.covariance), 0.0))
 
 
-def _sandwich(rows, y, beta, gram, penalty):
+SANDWICHES = ("hc0", "hc3")
+
+
+def _leverage(x, a_inv):
+    nz = [(j, v) for j, v in enumerate(x) if v]
+    return sum(v * w * a_inv[j][k] for j, v in nz for k, w in nz)
+
+
+def _sandwich(rows, y, beta, gram, penalty, sandwich="hc0"):
+    """Ridge sandwich A^-1 M A^-1 with A = X'X + penalty. HC3 scales each residual by 1/(1 - h_ii),
+    h_ii = x_i' A^-1 x_i the ridge leverage, so high-leverage records count for what their fit hides."""
+    if sandwich not in SANDWICHES:
+        raise ValueError("sandwich must be one of {}".format(SANDWICHES))
     p = len(beta)
     unpenalized = (0, p // 2)
     a = [[g + (penalty if j == k and j not in unpenalized else 0.0) for k, g in enumerate(row)]
@@ -146,12 +161,14 @@ def _sandwich(rows, y, beta, gram, penalty):
     scaled = []
     for x, t in zip(rows, y):
         e = t - sum(b * v for b, v in zip(beta, x) if v)
+        if sandwich == "hc3":
+            e /= max(1.0 - _leverage(x, a_inv), 1e-6)
         scaled.append([v * e for v in x])
     meat, _ = moments(scaled, [0.0] * len(scaled))
     return matmul(matmul(a_inv, meat), a_inv)
 
 
-def fit_ridge(kind, observations, actions, y, keys, columns, penalty=None, covariance=True):
+def fit_ridge(kind, observations, actions, y, keys, columns, penalty=None, covariance=True, sandwich="hc0"):
     """One stage. `penalty=None` chooses it by cross-validation; a bootstrap refit passes the full-sample
     penalty and skips the sandwich, which it does not use."""
     rows = [design(features(kind, o, columns), a == TREATED) for o, a in zip(observations, actions)]
@@ -159,8 +176,8 @@ def fit_ridge(kind, observations, actions, y, keys, columns, penalty=None, covar
         penalty = choose_penalty(rows, y, keys)
     gram, rhs = moments(rows, y)
     beta = ridge_solve(gram, rhs, penalty)
-    return RidgeStage(kind, columns, tuple(beta), _sandwich(rows, y, beta, gram, penalty) if covariance else None,
-                      penalty)
+    return RidgeStage(kind, columns, tuple(beta),
+                      _sandwich(rows, y, beta, gram, penalty, sandwich) if covariance else None, penalty)
 
 
 @dataclass(frozen=True)
@@ -187,8 +204,8 @@ class TabularStage:
         return q1 - q0, math.sqrt(w1 * w1 * v1 + w0 * w0 * v0 + shrunk * shrunk * base_var)
 
 
-def fit_tabular(observations, actions, y, keys, penalty=None, covariance=True):
-    base = fit_ridge("markov", observations, actions, y, keys, (), penalty, covariance)
+def fit_tabular(observations, actions, y, keys, penalty=None, covariance=True, sandwich="hc0"):
+    base = fit_ridge("markov", observations, actions, y, keys, (), penalty, covariance, sandwich)
     sums = {}
     for o, a, t in zip(observations, actions, y):
         n, s, ss = sums.get((cell(o), a), (0, 0.0, 0.0))
@@ -216,7 +233,7 @@ class Learner:
         return max(self.q(observation, a) for a in _feasible(observation))
 
 
-def fit_learner(name, trajectories, columns, penalties=None, covariance=True):
+def fit_learner(name, trajectories, columns, penalties=None, covariance=True, sandwich="hc0"):
     keys = [t.key for t in trajectories]
     stages = [None] * DECISIONS
     target = [t.y for t in trajectories]
@@ -225,18 +242,18 @@ def fit_learner(name, trajectories, columns, penalties=None, covariance=True):
         actions = [t.actions[k] for t in trajectories]
         penalty = None if penalties is None else penalties[k]
         if name == "tabular":
-            stages[k] = fit_tabular(observations, actions, target, keys, penalty, covariance)
+            stages[k] = fit_tabular(observations, actions, target, keys, penalty, covariance, sandwich)
         else:
-            stages[k] = fit_ridge(name, observations, actions, target, keys, columns, penalty, covariance)
+            stages[k] = fit_ridge(name, observations, actions, target, keys, columns, penalty, covariance, sandwich)
         if k:
             fitted = Learner(name, tuple(stages))
             target = [fitted.value(t.observations[k]) for t in trajectories]
     return Learner(name, tuple(stages))
 
 
-def fit_library(trajectories, names=LEARNERS):
+def fit_library(trajectories, names=LEARNERS, sandwich="hc0"):
     columns = persona_columns(trajectories)
-    return {name: fit_learner(name, trajectories, columns) for name in names}
+    return {name: fit_learner(name, trajectories, columns, sandwich=sandwich) for name in names}
 
 
 def penalties(learner):
@@ -247,6 +264,16 @@ def refit_library(trajectories, library, columns):
     """The library refitted on a resample with the full-sample penalties and persona columns."""
     return {name: fit_learner(name, trajectories, columns, penalties(learner), covariance=False)
             for name, learner in library.items()}
+
+
+def with_sandwich(fit, trajectories, sandwich):
+    """The same fit with another sandwich: penalties, persona columns and weights held, so every point
+    estimate is unchanged and only the standard errors differ."""
+    trajectories = sorted(trajectories, key=lambda t: t.key)
+    columns = persona_columns(trajectories)
+    library = {name: fit_learner(name, trajectories, columns, penalties(learner), sandwich=sandwich)
+               for name, learner in fit.library.items()}
+    return replace(fit, library=library, combination=Combination(library, fit.combination.weights))
 
 
 @dataclass(frozen=True)
@@ -487,11 +514,11 @@ class AgentFit:
         return {n: self.cv_values[self.single(n)] for n in self.library}
 
 
-def fit_agent(trajectories, names=LEARNERS, steps=WEIGHT_STEPS):
+def fit_agent(trajectories, names=LEARNERS, steps=WEIGHT_STEPS, sandwich="hc0"):
     trajectories = sorted(trajectories, key=lambda t: t.key)
     cv_values, cv_se, calibration = cross_validate(trajectories, names, steps)
     weights = max(cv_values, key=lambda w: (cv_values[w], tuple(-x for _, x in w)))
-    library = fit_library(trajectories, names)
+    library = fit_library(trajectories, names, sandwich)
     combination = Combination(library, weights)
     pairs = [(sum(wt * preds[n] for n, wt in weights if wt), y) for _, preds, y in calibration]
     support = {}

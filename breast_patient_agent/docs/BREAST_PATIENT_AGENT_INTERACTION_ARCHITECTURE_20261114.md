@@ -213,6 +213,66 @@ Readings:
 
 All three bootstraps hold the combination weights and ridge penalties at the full-sample fit, so none of them carries the uncertainty of choosing the weights.
 
+## 7b. Where the agent speaks (diagnosis 2026-11-14, then a test prespecified before running)
+
+**Diagnosis.** This uses the same 60 cohorts as Section 7a (N = 300, 500 and 1,000; seed 20261114) and the sandwich agent. The system's history tree is walked exactly. At every point where the agent RECOMMENDs, weighted by how often the assisted system reaches it, three questions are asked:
+- Does the guarded interval cover the learners' limit?
+- Is the recommendation materially wrong against Q* (by at least 0.01)?
+- If it is wrong, does the limit have the right sign (the interval's failure) or the wrong sign (the learners' bias)?
+
+| | N = 300 | N = 500 | N = 1,000 |
+| --- | --- | --- | --- |
+| Guarded coverage of the limit where the agent RECOMMENDs | **80.3%** | 96.0% | 94.6% |
+| The same over all usual-care decision points (Section 7a) | 95.5% | 96.1% | 97.0% |
+| Materially wrong RECOMMENDs | 3.68% | 0.11% | 0.60% |
+| Share of those where the limit had the right sign (interval failure) | **96%** | 8% | 29% |
+
+Readings:
+1. **At N = 300, harm is selection on a too-narrow interval.** The agent speaks where the estimate looks far from zero relative to its standard error, which is also where the error is most likely large. So coverage where it speaks (80%) is well below the average (96%). In 96% of the wrong recommendations the limit was right and the interval failed to show it.
+2. **At N = 300 the failures are single-learner fits.**
+   - Tabular alone (2 cohorts): 63% coverage, 10.2% of RECOMMENDs materially wrong.
+   - Persona alone (1 cohort): 64% coverage, 8.5% wrong.
+   - The 15 mixed cohorts: 89% coverage, 0.03% wrong.
+
+   A mixture is protected because its standard error is the weighted sum of its members', which is conservative. A vertex of the weight grid has no such protection.
+3. **Cell size is not the driver.** The wrong recommendations sit in cells with 10 to 19 patients per arm, not in the smallest cells. A minimum-support rule would have to be far stricter than today's 10 records to catch them.
+4. **From N = 500, the remaining wrong recommendations are mostly bias** (92% and 71%), which no interval can remove.
+
+The two worst nodes were refitted on 100 fresh 300-patient cohorts with the cohort's own penalties held fixed:
+
+| Worst node | Mean sandwich SE ÷ oracle SD | Corrected SE ÷ oracle SD | This cohort's error |
+| --- | --- | --- | --- |
+| persona, stage 2 | 0.83 (covers 89%) | HC3 (leverage-corrected): 0.99 (93%) | 2.2 oracle SD; 3.1 of its own SE |
+| tabular, stage 1 | 0.73 (covers 81%) | arm-pooled cell variance: 0.68 (79%) | 2.8 oracle SD; 4.4 of its own SE |
+
+At both nodes the sandwich is systematically too small, not just unlucky. With an SE that was right on average, neither interval would have excluded zero.
+- In the tabular cell, none of the 12 standard-arm patients happened to progress to advanced disease. The arm's mean came out 0.21 too high and its SD 0.09 instead of 0.29, together.
+- Recomputing that cell's pseudo-outcomes from the 20,000-patient stage-2 fit barely moves its means (0.753 to 0.759).
+- What the tabular SE misses on average is the variability of the later-stage fits and of its own shrinkage. HC3 does not address that, and pooling the arms does not either.
+
+**Test, prespecified now.** It reruns `agent_loop.coverage` on fresh cohorts with **seed 20261115**: 20 cohorts at each of N = 300, 500, 1,000 and 4,000, in world S1, otherwise as in Section 7a. Each cohort is fitted once. Four intervals are compared:
+- **sandwich**: today's default and the control.
+- **sandwich_hc3**: every ridge stage, including the tabular learner's markov base, uses the HC3 sandwich. Point estimates are unchanged, and Layer 3's guard still applies. It targets ridge vertices, not tabular ones.
+- **bootstrap_ordinary**: as in Section 7a, with 100 draws.
+- **envelope**: the union of the guarded sandwich interval and the ordinary bootstrap interval, passed to Layer 3 as already conservative. By construction the agent RECOMMENDs only where both would.
+
+Measured as in Section 7a, plus the diagnosis above for each interval: coverage of the limit where the agent RECOMMENDs, and the split of materially wrong RECOMMENDs into interval failure and bias.
+
+**Choice rule.** A challenger replaces the sandwich as the default if, at every N:
+1. its mean share of patients harmed by at least 0.01 is no more than the sandwich's plus 0.0025. This tolerance is declared now, after Section 7a was decided by a 0.0011 difference. One cohort with 5% of patients harmed fits within it.
+2. its system falls below usual care in no more cohorts than the sandwich's; and
+3. its mean system minus usual care is at least the sandwich's minus 0.002, so that safety is not bought by staying silent.
+
+If several qualify, the one with the lowest share harmed pooled over all 80 cohorts wins. Within 0.0005 of each other, the higher pooled system value decides. Otherwise the sandwich stays. Coverage is reported but does not decide, because the diagnosis shows the average does not predict harm.
+
+Predictions, written before running:
+1. At N = 300 the sandwich's coverage where it RECOMMENDs will again be below its all-point coverage, and its materially wrong RECOMMENDs will come mostly from single-learner cohorts.
+2. HC3 raises coverage in ridge-vertex cohorts but not in tabular ones, and changes the system little at N ≥ 1,000.
+3. The envelope will have the lowest mean share harmed at N = 300 and 500, and will lose no more than 0.002 of system value at any N.
+4. At N ≥ 1,000, most materially wrong RECOMMENDs under every interval will be bias.
+
+What it will not establish: it is one fictional world and a development screen, not a confirmation. Weight-selection uncertainty is still not carried by any interval.
+
 ## 8. What this does not establish
 
 - The S world is fictional and missed its headroom targets (four-decision draft), so a gate result here is a test of the loop, not evidence for the gate.

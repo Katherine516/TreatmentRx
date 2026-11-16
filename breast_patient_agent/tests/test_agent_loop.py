@@ -196,6 +196,57 @@ class AgentTests(unittest.TestCase):
                 if rec["contrast"] is not None:
                     self.assertLessEqual(rec["contrast"]["lower"], rec["contrast"]["upper"])
 
+    def test_hc3_keeps_every_estimate_and_widens_every_interval(self):
+        """HC3 only rescales residuals by 1/(1 - h) >= 1, so the meat, and every contrast variance, can only grow;
+        with the same estimates and wider intervals the HC3 agent can only RECOMMEND where the sandwich does."""
+        hc3 = TreatmentRxResearchAgent(interval="sandwich_hc3")
+        hc3.store.trajectories = list(self.agent.store.trajectories)
+        hc3.refit()
+        self.assertEqual(hc3.fit.combination.weights, self.agent.fit.combination.weights)
+        same = learners.with_sandwich(self.agent.fit, self.agent.store.trajectories, "hc3")
+        widened = 0
+        for obs in self.observations[:200]:
+            for name in learners.LEARNERS:
+                e0, s0 = self.agent.fit.library[name].contrast(obs)
+                e3, s3 = hc3.fit.library[name].contrast(obs)
+                self.assertAlmostEqual(e0, e3, places=12)
+                self.assertGreaterEqual(s3, s0 - 1e-12)
+                self.assertAlmostEqual(s3, same.library[name].contrast(obs)[1], places=12)
+                widened += s3 > s0 + 1e-9
+            a, b = self.agent.recommend(obs), hc3.recommend(obs)
+            self.assertEqual(a["q_values"], b["q_values"])
+            if b["status"] == "recommend":
+                self.assertEqual((a["status"], a["action"]), ("recommend", b["action"]))
+        self.assertGreater(widened, 0)
+
+    def test_envelope_contains_both_intervals_and_speaks_only_where_both_do(self):
+        from agent_loop.treatmentrx_agent import ENVELOPE_CAVEAT
+        from treatmentrx.estimation.inference import SANDWICH_INFLATION, normal_critical_value
+        envelope = TreatmentRxResearchAgent(interval="envelope", replicates=8)
+        envelope.store.trajectories = list(self.agent.store.trajectories)
+        envelope.refit()
+        ordinary = TreatmentRxResearchAgent(interval="bootstrap_ordinary", replicates=8)
+        ordinary.fit, ordinary.round = envelope.fit, envelope.round
+        z = normal_critical_value(.05)
+        spoke = 0
+        for obs in self.observations:  # it speaks rarely: 4 of these 480 points
+            difference, se, low, high, caveat, conservative = envelope.interval_for(obs, .05)
+            self.assertEqual((caveat, conservative), (ENVELOPE_CAVEAT, True))
+            s_diff, s_se = self.agent.fit.combination.contrast(obs)
+            self.assertAlmostEqual(difference, s_diff, places=12)
+            self.assertLessEqual(low, s_diff - SANDWICH_INFLATION * z * s_se + 1e-12)
+            self.assertGreaterEqual(high, s_diff + SANDWICH_INFLATION * z * s_se - 1e-12)
+            _, _, b_low, b_high, _, _ = ordinary.interval_for(obs, .05)
+            self.assertLessEqual(low, b_low)
+            self.assertGreaterEqual(high, b_high)
+            rec = protocol.check_recommendation(envelope.recommend(obs))
+            if rec["status"] == "recommend":
+                spoke += 1
+                for other in (self.agent, ordinary):
+                    o = other.recommend(obs)
+                    self.assertEqual((o["status"], o["action"]), ("recommend", rec["action"]))
+        self.assertGreater(spoke, 0, "the envelope must still speak somewhere at N = 600")
+
     def test_combination_grid_contains_every_single_learner(self):
         singles = self.agent.fit.single_learner_cv
         self.assertEqual(set(singles), set(learners.LEARNERS))

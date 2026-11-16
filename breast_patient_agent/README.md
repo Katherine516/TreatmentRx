@@ -93,7 +93,16 @@ Measures the coverage of the agent's contrast intervals (sandwich, or TreatmentR
 bootstrap, `TreatmentRxResearchAgent(interval=...)`) against the exact Q* and against the
 learners' own large-sample limit, and values the assisted system with each interval. The full
 run takes about 94 minutes with 8 jobs. Its result, which keeps the sandwich as the default,
-is in Section 7a of the design doc.
+is in Section 7a of the design doc. For each interval it also walks the system's tree and asks,
+where the agent recommends: does the interval cover the limit, and is a wrong recommendation
+the interval's failure or the learners' bias?
+
+```bash
+PYTHONPATH=src:breast_patient_agent python3 -m agent_loop.coverage --seed 20261115 --sizes 300 500 1000 4000 --replicates 20 --jobs 8 --intervals sandwich sandwich_hc3 bootstrap_ordinary envelope
+```
+
+This is the fresh-seed test prespecified in Section 7b. It compares the sandwich with an HC3
+sandwich, the ordinary bootstrap, and their envelope, which recommends only where both would.
 
 ## Run
 
@@ -111,7 +120,7 @@ about 10 seconds.
 PYTHONPATH=src:breast_patient_agent python3 -m unittest discover -s breast_patient_agent/tests
 ```
 
-These 75 tests are separate from the main TreatmentRx suite. They check that the
+These 77 tests are separate from the main TreatmentRx suite. They check that the
 exact values agree with an independent forward calculation, sampled patients
 agree with the exact values, each persona attribute does only what its role
 declares, policies never see hidden truth, training records hold only observed

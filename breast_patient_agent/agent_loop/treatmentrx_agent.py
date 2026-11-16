@@ -3,8 +3,10 @@
     Layer 1  intake        protocol checks (allowlist, hidden-field denylist,
                            ranges) and the support cell used for OOD
     Layer 2  estimation    `learners.fit_agent`: library and weighted combination;
-                           its contrast interval is the sandwich (default) or
-                           TreatmentRx's m-out-of-n bootstrap (`interval=`)
+                           its contrast interval is the sandwich (default), the
+                           HC3 sandwich, TreatmentRx's m-out-of-n bootstrap, the
+                           ordinary bootstrap, or the envelope of the guarded
+                           sandwich and the ordinary bootstrap (`interval=`)
     Layer 3  decision      **TreatmentRx's `DecisionLayer.assess_contrasts`**,
                            unchanged: simultaneous candidate set, the sandwich
                            inflation guard, the care-goal minimum-benefit bar on
@@ -37,15 +39,20 @@ from patient_agents.sequential import ACTIONS
 from treatmentrx.contracts import RegimeEstimate
 from treatmentrx.decision import DecisionLayer
 from treatmentrx.domain import CareGoal, RegimeType, Uncertainty
-from treatmentrx.estimation.inference import (DEFAULT_ALPHA, ContrastTest, normal_critical_value,
-                                              simultaneous_alpha)
+from treatmentrx.estimation.inference import (DEFAULT_ALPHA, SANDWICH_INFLATION, ContrastTest,
+                                              normal_critical_value, simultaneous_alpha)
 
 VERSION = "treatmentrx-research-agent-v1"
-INTERVALS = ("sandwich", "bootstrap", "bootstrap_ordinary")
+INTERVALS = ("sandwich", "sandwich_hc3", "bootstrap", "bootstrap_ordinary", "envelope")
 # Starts with "m-out-of-n", which TreatmentRx's ContrastTest reads as already honest: no 1.25x inflation.
 BOOTSTRAP_CAVEAT = ("m-out-of-n bootstrap percentile interval over whole trajectories (TreatmentRx's procedure; "
                     "m = n for the ordinary variant); the combination weights and ridge penalties are held at the "
                     "full-sample fit.")
+HC3_CAVEAT = ("HC3 sandwich interval on a backward Q-learning stage (residuals scaled by one minus their ridge "
+              "leverage); pseudo-outcomes are still treated as fixed.")
+ENVELOPE_CAVEAT = ("Envelope of the sandwich interval already widened by TreatmentRx's inflation factor and the "
+                   "ordinary bootstrap percentile interval: separation requires both; weights and penalties held "
+                   "at the full-sample fit.")
 MIN_SUPPORT = 10
 CALIBRATION_LIMIT = 0.05
 
@@ -93,11 +100,12 @@ class TreatmentRxResearchAgent:
     def refit(self):
         if not self.store.trajectories:
             raise ValueError("no completed trajectories to learn from")
-        fit = learners.fit_agent(self.store.trajectories, self.names)
+        fit = learners.fit_agent(self.store.trajectories, self.names,
+                                 sandwich="hc3" if self.interval == "sandwich_hc3" else "hc0")
         if self.interval == "bootstrap":
             basis, distribution = learners.bootstrap(fit, self.store.trajectories, self.replicates, self.seed)
             fit = replace(fit, basis=basis, bootstrap=distribution)
-        elif self.interval == "bootstrap_ordinary":
+        elif self.interval in ("bootstrap_ordinary", "envelope"):
             basis, distribution = learners.bootstrap(fit, self.store.trajectories, self.replicates, self.seed,
                                                      ordinary=True)
             fit = replace(fit, basis=basis, bootstrap_ordinary=distribution)
@@ -118,6 +126,33 @@ class TreatmentRxResearchAgent:
     def _key(self, observation):
         columns = learners.persona_columns([learners.Trajectory("", (observation,), (), (), 0.0)])
         return (observation["decision"], tuple(learners.features("persona", observation, columns)))
+
+    def interval_for(self, observation, alpha):
+        """Layer 2's contrast, intensified minus standard: (difference, se, lower, upper, caveat, conservative).
+
+        A sandwich interval is returned unwidened, as Layer 3 receives it; Layer 3
+        widens it 1.25x before calling a separation robust. A bootstrap interval is
+        read as already honest. The envelope contains the widened sandwich and the
+        ordinary bootstrap, so it separates only where both do, and it is marked
+        conservative so it is not widened again.
+        """
+        model = self.fit.combination
+        if self.interval in ("sandwich", "sandwich_hc3"):
+            difference, se = model.contrast(observation)
+            margin = normal_critical_value(alpha) * se
+            caveat = learners.CAVEAT if self.interval == "sandwich" else HC3_CAVEAT
+            return difference, se, difference - margin, difference + margin, caveat, False
+        loading = self.fit.basis.loading(observation)
+        distribution = self.fit.bootstrap if self.interval == "bootstrap" else self.fit.bootstrap_ordinary
+        difference = sum(l * p for l, p in zip(loading, distribution.point) if l)
+        se = distribution.standard_error(loading)
+        low, high = distribution.interval(loading, alpha)
+        if self.interval != "envelope":
+            return difference, se, low, high, BOOTSTRAP_CAVEAT, False
+        sandwich_difference, sandwich_se = model.contrast(observation)
+        margin = SANDWICH_INFLATION * normal_critical_value(alpha) * sandwich_se
+        return (difference, max(se, SANDWICH_INFLATION * sandwich_se), min(low, sandwich_difference - margin),
+                max(high, sandwich_difference + margin), ENVELOPE_CAVEAT, True)
 
     # Layers 2-5 ------------------------------------------------------------
     def recommend(self, observation):
@@ -149,22 +184,11 @@ class TreatmentRxResearchAgent:
         if len(allowed) > 1:
             other = "standard" if leader == learners.TREATED else learners.TREATED
             sign = 1.0 if leader == learners.TREATED else -1.0
-            if self.interval != "sandwich":
-                loading = self.fit.basis.loading(observation)
-                distribution = self.fit.bootstrap if self.interval == "bootstrap" else self.fit.bootstrap_ordinary
-                difference = sum(l * p for l, p in zip(loading, distribution.point) if l)
-                se = distribution.standard_error(loading)
-                low, high = distribution.interval(loading, alpha)  # intensified minus standard
-                lower, upper = (low, high) if sign > 0 else (-high, -low)
-                caveat = BOOTSTRAP_CAVEAT
-            else:
-                difference, se = model.contrast(observation)  # intensified minus standard
-                margin = normal_critical_value(alpha) * se
-                lower, upper = sign * difference - margin, sign * difference + margin
-                caveat = learners.CAVEAT
+            difference, se, low, high, caveat, conservative = self.interval_for(observation, alpha)
+            lower, upper = (low, high) if sign > 0 else (-high, -low)
             contrasts[other] = ContrastTest(arm=leader, comparator=other, difference=sign * difference,
                                             standard_error=se, lower=lower, upper=upper, alpha=alpha,
-                                            caveat=caveat, conservative=False)
+                                            caveat=caveat, conservative=conservative)
         support = self.fit.support.get((observation["decision"],) + learners.cell(observation), 0)
         uncertainty = Uncertainty(aleatoric=0.0, epistemic=contrasts[next(iter(contrasts))].standard_error
                                   if contrasts else 0.0, model=0.0,
