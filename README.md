@@ -1,6 +1,6 @@
 # TreatmentRx
 
-## Latest research checkpoint (2026-10-23)
+## Latest research checkpoint (2026-10-25)
 
 The learned Stack-11 study is complete: 1,680 datasets, four of eight hypotheses
 passed, original statistical gate failed, and two unresolved numerical flags.
@@ -13,6 +13,20 @@ library, selection rule, serving behavior or completed studies.
 Its [eight-cohort results](docs/TERMINAL_STACK_DIAGNOSTIC_RESULTS_20261023.md)
 suggest score error is the larger issue, but retain an inconclusive status because
 two cohorts miss the prespecified evaluation-precision budget.
+
+A new [precision and fixed-policy score-audit protocol](docs/TERMINAL_SCORE_AUDIT_PROTOCOL_20261023.md)
+keeps those studies frozen: 32,000 assessment particles, independently audited
+scores, retained policy/FQE checkpoints, and a conditional fixed-bank noise
+experiment. It changes no learner or serving rule.
+The [completed results](docs/TERMINAL_SCORE_AUDIT_RESULTS_20261023.md) pass all
+eight assessment budgets (maximum paired MCSE 0.000989). After a documented
+process interruption, the unfinished audit was recovered separately using the
+same frozen fits and seeds. Independent score error is smaller in all four
+worlds; a smaller candidate bank reduces optimism but also loses test value in
+three worlds. Next: matched-role scoring and one regularized FQE comparison,
+not another policy-library expansion. All 14576 files pinned before recovery
+remain unchanged. This is a qualified development diagnostic, not superiority
+or clinical validation.
 
 ## Active application focus: breast cancer (research preparation)
 

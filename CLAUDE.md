@@ -20,7 +20,7 @@ translating prose; do not translate raw data or quoted source material in place.
 ## Commands
 
 ```bash
-PYTHONPATH=src python3 -m unittest discover -s tests    # 1599 tests, optional research tests need terminal-research extras
+PYTHONPATH=src python3 -m unittest discover -s tests    # 1613 tests, optional research tests need terminal-research extras
 PYTHONPATH=src python3 -m treatmentrx.cli demo          # one patient end to end
 PYTHONPATH=src python3 -m treatmentrx.cli evaluate      # estimator scorecard
 PYTHONPATH=src python3 -m treatmentrx.cli regimens      # synthetic dose-aware study + HTML case; research-only
@@ -146,6 +146,15 @@ including those moved out of this file on 2026-10-21, are in
   `docs/TERMINAL_STACK_DIAGNOSTIC_PROTOCOL_20261023.md`; no selector is changed.
   Its eight-cohort results suggest score error dominates, but two cohorts miss
   the precision budget: `docs/TERMINAL_STACK_DIAGNOSTIC_RESULTS_20261023.md`.
+  The follow-up is `feedback/terminal_score_audit.py`, protocol
+  `docs/TERMINAL_SCORE_AUDIT_PROTOCOL_20261023.md`: fresh cohorts, 32,000
+  assessment particles, then independent scoring with policies and FQE frozen.
+  It does not change the learner library, selector or completed evaluations.
+  Completed after separately recorded interruption recovery on 2026-10-25:
+  all eight precision budgets pass; independent score error is smaller in all
+  four worlds, while bank reduction also loses test value in three. See
+  `docs/TERMINAL_SCORE_AUDIT_RESULTS_20261023.md`. Next: matched scoring roles
+  and a fixed-policy regularized FQE comparison; no default was promoted.
 - **Sharing semantics.** kappa=0 shares immediate increments, not necessarily
   terminal Q-contrasts. The fixed unnormalized penalty also changes relative
   strength with N. Read `docs/SHARING_TARGET_CLARIFICATION_20261023.md` before

@@ -1,5 +1,39 @@
 # Research status: notes by study
 
+## Precision-qualified fixed-policy score audit, 2026-10-25
+
+[The 2026-10-23 protocol's results](TERMINAL_SCORE_AUDIT_RESULTS_20261023.md)
+are complete: eight fresh N=1000 cohorts, 32000 assessment particles and 8000
+independent observed audit patients per cohort. All numerical checks and all
+24 paired assessment precision checks pass (maximum MCSE 0.000989 versus 0.002).
+The original process was interrupted after assessment but before any audit result
+was saved. Recovery used the same frozen fits, source, environment and seeds in
+a separate directory; it did not repeat assessments or replace failed results.
+The interruption remains in the recovery ledger. Eight recovered audits completed
+with zero recorded scientific failures; status is qualified development diagnosis,
+not confirmation, calibrated coverage or clinical release.
+
+Original CV relative-gain error exceeds the absolute refit shift in every cohort.
+Independent DR mean absolute error is smaller in all four worlds (0.002853-0.007057
+versus original CV 0.010353-0.104196). Different audit N and fold averaging prevent
+attributing that entire reduction to selection optimism. One retained delayed
+cohort has a paired standardized error of +2.804. Audit SE remains much larger
+than reference MCSE in most cohorts; the final-stage correction has the largest
+diagonal variance, with non-negligible cross-stage covariance.
+
+The 854-vector bank is more optimistic than the 12-vector bank in every world,
+but has greater independent test gain in three worlds. All three descriptive
+predictions hold, but neither a smaller-bank default nor ensemble superiority
+follows. Next: match independent scoring roles to CV, compare the existing
+regularized spline FQE on fixed policies, then test one structured candidate bank
+before a fresh full-procedure evaluation. No learner or serving recipe changed.
+
+All 14576 files pinned before recovery remain unchanged, including the original
+14356 historical files and completed assessment artifacts. All eight raw cohorts
+and the summary reconstruct. Full regression passed 1609 tests before recovery;
+the four added recovery tests and 23 documentation tests subsequently passed.
+Current discovery is 1613 tests, not a claim of a second full-suite run.
+
 ## Matched-policy Stack-11 diagnostic, 2026-10-23
 
 [Eight fresh cohorts](TERMINAL_STACK_DIAGNOSTIC_RESULTS_20261023.md) completed,
