@@ -3,10 +3,11 @@
     Layer 1  intake        protocol checks (allowlist, hidden-field denylist,
                            ranges) and the support cell used for OOD
     Layer 2  estimation    `learners.fit_agent`: library and weighted combination;
-                           its contrast interval is the sandwich (default), the
-                           HC3 sandwich, TreatmentRx's m-out-of-n bootstrap, the
-                           ordinary bootstrap, or the envelope of the guarded
-                           sandwich and the ordinary bootstrap (`interval=`)
+                           its contrast interval is the ordinary bootstrap
+                           (default since the Section 7b test), the sandwich, the
+                           HC3 sandwich, TreatmentRx's m-out-of-n bootstrap, or
+                           the envelope of the guarded sandwich and the ordinary
+                           bootstrap (`interval=`)
     Layer 3  decision      **TreatmentRx's `DecisionLayer.assess_contrasts`**,
                            unchanged: simultaneous candidate set, the sandwich
                            inflation guard, the care-goal minimum-benefit bar on
@@ -44,6 +45,10 @@ from treatmentrx.estimation.inference import (DEFAULT_ALPHA, SANDWICH_INFLATION,
 
 VERSION = "treatmentrx-research-agent-v1"
 INTERVALS = ("sandwich", "sandwich_hc3", "bootstrap", "bootstrap_ordinary", "envelope")
+# Chosen by the rule prespecified in Section 7b of the architecture doc (seed 20261115): it harmed the
+# fewest patients pooled over 80 cohorts without losing system value. Section 7a kept the sandwich;
+# Sections 6 and 7 were run with it, which is why `replication` pins it.
+DEFAULT_INTERVAL = "bootstrap_ordinary"
 # Starts with "m-out-of-n", which TreatmentRx's ContrastTest reads as already honest: no 1.25x inflation.
 BOOTSTRAP_CAVEAT = ("m-out-of-n bootstrap percentile interval over whole trajectories (TreatmentRx's procedure; "
                     "m = n for the ordinary variant); the combination weights and ridge penalties are held at the "
@@ -85,7 +90,7 @@ class FeedbackStore:
 
 class TreatmentRxResearchAgent:
     def __init__(self, care_goal=CareGoal.INDUCTION, min_support=MIN_SUPPORT, names=learners.LEARNERS,
-                 interval="sandwich", replicates=100, seed=17):
+                 interval=DEFAULT_INTERVAL, replicates=100, seed=17):
         if interval not in INTERVALS:
             raise ValueError("interval must be one of {}".format(INTERVALS))
         self.care_goal, self.min_support, self.names = care_goal, min_support, names

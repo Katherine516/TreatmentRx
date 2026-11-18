@@ -154,7 +154,8 @@ def replicate(world_name, n, index, seed=SEED, replicates=REPLICATES, intervals=
     world = seq.World(world_name)
     usual = clinicians.UsualCare()
     assisted = clinicians.AssistedCare(usual, ACCEPTANCE)
-    base = TreatmentRxResearchAgent()
+    # Only the point fit is needed here; agents_for adds each interval, so the default's bootstrap would be wasted.
+    base = TreatmentRxResearchAgent(interval="sandwich")
     learn_from(base, "h", usual_run(world, "coverage-{}-{}".format(n, index), seed, n))
     base.refit()
     fit, agents = agents_for(base.fit, base.store.trajectories, intervals, replicates)

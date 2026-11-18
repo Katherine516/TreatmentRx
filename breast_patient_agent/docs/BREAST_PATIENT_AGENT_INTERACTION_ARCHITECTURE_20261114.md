@@ -90,7 +90,7 @@ Metrics are always split by status, so the agent's value is not credited for dec
 
 ## 6. First run (S1, seed 20261114, one replicate)
 
-Reproduce with `PYTHONPATH=src:breast_patient_agent python3 -m agent_loop.workflow --world S1` (deterministic; about 15 minutes on a loaded machine). The defaults are 1,000 patients in P1, 2,000 each in P3 and P4, and two rounds of 1,000 in P5. Acceptance is 0.9, equipoise falls back to usual care, and the care goal is induction (minimum benefit 0.02). Exact mean B24: best same-information 0.6394, privileged oracle 0.6495, simple rule 0.6345, always standard 0.5706, usual care 0.5990.
+Reproduce with `PYTHONPATH=src:breast_patient_agent python3 -m agent_loop.workflow --world S1 --interval sandwich` (deterministic; about 15 minutes on a loaded machine). This run used the sandwich interval, the default until Section 7b. The defaults are 1,000 patients in P1, 2,000 each in P3 and P4, and two rounds of 1,000 in P5. Acceptance is 0.9, equipoise falls back to usual care, and the care goal is induction (minimum benefit 0.02). Exact mean B24: best same-information 0.6394, privileged oracle 0.6495, simple rule 0.6345, always standard 0.5706, usual care 0.5990.
 
 | | Trajectories | Weights chosen | Combination, exact | Best single, exact | Gate | Assisted system, exact | System − usual care |
 | --- | --- | --- | --- | --- | --- | --- | --- |
@@ -273,11 +273,64 @@ Predictions, written before running:
 
 What it will not establish: it is one fictional world and a development screen, not a confirmation. Weight-selection uncertainty is still not carried by any interval.
 
+**Results (2026-11-17; seed 20261115, 80 cohorts, 100 bootstrap draws each, no failed draws; run detached from a frozen copy of commit 8807b83, about 7.5 hours with 8 jobs on a loaded machine).** The ordinary bootstrap and the HC3 sandwich both qualify, and the envelope does not. On the tie-break, **the ordinary bootstrap replaces the sandwich as the agent's default.** All figures are means over 20 cohorts. The columns within each cell are sandwich / HC3 / ordinary bootstrap / envelope. The sandwich and HC3 coverages are with the guard, which is how Layer 3 uses them. The bootstrap and the envelope are read as exact, so they get no guard.
+
+| | N = 300 | N = 500 | N = 1,000 | N = 4,000 |
+| --- | --- | --- | --- | --- |
+| **Mean share harmed by ≥ 0.01** | 1.63% / 1.17% / 0.89% / 0.53% | 1.43% / 1.43% / 0% / 0% | 0.10% / 0.06% / 0.17% / 0.06% | 0 / 0 / 0 / 0 |
+| Worst cohort, share harmed | 17.2% / 13.6% / 12.1% / 5.9% | 28.7% / 28.7% / 0% / 0% | 2.0% / 1.2% / 3.4% / 1.2% | 0 / 0 / 0 / 0 |
+| Cohorts below usual care | 2 / 2 / 1 / 2 | 1 / 1 / 0 / 0 | 0 / 0 / 0 / 0 | 0 / 0 / 0 / 0 |
+| **System − usual care** | +.0023 / +.0019 / +.0026 / +.0014 | +.0035 / +.0029 / +.0046 / +.0021 | +.0086 / +.0083 / +.0090 / +.0046 | +.0227 / +.0226 / +.0236 / +.0182 |
+| RECOMMENDs per patient | 0.33 / 0.26 / 0.29 / 0.15 | 0.42 / 0.36 / 0.43 / 0.20 | 0.94 / 0.91 / 0.92 / 0.47 | 2.38 / 2.38 / 2.44 / 1.89 |
+| Covers the limit, all points | 93.7% / 95.2% / 90.8% / 95.2% | 96.0% / 96.2% / 91.1% / 96.5% | 97.1% / 97.4% / 91.9% / 97.2% | 97.0% / 97.0% / 90.0% / 97.0% |
+| Covers the limit where it RECOMMENDs | 80.3% / 84.0% / 69.3% / 71.5% | 89.5% / 88.9% / 80.6% / 88.7% | 95.8% / 95.9% / 88.9% / 92.3% | 98.4% / 98.4% / 91.1% / 98.2% |
+| Materially wrong RECOMMENDs | 4.49% / 3.86% / 3.87% / 3.13% | 4.04% / 4.46% / 0.23% / 0% | 0.51% / 0.48% / 0.86% / 0.73% | 0.11% / 0.11% / 0.11% / 0.05% |
+| Of those, interval failure | 100% / 100% / 100% / 100% | 96% / 99% / 80% / – | 87% / 87% / 86% / 83% | 1% / 1% / 3% / 1% |
+
+The rule, criterion by criterion (the bounds are the sandwich's harm + 0.0025 and its value − 0.002):
+- **HC3 sandwich:** it meets all three criteria at every N. Its tightest margin is criterion 2, which it meets with no slack at N = 300 and 500 (2 against 2 and 1 against 1 cohorts below usual care). One more such cohort would have disqualified it.
+- **Ordinary bootstrap:** it meets all three at every N. Its only harm above the sandwich's is at N = 1,000 (0.17% against a bound of 0.35%), and its system value is higher at every N.
+- **Envelope:** it fails criterion 3 at N = 1,000 (+0.0046 against a floor of +0.0066) and at N = 4,000 (+0.0182 against +0.0207).
+- **Tie-break:** pooled share harmed over all 80 cohorts is 0.26% for the ordinary bootstrap and 0.67% for HC3 (0.79% for the sandwich). The difference is 0.0040, more than 0.0005, so the ordinary bootstrap wins.
+
+Predictions:
+1. **Holds, narrowly on its second half.** At N = 300 the sandwich covers the limit at 80.3% where it RECOMMENDs, against 93.7% at all points. Of its materially wrong RECOMMENDs, 55% come from the one persona-only cohort and 45% from mixed cohorts.
+2. **Holds.**
+   - At N = 300, HC3 raises raw all-point coverage in the ridge vertices: markov 84.3% to 94.5%, persona 68.8% to 74.1%. In the tabular vertex it does not move (86.8%).
+   - At N ≥ 1,000 it changes system value by at most 0.0003.
+   - Where the persona-only cohort RECOMMENDs, it does not help (30% to 29%).
+3. **Fails.** The envelope has the lowest harm at N = 300 (0.53%) and ties the ordinary bootstrap at N = 500 (0%). But it loses 0.0041 of value at N = 1,000 and 0.0044 at N = 4,000, against the 0.002 predicted, because it halves the RECOMMENDs.
+4. **Fails at N = 1,000, holds at N = 4,000.** Under every interval, 83% to 87% of the wrong RECOMMENDs at N = 1,000 are interval failures. At N = 4,000 the share is 1% to 3%. The diagnosis's seed gave 29% at N = 1,000, so the split at that N depends on the seed. The harm there is small (at most 0.17%).
+
+Readings:
+1. **The decision rests on few cohorts.**
+   - Patients are harmed in 6 of the 80 cohorts.
+   - Much of the ordinary bootstrap's advantage is one N = 500 mixed cohort, where the sandwich and HC3 harm 28.7% of patients and the bootstrap none. Without that cohort, pooled harm over the other 79 is still lower for the bootstrap: 0.27% against 0.44%.
+   - Over both seeds, the bootstrap harms less at N = 300 (0.17% vs 2.06%, then 0.89% vs 1.63%). At N = 500 it has lost once (0.11% vs 0%) and won once (0% vs 1.43%).
+   - This is a development screen that crossed a prespecified line, not a confirmation.
+2. **The bootstrap protects patients without covering better.**
+   - Its coverage of the limit is the lowest of the four: 90% to 92% at all points, and 69% to 91% where it RECOMMENDs.
+   - Yet it harms fewer patients at N ≤ 500 and is never more than 0.0006 below usual care.
+   - So coverage of the limit, even where the agent speaks, is not what decides harm here. Why the percentile interval's errors fall on less consequential points is not established by this study.
+3. **A mixture is not protected after all.** Two of the three worst cohorts are mixed (17.2% at N = 300, 28.7% at N = 500). The diagnosis's reading 2 came from one seed and does not replicate. A conservative mixture SE does not stop selection on a too-narrow interval.
+4. **HC3 is a small, consistent gain for ridge fits.** It is the fallback if the bootstrap's cost or behaviour becomes a problem.
+5. **The envelope buys safety mostly by staying silent**, which is what criterion 3 was written to catch.
+
+What changed in the code: `treatmentrx_agent.DEFAULT_INTERVAL = "bootstrap_ordinary"`, with 100 draws.
+- Layer 3 reads this interval as exact, so no 1.25× guard applies, as in both tests.
+- Sections 6 and 7 were recorded with the sandwich. `replication` pins it, and `workflow --interval sandwich` reproduces Section 6.
+- A 100-draw refit costs tens of seconds more than the sandwich at N = 600: about 37 CPU-seconds on one cohort, measured independently. Only learners with weight are refitted, so the cost depends on the weights.
+- The bootstrap still holds the combination weights and ridge penalties at the full-sample fit.
+
 ## 8. What this does not establish
 
 - The S world is fictional and missed its headroom targets (four-decision draft), so a gate result here is a test of the loop, not evidence for the gate.
 - A model-policy value is not a system value: the acceptance model and the usual-care policy are declared, not measured.
-- The sandwich standard errors treat backward pseudo-outcomes as fixed. They are marked so that TreatmentRx's inflation guard applies. Coverage is now measured in S1 only (Section 7a). With the guard, the sandwich covers the learners' large-sample limit at 95.5% to 98.8% on average, but it can collapse at a single stage (37% in one cohort). Against Q*, every interval undercovers, because the learners are biased.
+- The default interval is now the ordinary bootstrap (Section 7b).
+  - It was chosen by its consequences for patients in one fictional world, over two seeds, with harm concentrated in a few cohorts.
+  - It covers the learners' large-sample limit at only 90% to 92%, and Layer 3 applies no guard to it.
+  - The sandwich, still available, treats backward pseudo-outcomes as fixed and relies on TreatmentRx's 1.25× guard. With the guard it covers the limit at 94% to 99% on average, but less where the agent speaks (80% at N = 300).
+  - Coverage is measured in S1 only. Against Q*, every interval undercovers, because the learners are biased.
 - No bootstrap here carries the uncertainty of choosing the combination weights or the ridge penalties.
 - The care-goal thresholds are TreatmentRx's illustrative placeholders.
 
@@ -287,10 +340,11 @@ Done 2026-11-14:
 - replicated P2 across cohorts (Section 7), and replaced realized harm with exact expected harm per patient class;
 - measured interval coverage against Q* and the learners' limit, and applied the prespecified choice rule (Section 7a). The sandwich stays the default.
 
+Done 2026-11-14 to 11-17:
+- diagnosed where the agent speaks, and ran the prespecified fresh-seed test of four intervals (Section 7b). The ordinary bootstrap is now the default.
+
 In order of what the replication and coverage results say matters:
-1. **Local coverage, where the agent speaks.** Section 7a shows harm follows coverage collapsing at a single stage, not the average. Next, measure coverage by stage, learner and cell support at the points where the agent recommends. Then prespecify, on fresh seeds and against the same class-level harm, one or both of:
-   - a small-sample correction or minimum per-arm support for the tabular contrast;
-   - the ordinary bootstrap, with criterion 3's tolerance declared before running.
+1. **Confirm the interval choice where harm lives, at N ≤ 500.** Harm appeared in 6 of 80 cohorts, so a confirmation needs many more small cohorts on a new seed, with the same class-level harm criterion. It should also ask why the bootstrap harms less while covering less, for example the size of the loss at its wrong RECOMMENDs.
 2. **A world where the gate can be tested.** S1 has too little headroom above the best single learner. Either the calibrated K and C worlds (evidence plan Phase B), or a fictional world built to meet targets T1–T4, with targets fixed in advance as before.
 3. **A less noisy scoring rule for the combination** than four-stage doubly robust values, for example fitted-Q evaluation with the policy frozen, as in TreatmentRx's score-audit follow-up.
 4. Add TreatmentRx's terminal library (Stack-11) as Layer 2 members through an adapter, keeping its numpy extra off the core path.

@@ -89,11 +89,11 @@ with chance removed).
 PYTHONPATH=src:breast_patient_agent python3 -m agent_loop.coverage --sizes 300 500 1000 4000 --replicates 20 --jobs 8
 ```
 
-Measures the coverage of the agent's contrast intervals (sandwich, or TreatmentRx's m-out-of-n
-bootstrap, `TreatmentRxResearchAgent(interval=...)`) against the exact Q* and against the
-learners' own large-sample limit, and values the assisted system with each interval. The full
-run takes about 94 minutes with 8 jobs. Its result, which keeps the sandwich as the default,
-is in Section 7a of the design doc. For each interval it also walks the system's tree and asks,
+Measures the coverage of the agent's contrast intervals (`TreatmentRxResearchAgent(interval=...)`:
+the sandwich, TreatmentRx's m-out-of-n bootstrap, or the ordinary bootstrap) against the exact Q*
+and against the learners' own large-sample limit, and values the assisted system with each
+interval. The full run takes about 94 minutes with 8 jobs. Its result, which kept the sandwich as
+the default, is in Section 7a of the design doc. For each interval it also walks the system's tree and asks,
 where the agent recommends: does the interval cover the limit, and is a wrong recommendation
 the interval's failure or the learners' bias?
 
@@ -103,6 +103,9 @@ PYTHONPATH=src:breast_patient_agent python3 -m agent_loop.coverage --seed 202611
 
 This is the fresh-seed test prespecified in Section 7b. It compares the sandwich with an HC3
 sandwich, the ordinary bootstrap, and their envelope, which recommends only where both would.
+Under the prespecified rule, the ordinary bootstrap became the agent's default (about 7.5 hours
+with 8 jobs on a loaded machine). `workflow --interval sandwich` reproduces Section 6, and
+`replication` pins the sandwich, which Section 7 was recorded with.
 
 ## Run
 

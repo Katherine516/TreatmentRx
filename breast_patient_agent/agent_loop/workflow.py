@@ -22,7 +22,7 @@ from pathlib import Path
 
 from agent_loop import clinicians, exact, protocol
 from agent_loop.environment import Cohort, Oracle
-from agent_loop.treatmentrx_agent import TreatmentRxResearchAgent
+from agent_loop.treatmentrx_agent import DEFAULT_INTERVAL, INTERVALS, TreatmentRxResearchAgent
 from patient_agents import sequential as seq
 from treatmentrx.domain import CareGoal
 
@@ -181,11 +181,12 @@ def p4_trial(world, cohort, twin, agent, usual, assisted, exact_effect):
 
 
 def run(world_name="S1", seed=SEED, n_history=1000, n_shadow=2000, n_trial=2000, rounds=2, n_round=1000,
-        acceptance=.9, equipoise="usual", care_goal=CareGoal.INDUCTION, transcript_dir=None, log=print):
+        acceptance=.9, equipoise="usual", care_goal=CareGoal.INDUCTION, transcript_dir=None, log=print,
+        interval=DEFAULT_INTERVAL):
     world = seq.World(world_name)
     usual = clinicians.UsualCare()
     assisted = clinicians.AssistedCare(usual, acceptance, equipoise)
-    agent = TreatmentRxResearchAgent(care_goal=care_goal)
+    agent = TreatmentRxResearchAgent(care_goal=care_goal, interval=interval)
     transcripts = {} if transcript_dir else None
 
     def cohort(label, n):
@@ -197,7 +198,7 @@ def run(world_name="S1", seed=SEED, n_history=1000, n_shadow=2000, n_trial=2000,
     best = seq.optimal_policy(world)
     bench = exact.benchmarks(world)
     out = {"world": world_name, "seed": seed, "acceptance": acceptance, "equipoise": equipoise,
-           "care_goal": care_goal.value, "benchmarks": bench}
+           "care_goal": care_goal.value, "interval": interval, "benchmarks": bench}
 
     log("P1 retrospective: usual care, N = {} ...".format(n_history))
     h = cohort("history", n_history)
@@ -268,8 +269,8 @@ def _save(transcripts, label, run):
 
 
 def render(out):
-    lines = ["Patient-agent loop, world {} (fictional), seed {}; acceptance {}, equipoise {}, care goal {}".format(
-        out["world"], out["seed"], out["acceptance"], out["equipoise"], out["care_goal"]), "",
+    lines = ["Patient-agent loop, world {} (fictional), seed {}; acceptance {}, equipoise {}, care goal {}; interval {}".format(
+        out["world"], out["seed"], out["acceptance"], out["equipoise"], out["care_goal"], out["interval"]), "",
         "Exact benchmarks (mean B24):"]
     lines += ["  {:<28} {:.4f}".format(k, v) for k, v in out["benchmarks"].items()]
     p1, p2, p3, p4 = out["P1"], out["P2"], out["P3"], out["P4"]
@@ -330,11 +331,13 @@ def main(argv=None):
     parser.add_argument("--acceptance", type=float, default=.9)
     parser.add_argument("--equipoise", default="usual", choices=("usual", "randomize"))
     parser.add_argument("--care-goal", default="induction", choices=[g.value for g in CareGoal])
+    parser.add_argument("--interval", default=DEFAULT_INTERVAL, choices=INTERVALS,
+                        help="Layer 2's contrast interval; Section 6 was run with sandwich")
     parser.add_argument("--json", help="write the full summary here")
     parser.add_argument("--transcript", help="directory for JSONL message transcripts, one per cohort")
     args = parser.parse_args(argv)
     out = run(args.world, args.seed, args.history, args.shadow, args.trial, args.rounds, args.round_size,
-              args.acceptance, args.equipoise, CareGoal(args.care_goal), args.transcript)
+              args.acceptance, args.equipoise, CareGoal(args.care_goal), args.transcript, interval=args.interval)
     print(render(out))
     if args.json:
         Path(args.json).write_text(json.dumps(out, indent=1, default=str) + "\n", encoding="utf-8")

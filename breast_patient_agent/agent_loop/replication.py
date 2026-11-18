@@ -44,7 +44,8 @@ def replicate(world_name, n, replicate_index, seed=SEED, acceptance=ACCEPTANCE):
     usual = clinicians.UsualCare()
     assisted = clinicians.AssistedCare(usual, acceptance)
     cohort = Cohort(world, "replicate-{}-{}".format(n, replicate_index), seed, n)
-    agent = TreatmentRxResearchAgent(care_goal=CareGoal.INDUCTION)
+    # Section 7 was recorded with the sandwich interval, so it is pinned here to stay reproducible.
+    agent = TreatmentRxResearchAgent(care_goal=CareGoal.INDUCTION, interval="sandwich")
     learn_from(agent, "h", run_cohort(cohort, {p.patient_id: "usual" for p in cohort.patients}, usual))
     fit = agent.refit()
     models = {name: exact.value(world, exact.ModelPolicy(fit.library[name], name)) for name in agent.names}
