@@ -1,0 +1,12 @@
+{
+  "config_sha256": "b976266b1c9e00e470905e0beba0d71300728789d97dcccbc3a0f5b627e751e4",
+  "datasets": 1295,
+  "frozen_on": "2026-12-07",
+  "gate_approved_on": "2026-12-07",
+  "launch_requires": "explicit go-ahead; run from a worktree at the commit that adds this file, with --launch and --inputs-root",
+  "protocol": "docs/TERMINAL_LOSS_STACK_PROTOCOL_20261116.md",
+  "protocol_sha256": "a78fbd74b63a26d84b93363caea68d9906cb37a241267d985436991c9a2225d9",
+  "source_sha256": "a805d89b6c91effeeda6ad15e2ff22dac3cf648a49b6516ba7b4960499512c79",
+  "study": "two-part gate: Stack-11, then LS-11",
+  "version": "terminal-loss-stack-v1"
+}
