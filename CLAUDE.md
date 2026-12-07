@@ -20,7 +20,7 @@ translating prose; do not translate raw data or quoted source material in place.
 ## Commands
 
 ```bash
-PYTHONPATH=src python3 -m unittest discover -s tests    # 1637 tests, optional research tests need terminal-research extras
+PYTHONPATH=src python3 -m unittest discover -s tests    # 1653 tests, optional research tests need terminal-research extras
 PYTHONPATH=src python3 -m treatmentrx.cli demo          # one patient end to end
 PYTHONPATH=src python3 -m treatmentrx.cli evaluate      # estimator scorecard
 PYTHONPATH=src python3 -m treatmentrx.cli regimens      # synthetic dose-aware study + HTML case; research-only
@@ -96,6 +96,9 @@ PYTHONPATH=src python3 -m treatmentrx.feedback.terminal_stack --phase fixture --
 PYTHONPATH=src python3 -m treatmentrx.feedback.terminal_loss_stack --phase fixture --replicates 1 --output-dir artifacts/terminal-loss-stack-fixture --jobs 8
 # two-part gate (approved 2026-12-07): Stack-11, then LS-11, vs every fixed learner and the CV-chosen one;
 # docs/TERMINAL_LOSS_STACK_PROTOCOL_20261116.md; the study (1,295 datasets) needs a matching manifest and --launch
+PYTHONPATH=src python3 -m treatmentrx.feedback.terminal_confounding --phase development --output-dir artifacts/terminal-confounding-dev-v1 --jobs 8
+# the same gate when treatment follows severity and its probabilities are estimated; then --freeze DEV_DIR;
+# gate and stress need the manifest and --launch; docs/TERMINAL_CONFOUNDING_PROTOCOL_20261207.md
 PYTHONPATH=src python3 -m treatmentrx.feedback.target_alignment        # stage-specific target diagnostics; feedback only
 PYTHONPATH=src python3 -m treatmentrx.feedback.priority_study          # reference bridges, paired selection, support stress worlds, sizing
 PYTHONPATH=src python3 -m treatmentrx.feedback.benefit_stability       # assignment stabilisation and augmented continuation
