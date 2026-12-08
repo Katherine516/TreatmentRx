@@ -43,6 +43,7 @@ breast_patient_agent/
     workflow.py           phases P1-P5 and the command-line study
     replication.py        the development phase over many cohorts: the gate's distribution
     coverage.py           are the contrast intervals honest, and what does the interval do to patients
+    abstention.py         Study D: does the agent know when to stay silent (frozen 2026-12-08)
   data/
     2026-11-13/    manifest.json (tracked), raw/ (git-ignored), derived/ aggregate tables (tracked)
   tests/
@@ -51,6 +52,7 @@ breast_patient_agent/
     test_sequential.py
     test_evidence.py
     test_agent_loop.py
+    test_abstention.py
 ```
 
 `patient_agents` imports from TreatmentRx only its seeded random streams
@@ -123,7 +125,7 @@ about 10 seconds.
 PYTHONPATH=src:breast_patient_agent python3 -m unittest discover -s breast_patient_agent/tests
 ```
 
-These 77 tests are separate from the main TreatmentRx suite. They check that the
+These 92 tests are separate from the main TreatmentRx suite. They check that the
 exact values agree with an independent forward calculation, sampled patients
 agree with the exact values, each persona attribute does only what its role
 declares, policies never see hidden truth, training records hold only observed
