@@ -31,13 +31,15 @@
 \fundinginfo{[Funder and grant number, or ``none'']}
 \runningauthor{[Author One] et al.}
 
+\renewcommand{\topfraction}{.9}\renewcommand{\bottomfraction}{.7}\renewcommand{\textfraction}{.08}\renewcommand{\floatpagefraction}{.85}
+\setcounter{topnumber}{3}\setcounter{totalnumber}{4}
 \begin{document}
 
 \begin{frontmatter}
 \maketitle
 
 \begin{abstract}
-A treatment decision agent does not act alone: a clinician may follow its advice, decline it, or receive none. We therefore study the whole system, and ask when an agent should stay silent and whom that protects. TreatmentRx is a research-stage agent for multi-stage decisions. It combines several learners and recommends a treatment only when a confidence interval supports it. Through a simulated clinician, we connect it to simulated breast cancer patients whose disease and function respond to treatment over 24 months. All parameters are fictional, so every policy can be valued against known truth. Assisted care beat usual care on average at every training size, although a one-line rule did better still. With 300 to 500 training patients, following the model without abstaining fell below usual care in 15 of 40 cohorts, against 2 of 40 for the assisted system. That comparison was post hoc, and its arms also differ in clinician acceptance. A few cohorts still produced confident, harmful advice. With 4,000 patients, abstention only cost benefit. The learned model was weak. In eight benchmark worlds, ideal weights would beat the best of eleven learners by 0.022 to 0.060 in four. Learned weights realized 12\% to 39\% of that margin, and the prespecified criterion was not met. A study of a revised criterion is under way. Nothing reported here is clinical evidence.
+A treatment decision agent does not act alone: a clinician may follow its advice, decline it, or receive none. We therefore study the whole system, and ask when an agent should stay silent and whom that protects. TreatmentRx is a research-stage agent for multi-stage decisions. It combines several learners and recommends a treatment only when a confidence interval supports it. Through a simulated clinician, we connect it to simulated breast cancer patients whose disease and function respond to treatment over 24 months. All parameters are fictional, so every policy can be valued against known truth. In a prespecified study of 1,000 training cohorts, with clinician acceptance held fixed, an agent forced to speak at every decision materially harmed 24\% of patients when trained on 300 to 500 patients. The abstaining agent harmed 0.55\%. An agent silent equally often, but at random, harmed 0.89\% and gained a third as much. With 4,000 training patients, abstention cost benefit. A one-line rule beat every system. The learned model was weak. In eight benchmark worlds, ideal weights would beat the best of eleven learners by 0.022 to 0.060 in four. Weights chosen by cross-validated value realized 12\% to 39\% of that margin, and the prespecified criterion failed (four of eight hypotheses met). On 1,295 new datasets, the same method passed an easier criterion written after that failure. Weights fitted to a smooth loss also passed and beat it directly by 0.009. Nothing reported here is clinical evidence.
 
 \keywords{dynamic treatment regimes, clinical decision support, abstention, patient agents, ensemble learning, simulation study, breast cancer}
 \end{abstract}
@@ -58,8 +60,8 @@ Both questions are hard to answer with real records, where the counterfactual ou
 This paper reports the current stage of that work. It makes three contributions.
 \begin{enumerate}
 \item A closed loop between a multi-stage decision agent, a clinician and breast cancer patient agents, in which learned policies, usual care and the assisted system are all valued without Monte Carlo error (Sections~\ref{sec:agent} and~\ref{sec:patients}).
-\item An assessment of abstention at the level of the system: what it protects, what it costs, and how the choice of interval changes who is harmed (Sections~\ref{sec:resB} to~\ref{sec:resC}).
-\item A measurement of how much the agent \emph{could} gain by combining learners, how much of it cross-validation realizes, and why the rest may be lost (Section~\ref{sec:resA}).
+\item An assessment of abstention at the level of the system: what it protects, what it costs, and how the choice of interval changes who is harmed (Sections~\ref{sec:resB} to~\ref{sec:resC}), tested in a prespecified study of 1,000 training cohorts.
+\item A measurement of how much the agent \emph{could} gain by combining learners, how much of it cross-validation realizes, why the rest may be lost, and a smoother way to choose weights that recovers part of it (Sections~\ref{sec:resA} to~\ref{sec:resD}).
 \end{enumerate}
 
 The scope is limited by design. Breast cancer is the intended application, but no clinical workflow is open: the software refuses breast cancer records until clinical choices, reviewers and an eligible cohort are in place. All worlds are fictional, and benefit is measured in synthetic units.
@@ -334,6 +336,8 @@ C2. Learned weights & 8 worlds $\times$ 210 datasets; primary comparison with ea
 \quad Comparison with CV-chosen learner & Same 1,680 datasets & Planned as secondary; emphasized post hoc\\
 \showrowcolors
 C3. Score audit & 4 worlds $\times$ 2 cohorts; 8,000 independent patients each & Before data; descriptive\\
+C4. Revised criterion; loss-based weights & 8 worlds, 1,295 new datasets & Before data, but after C2's results\\
+D. Abstention, acceptance held fixed & World S1, 1,000 training cohorts, four arms; 160 more with other usual care & Before data, after Study A\\
 \hline
 \end{tabular}
 \begin{tablenotes}
@@ -349,6 +353,12 @@ Study A tests the whole loop in world S1. Each training cohort consisted of pati
 
 Study B compared four intervals on the same fits: the sandwich, an HC3 sandwich \citep{mackinnon1985}, the bootstrap of Section~\ref{sec:interval}, and an envelope of the sandwich and bootstrap. To replace the sandwich, an alternative had to meet three conditions at every $N$: mean material harm no more than 0.25 percentage points higher, no more cohorts with the system below usual care, and mean system value no more than 0.002 lower. The lowest pooled harm decided between those that qualified.
 
+\subsection{Study D: does the agent know when to stay silent?}
+
+Study D tests the main claim directly, on new seeds. Each training cohort gave one fitted model, which was used in four arms with the same clinician, who followed 90\% of recommendations: usual care alone (U); the \emph{abstaining} agent (A), as designed, with the bootstrap interval; the agent \emph{forced} to name its leading treatment at every decision with two permitted options (F); and \emph{random silence} (R), which names it at random moments exactly as often as A speaks. A quieter agent does less harm whatever it knows, so A must beat R, not only F. There were 400 cohorts each at $N=300$ and 500, and 100 each at 1,000 and 4,000. Four tests were run in a fixed order, each one-sided at 0.05, and testing stopped at the first failure. (1) Fewer cohorts fall below usual care under A than under F, by an exact McNemar test pooling $N=300$ and 500. (2) The same against R. (3) The bootstrap harms a smaller share of patients than the widened sandwich. (4) At $N=4{,}000$, F gains more than A. We also varied the threshold, the acceptance rate and usual care.
+
+Counting cohorts below usual care ignores how many patients are harmed. Before the run, we therefore fixed how results may be worded. Saying that silence \emph{protects patients} also required the share materially harmed to be clearly lower under A than under F, and less than half of it. Saying that the choice of moment \emph{keeps more of the benefit} required a clearly higher mean gain than under R. ``Clearly'' meant a paired difference more than two standard errors from zero.
+
 \subsection{Study C: combining learners in benchmark worlds}
 
 Study C tests one part of TreatmentRx: how it combines learners (layer 2). The learned policy acts at every decision, with no abstention and no clinician. The method of combining is the same as in the loop, but the learners are not: the loop uses four simple ones, and Study C uses eleven. The two halves of the paper therefore test different versions of the agent. The eight benchmark worlds are disease-neutral. A biomarker starts with standard deviation 1 and changes at each visit by a prognostic term, a treatment effect $\tau$ that differs by world, and Gaussian noise (Appendix~\ref{app:worlds}). Its value at 24 months is $\Bend$, on a scale unrelated to that of the patient worlds. Training cohorts have $N=1{,}000$ patients, with treatment randomized 1:1 at every visit.
@@ -358,6 +368,10 @@ The library holds eleven learners (Appendix~\ref{app:learners}). Eight are linea
 Study C1 chose weights with the simulator's truth to find the ceiling. The comparator was the single learner truly best in that dataset, and the chosen weights were valued on separate simulated patients. A world had \emph{headroom} if the mean gain was at least 0.01 and more than two MCSEs above zero. Study C2 learned the weights from data. Its criterion compared the combination with each world's best learner. It required superiority in the four worlds with headroom and non-inferiority, within 0.01, in the other four. All eight one-sided paired tests had to be significant after Holm adjustment at 0.05. The best learner was the one with the highest mean value \emph{after} the run, a demanding comparator that no analyst could have identified in advance. We therefore also report the \emph{CV-chosen learner}, which is the single learner that the same cross-validation would pick. Every policy was valued on 8,000 simulated patients per dataset, with common random numbers.
 
 Study C3 asked why learned weights fall short. For fresh cohorts in four worlds, we compared the cross-validated gain over the CV-chosen learner with two quantities: the true gain of the same fold-trained policies, and their estimated gain in 8,000 independent patients.
+
+Study C4 tested a revised criterion on new datasets, because beating the best learner in every world is hardly attainable where one learner is already right. First, averaged equally over the eight worlds, the combination must beat each of the eleven learners. Second, against the CV-chosen learner, it must be better in each world with headroom and less than 0.01 worse in each of the others. All 19 one-sided tests must be significant at 0.05. We wrote this criterion after seeing Study C2, and it is easier to meet. The present combination was tested first. If it passed, so was one whose weights minimize a smooth contrast loss \citep{nie2021,kennedy2023} instead of maximizing a noisy value (Appendix~\ref{app:loss}). The 100 to 396 datasets per world gave 90\% planned power for the second part.
+
+We also fixed the reading of C4 before its results. Study C2's averages made the present combination almost certain to pass (probability about 0.997 for the second part), so a pass would be a replication rather than a discovery, and would not replace the failure of C2. We would say that smoother weights help only if they beat the present ones directly, by more than two standard errors. Equal weights would be reported beside both.
 
 \section{Results}\label{sec:results}
 
@@ -425,15 +439,7 @@ Patients materially harmed, mean & 0.2\% & 1.6\% & 0.06\% & 0\%\\
 \end{threeparttable}
 \end{table}
 
-\subsection{The abstaining system avoided losses in small cohorts and gave up benefit in large ones}
-
-What would have happened had the same fitted combination been followed at every decision? This post hoc comparison gave different answers by training size (Figure~\ref{fig:abstain}).
-
-With 300 or 500 patients, the model alone fell below usual care in 15 of 40 cohorts, by as much as 0.043. The assisted system fell below in 2 of 40, by at most 0.0014. Mean benefit did not clearly differ: the model alone was ahead by 0.003 (SE 0.006) at $N=300$ and by 0.004 (SE 0.004) at $N=500$.
-
-With 1,000 patients, the model alone was ahead by 0.013 (SE 0.004), but 2 of 20 cohorts fell below usual care, one by 0.045. With 4,000, it was ahead in all 20 cohorts, by 0.015 (SE 0.001), and never fell below usual care. There, abstention gave up benefit without preventing any such loss. The two arms also differ in adherence, because the clinician declines 10\% of recommendations. The gap therefore reflects the whole assisted workflow, not abstention alone. Lower acceptance mainly shrinks the effect of advice and seldom reverses its sign. We therefore expect the contrast in the \emph{number} of cohorts below usual care to survive when acceptance is held equal, but this has not been tested.
-
-Nor does the comparison show that the agent chose its moments well. An agent that speaks rarely does little harm, whatever it knows. Separating the two requires a comparison with an agent that is silent equally often, but at random.
+\subsection{The abstaining system avoided losses in small cohorts and gave up benefit in large ones}\label{sec:posthoc}
 
 \begin{figure}[bt]
 \centering
@@ -458,11 +464,58 @@ Nor does the comparison show that the agent chose its moments well. An agent tha
 \label{fig:abstain}
 \end{figure}
 
-\subsection{The choice of interval changes who is harmed}\label{sec:resC}
+What would have happened had the same fitted combination been followed at every decision? This post hoc comparison gave different answers by training size (Figure~\ref{fig:abstain}).
+
+With 300 or 500 patients, the model alone fell below usual care in 15 of 40 cohorts, by as much as 0.043. The assisted system fell below in 2 of 40, by at most 0.0014. Mean benefit did not clearly differ: the model alone was ahead by 0.003 (SE 0.006) at $N=300$ and by 0.004 (SE 0.004) at $N=500$.
+
+With 1,000 patients, the model alone was ahead by 0.013 (SE 0.004), but 2 of 20 cohorts fell below usual care, one by 0.045. With 4,000, it was ahead in all 20 cohorts, by 0.015 (SE 0.001), and never fell below usual care. There, abstention gave up benefit without preventing any such loss. The two arms also differ in adherence, because the clinician declines 10\% of recommendations. The gap therefore reflects the whole assisted workflow, not abstention alone. Lower acceptance mainly shrinks the effect of advice and seldom reverses its sign. We therefore expected the contrast in the \emph{number} of cohorts below usual care to survive when acceptance was held equal. Study D tests this.
+
+Nor does the comparison show that the agent chose its moments well. An agent that speaks rarely does little harm, whatever it knows. Separating the two requires a comparison with an agent that is silent equally often, but at random, which Study D also makes.
+
+\subsection{Staying silent prevents most of the harm; choosing when keeps more of the benefit}\label{sec:resE}
+
+All 1,160 cohorts of Study D completed. \textbf{Both main tests passed} (Table~\ref{tab:silent}). Pooling $N=300$ and 500, the system fell below usual care in 20 of 800 cohorts with abstention, 267 when forced to speak ($p<10^{-69}$) and 187 with random silence ($p<10^{-47}$).
+
+The patient-level measures met the wording rules. Forced speech materially harmed 23.9\% of patients and abstention 0.55\%, so staying silent prevented most of the harm. Random silence harmed 0.89\%. That is more than abstention, but only by 0.35 percentage points (standard error 0.16), and not clearly at $N=300$ alone. Random silence thus prevented almost as much harm. It kept much less of the benefit: abstention gained 0.0039 over usual care, random silence 0.0013 (difference 0.0026, standard error 0.0001). As predicted, random silence fell below usual care in nearly the same cohorts as forced speech, 181 of its 187. Speaking less shrank losses but seldom changed their sign, which is why the count of cohorts favors abstention more than the share of patients harmed does.
+
+\begin{table}[bt]
+\caption{Study D: the same fitted model in three arms, with clinician acceptance 0.9. All values exact; usual care has mean benefit 0.599.}
+\label{tab:silent}
+\begin{threeparttable}\setlength{\tabcolsep}{4pt}\small
+\begin{tabular}{llrrrr}
+\headrow
+\thead{Measure} & \thead{Arm} & \thead{$\boldsymbol{N=300}$} & \thead{$\boldsymbol{N=500}$} & \thead{$\boldsymbol{N=1{,}000}$} & \thead{$\boldsymbol{N=4{,}000}$}\\
+Cohorts below usual care & Abstaining & 19/400 & 1/400 & 0/100 & 0/100\\
+ & Forced & 180/400 & 87/400 & 1/100 & 0/100\\
+ & Random silence & 117/400 & 70/400 & 1/100 & 0/100\\
+Patients materially harmed & Abstaining & 0.88\% & 0.21\% & 0.05\% & 0\%\\
+ & Forced & 30.8\% & 16.9\% & 3.2\% & 0.02\%\\
+ & Random silence & 1.01\% & 0.77\% & 0.13\% & 0.00\%\\
+Gain over usual care & Abstaining & $+$0.0026 & $+$0.0052 & $+$0.0091 & $+$0.0217\\
+ & Forced & $-$0.0010 & $+$0.0115 & $+$0.0257 & $+$0.0330\\
+ & Random silence & $+$0.0005 & $+$0.0022 & $+$0.0064 & $+$0.0190\\
+Recommendations per patient & Abstaining & 0.31 & 0.53 & 0.89 & 2.20\\
+\hline
+\end{tabular}
+\begin{tablenotes}
+\item Forced: names its leading treatment whenever two treatments are permitted. Random silence: speaks at random moments, as often as the abstaining agent. Materially harmed: expected benefit at least 0.01 below usual care. Recommendations are counted as if the leading treatment were always followed. Bootstrap intervals.
+\end{tablenotes}
+\end{threeparttable}
+\end{table}
+
+The price of caution grew with data. Forced speech gained more from $N=500$ upward, by 0.011 at $N=4{,}000$ (standard error 0.0003). Test 4 was not formally reached, because testing stopped at test 3. At $N=300$, forced speech was on average below usual care. Under abstention, every trait group gained on average at $N=300$ and 500. Under forced speech at $N=300$, patients with low tumor sensitivity, low susceptibility or fast recovery lost on average.
+
+The design settings mattered in the expected direction. On 100 cohorts per size, without refitting, the threshold of 0.02 kept every cohort at $N=300$ at or above usual care for all four acceptance rates (0.5 to 1). Thresholds of 0, 0.01 and 0.04 let one or two of 100 fall below, and harm rose with acceptance. Removing the threshold raised the share harmed at $N=300$ from 0.88\% to 1.63\%, and removing the check on whether the agent can judge raised it to 1.02\%.
+
+The result depends on how good usual care is. Against a better usual-care rule, at $N=500$, abstention gained 0.0023, under half its gain against the present rule, as predicted. It still fell below usual care in 5 of 40 cohorts and harmed 3.1\% of patients, against 31 cohorts and 43\% for forced speech. Against poor usual care every arm helped, and forced speech most.
+
+\subsection{The choice of interval mattered in a screen, not in a test}\label{sec:resC}
 
 Average coverage did not reveal the risk. In Study B at $N=300$, the widened sandwich interval covered its target at 94\% of all decision points, but at only 80\% of those where the agent recommended. The target here is the learners' own large-sample contrast. The gap is a selection effect: the agent speaks where the estimate looks large relative to its standard error, which is also where its error is likely to be large.
 
-The ordinary bootstrap and the HC3 sandwich both met the replacement rule. The bootstrap had lower pooled harm (0.26\% against 0.67\%; sandwich 0.79\%) and became the default (Table~\ref{tab:interval}). The envelope harmed fewest patients, but mostly by staying silent, and failed on value. Two cautions apply. Harm arose in only 6 of 80 cohorts, so the ranking rests on few events. The bootstrap also had the \emph{lowest} coverage of the four, and we cannot yet explain why it harmed fewer patients than the sandwich. Two explanations are plausible. Question 3 reads the unwidened sandwich, and in the earlier test the bootstrap was wider than that by about 10\% at $N=300$ and 6\% at $N=500$. The reflected interval also pulls its bound back wherever the resamples overshoot the estimate. An earlier test under a stricter rule had kept the sandwich. We regard this result as a screen that needs confirmation.
+The ordinary bootstrap and the HC3 sandwich both met the replacement rule. The bootstrap had lower pooled harm (0.26\% against 0.67\%; sandwich 0.79\%) and became the default (Table~\ref{tab:interval}). The envelope harmed fewest patients, but mostly by staying silent, and failed on value. Two cautions apply. Harm arose in only 6 of 80 cohorts, so the ranking rests on few events. The bootstrap also had the \emph{lowest} coverage of the four, and we cannot yet explain why it harmed fewer patients than the sandwich. Two explanations are plausible. Question 3 reads the unwidened sandwich, and in the earlier test the bootstrap was wider than that by about 10\% at $N=300$ and 6\% at $N=500$. The reflected interval also pulls its bound back wherever the resamples overshoot the estimate. An earlier test under a stricter rule had kept the sandwich.
+
+Study D did not confirm the screen. On 800 new cohorts, the bootstrap harmed 0.55\% of patients and the widened sandwich 0.53\% (test 3, $p=0.55$). The HC3 sandwich harmed 0.37\%, but it was not tested. By the rule fixed in advance, the bootstrap stays the default as a convention, not because it harms fewer patients.
 
 \begin{table}[bt]
 \caption{Four intervals in the same agent: 20 fresh training cohorts per size, world S1.}
@@ -490,7 +543,8 @@ Coverage, all / where it recommends & 300 & 94\% / 80\% & 95\% / 84\% & 91\% / 6
 \end{threeparttable}
 \end{table}
 
-\subsection{Combining learners has headroom, but learned weights realize little of it}\label{sec:resA}
+
+\subsection{Combining learners has headroom, but weights chosen by value realize little of it}\label{sec:resA}
 
 The agent in the loop was only as good as its model, so we tested the combination on its own. With ideal weights, it clearly beat the best single learner in four of eight worlds, by 0.022 to 0.060 (Figure~\ref{fig:bench}). In the other four, the gain was at most 0.003.
 
@@ -576,13 +630,46 @@ Delayed & 0.012 & 0.002 & 0.010 & 0.003 & 0.004\\
 \end{threeparttable}
 \end{table}
 
+\subsection{Smoother weights do better}\label{sec:resD}
+
+\textbf{Both combinations met the revised criterion} (Table~\ref{tab:gate}). Averaged over the eight worlds, the present combination beat every learner, the closest (boosted Q-learning) by 0.026. Against the CV-chosen learner it gained 0.009 to 0.058 in the worlds with headroom and differed by $-0.004$ to $+0.005$ elsewhere. This replicates Study C2; it does not overturn it. The harder comparison did not improve: in the nonlinear and stage-specialist worlds, the small gains over the world's best learner seen in C2 (both 0.004) were no longer clear (0.001 and 0.002, MCSE 0.001 and 0.002).
+
+The loss-based weights beat the present ones directly, by 0.009 on average (standard error 0.0007), which meets the rule fixed in advance. They were clearly better in six worlds and not clearly different in the complementary and near-ties worlds. They halved the CV-chosen learner's mean shortfall from the best possible policy, from 0.050 to 0.025; the present combination's was 0.035. Large losses also became rare. Averaged over worlds, the share of datasets more than 0.02 below the CV-chosen learner fell from 8\% to 1\%.
+
+\begin{table}[bt]
+\caption{Study C4 on new datasets: difference in mean benefit, mean (MCSE).}
+\label{tab:gate}
+\begin{threeparttable}
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{lrrrrrr}
+\headrow
+\thead{World} & \thead{$\boldsymbol{R}$} & \thead{Present $\boldsymbol{-}$ CV} & \thead{Loss $\boldsymbol{-}$ CV} & \thead{Equal $\boldsymbol{-}$ CV} & \thead{Loss $\boldsymbol{-}$ present} & \thead{Loss $\boldsymbol{-}$ best}\\
+Complementary & 100 & $+$0.058 (0.005) & $+$0.056 (0.004) & $+$0.027 (0.005) & $-$0.002 (0.004) & $+$0.030 (0.003)\\
+Region specialists & 100 & $+$0.046 (0.005) & $+$0.064 (0.005) & $-$0.011 (0.007) & $+$0.018 (0.002) & $+$0.032 (0.002)\\
+Stage specialists & 253 & $+$0.014 (0.002) & $+$0.026 (0.002) & $+$0.017 (0.002) & $+$0.013 (0.001) & $+$0.014 (0.001)\\
+Nonlinear & 396 & $+$0.009 (0.001) & $+$0.022 (0.001) & $-$0.005 (0.001) & $+$0.013 (0.001) & $+$0.014 (0.001)\\
+Shared & 100 & $+$0.005 (0.002) & $+$0.012 (0.002) & $+$0.009 (0.002) & $+$0.007 (0.001) & $-$0.004 (0.001)\\
+Near ties & 100 & $+$0.002 (0.001) & $+$0.002 (0.001) & $+$0.002 (0.001) & $-$0.000 (0.001) & $-$0.008 (0.001)\\
+Stage-varying & 100 & $-$0.003 (0.002) & $+$0.011 (0.002) & $+$0.006 (0.002) & $+$0.015 (0.002) & $-$0.002 (0.000)\\
+Delayed & 146 & $-$0.004 (0.001) & $+$0.007 (0.001) & $-$0.017 (0.002) & $+$0.011 (0.001) & $-$0.000 (0.000)\\
+Mean & 1,295 & $+$0.016 (0.001) & $+$0.025 (0.001) & $+$0.003 (0.001) & $+$0.009 (0.001) & $+$0.010 (0.000)\\
+\hline
+\end{tabular}
+\begin{tablenotes}
+\item $R$: datasets. CV: the CV-chosen learner. Present: weights with the highest cross-validated value, as in Study C2. Loss: loss-based weights. Equal: the same weight for all eleven learners; not part of the criterion. Best: the learner with the highest mean value in that world, identified after the run. Mean row: the eight worlds count equally. All 1,295 datasets completed. Two (one nonlinear, one complementary) exceeded the three-MCSE check on the simulated reference value, by $-3.06$ and $3.16$ MCSE; up to 10 were allowed in advance.
+\end{tablenotes}
+\end{threeparttable}
+\end{table}
+
+Equal weights remained a serious competitor to the present combination. Learned weights beat them by 0.012 on average but lost to them in the same three worlds as before. They were also no better than a weighted vote over the same learners ($+$0.0005, standard error 0.0008), which the loss-based weights beat by 0.010. The loss-based weights beat equal weights by 0.022 on average and lost to them clearly in none.
+
+Two descriptive results suggest where the improvement comes from. First, the penalty toward equal weights was not needed: without it, the results were the same to within 0.001 in every world. The gain therefore comes from fitting the loss, not from that pull. Second, the loss was also a better way to pick a \emph{single} learner where no combination was needed. In the worlds without headroom, the learner with the lowest loss beat the CV-chosen one by 0.008 and matched the loss-based combination. In the worlds with headroom, combining added 0.041 to it. Three of five written predictions held. The two that failed concerned that penalty and how often the weights would settle on one learner.
+
+A post hoc check shows how the two criteria differ. Judged on these datasets by C2's original criterion, the present combination would have met two of eight hypotheses. The loss-based one would have met all eight, narrowly in near ties (adjusted $p=0.04$). We did not plan that test, so it needs confirmation.
+
 \section{Studies in progress}\label{sec:progress}
 
-\paragraph{A revised criterion, tested on new data.} Beating the best learner in every world is not attainable where one learner is already right. We therefore fixed a two-part criterion. First, averaged over the eight worlds, the combination must beat each of the eleven learners. Second, against the CV-chosen learner, it must be better in each world with headroom and less than 0.01 worse in each of the others. We wrote this criterion after seeing Study C2, and it is easier to meet, so it is being tested only on new datasets. The study has 1,295 datasets and 90\% planned power for the second part. It tests the present combination first. If that passes, it tests one whose weights minimize a smooth contrast loss \citep{nie2021,kennedy2023} instead of maximizing a noisy value (Appendix~\ref{app:loss}). The run was in progress on 8 December 2026, and no outcome had been examined.
-
-We fixed the reading of this study before its results. If Study C2's averages hold, the present combination is almost certain to pass, so a pass would be a replication rather than a discovery. It would not replace the failure of the original criterion. We will say that smoother weights help only if they beat the present ones directly. Equal weights will be reported beside both. A failure will be reported as such, and the criterion will not be changed.
-
-\paragraph{Treatment that is not randomized.} A second protocol lets sicker patients receive treatment more often and estimates the treatment probabilities. A design check in one world, with 40 cohorts, shows the stakes. Ignoring moderate confounding biased policy values by up to 0.15, and estimating the probabilities reduced this to about 0.01. With poor overlap or an unmeasured confounder, estimated probabilities left biases of 0.25 and 0.40. No development or test data have been generated.
+\paragraph{Treatment that is not randomized.} A second protocol lets sicker patients receive treatment more often and estimates the treatment probabilities. A design check in one world, with 40 cohorts, shows the stakes. Ignoring moderate confounding biased policy values by up to 0.15, and estimating the probabilities reduced this to about 0.01. With poor overlap or an unmeasured confounder, estimated probabilities left biases of 0.25 and 0.40. Its development run, on 320 datasets, is complete; the size of the test has not been settled.
 
 \paragraph{Calibrated patients.} We have assembled an evidence matrix of 70 entries for two settings with residual disease after neoadjuvant therapy. One is hormone-receptor-negative, HER2-positive disease, anchored to KATHERINE \citep{vonminckwitz2019,geyer2025}. The other is triple-negative disease, anchored to CREATE-X \citep{masuda2017}. METABRIC \citep{curtis2012} informs the timing of relapse. None of these values is a simulator parameter yet, and no clinician has reviewed them. Trial results fix average effects, not which patients benefit, so some heterogeneity will remain an explicit assumption. Validation will follow good-practice guidance for models \citep{eddy2012}.
 
@@ -590,9 +677,9 @@ We fixed the reading of this study before its results. If Study C2's averages ho
 
 Three findings stand out, the first two from the loop between the decision agent and the patient agents, and the third from the benchmark worlds. First, the quality of the model and the quality of the system are different things. In the closed loop, the combination failed to beat its best member in most cohorts, yet assisted care improved on usual care. Usual care was a lower bar than the best learner, and silence kept most poor models from doing damage. Evaluating only the policy would have missed this. Evaluating only the system would have hidden a weak model.
 
-Second, the value of abstention depended on how much data stood behind the model. The abstaining system avoided frequent losses at 300 to 500 patients and gave up benefit at 4,000. A fixed rule may therefore be too cautious once the model is good. How much benefit to trade for protection is a clinical judgment, which our placeholder threshold $\delta$ does not settle. Interval coverage averaged over all patients was a poor guide to that judgment. What matters is coverage where the agent speaks and, more directly, how many patients are expected to be worse off.
+Second, the value of abstention depended on how much data stood behind the model. In Study D, abstention avoided frequent losses at 300 to 500 patients and gave up benefit from 500 upward. Random silence avoided nearly as much harm, so most of the protection comes from speaking less; choosing the moment mainly preserved benefit. A fixed rule may therefore be too cautious once the model is good. How much benefit to trade for protection is a clinical judgment, which our placeholder threshold $\delta$ does not settle. Interval coverage averaged over all patients was a poor guide to that judgment. What matters is coverage where the agent speaks and, more directly, how many patients are expected to be worse off.
 
-Third, learner combination appears to be limited more by the score used to choose the weights than by the learners. The ceiling was real in half of the benchmark worlds, but selecting the best of 854 noisy value estimates lost most of it. This agrees with general results on selection \citep{cawley2010,andrews2024}, and it suggests fitting weights to a smoother target. It also means that equal weights belong in any such comparison.
+Third, learner combination appears to be limited more by the score used to choose the weights than by the learners. The ceiling was real in half of the benchmark worlds, but selecting the best of 854 noisy value estimates lost most of it. This agrees with general results on selection \citep{cawley2010,andrews2024}. Fitting the weights to a smooth loss recovered part of what was lost, with the same learners and the same data. That test relied on randomized treatment with known probabilities, and the result still fell 0.025 short of the best possible policy on average. Equal weights belong in any such comparison.
 
 What did the patient agents contribute? Not better treatment choices: in S1 the persona was nearly redundant, and in the single full run a model that relied on it fell below usual care. Their value was in evaluation. Because each patient agent has known traits and a known expected outcome, we could ask which kinds of patient the system helps or harms. An average cannot show that, and real records cannot reveal it directly.
 
@@ -600,18 +687,18 @@ What did the patient agents contribute? Not better treatment choices: in S1 the 
 
 \begin{itemize}
 \item \textbf{Everything is simulated.} Parameters are invented, and benefit units have no clinical meaning. The margins of 0.01 and 0.02 are conventions, not clinically meaningful differences.
-\item \textbf{The main comparison is post hoc.} Results with and without abstention come from 40 small cohorts, were not planned, and differ in clinician acceptance. They motivate a test and do not replace one.
+\item \textbf{The main test covers one setting.} Study D uses one world, four simple learners, one acceptance model and three usual-care rules. Against better usual care, abstention still harmed 3\% of patients. The earlier comparison in Section~\ref{sec:posthoc} was post hoc.
 \item \textbf{A one-line rule beats the assisted system.} It scores 0.637, against 0.620 for the system at its best. Beating usual care in S1 largely reflects how we defined usual care.
-\item \textbf{The two halves use different learners.} The eleven-learner combination has not been run in the loop.
+\item \textbf{The two halves use different learners.} The eleven-learner combination has not been run in the loop, and neither have the loss-based weights.
 \item \textbf{The worlds are simple.} There is no death, censoring, missed visit or irregular timing, and only two treatments. Benchmark treatment is randomized. In the loop, usual care depends only on recorded variables, and its probabilities are known exactly.
 \item \textbf{The clinician is a rule.} A fixed 90\% acceptance rate ignores trust, fatigue and automation bias. Human evaluation would need to follow reporting guidance such as DECIDE-AI \citep{vasey2022}.
-\item \textbf{Closed-loop evidence is thin.} It covers one world, 20 cohorts per size, and harm concentrated in a few cohorts.
-\item \textbf{Intervals are not settled.} None accounts for the choice of weights. In the legacy arthritis prototype, whose decision layer we reuse, intervals at the middle decision undercovered substantially.
+\item \textbf{Harm is concentrated.} Even with 1,000 cohorts, harm under abstention came from few cohorts, up to 47\% of patients in the worst.
+\item \textbf{Intervals are not settled.} The bootstrap default did not harm fewer patients than the sandwich in Study D. None accounts for the choice of weights. In the legacy arthritis prototype, whose decision layer we reuse, intervals at the middle decision undercovered substantially.
 \end{itemize}
 
 \subsection{Next steps}
 
-The two-part study will be reported whatever its outcome. The next new study tests this paper's main claim. With clinician acceptance held fixed, it will compare the abstaining agent with the same agent forced to speak, and with one that is silent equally often but at random. It will use many more cohorts of 300 to 500 patients, test the choice of interval, and vary the threshold, the acceptance rate and usual care. After that, we plan to measure how often a patient world leaves room above a simple rule, and to run the eleven-learner agent in the loop. Real records come later. They require an oncologist's definition of the decision, the eligible patients and the outcome, as well as an accessible longitudinal cohort.
+Next, we plan to measure how often a patient world leaves room above a simple rule, and to run the eleven-learner agent in the loop with the loss-based weights. Real records come later. They require an oncologist's definition of the decision, the eligible patients and the outcome, as well as an accessible longitudinal cohort.
 
 \section*{acknowledgements}
 [To be completed.] The software and this draft were prepared with the assistance of AI tools, including Claude (Anthropic). [Authors to confirm the wording required by the journal, and to verify all content before submission.]
@@ -726,7 +813,7 @@ Sensitivity is high with probability 0.5 for every patient. Susceptibility is hi
 \item Otherwise return \status{recommend} with the leading treatment.
 \end{enumerate}
 
-\section{Loss-based weights (in progress)}\label{app:loss}
+\section{Loss-based weights}\label{app:loss}
 
 The present combination asks which of 854 policies \emph{looks} best, so a small amount of noise can change the winner. The alternative asks which mixture of learners best \emph{predicts the treatment effect}, a question whose answer changes smoothly with the weights. For each held-out patient and visit, form the doubly robust effect
 \begin{equation}

@@ -8,7 +8,7 @@ The replication file comes from a deterministic run:
         --replicates 20 --sizes 300 500 1000 4000 --jobs 8 --json replication.json
 
 `artifacts/` is git-ignored, so the outputs in paper/data/ are kept with the paper.
-The unfinished two-part gate study (artifacts/terminal-loss-stack-v1) is never read here.
+The two-part gate study (artifacts/terminal-loss-stack-v1, Table 9) is not read here.
 """
 from __future__ import annotations
 

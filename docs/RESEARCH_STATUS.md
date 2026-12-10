@@ -1,5 +1,16 @@
 # Research status: notes by study
 
+## Two-part ensemble gate, 2026-12-08
+
+[Results](TERMINAL_LOSS_STACK_RESULTS_20261208.md): 1,295 of 1,295 datasets, no
+failures, integrity passed. Stack-11 passed the two-part gate and LS-11, tested
+second, also passed. Against the CV-chosen learner the eight-world mean gain is
++0.0158 (SE 0.0010) for Stack-11 and +0.0252 (SE 0.0009) for LS-11; LS-11 beats
+Stack-11 directly by +0.0094 (SE 0.0007). Its penalty adds nothing over plain
+nonnegative least squares. Predictions L4 and L5 failed. The gate is easier than
+the first study's, was written after that study failed, and the failure stands.
+Not established: non-randomized treatment, other worlds, or any clinical claim.
+
 ## Precision-qualified fixed-policy score audit, 2026-10-25
 
 [The 2026-10-23 protocol's results](TERMINAL_SCORE_AUDIT_RESULTS_20261023.md)

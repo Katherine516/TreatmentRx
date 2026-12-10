@@ -139,6 +139,10 @@ including those moved out of this file on 2026-10-21, are in
   (`docs/TERMINAL_SHARING_CONFIRMATION_PROTOCOL_20261022.md`, 4,540 datasets,
   that cell's H3 a prespecified likely failure at the unchanged .25 tolerance)
   but not launched.
+- **Two-part ensemble gate passed (2026-12-08).** Stack-11, then LS-11, on 1,295
+  randomized synthetic datasets; LS-11 also beats Stack-11 directly (+.0094, SE
+  .0007). The gate is easier than the first study's, whose failure stands. See
+  `docs/TERMINAL_LOSS_STACK_RESULTS_20261208.md`. Next: non-randomized treatment.
 - **Stop refining terminal selectors.** The 2026-10-17 to 10-20 ensemble,
   selection, cross-fit and fold screens did not beat selecting one learner;
   stage-adaptive gains appeared only in the stage-specialist world. The
