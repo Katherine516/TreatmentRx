@@ -185,7 +185,7 @@ A patient agent is a simulated person who carries a persona and hidden traits, r
 \end{itemize}
 Two patients with the same record can therefore respond differently, because their traits differ. This is what makes the decision hard, and why the history is informative: a patient whose function fell under intensified therapy is more likely to be susceptible.
 
-The patient agents respond; they do not choose. In the closed loop they take every treatment ordered and report disease and function without error. Social support and reporting style have no effect there. Their behavior comes from explicit probability tables, not from a language model.
+The patient agents respond; they do not choose. In the closed loop they take every treatment ordered and report disease and function without error. Social support and reporting style have no effect there. Their behavior comes from explicit probability tables, not from a language model. Section~\ref{sec:next} describes how they will make their own decisions.
 
 \begin{figure}[bt]
 \centering
@@ -691,14 +691,19 @@ What did the patient agents contribute? Not better treatment choices: in S1 the 
 \item \textbf{A one-line rule beats the assisted system.} It scores 0.637, against 0.620 for the system at its best. Beating usual care in S1 largely reflects how we defined usual care.
 \item \textbf{The two halves use different learners.} The eleven-learner combination has not been run in the loop, and neither have the loss-based weights.
 \item \textbf{The worlds are simple.} There is no death, censoring, missed visit or irregular timing, and only two treatments. Benchmark treatment is randomized. In the loop, usual care depends only on recorded variables, and its probabilities are known exactly.
+\item \textbf{The patients do not choose.} Every patient agent takes the treatment ordered. Real patients decline, take only part of a treatment, stop early or miss visits, so the advice and the treatment taken can differ.
 \item \textbf{The clinician is a rule.} A fixed 90\% acceptance rate ignores trust, fatigue and automation bias. Human evaluation would need to follow reporting guidance such as DECIDE-AI \citep{vasey2022}.
 \item \textbf{Harm is concentrated.} Even with 1,000 cohorts, harm under abstention came from few cohorts, up to 47\% of patients in the worst.
 \item \textbf{Intervals are not settled.} The bootstrap default did not harm fewer patients than the sandwich in Study D. None accounts for the choice of weights. In the legacy arthritis prototype, whose decision layer we reuse, intervals at the middle decision undercovered substantially.
 \end{itemize}
 
-\subsection{Next steps}
+\subsection{Next steps}\label{sec:next}
 
 Next, we plan to measure how often a patient world leaves room above a simple rule, and to run the eleven-learner agent in the loop with the loss-based weights. Real records come later. They require an oncologist's definition of the decision, the eligible patients and the outcome, as well as an accessible longitudinal cohort.
+
+We also plan to let patient agents make their own decisions. At each visit a patient would accept or decline the order and take it fully or in part. A patient might also stop early after side effects, ask for a change or miss a visit. Each choice would be a probability set by three things: a hidden preference between the risk of recurrence and side effects, the persona's social support and comorbidity, and trust in the care team. Trust would rise when followed advice goes well and fall after unexpected toxicity, so a patient's past shapes the next choice. Keeping these states finite preserves exact valuation.
+
+Patient choice raises three questions. The first is the estimand: the value of the advice, given what patients then do, differs from the value of the treatment actually taken. The second is a new source of confounding. Patients who feel side effects stop, and the same hidden susceptibility shapes their outcome, so learning from treatment taken can be biased even when prescribing probabilities are known. The third is how harm is counted: a patient's informed decision to decline is not harm caused by the advice. A planned Study F would repeat Study D's arms with overall adherence between 50\% and 100\%. It would compare agents that learn from prescriptions, from treatment taken, or from both, against known truth. Adherence and discontinuation rates would come from published breast cancer data, reviewed by an oncologist. Patient choice will be a layer that can be switched off; with it off, the simulator must reproduce Study D exactly.
 
 \section*{acknowledgements}
 [To be completed.] The software and this draft were prepared with the assistance of AI tools, including Claude (Anthropic). [Authors to confirm the wording required by the journal, and to verify all content before submission.]
