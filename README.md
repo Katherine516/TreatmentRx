@@ -1,6 +1,127 @@
 # TreatmentRx
 
-## Latest research checkpoint (2026-10-25)
+## Research review · 15 December 2026
+
+[Study E5q](breast_patient_agent/docs/STUDY_E5Q_RESULTS_20261215.md)
+traced early gains and later displacement on 1,440 archived synthetic
+policy paths. The [recovery and month-6 analysis](breast_patient_agent/docs/STUDY_E5Q_EARLY_RESULTS_20261215.md)
+compares who lost later access and how changing the training data affected
+priority. Keep the original allocation for research and hold fresh cohorts.
+
+[Study E5p](breast_patient_agent/docs/STUDY_E5P_DEVELOPMENT_RESULTS_20261215.md)
+tested month-6 priority and four transfers of 100 reassessment slots.
+Removing early slots increased simulated progression by month 12 in both
+recovery groups. No schedule met the net target in both services.
+
+[Study E5o](breast_patient_agent/docs/STUDY_E5O_DEVELOPMENT_RESULTS_20261214.md)
+halved month-18 forecast error on fixed protected assignments. The larger
+training fit and wider search together improved simulated outcomes, but
+neither service reached the 0.001 net target. This motivated E5p.
+
+The [Study E5n solver evaluation](breast_patient_agent/docs/STUDY_E5N_DEVELOPMENT_RESULTS_20261213.md)
+found feasible protected schedules at all three visits on 40 archived
+synthetic cohorts. Neither rule reached the required 24-month net gain in
+both services, so the 20 new cohorts remain unused. E5o investigated the
+forecast and search questions raised by this result.
+
+The [Study E5m function-based access experiment](breast_patient_agent/docs/STUDY_E5M_DEVELOPMENT_RESULTS_20261213.md)
+reduced simulated progression in both recovery groups versus oldest first.
+It missed the net benefit threshold and lost benefit compared with E5h.
+These findings motivated E5n's search under the same protections.
+
+The [Study E5l reassessment experiment](breast_patient_agent/docs/STUDY_E5L_DEVELOPMENT_RESULTS_20261213.md)
+found that scheduling at all three visits contributed to the slow-recovery
+access gap. In 20 fresh synthetic cohorts, switching month 6 to oldest first
+improved reach but increased overall progression relative to E5h. Slow-group
+progression remained above oldest first in both services. Keep confirmation
+on hold and test whether observable function can guide access protections.
+
+The [Study E5k repeated-trajectory experiment](breast_patient_agent/docs/STUDY_E5K_DEVELOPMENT_RESULTS_20261213.md)
+found that repeating 20 futures per cohort narrowed the E5i–E5j discrepancy.
+Both month-6 changes reduced average simulated progression relative to E5h.
+An exploratory analysis found lower reach and more advanced outcomes among
+agents with a hidden slow-recovery trait under E5h and E5j versus oldest first.
+Investigate this difference before changing the allocator or confirming a policy.
+
+The [Study E5j midpoint experiment](breast_patient_agent/docs/STUDY_E5J_DEVELOPMENT_RESULTS_20261213.md)
+passed its month-6 feasibility replay. Across 20 fresh synthetic cohorts, the
+midpoint showed no clear progression benefit over E5h and reduced mean function
+and net benefit. Keep confirmation on hold and test forecast reliability using
+repeated downstream simulations of the same queues.
+
+The [Study E5i factorial experiment](breast_patient_agent/docs/STUDY_E5I_DEVELOPMENT_RESULTS_20261213.md)
+showed the largest progression reduction at month 6. Switching only that visit
+from E5h to E5d yielded 61 fewer advanced outcomes and 117 more sustained
+declines in 200,000 simulated patients. No schedule passed every criterion.
+Keep oldest reports first and test partial month-6 protection in replay.
+
+The [Study E5h report](breast_patient_agent/docs/STUDY_E5H_DEVELOPMENT_RESULTS_20261213.md)
+shows 94 fewer sustained declines than full E5f in 200,000 paired simulated
+histories. The protected policy cleared the base net benefit threshold but
+missed progression requirements. Keep oldest reports first as the research
+reference and isolate when E5d gains its progression advantage.
+
+The [Study E5g timing experiment](breast_patient_agent/docs/STUDY_E5G_DEVELOPMENT_RESULTS_20261212.md)
+found that switching to E5f at month 12 increased sustained functional decline
+by 3.95 per 10,000 simulated patients on average. The month-6 effect was
+uncertain. Joint protection missed the full decision rule. Keep oldest reports
+first as the reference and test a more focused month-12 policy.
+
+The [Study E5f results](breast_patient_agent/docs/STUDY_E5F_DEVELOPMENT_RESULTS_20261212.md)
+show that broader search resolved 198 of 207 early E5e fallbacks on archived
+queues. On new simulated patients, E5f cleared the net benefit threshold but
+missed the progression and sustained-decline requirements. Keep oldest reports
+first as the research reference and test whether E5d's disease control and
+E5e's protection against functional decline can be preserved together.
+
+The [Study E5e comparison](breast_patient_agent/docs/STUDY_E5E_DEVELOPMENT_RESULTS_20261212.md)
+found fewer sustained functional declines than E5c and E5d in all 20 paired
+synthetic cohorts. Advanced disease was more frequent than under either policy.
+Retain oldest reports first as the research reference and investigate allocation
+constraints at the first two return visits.
+
+The [Study E5d development comparison](breast_patient_agent/docs/STUDY_E5D_DEVELOPMENT_RESULTS_20261212.md)
+preserved reassessment access across age, comorbidity and fitness groups. E5d reached
+more simulated patients than E5c at the same workload, with lower average net benefit.
+Progression and sustained functional decline remain unresolved. Keep oldest reports
+first as the research reference.
+
+The [E5b decision memo](breast_patient_agent/docs/STUDY_E5B_DECISIONS_20261212.md)
+and [E5c development results](breast_patient_agent/docs/STUDY_E5C_DEVELOPMENT_RESULTS_20261212.md)
+cover the function requirement, single-site workflow and minimum worthwhile gain.
+The new policy improved mean simulated function and net benefit but missed the
+progression criterion. Keep oldest reports first as the research reference.
+
+The [Study E5b comparison](breast_patient_agent/docs/STUDY_E5B_DEVELOPMENT_RESULTS_20261212.md)
+found less simulated advanced disease under a progression constraint than under
+oldest reports first. Only the half-request budget also showed a clear net gain.
+Mean function fell slightly at both budgets. The [workflow audit](breast_patient_agent/docs/E5B_WORKFLOW_DATA_20261212.md)
+identifies the oncology timestamps needed before confirmation.
+
+The [Study E5 development study](breast_patient_agent/docs/STUDY_E5_DEVELOPMENT_RESULTS_20261212.md)
+compares reassessment strategies at matched workloads. Prioritizing estimated benefit
+outperformed random allocation at one request per patient. Prioritizing the oldest
+reports produced less simulated advanced disease than the benefit-based strategy.
+
+The [Study E4 development results](breast_patient_agent/docs/STUDY_E4_DEVELOPMENT_RESULTS_20261212.md)
+show why improved disease-state prediction did not ensure better treatment choices.
+The guarded policy missed its progression limit. Timely information was the strongest
+comparator under the synthetic delay assumptions.
+
+The [exploratory follow-up](breast_patient_agent/docs/FOLLOWUP_RESULTS_20261212.md)
+compares advice timing at matched workloads, tests six observation and tolerance scenarios,
+and separates action learning from simulated patient choice.
+
+The [100-cohort Study E1 confirmation](breast_patient_agent/docs/STUDY_E1_CONFIRMATION_RESULTS_20261212.md)
+found a benefit from timing learned advice in S1. Evidence for learned action selection was inconclusive.
+The simple rule offered at every two-option visit remained the highest-scoring practical comparator.
+
+The [project review](docs/TREATMENTRX_PROJECT_REVIEW_20261212.md) summarizes the December results and limitations.
+The [Study E1 development pilot](breast_patient_agent/docs/STUDY_E1_DEVELOPMENT_PILOT_20261212.md)
+separates treatment selection from recommendation timing across 20 simulated training cohorts.
+The [data audit](breast_patient_agent/docs/REAL_DATA_SOURCES_20261212.md) identifies which breast cancer records could inform later simulations.
+
+## Earlier research checkpoint (2026-10-25)
 
 The learned Stack-11 study is complete: 1,680 datasets, four of eight hypotheses
 passed, original statistical gate failed, and two unresolved numerical flags.

@@ -1,0 +1,231 @@
+\section{Patient model and worked example}\label{app:development}
+\begin{table}[ht]
+\caption{Six-month transition probabilities in world S1 under standard / intensified therapy (fictional).}
+\label{tab:s1}
+\begin{threeparttable}
+\begin{tabular}{lcc}
+\headrow
+\thead{Event} & \thead{High trait level} & \thead{Low trait level}\\
+Controlled disease becomes active (by sensitivity) & 0.10 / 0.06 & 0.30 / 0.12\\
+Active disease comes under control (by sensitivity) & 0.50 / 0.70 & 0.15 / 0.45\\
+Active disease becomes advanced (by sensitivity) & 0.08 / 0.03 & 0.25 / 0.08\\
+Function falls one level (by susceptibility) & 0.05 / 0.50 & 0.02 / 0.30\\
+\hline
+\end{tabular}
+\end{threeparttable}
+\end{table}
+
+Table~\ref{tab:s1} gives the transition probabilities. Active or advanced disease adds 0.15 to the probability that function falls. If function does not fall and is below its maximum, it rises one level with probability 0.60 (fast recovery) or 0.05 (slow). At baseline, 40\% of patients have active disease, and function is full in 75\% of patients without comorbidity and 45\% of those with it. Advanced disease is absorbing, and intensified therapy is then excluded.
+
+Personas are drawn in order. Age is 50 or over in 55\%. Comorbidity is present in 40\% of those patients and 15\% of younger ones. Fitness is high with probability 0.65, minus 0.15 from age 50 and 0.20 with comorbidity. Activity is high in 70\% of fit patients and 30\% of others. Support is good in 70\%.
+
+Sensitivity is high with probability 0.5 for every patient. Susceptibility is high with probability 0.15, plus 0.20 from age 50 and 0.35 with comorbidity. Recovery is fast with probability 0.15, plus 0.55 with high fitness and 0.10 with high activity, minus 0.05 from age 50.
+
+
+Baseline function is 2 whenever it is below full function. Function cannot fall below 0. Reporting style has probabilities 0.25, 0.50 and 0.25 for under-reporting, typical reporting and over-reporting. Hidden traits are conditionally independent given persona.
+\subsection{How the same order can affect different patient agents}\label{sec:response}
+We performed a post hoc check that separates response to treatment from response to the offer policy. We set every starting state to active disease with full function. We compared giving intensified versus standard treatment once at baseline. From month 6 onward both groups received S-full advice with the usual 90\% acceptance. We integrated the S1 transitions exactly within each latent stratum. No fitted advisor selected patients for this contrast.
+
+\begin{table}[htbp]
+\caption{Differences at month 24 after changing only the initial order.}
+\label{tab:response}
+\begin{threeparttable}\small
+\begin{tabular}{lllrrr}
+\headrow
+\thead{Recovery}&\thead{Susceptibility}&\thead{Sensitivity}&\thead{Advanced (pp)}&\thead{Function}&\thead{$\boldsymbol{\Bend}$}\\
+Fast&High&High&$-5.52$&$-0.044$&$+0.0327$\\
+Slow&High&High&$-5.52$&$-0.285$&$-0.0452$\\
+Fast&Low&High&$-5.52$&$-0.006$&$+0.0452$\\
+Slow&Low&High&$-5.52$&$-0.158$&$-0.0052$\\
+Fast&High&Low&$-17.25$&$-0.097$&$+0.1020$\\
+Slow&High&Low&$-17.25$&$-0.304$&$+0.0416$\\
+Fast&Low&Low&$-17.30$&$-0.028$&$+0.1214$\\
+Slow&Low&Low&$-17.30$&$-0.160$&$+0.0793$\\
+\hline
+\end{tabular}
+\begin{tablenotes}
+\item Intensified minus standard initial order. Disease differences are in percentage points (pp). Function ranges from 0 to 3. Sensitivity refers to response under standard treatment. Traits were available only to the evaluator.
+\end{tablenotes}
+\end{threeparttable}
+\end{table}
+
+With high susceptibility and high sensitivity, intensification lowered the six-month probability of advanced disease by 5 percentage points and lowered mean function by 0.45 in both recovery groups. At month 24, the disease difference was still similar but the functional deficit was much larger with slow recovery. The composite difference consequently changed sign (Table~\ref{tab:response}). These are consequences of the specified transition model. No data from patients were used to estimate this heterogeneity.
+
+\newpage
+\subsection{One patient, step by step}
+
+Table~\ref{tab:case} follows one patient agent through the loop, with TreatmentRx trained on 4,000 patients. The patient is under 50, with comorbidity, high fitness and high activity. The hidden traits are high tumor sensitivity, high susceptibility and fast recovery. At month 0 the disease is active, and the agent recommends intensifying. By month 6 the disease is controlled but function has fallen, so the agent recommends standard therapy. The clinician declines and intensifies anyway, an order with probability 0.015. At month 12 the agent again recommends standard therapy. At month 18 standard therapy scores higher, but the interval includes zero, and the agent abstains. The patient ends with controlled disease and function 2 of 3, a true benefit of 0.667.
+
+\begin{table}[bt]
+\caption{One patient agent receiving assisted care.}
+\label{tab:case}
+\begin{threeparttable}\setlength{\tabcolsep}{4pt}\small
+\begin{tabular}{rlclll}
+\headrow
+\thead{Month} & \thead{Disease} & \thead{Function} & \thead{Leading action and gain (95\% interval)} & \thead{TreatmentRx says} & \thead{Treatment given}\\
+0 & active & 3 & Intensified, 0.074 (0.038, 0.110) & Recommend intensified & Intensified (followed)\\
+6 & controlled & 2 & Standard, 0.091 (0.050, 0.132) & Recommend standard & Intensified (declined)\\
+12 & controlled & 3 & Standard, 0.057 (0.021, 0.093) & Recommend standard & Standard (usual care)\tnote{a}\\
+18 & controlled & 2 & Standard, 0.071 ($-$0.013, 0.155) & Abstain (equipoise)s & Standard (usual care)\\
+24 & controlled & 2 & \multicolumn{3}{l}{Benefit 0.667; measured as 0.714}\\
+\hline
+\end{tabular}
+\begin{tablenotes}
+\item We chose this illustration because it includes acceptance, override and abstention. It cannot establish performance. Intervals are unwidened sandwich intervals.
+\item \textsuperscript{a}\,The clinician set the recommendation aside, but usual care chose the same treatment.
+\end{tablenotes}
+\end{threeparttable}
+\end{table}
+
+\begin{table}[bt]
+\caption{World S1: how often intensified therapy is chosen, by current state.}
+\label{tab:rule}
+\begin{threeparttable}
+\begin{tabular}{lrrr}
+\headrow
+\thead{Current state} & \thead{Best policy} & \thead{Usual care} & \thead{Simplest rule}\\
+Active, function held & 87--94\% & 75\% & 100\%\\
+Active, function just fell & 60--75\% & 35\% & 100\%\\
+Controlled, function held & 0--1\% & 15\% & 0\%\\
+Controlled, function just fell & 0--5\% & 15\% & 0\%\\
+\hline
+\end{tabular}
+\begin{tablenotes}
+\item The best policy uses the same information as the agent. Ranges span visits. The simplest rule intensifies only for active disease.
+\end{tablenotes}
+\end{threeparttable}
+\end{table}
+
+Omitting persona reduced the optimal policy value by 0.0006. Once disease and function were observed every six months, the history revealed most of what the persona could predict. By our own rule, S1 cannot serve as a fair test of combining learners. We use it to study the system.
+
+\section{Workflow demonstration and sensitivity analyses}\label{app:workflow}
+\subsection{Assisted care beats usual care, though the combination falls short}\label{sec:resB}
+
+In the single full run, the components exchanged 83,004 messages. TreatmentRx learned from 1,000 past patients, advised silently for 2,000, and then entered a simulated trial of 2,000, randomized 1:1 to assisted or usual care. The trial estimated a gain of 0.026 (95\% interval $-0.006$ to 0.057), and the exact gain was 0.008. After two further cohorts of 1,000 in assisted care, with a refit to all records so far after each, the exact gain was 0.021 both times. Usual care already agreed with 79\% of the recommendations in the silent phase, so most of the agent's advice confirmed what would have been done.
+
+Table~\ref{tab:loop} gives the replicated results. The combination beat the best single learner in no more than 3 of 20 cohorts at any size, and on average it was worse. Cross-validation was again optimistic, by 0.085 at $N=300$ and 0.010 at $N=4{,}000$. A post hoc comparison with the CV-chosen learner at $N=1{,}000$ gave no difference ($-0.0006$, SE 0.0047).
+
+The assisted system nonetheless improved on usual care at every size, by 0.0025 at $N=300$ and 0.021 at $N=4{,}000$. The best attainable gain was 0.040. If its leading treatment were always followed, the agent would speak at 8\% of decisions with 300 training patients and 56\% with 4,000. Across fits that spoke, mean agreement with the optimal same-information action ranged from 94\% to 99\%. What it learned is easy to state. In the agent of Table~\ref{tab:case} (one of 20 trained on 4,000 patients), every recommendation was either to intensify active disease or to give standard therapy for controlled disease. When disease was active and function had just fallen, it always abstained. That is the hardest state to judge, and also the one where usual care departs most from the best policy (Table~\ref{tab:rule}).
+
+At $N=4{,}000$, the largest gains went to patients susceptible to toxicity ($+$0.027) and those with sensitive tumors ($+$0.025). This is consistent with the agent mostly preventing intensification that usual care would have given and the patient did not need. The smallest gains went to patients with low sensitivity, low susceptibility and fast recovery, whom usual care already treats nearly correctly.
+
+\begin{table}[bt]
+\caption{Closed loop in world S1: 20 training cohorts per size, all values exact. Usual care has mean benefit 0.599.}
+\label{tab:loop}
+\begin{threeparttable}\setlength{\tabcolsep}{3.2pt}\small
+\begin{tabular}{lrrrr}
+\headrow
+\thead{} & \thead{$\boldsymbol{N=300}$\tnote{a}} & \thead{$\boldsymbol{N=500}$\tnote{a}} & \thead{$\boldsymbol{N=1{,}000}$} & \thead{$\boldsymbol{N=4{,}000}$}\\
+Combination $-$ best learner (SE) & $-$0.017 (0.003) & $-$0.017 (0.005) & $-$0.014 (0.005) & $-$0.002 (0.001)\\
+\quad Cohorts where the combination wins & 0/20 & 1/20 & 3/20 & 3/20\\
+CV optimism (SE) & 0.085 (0.026) & 0.052 (0.013) & 0.031 (0.008) & 0.010 (0.002)\\
+Assisted system $-$ usual care (SE) & $+$0.0025 (0.0007) & $+$0.0044 (0.0010) & $+$0.0074 (0.0009) & $+$0.0209 (0.0009)\\
+\quad Cohorts below usual care & 1/20 & 1/20 & 0/20 & 0/20\\
+Model alone\tnote{a} $-$ usual care (SE) & $+$0.0058 (0.0059) & $+$0.0088 (0.0048) & $+$0.0204 (0.0047) & $+$0.0362 (0.0008)\\
+\quad Cohorts below usual care & 8/20 & 7/20 & 2/20 & 0/20\\
+Recommendations per patient (of 4) & 0.32 & 0.55 & 0.75 & 2.22\\
+\quad Share that are the best action & 93.8\% & 97.9\% & 98.6\% & 99.2\%\\
+Class loss share, mean & 0.2\% & 1.6\% & 0.06\% & 0\%\\
+\quad Worst cohort & 4.0\% & 32.9\% & 1.1\% & 0\%\\
+\hline
+\end{tabular}
+\begin{tablenotes}
+\item SE, standard error over training cohorts. CV optimism equals the cross-validated value of the chosen weights minus their exact value. Recommendations are counted as if the leading treatment were always followed. The best action follows the optimal policy given the same information. Precision averages speaking fits only (15, 19, 19 and 20). Class loss share uses usual care. Sandwich intervals.
+\item \textsuperscript{a}\,Post hoc.
+\end{tablenotes}
+\end{threeparttable}
+\end{table}
+
+\subsection{The abstaining system avoided losses in small cohorts and gave up benefit in large ones}\label{sec:posthoc}
+
+\begin{figure}[bt]
+\centering
+\ifliveplots
+\input{figures/loop}
+\else
+\includegraphics[width=0.94\linewidth]{figures/loop.pdf}
+\fi
+\caption{Exact mean benefit relative to usual care for 20 training cohorts at each size, world S1. Each pair compares following the fitted model at every decision with using it in the assisted system, which permits abstention and assumes 90\% acceptance.}
+\label{fig:abstain}
+\end{figure}
+
+What would have happened had the same fitted combination been followed at every decision? This post hoc comparison gave different answers by training size (Figure~\ref{fig:abstain}).
+
+With 300 or 500 patients, the model alone fell below usual care in 15 of 40 cohorts, by as much as 0.043. The assisted system fell below in 2 of 40, by at most 0.0014. Mean differences were uncertain. The model alone was ahead by 0.003 (SE 0.006) at $N=300$ and by 0.004 (SE 0.004) at $N=500$.
+
+With 1,000 patients, the model alone was ahead by 0.013 (SE 0.004), but 2 of 20 cohorts fell below usual care, one by 0.045. With 4,000, it was ahead in all 20 cohorts, by 0.015 (SE 0.001), and never fell below usual care. There, abstention gave up benefit without preventing any such loss. The two arms also differ in adherence, because the clinician declines 10\% of recommendations. The gap therefore reflects the whole assisted workflow, not abstention alone. Lower acceptance mainly shrinks the effect of advice and seldom reverses its sign. We therefore expected the contrast in the \emph{number} of cohorts below usual care to survive when acceptance was held equal. Study D tests this.
+
+Study D addresses this ambiguity by including a randomized offer policy and matching clinician acceptance.
+
+
+\subsection{Interval sensitivity}\label{sec:resC}
+Study B compared 20 fits per size. The ordinary bootstrap and HC3 met the revised replacement criteria. Pooled class loss shares were 0.26\% and 0.67\%, respectively, versus 0.79\% with the sandwich. The envelope failed on value. Only six fits contributed loss in this screen. Study D failed to confirm a bootstrap advantage. Coverage overall uses usual-care probes with two options, whereas coverage at recommendations uses assisted histories. Both selection and the distribution of histories can affect this comparison. The reference is a fitted contrast, rather than the optimal treatment effect.
+\begin{table}[bt]
+\caption{Four interval methods applied to 20 fresh training cohorts per size in S1.}
+\label{tab:interval}
+\begin{threeparttable}\setlength{\tabcolsep}{3.2pt}\small
+\begin{tabular}{llrrrr}
+\headrow
+\thead{Measure} & \thead{$\boldsymbol N$} & \thead{Sandwich\tnote{a}} & \thead{HC3\tnote{a}} & \thead{Bootstrap} & \thead{Envelope}\\
+Class loss share, mean (worst cohort) & 300 & 1.6\% (17\%) & 1.2\% (14\%) & 0.9\% (12\%) & 0.5\% (6\%)\\
+ & 500 & 1.4\% (29\%) & 1.4\% (29\%) & 0\% (0\%) & 0\% (0\%)\\
+ & 1,000 & 0.1\% (2\%) & 0.1\% (1\%) & 0.2\% (3\%) & 0.1\% (1\%)\\
+ & 4,000 & 0\% & 0\% & 0\% & 0\%\\
+Assisted system $-$ usual care & 300 & $+$0.0023 & $+$0.0019 & $+$0.0026 & $+$0.0014\\
+ & 500 & $+$0.0035 & $+$0.0029 & $+$0.0046 & $+$0.0021\\
+ & 1,000 & $+$0.0086 & $+$0.0083 & $+$0.0090 & $+$0.0046\\
+ & 4,000 & $+$0.0227 & $+$0.0226 & $+$0.0236 & $+$0.0182\\
+Coverage, all / where it recommends & 300 & 94\% / 80\% & 95\% / 84\% & 91\% / 69\% & 95\% / 72\%\\
+ & 4,000 & 97\% / 98\% & 97\% / 98\% & 90\% / 91\% & 97\% / 98\%\\
+\hline
+\end{tabular}
+\begin{tablenotes}
+\item Coverage of the learners' large-sample contrast (a fit to 20,000 patients) by nominal 95\% intervals. No interval carries the uncertainty of choosing the weights or penalties.
+\item \textsuperscript{a}\,Coverage after the 1.25 widening that the decision rule applies.
+\end{tablenotes}
+\end{threeparttable}
+\end{table}
+
+
+\clearpage
+\subsection{E1 pilot sensitivity to the loss threshold}
+We revalued the same 20 development fits at three illustrative cutoffs after confirmation. The mean share depends on the reference and cutoff (Table~\ref{tab:cutoff}). At the original 0.01 cutoff, the maximum LR loss share versus usual care was 15.48\% in an individual pilot fit. These analyses leave the separate confirmation unchanged.
+\begin{table}[htbp]
+\caption{Study E1 pilot. Mean class loss share by loss threshold.}
+\label{tab:cutoff}
+\begin{threeparttable}\small
+\begin{tabular}{llrrr}
+\headrow
+\thead{Policy}&\thead{Reference}&\thead{0.005}&\thead{0.010}&\thead{0.020}\\
+LG&Usual care&0\%&0\%&0\%\\
+LR&Usual care&4.01\%&1.72\%&0.37\%\\
+LG&S-full&99.95\%&98.01\%&62.90\%\\
+\hline
+\end{tabular}
+\begin{tablenotes}
+\item A class counts when its expected $\Bend$ loss reaches the column threshold.
+\end{tablenotes}
+\end{threeparttable}
+\end{table}
+\section{TreatmentRx step by step}\label{app:procedure}
+
+\noindent\textbf{Training}, on completed records:
+\begin{enumerate}
+\item Split patients into five folds (twice in the benchmark worlds).
+\item For each fold, fit every learner on the other folds, working backward from month 24.
+\item Score every candidate weight vector on the held-out patients with equation~\eqref{eq:dr}.
+\item Keep the vector with the highest mean score.
+\item Refit every learner on all patients.
+\item In the closed loop, also record calibration and the number of similar records, and prepare the interval.
+\end{enumerate}
+\textbf{One visit}, for one patient in the closed loop:
+\begin{enumerate}
+\item Check the record. Reject unexpected or hidden fields.
+\item Remove forbidden treatments. If one option remains, return \status{review}.
+\item Compute the weighted contrast and its interval.
+\item If predictions are not calibrated, or fewer than 10 similar records exist, return \status{review}.
+\item If the interval includes zero (after widening, for a sandwich), return \status{equipoise}.
+\item If the lower bound is not above 0.02, return \status{equipoise}.
+\item Otherwise return \status{recommend} with the leading treatment.
+\end{enumerate}
+

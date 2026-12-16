@@ -1,0 +1,194 @@
+\clearpage
+\section{Study C. Ensemble estimation in separate benchmarks}\label{app:bench}
+Study C asks how to select or combine candidate treatment rules. Many estimators exist, including Q-learning \citep{zhao2009}, doubly robust weighted least squares \citep{wallace2015} and direct policy search \citep{zhao2015}. An analyst rarely knows which is right for the disease at hand. Ensembles combine the candidates with weights learned from the data \citep{breiman1996,vanderlaan2007}, and super-learning has been extended to treatment rules \citep{luedtke2016,montoya2023}. In a sequential problem, however, the natural score for choosing weights is an estimate of the policy's value, and such estimates are noisy at realistic sample sizes \citep{jiang2016,gottesman2019}. Selecting the best of many noisy scores favors candidates whose errors happen to be positive \citep{cawley2010,andrews2024}.
+\subsection{Combining learners in benchmark worlds}
+
+Study C tests how TreatmentRx combines learners (layer 2). The learned policy acts at every decision, with no abstention and no clinician. We applied the same combination method to eleven learners in Study C and four in the loop. The eight benchmark worlds are disease-neutral. A biomarker starts with standard deviation 1 and changes at each visit by a prognostic term, a treatment effect $\tau$ that differs by world, and Gaussian noise (Appendix~\ref{app:worlds}). Its value at 24 months is $\Bend$, on a scale unrelated to that of the patient worlds. Training cohorts have $N=1{,}000$ patients, with treatment randomized 1:1 at every visit.
+
+The library holds eleven learners (Appendix~\ref{app:learners}). Eight are linear Q-learners that differ in which variables modify the treatment effect and in how much is shared across stages. The others are a forest Q-learner, a gradient-boosted Q-learner and a doubly robust forest. Weights are chosen from 854 fixed vectors, comprising the 11 single learners, equal weights, 330 pairs and triples, and 512 random draws. Scores come from two repeats of five-fold cross-validation using equation~\eqref{eq:dr}.
+
+Study C1 chose weights with the simulator's truth to estimate the gain available within a finite candidate set. The comparator was the single learner truly best in that dataset, and the chosen weights were valued on separate simulated patients. A world had \emph{headroom} if the mean gain was at least 0.01 and more than two MCSEs above zero. Study C2 learned the weights from data. Its criterion compared the combination with each world's best learner. It required superiority in the four worlds with headroom and non-inferiority, within 0.01, in the other four. All eight one-sided paired tests had to be significant after Holm adjustment at 0.05. The best learner was the one with the highest mean value \emph{after} the run, a demanding comparator that no analyst could have identified in advance. We therefore also report the \emph{CV-chosen learner}, which is the single learner that the same cross-validation would pick. Every policy was valued on 8,000 simulated patients per dataset, with common random numbers.
+
+Study C3 asked why learned weights fall short. For fresh cohorts in four worlds, we compared the cross-validated gain over the CV-chosen learner with the true gain of the same fold-trained policies and with their estimated gain in 8,000 independent patients.
+
+Study C4 tested a revised criterion on new datasets, because beating the best learner in every world is hardly attainable where one learner is already right. First, averaged equally over the eight worlds, the combination must beat each of the eleven learners. Second, against the CV-chosen learner, it must be better in each world with headroom and less than 0.01 worse in each of the others. All 19 one-sided tests must be significant at 0.05. We wrote this criterion after seeing Study C2, and it is easier to meet. The present combination was tested first. If it passed, so was one whose weights minimize a smooth contrast loss \citep{nie2021,kennedy2023} instead of maximizing a noisy value (Appendix~\ref{app:loss}). The 100 to 396 datasets per world gave 90\% planned power for the second part.
+
+We also fixed the reading of C4 before its results. Study C2's averages made the present combination almost certain to pass (probability about 0.997 for the second part), so a pass would be a replication rather than a discovery, and would not replace the failure of C2. We would say that smoother weights help only if they beat the present ones directly, by more than two standard errors. Equal weights would be reported beside both.
+
+\subsection{Combining learners has headroom, but weights chosen by value realize little of it}\label{sec:resA}
+
+We first evaluated combination in isolation. With ideal weights, it clearly beat the best single learner in four of eight worlds, by 0.022 to 0.060 (Figure~\ref{fig:bench}). In the other four, the gain was at most 0.003.
+
+Weights learned from data gained much less. In the four worlds with headroom, the combination beat the world's best learner by 0.004 to 0.029. Against the stricter comparator used for the ceiling, the learner truly best in each dataset, it realized 12\% to 39\% of the possible gain. In the other four it fell 0.009 to 0.016 short, and non-inferiority was not established in any. Four of eight hypotheses were rejected, so \textbf{the criterion was not met}. Losses in individual datasets were common. The combination lost more than 0.02 to the best learner in 12\% to 28\% of datasets, depending on the world.
+
+Against the CV-chosen learner, the picture was more favorable. The combination was better by 0.010 to 0.053 in the worlds with headroom and differed by $-0.005$ to $+0.002$ elsewhere. Simple averaging was also a serious competitor. Equal weights beat learned weights in three worlds, including one with headroom (Table~\ref{tab:bench}). In that same world, stage specialists, a weighted vote over the same learners did better still, by 0.014.
+
+The weights themselves show how little the procedure learned. An equal share would be 0.09. The learner that was best in each world received a mean weight of only 0.05 to 0.22. In the shared world, the learner built around that world's immediate effect received 0.11. The procedure rarely chose a single learner (at most 7\% of datasets in any world). It usually gave real weight to three to five.
+
+\begin{figure}[bt]
+\centering
+\ifliveplots
+\input{figures/benchmark}
+\else
+\includegraphics[width=0.94\linewidth]{figures/benchmark.pdf}
+\fi
+\caption{What combining eleven learners could gain, and what it gained. Ideal weights use the simulator's truth and are not attainable in practice. Their comparator is the learner truly best in each dataset. The world's best learner is the one with the highest mean value in that world. Bars are $\pm1.96$ Monte Carlo standard errors over 20 (C1) or 210 (C2) datasets per world. Training size is 1,000.}
+\label{fig:bench}
+\end{figure}
+
+\begin{table}[bt]
+\caption{Learned combination minus each comparator, mean (MCSE) over 210 datasets per world.}
+\label{tab:bench}
+\begin{threeparttable}
+\begin{tabular}{lrrrrr}
+\headrow
+\thead{World} & \thead{Ceiling (C1)} & \thead{Best learner} & \thead{CV-chosen} & \thead{Equal weights} & \thead{Loss $\boldsymbol{>0.02}$}\\
+Complementary & 0.060 (0.005) & $+$0.029 (0.003) & $+$0.053 (0.003) & $+$0.030 (0.003) & 13\%\\
+Region specialists & 0.032 (0.003) & $+$0.018 (0.002) & $+$0.040 (0.003) & $+$0.051 (0.004) & 12\%\\
+Stage specialists & 0.027 (0.002) & $+$0.004 (0.002) & $+$0.021 (0.003) & $-$0.004 (0.001) & 13\%\\
+Nonlinear & 0.022 (0.003) & $+$0.004 (0.001) & $+$0.010 (0.002) & $+$0.015 (0.002) & 12\%\\
+Shared & 0.001 (0.000) & $-$0.013 (0.001) & $+$0.002 (0.001) & $-$0.006 (0.001) & 28\%\\
+Near ties & 0.001 (0.000) & $-$0.009 (0.001) & $+$0.001 (0.000) & $-$0.000 (0.000) & 21\%\\
+Stage-varying & 0.003 (0.001) & $-$0.016 (0.001) & $-$0.000 (0.001) & $-$0.008 (0.001) & 27\%\\
+Delayed & 0.000 (0.000) & $-$0.011 (0.001) & $-$0.005 (0.001) & $+$0.012 (0.002) & 20\%\\
+\hline
+\end{tabular}
+\begin{tablenotes}
+\item The ceiling is the gain of ideal weights over the learner truly best in each dataset, 20 datasets per world. Its comparator is stricter than the next column's, so the two columns should not be divided. Loss $>0.02$ gives the share of datasets in which the learned combination was more than 0.02 below the best learner. Two of 1,680 datasets (one near-ties, one stage-varying) exceeded a three-MCSE check on the simulated reference value, by 3.07 and $-3.14$ MCSE. Exceedances this size are expected by chance, but the flags are unresolved.
+\end{tablenotes}
+\end{threeparttable}
+\end{table}
+
+\subsection{The shortfall points to noisy scores}
+
+Why would the weights be hard to learn? The score in equation~\eqref{eq:dr} corrects its prediction only along visits where the patient received what the policy would have chosen. With 1:1 treatment, 1 patient in 16 does so at all four visits, about 62 of 1,000, and each of them counts 16 times. The benchmark worlds add noise of standard deviation 0.5 at every visit. Even with a perfect prediction model, one policy's score would then have a standard error of about 0.09 at $N=1{,}000$. The gains at stake are 0.02 to 0.06. Comparing policies on the same patients removes part of this noise, but taking the best of 854 scores turns the rest into optimism.
+
+In the audit, cross-validation overstated the combination's gain in all eight cohorts (Table~\ref{tab:audit}). Its mean error was 0.010 to 0.104, more than five times the true gain in every world. Scoring the same frozen policies on independent patients gave errors of 0.003 to 0.007. Refitting on the full cohort shifted the gain by less than the scoring error in every cohort. The audit sample was eight times larger than the training cohort, so the difference reflects precision as well as selection. This is a diagnosis, not a general estimate.
+
+\begin{table}[bt]
+\caption{Estimated and true gain over the CV-chosen learner, averaged over two cohorts per world.}
+\label{tab:audit}
+\begin{threeparttable}
+\begin{tabular}{lrrrrr}
+\headrow
+\thead{World} & \thead{CV estimate} & \thead{True gain} & \thead{CV error} & \thead{Independent error} & \thead{Refit shift}\\
+Complementary & 0.122 & 0.018 & 0.104 & 0.005 & 0.010\\
+Stage specialists & 0.069 & 0.005 & 0.064 & 0.007 & 0.006\\
+Shared & 0.066 & 0.007 & 0.059 & 0.004 & 0.001\\
+Delayed & 0.012 & 0.002 & 0.010 & 0.003 & 0.004\\
+\hline
+\end{tabular}
+\begin{tablenotes}
+\item True gain uses the fold-trained policies evaluated on 32,000 simulated patients. Errors and shifts are mean absolute values. Independent error uses a doubly robust estimate in 8,000 new patients.
+\end{tablenotes}
+\end{threeparttable}
+\end{table}
+
+\subsection{Smoother weights do better}\label{sec:resD}
+
+\textbf{Both combinations met the revised criterion} (Table~\ref{tab:gate}). Averaged over the eight worlds, the present combination beat every learner, the closest (boosted Q-learning) by 0.026. Against the CV-chosen learner it gained 0.009 to 0.058 in the worlds with headroom and differed by $-0.004$ to $+0.005$ elsewhere. This replicates Study C2; it does not overturn it. The harder comparison did not improve. In the nonlinear and stage-specialist worlds, the small gains over the world's best learner seen in C2 (both 0.004) were no longer clear (0.001 and 0.002, MCSE 0.001 and 0.002).
+
+The loss-based weights beat the present ones directly, by 0.009 on average (standard error 0.0007), which meets the rule fixed in advance. They were clearly better in six worlds and not clearly different in the complementary and near-ties worlds. They halved the CV-chosen learner's mean shortfall from the best possible policy, from 0.050 to 0.025; the present combination's was 0.035. Large losses also became rare. Averaged over worlds, the share of datasets more than 0.02 below the CV-chosen learner fell from 8\% to 1\%.
+
+\begin{table}[bt]
+\caption{Study C4. Mean benefit differences on new datasets (MCSE).}
+\label{tab:gate}
+\begin{threeparttable}
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{lrrrrrr}
+\headrow
+\thead{World} & \thead{$\boldsymbol{R}$} & \thead{Present $\boldsymbol{-}$ CV} & \thead{Loss $\boldsymbol{-}$ CV} & \thead{Equal $\boldsymbol{-}$ CV} & \thead{Loss $\boldsymbol{-}$ present} & \thead{Loss $\boldsymbol{-}$ best}\\
+Complementary & 100 & $+$0.058 (0.005) & $+$0.056 (0.004) & $+$0.027 (0.005) & $-$0.002 (0.004) & $+$0.030 (0.003)\\
+Region specialists & 100 & $+$0.046 (0.005) & $+$0.064 (0.005) & $-$0.011 (0.007) & $+$0.018 (0.002) & $+$0.032 (0.002)\\
+Stage specialists & 253 & $+$0.014 (0.002) & $+$0.026 (0.002) & $+$0.017 (0.002) & $+$0.013 (0.001) & $+$0.014 (0.001)\\
+Nonlinear & 396 & $+$0.009 (0.001) & $+$0.022 (0.001) & $-$0.005 (0.001) & $+$0.013 (0.001) & $+$0.014 (0.001)\\
+Shared & 100 & $+$0.005 (0.002) & $+$0.012 (0.002) & $+$0.009 (0.002) & $+$0.007 (0.001) & $-$0.004 (0.001)\\
+Near ties & 100 & $+$0.002 (0.001) & $+$0.002 (0.001) & $+$0.002 (0.001) & $-$0.000 (0.001) & $-$0.008 (0.001)\\
+Stage-varying & 100 & $-$0.003 (0.002) & $+$0.011 (0.002) & $+$0.006 (0.002) & $+$0.015 (0.002) & $-$0.002 (0.000)\\
+Delayed & 146 & $-$0.004 (0.001) & $+$0.007 (0.001) & $-$0.017 (0.002) & $+$0.011 (0.001) & $-$0.000 (0.000)\\
+Mean & 1,295 & $+$0.016 (0.001) & $+$0.025 (0.001) & $+$0.003 (0.001) & $+$0.009 (0.001) & $+$0.010 (0.000)\\
+\hline
+\end{tabular}
+\begin{tablenotes}
+\item $R$ counts datasets. CV denotes the CV-chosen learner. Present uses the weights with the highest cross-validated value as in Study C2. Loss uses loss-based weights. Equal gives all eleven learners the same weight and was excluded from the criterion. Best denotes the learner with highest mean value in that world, identified after the run. The eight worlds count equally in the mean. All 1,295 datasets completed. Two (one nonlinear, one complementary) exceeded the three-MCSE check on the simulated reference value, by $-3.06$ and $3.16$ MCSE. Up to 10 were allowed in advance.
+\end{tablenotes}
+\end{threeparttable}
+\end{table}
+
+Equal weights remained a serious competitor to the present combination. Learned weights beat them by 0.012 on average but lost to them in the same three worlds as before. They were also no better than a weighted vote over the same learners ($+$0.0005, standard error 0.0008), which the loss-based weights beat by 0.010. The loss-based weights beat equal weights by 0.022 on average and lost to them clearly in none.
+
+Two descriptive results suggest where the improvement comes from. First, the penalty toward equal weights had little impact. Without it, the results were the same to within 0.001 in every world. Removing the penalty changed little in these worlds. Second, the loss was also a better way to pick a \emph{single} learner where no combination was needed. In the worlds without headroom, the learner with the lowest loss beat the CV-chosen one by 0.008 and matched the loss-based combination. In the worlds with headroom, combining added 0.041 to it. Three of five written predictions held. The two that failed concerned that penalty and how often the weights would settle on one learner.
+
+A post hoc check shows how the two criteria differ. Judged on these datasets by C2's original criterion, the present combination would have met two of eight hypotheses. The loss-based one would have met all eight, narrowly in near ties (adjusted $p=0.04$). We did not plan that test, so it needs confirmation.
+
+\section{Benchmark worlds}\label{app:worlds}
+
+Baseline covariates $x,y$ are uniform on $\{-1,-0.5,0.5,1\}$, and the state $z\in\{-1,1\}$ starts at either value with equal probability. The biomarker starts as $B_0\sim N(0,1)$ and evolves as
+\begin{equation}
+B_{t+1}=B_t+0.12x+0.08y+0.15z_t+A_t\,\tau_t(x,y,z_t)+c_t+\varepsilon_t,\qquad \varepsilon_t\sim N(0,0.5^2),
+\end{equation}
+with $P(z_{t+1}=1)=0.5+0.12z_t+0.08x+0.10A_t$. In the near-ties world, the last coefficient is 0.004. The carryover $c_t$ is zero except in the delayed world, where it is $-1.4$ if the previous treatment was 1. Here $\tau_t$ is the immediate effect (Table~\ref{tab:worlds}). The contrast that governs the decision also includes the effect on later visits.
+
+\begin{table}[ht]
+\caption{Immediate treatment effect $\tau_t(x,y,z)$ and optimal value in each world.}
+\label{tab:worlds}
+\begin{threeparttable}
+\begin{tabular}{llr}
+\headrow
+\thead{World} & \thead{Immediate effect} & \thead{Optimal value}\\
+Shared & $0.55x+0.25z$ & 1.024\\
+Stage-varying & $s_t(0.8x+0.35y)+0.15z$, with $s_t=+,-,+,-$ & 1.279\\
+Nonlinear & $1.2xy+0.7(x^2-0.625)+0.2z$ & 1.496\\
+Complementary & $0.8x$ if $x<0$; $1.1yz$ otherwise & 0.863\\
+Delayed & $0.7+0.2x+0.15z$ & 0.700\\
+Near ties & $0.04(0.55x+0.25z)$ & 0.038\\
+Stage specialists & $0.8x+0.3z$ for $t<2$; $1.2xy+0.6(x^2-0.625)-0.2z$ after & 1.359\\
+Region specialists & $-0.9y+0.2z$ if $x<0$; $0.9yz+0.4\,\mathbf 1\{|x|>0.5\}-0.2$ otherwise & 1.427\\
+\hline
+\end{tabular}
+\end{threeparttable}
+\end{table}
+
+\section{Learner library}\label{app:learners}
+
+All learners adjust for the biomarker, $x$, $y$, $z$ and previous treatment. They differ in the variables that modify the treatment effect. Set X is $\{x,z\}$. Set Y is $\{x,y,z,\text{previous treatment}\}$. The quadratic set adds $xy$, $xz$, $yz$, $x^2$ and $y^2$ to Y. \emph{Shared} learners use one contrast for all stages, \emph{pooled} learners penalize departures from a common contrast, and \emph{stage} learners fit each stage separately.
+
+The first seven learners are stage-X, shared-X, stage-Y, shared-Y, pooled-Y, stage-quadratic and a random forest Q-learner. The four added later are shared-quadratic, pooled-quadratic, a gradient-boosted Q-learner, and a doubly robust forest that models the contrast directly. Table~\ref{tab:hyper} gives the settings, which were fixed in advance and not tuned by world.
+
+\begin{table}[ht]
+\caption{Learner settings.}
+\label{tab:hyper}
+\begin{threeparttable}
+\begin{tabular}{>{\raggedright\arraybackslash}p{3.6cm}>{\raggedright\arraybackslash}p{9.2cm}}
+\headrow
+\thead{Component} & \thead{Setting}\\
+Linear learners & Ridge penalty 1; pooled departures from the common contrast penalized at 50. Shared and pooled fits iterate until coefficients change by less than $10^{-7}$ (at most 200 rounds)\\
+Random forest & 64 trees, depth at most 6, at least 15 patients per leaf, all features at each split\\
+Gradient boosting & 200 rounds, learning rate 0.05, at most 15 leaves, at least 20 patients per leaf, L2 penalty 1, no early stopping\\
+Doubly robust forest & Stage-Y outcome model cross-fitted on two halves. The contrast model uses the random forest above\\
+Scoring model $\hat Q_t$ & Linear, separate by treatment, quadratic set plus the biomarker, ridge penalty 1\\
+Closed loop, ridge learners & Penalty 0.1, 1, 10 or 100, chosen at each visit by 5-fold squared error. Intercept and treatment main effect unpenalized\\
+Closed loop, table learner & Cell means by disease, function, recent fall and treatment, shrunk toward the current-state learner with the weight of 10 records\\
+Closed loop, weights & All combinations in steps of 1/4 (35 vectors)\\
+\hline
+\end{tabular}
+\end{threeparttable}
+\end{table}
+
+\section{Loss-based weights}\label{app:loss}
+
+The present combination asks which of 854 policies \emph{looks} best, so a small amount of noise can change the winner. The alternative asks which mixture of learners best \emph{predicts the treatment effect}, a question whose answer changes smoothly with the weights. For each held-out patient and visit, form the doubly robust effect
+\begin{equation}
+\Gamma=\hat\mu_1-\hat\mu_0+\frac{A}{p}\,(\tilde Y-\hat\mu_1)-\frac{1-A}{1-p}\,(\tilde Y-\hat\mu_0),
+\end{equation}
+where $\hat\mu_a$ is the learners' average prediction under treatment $a$, and $p=0.5$ is the probability of treatment 1. $\tilde Y$ is the final benefit, corrected for later treatments that differ from those the combination would have chosen. At the last visit, $\Gamma$ has the true effect as its mean even if $\hat\mu_a$ is wrong. The weights then solve
+\begin{equation}
+\min_{\beta\ge0}\;\sum\Bigl(\Gamma-\textstyle\sum_k\beta_k\hat\tau_k\Bigr)^2+\lambda\sum_k(\beta_k-\bar\beta)^2,\qquad w_k=\beta_k\big/\textstyle\sum_j\beta_j .
+\end{equation}
+
+The first sum runs over held-out patients and visits. The penalty pulls toward equal weights, and $\lambda$ is chosen by cross-validation. The fit is repeated three times, because $\tilde Y$ depends on $\beta$. There are two known limits. The loss rewards accurate effects, not correct decisions near zero. Before the last visit, it is only as good as the combination's own estimate of later care.
+
+Continuation corrections use unnormalized coefficients. Deployment uses normalized weights. The finite candidate screen and simulated evaluation are subject to Monte Carlo error.
+
+\subsection{Nonrandomized development study}\label{app:confound}
+Treatment assignment was then allowed to depend on observed history. All 320 development datasets completed. The prespecified planning calculation required 4,762 datasets against a maximum of 2,500. Confirmation therefore stopped at planning. These data do not establish transportability to observational care.

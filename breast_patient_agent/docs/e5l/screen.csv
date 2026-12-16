@@ -1,0 +1,5 @@
+source,service,arm,reference,progression,function,value,net,groups,e5c_pass,observed_progression,request_access,reach_access,worst_advanced_upper,worst_request_lower,worst_reach_lower,e5d_pass,persistent_upper,persistence,passes,slow_advanced,extended
+fresh,base,HHH,DDD,True,True,True,True,True,True,True,True,True,-0.00012230798104195098,-8.68436416908998e-05,-0.00021547416208680644,True,-0.00026249500888636974,True,True,False,False
+fresh,base,DHH,DDD,True,True,True,True,True,True,True,True,True,-6.736085181248907e-06,-4.984551542031597e-05,-0.00020099801018314518,True,-0.0006452298403356134,True,True,False,False
+fresh,rolling,HHH,DDD,True,True,True,False,True,False,True,True,True,-0.00012461628069974836,-0.00012042829722820812,-0.0002931298754832065,False,-0.00016010016767809086,True,False,False,False
+fresh,rolling,DHH,DDD,True,True,True,False,True,False,True,True,True,-1.9241818389452005e-05,-3.4314315978252546e-05,-0.0002687550811293842,False,-0.0004571742259108447,True,False,False,False

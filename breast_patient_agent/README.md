@@ -7,6 +7,57 @@ plan's working defaults. Nothing here is clinical evidence, every parameter is
 fictional, and nothing is registered as a disease workflow or reachable from
 TreatmentRx serving.
 
+## December 2026 research documents
+
+- [E5q paired trajectories](docs/STUDY_E5Q_RESULTS_20261215.md) · Many early benefits persisted in individual trajectories while other patients lost later access.
+- [Recovery-group pathways and month-6 retraining](docs/STUDY_E5Q_EARLY_RESULTS_20261215.md) · [Main protocol](docs/STUDY_E5Q_PROTOCOL_20261215.md), [reproduction](e5q/README.md) and [supplement guide](e5q_early/README.md)
+
+- [E5p month-6 priority and reassessment capacity](docs/STUDY_E5P_DEVELOPMENT_RESULTS_20261215.md) · Earlier access reduced early progression. No schedule cleared the value and recovery-group checks.
+- [E5p protocol](docs/STUDY_E5P_DEVELOPMENT_PROTOCOL_20261214.md), [decision table](docs/e5p_replay/screen.csv), [figure](docs/E5P_COMPARISON_20261215.png) and [reproduction guide](e5p/README.md)
+
+- [E5o month-18 calibration and factorial replay](docs/STUDY_E5O_DEVELOPMENT_RESULTS_20261214.md) · Forecast errors fell. The protected policies missed the value target.
+- [E5o protocol](docs/STUDY_E5O_DEVELOPMENT_PROTOCOL_20261214.md), [factorial effects](docs/e5o_replay/effects.csv), [figure](docs/E5O_COMPARISON_20261214.png) and [reproduction guide](e5o/README.md)
+
+- [E5n protected scheduling and forecast reliability](docs/STUDY_E5N_DEVELOPMENT_RESULTS_20261213.md) · Both rules passed scheduling checks. The value requirement stopped the fresh experiment.
+- [E5n protocol](docs/STUDY_E5N_DEVELOPMENT_PROTOCOL_20261213.md), [feasibility](docs/e5n_replay/feasibility.csv), [paired outcomes](docs/e5n_replay/rollouts.csv) and [reproduction guide](e5n/README.md)
+- [E5m observable function, reassessment access and progression](docs/STUDY_E5M_DEVELOPMENT_RESULTS_20261213.md)
+- [E5m protocol](docs/STUDY_E5M_DEVELOPMENT_PROTOCOL_20261213.md), [feasibility](docs/e5m_replay/summary.csv), [fresh comparison](docs/e5m/comparison.png) and [reproduction guide](e5m/README.md)
+- [E5l access, progression and recovery differences at months 6, 12 and 18](docs/STUDY_E5L_DEVELOPMENT_RESULTS_20261213.md)
+- [E5l protocol](docs/STUDY_E5L_DEVELOPMENT_PROTOCOL_20261213.md), [selected visit](docs/e5l_replay/selection.json), [fresh comparison](docs/e5l/comparison.png) and [reproduction guide](e5l/README.md)
+- [E5k repeated futures, forecast reliability and recovery subgroups](docs/STUDY_E5K_DEVELOPMENT_RESULTS_20261213.md)
+- [E5k protocol](docs/STUDY_E5K_DEVELOPMENT_PROTOCOL_20261213.md) and [reproduction guide](e5k/README.md)
+- [E5j partial progression protection at month 6](docs/STUDY_E5J_DEVELOPMENT_RESULTS_20261213.md)
+- [E5j protocol](docs/STUDY_E5J_DEVELOPMENT_PROTOCOL_20261213.md), [replay decision](docs/e5j_replay/decision.json) and [reproduction guide](e5j/README.md)
+- [E5i progression protection at months 6, 12 and 18](docs/STUDY_E5I_DEVELOPMENT_RESULTS_20261213.md)
+- [E5i protocol](docs/STUDY_E5I_DEVELOPMENT_PROTOCOL_20261213.md), [reproduction and exports](e5i/README.md)
+- [E5h month-12 protection and month-18 replay](docs/STUDY_E5H_DEVELOPMENT_RESULTS_20261213.md)
+- [E5h protocol](docs/STUDY_E5H_DEVELOPMENT_PROTOCOL_20261213.md), [reproduction and exports](e5h/README.md)
+- [E5g joint protection and month-6 versus month-12 timing](docs/STUDY_E5G_DEVELOPMENT_RESULTS_20261212.md)
+- [E5g protocol](docs/STUDY_E5G_DEVELOPMENT_PROTOCOL_20261212.md), [reproduction and exports](e5g/README.md)
+- [E5f feasibility at months 6 and 12, paired comparisons with E5d and E5e](docs/STUDY_E5F_DEVELOPMENT_RESULTS_20261212.md)
+- [E5f protocol](docs/STUDY_E5F_DEVELOPMENT_PROTOCOL_20261212.md), [reproduction and exports](e5f/README.md)
+- [E5e results and paired comparisons with E5c and E5d](docs/STUDY_E5E_DEVELOPMENT_RESULTS_20261212.md)
+- [E5e buffer protocol](docs/STUDY_E5E_BUFFER_PROTOCOL_20261212.md), [trajectory protocol](docs/STUDY_E5E_DEVELOPMENT_PROTOCOL_20261212.md) and [reproduction guide](e5e/README.md)
+- [Study E5d results and comparison with E5c](docs/STUDY_E5D_DEVELOPMENT_RESULTS_20261212.md)
+- [E5d subgroup access protocol](docs/STUDY_E5D_DEVELOPMENT_PROTOCOL_20261212.md) and [reproduction guide](e5d/README.md)
+- [E5b decision memo](docs/STUDY_E5B_DECISIONS_20261212.md) and [E5c development results](docs/STUDY_E5C_DEVELOPMENT_RESULTS_20261212.md)
+- [E5c protocol](docs/STUDY_E5C_DEVELOPMENT_PROTOCOL_20261212.md) and [workflow audit and reproduction guide](e5c/README.md)
+- [Study E5b results and the functional trade-off](docs/STUDY_E5B_DEVELOPMENT_RESULTS_20261212.md)
+- [E5b protocol](docs/STUDY_E5B_DEVELOPMENT_PROTOCOL_20261212.md), [reproduction guide](e5b/README.md) and [workflow data requirements](docs/E5B_WORKFLOW_DATA_20261212.md)
+- [Study E5 development results and proposed head-to-head comparison](docs/STUDY_E5_DEVELOPMENT_RESULTS_20261212.md)
+- [Study E5 reassessment protocol](docs/STUDY_E5_DEVELOPMENT_PROTOCOL_20261212.md) and [reproduction guide](e5/README.md)
+- [Study E4 results and proposed next experiment](docs/STUDY_E4_DEVELOPMENT_RESULTS_20261212.md)
+- [Study E4 development protocol](docs/STUDY_E4_DEVELOPMENT_PROTOCOL_20261212.md) and [reproduction guide](e4/README.md)
+- [Post-E1 development results and decision checklist](docs/FOLLOWUP_RESULTS_20261212.md)
+- [Reproduction guide for timing, information, LS-11 and patient choice experiments](followup/README.md)
+- [Study E1 confirmation results and next experiment](docs/STUDY_E1_CONFIRMATION_RESULTS_20261212.md)
+- [Frozen protocol for the independent 100-cohort confirmation](docs/STUDY_E1_CONFIRMATION_PROTOCOL_20261212.md)
+- [Project review and interpretation](../docs/TREATMENTRX_PROJECT_REVIEW_20261212.md)
+- [Study E1 development results, plots and confirmation sizing](docs/STUDY_E1_DEVELOPMENT_PILOT_20261212.md)
+- [Study E1 implementation and reproduction instructions](selection_timing/README.md)
+- [Study E1 plan for separating treatment selection from recommendation timing](docs/TREATMENT_SELECTION_AND_TIMING_PLAN_20261212.md)
+- [Real-data sources, inspected fields and access routes](docs/REAL_DATA_SOURCES_20261212.md)
+
 ## Contents
 
 ```text

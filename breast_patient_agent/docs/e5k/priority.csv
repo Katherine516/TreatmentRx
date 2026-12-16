@@ -1,0 +1,13 @@
+source,service,arm,reference,progression,persistence,function,net,request_access,reach_access,passes
+e5i,base,KHH,HHH,True,False,False,False,True,True,False
+e5i,base,JHH,HHH,True,False,False,False,True,True,False
+e5j,base,KHH,HHH,True,False,False,False,True,True,False
+e5j,base,JHH,HHH,True,False,False,False,True,True,False
+all,base,KHH,HHH,True,False,False,False,True,True,False
+all,base,JHH,HHH,True,False,False,False,True,True,False
+e5i,rolling,KHH,HHH,True,False,False,False,True,True,False
+e5i,rolling,JHH,HHH,True,False,False,False,True,True,False
+e5j,rolling,KHH,HHH,True,False,False,False,True,True,False
+e5j,rolling,JHH,HHH,True,False,False,False,True,True,False
+all,rolling,KHH,HHH,True,False,False,False,True,True,False
+all,rolling,JHH,HHH,True,False,False,False,True,True,False

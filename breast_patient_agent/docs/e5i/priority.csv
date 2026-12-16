@@ -1,0 +1,7 @@
+service,arm,reference,progression,persistence,function,net,request_access,reach_access,passes
+base,KHH,HHH,True,False,False,False,True,True,False
+instant,KHH,HHH,True,False,False,False,True,True,False
+no_hazard,KHH,HHH,False,False,False,False,True,True,False
+slow,KHH,HHH,True,False,False,False,True,True,False
+high_hazard,KHH,HHH,True,False,False,False,True,True,False
+rolling,KHH,HHH,False,False,False,False,True,True,False

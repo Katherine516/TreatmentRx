@@ -1,0 +1,9 @@
+# E5q supplement · Month-6 optimizer stability
+
+15 December 2026. Exploratory extension after the [original replay](STUDY_E5Q_RESULTS_20261215.md) and terminal refit. Keep E5p's screens unchanged. Use the archived populations only.
+
+Before rerunning month-6 choices, fix both quotas (1,667 and 1,767), both service settings and the two 40,000-history objective fits 201212000 and 211212000 already used for the terminal diagnostic. Keep the original local protections, eligibility, ties, forecast continuation and search. Reuse archived original CW (191212000) and oldest-first requests after checking common inputs. DCW and DDD have identical first actions. Reoptimize each queue once per fit. No post-month-6 assignment enters this diagnostic.
+
+Compute slot overlap, additions shared with original CW outside oldest first, windows with positive gain, sum of forecast gains over oldest first divided by the corresponding H gain, and LP upper bound on that same scale. Score every choice with every objective to assess sensitivity to scoring versus assignment. The unchanged activity test requires a positive aggregate H denominator, at least 10% of H, gains in half the cohorts and movement of at least 1% of slots. Check the 36 and all 40. This diagnostic cannot change original eligibility.
+
+Pair three futures to the first observed state at month 12. Compare advancement, function, service completions and changed orders versus same-quota D and original CW. Report progression by recovery group and signed slow minus fast gap. Also compare shifted minus original capacity at each fit. Average futures within cohort then estimate means and descriptive unadjusted 95% t intervals by service on the 36, four and 40. Assess outcome differences only after freezing decisions. Compare the original contrasts against archived estimates. This local check cannot evaluate new month-24 policies or resolve training uncertainty with two shared refits.

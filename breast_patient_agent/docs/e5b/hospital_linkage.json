@@ -1,0 +1,26 @@
+{
+  "counts": {
+    "both_links": 3800,
+    "lab_missing_key_or_time": 637,
+    "lab_rows": 3003,
+    "new_medication_orders": 15278,
+    "orders_with_earlier_administration": 57
+  },
+  "doi": "10.13026/dp1f-ex47",
+  "hashes": {
+    "d_labitems": "72ea5f020469fd24543bd98ab3bd0a4f645a5a4b7802d9d52af20d736f9d76db",
+    "emar": "f14a4b5597abcc2e8d62d291c7839347ef6260d4c548ea534ab62df6b2f49adc",
+    "labevents": "d51a4cf1ea63245abe7d544b0d50a928e9ee2ec5eb9a5ce85500aed0bd6c6dfc",
+    "poe": "bf850e1519f2c3df8c706dc5e2afcb83e86e1d6e4afd7c01426b6b07d25cfeef"
+  },
+  "median_minutes": {
+    "lab_age": 483.0083333333333,
+    "lab_to_storage": 74.0,
+    "order_to_administration": 196.25
+  },
+  "orders_in_scope": 15278,
+  "orders_with_administration": 5155,
+  "orders_with_prior_lab": 11026,
+  "source": "https://physionet.org/files/mimic-iv-demo/2.2/hosp/",
+  "use": "Hospital linkage test only. No oncology calibration."
+}

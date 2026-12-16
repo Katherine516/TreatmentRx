@@ -1,0 +1,6 @@
+patient,decision,window,arrival,deadline,urgency,decided,ordered,received,request_status,requested,repeated,released,extra_visits,reference_agrees
+p1,v1,a,80,135,discretionary,130,132,140,complete,100,110,120,1,1
+p2,v1,a,90,145,discretionary,140,144,,failed,100,,,0,
+p3,v1,b,180,240,discretionary,245,,,none,,,,,
+p4,v1,b,155,230,urgent,168,175,191,none,,,,,
+p5,v1,a,102,145,discretionary,118,,,unknown,,,,,

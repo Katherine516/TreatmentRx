@@ -1,0 +1,246 @@
+\section{The TreatmentRx decision agent}\label{sec:agent}
+
+\subsection{The decision problem}
+
+A patient is seen at months 0, 6, 12, 18 and 24. At each of the first four visits, $t=0,\dots,3$, a binary treatment $A_t\in\{0,1\}$ is chosen given the observed history $H_t$, which includes earlier treatments and all observations available by that visit. The outcome is a benefit score at 24 months, $\Bend$, with higher values better. There is no death, censoring or intermediate reward at this stage of the work. A policy $\pi$ maps each history to a treatment, and its value is $V(\pi)=E\{\Bend(\pi)\}$, the mean benefit if everyone were treated by $\pi$.
+
+The decisions are linked. The learning target assumes optimal continuation. Evaluation instead follows the specified future offer, acceptance and fallback rules. A treatment given now changes the disease and function that the next decision must work with. TreatmentRx therefore asks, at each visit, which treatment leads to the higher benefit at 24 months if all later decisions are made well. With $Q_t(h,a)$ the expected benefit of giving $a$ at history $h$ and continuing optimally, the answer is the sign of the treatment contrast
+\begin{equation}
+\tau_t(h)=Q_t(h,1)-Q_t(h,0).
+\end{equation}
+
+\subsection{What TreatmentRx does at a visit}
+
+TreatmentRx is organized in six layers (Figure~\ref{fig:rx}).
+\begin{enumerate}
+\item \textbf{Data.} Check the incoming record and build the history. A record with an unexpected field, or one that names a hidden quantity, is rejected.
+\item \textbf{Estimation.} Score each treatment with every learner, combine the scores with the learned weights, and attach an interval to the contrast.
+\item \textbf{Decision.} Recommend a treatment or abstain, using the rule in Section~\ref{sec:rule}.
+\item \textbf{Safety.} Remove treatments that a hard rule forbids. In the loop this happens \emph{before} treatments are compared, so a forbidden treatment can never be recommended, however well it scores.
+\item \textbf{Rendering.} Write a one-line summary with the estimate and its interval. The text is generated from a template.
+\item \textbf{Feedback.} Store the record, the recommendation, the treatment given and the outcome. These become training data for the next refit.
+\end{enumerate}
+Layers 1 to 5 run at every visit and change nothing in the model. The workflow demonstration refits between cohorts. In the comparative studies each trained model stays fixed throughout evaluation. Runs are seeded, so the same record and model always give the same recommendation.
+
+The framework began as a rheumatoid arthritis prototype, which is now kept only as a legacy reference. The agent in this paper uses that prototype's decision layer without modification. Its intake, learners and safety rules are specific to the simulation.
+
+\begin{figure}[bt]
+\centering
+\begin{tikzpicture}[
+  font=\scriptsize,
+  box/.style={draw=cgray, rounded corners=2pt, align=center, inner sep=3.5pt, minimum height=1.2cm, text width=2.65cm, execute at begin node={\hyphenpenalty=10000 }, fill=white},
+  gate/.style={box, draw=cblue, line width=.9pt},
+  res/.style={box, minimum height=.75cm, fill=black!6, draw=none, text width=2.65cm},
+  lab/.style={font=\scriptsize, text=black!75},
+  arr/.style={-{Stealth[length=4.5pt]}, line width=.7pt, draw=black!70}]
+\node[box] (a) {\textbf{Read the record}\\ history up to this visit};
+\node[box, right=.65cm of a] (b) {\textbf{Apply safety rules}\\ drop forbidden treatments};
+\node[box, right=.65cm of b] (c) {\textbf{Score treatments}\\ each learner estimates 24-month benefit};
+\node[box, right=.65cm of c] (d) {\textbf{Combine}\\ weighted contrast and its interval};
+\node[gate, below=.75cm of d] (g1) {\textbf{Can it judge?}\\ calibrated, enough similar records, two options};
+\node[gate, left=.65cm of g1] (g2) {\textbf{Is one better?}\\ interval excludes zero};
+\node[gate, left=.65cm of g2] (g3) {\textbf{By enough?}\\ lower bound above 0.02};
+\node[res, left=.65cm of g3, fill=cblue!14] (rec) {\status{recommend}\\ the leading treatment};
+\node[res, below=.6cm of g1] (rev) {\status{review}\\ no recommendation};
+\node[res, text width=5.9cm, below=.6cm of g2, xshift=-1.78cm] (eq) {\status{equipoise}\\ no recommendation};
+\draw[arr] (a)--(b); \draw[arr] (b)--(c); \draw[arr] (c)--(d); \draw[arr] (d)--(g1);
+\draw[arr] (g1)-- node[lab, above] {yes} (g2);
+\draw[arr] (g2)-- node[lab, above] {yes} (g3);
+\draw[arr] (g3)-- node[lab, above] {yes} (rec);
+\draw[arr] (g1)-- node[lab, right] {no} (rev);
+\draw[arr] (g2.south)-- node[lab, right] {no} (g2.south |- eq.north);
+\draw[arr] (g3.south)-- node[lab, left] {no} (g3.south |- eq.north);
+\end{tikzpicture}
+\caption{TreatmentRx at one visit. The top row shows how a record becomes an estimate. The advisor speaks only when all three checks in the bottom row pass. Otherwise, the clinician proceeds as usual.}
+\label{fig:rx}
+\end{figure}
+
+\subsection{How TreatmentRx combines learners}
+
+Each learner estimates the contrasts by working backward from the outcome. It first models $\Bend$ from the last visit's history and treatment. It then takes the predicted benefit of the better treatment at that visit as the target for the visit before, and so on to month 0. Learners that share information across visits fit them jointly. Learners differ in which parts of the history they use and how flexibly.
+
+Given $K$ fitted learners with contrasts $\hat\tau_{k,t}$, the combination favors treatment 1 when the weighted contrast is positive:
+\begin{equation}
+\pi_w(h_t)=\mathbf 1\Bigl\{\textstyle\sum_{k=1}^{K} w_k\,\hat\tau_{k,t}(h_t)>0\Bigr\},\qquad w_k\ge 0,\quad \textstyle\sum_k w_k=1 .
+\label{eq:stack}
+\end{equation}
+One set of weights serves all four visits. Putting all the weight on one learner is allowed, so the procedure may also choose a single learner.
+
+The weights are chosen by cross-validation. Each candidate is scored on held-out patients with a sequential doubly robust estimate of the value of its policy \citep{jiang2016}. Starting from $\hat V_4=\Bend$ and working backward,
+\begin{equation}
+\hat V_t=\hat Q_t\{H_t,\pi(H_t)\}+\frac{\mathbf 1\{A_t=\pi(H_t)\}}{p_t(A_t\mid H_t)}\bigl\{\hat V_{t+1}-\hat Q_t(H_t,A_t)\bigr\},
+\label{eq:dr}
+\end{equation}
+where $p_t$ is the probability of the treatment actually given and $\hat Q_t$ is an auxiliary outcome model. The first term is a prediction. The second corrects it wherever the patient received the treatment the policy would have chosen. The candidate with the highest mean $\hat V_0$ is selected, and the learners are then refitted on all patients. In the benchmark worlds, $\hat Q_t$ is fitted separately for each candidate policy. In the closed loop, one history-based learner serves for all candidates. Appendix~\ref{app:procedure} lists the steps in order.
+
+\paragraph{What must hold.} Learning from records in this way rests on three assumptions, which the main S1 experiments satisfy by construction.
+\begin{itemize}
+\item \emph{Consistency.} The recorded treatment is the one the patient received, and one patient's treatment does not affect another.
+\item \emph{No unmeasured confounding.} Given the recorded history, the choice of treatment does not depend on anything else that predicts the outcome. Hidden traits drive outcomes in the patient world, but the clinician never sees them.
+\item \emph{Positivity.} Every treatment being compared had a real chance of being given. The probability is 0.5 in the benchmark worlds and at least 0.15 under usual care in the loop. It can fall to 0.015 in records from assisted care, when the clinician declines a recommendation. Advanced disease permits only one treatment, so nothing is compared there.
+\end{itemize}
+Real records guarantee none of these. A separate development study examines the second and third assumptions (Appendix~\ref{app:confound}).
+
+\subsection{When the agent speaks}\label{sec:rule}
+
+Let $a^\ast$ be the permitted treatment with the highest combined score. The agent returns \status{recommend} only if the answer to each of three questions is yes.
+\begin{enumerate}
+\item \textbf{Can it judge this patient?} We sort held-out predictions of the terminal outcome for the action actually taken at the last visit into ten roughly equal groups. The mean absolute difference between group mean prediction and group mean measured outcome, weighted by group size, must be at most 0.05. This is one check per fit. It does not test calibration of individual action contrasts. At least 10 training records must match the patient's visit, disease status, function, and whether function has just fallen. This count pools actions. At least two permitted treatments must remain to compare. If not, the status is \status{review}.
+\item \textbf{Is one treatment better?} The nominal 95\% interval for $a^\ast$ against each alternative, adjusted for the number of comparisons, must exclude zero. If not, the status is \status{equipoise}.
+\item \textbf{Is it better by enough?} The smallest lower bound must exceed a minimum worthwhile benefit $\delta$. We use $\delta=0.02$, an illustrative value. If not, the status is again \status{equipoise}.
+\end{enumerate}
+A fourth status, \status{blocked}, is reserved for records that fail data checks and does not arise in these simulations. With two treatments there is one comparison, so no adjustment is needed.
+
+Abstaining does not mean recommending standard therapy. It means that the agent names no treatment and leaves the decision to the clinician.
+
+\subsection{How the interval is built}\label{sec:interval}
+
+Let $\hat\tau_w=\sum_k w_k\hat\tau_k$ be the combined contrast at a visit. Two intervals matter in this paper.
+\begin{itemize}
+\item \textbf{Sandwich.} $\hat\tau_w\pm1.96\sum_k w_k\,\widehat{\mathrm{SE}}_k$, where $\widehat{\mathrm{SE}}_k$ is learner $k$'s robust standard error. Adding the standard errors gives an upper bound that is exact only if the learners' errors move together. Each $\widehat{\mathrm{SE}}_k$, however, treats the estimated later-visit values as fixed, which can understate uncertainty.
+\item \textbf{Bootstrap.} Whole patients are resampled 100 times and the learners are refitted from the last visit back. With $q_{.025}$ and $q_{.975}$ the quantiles of the resampled contrasts, the interval is $(2\hat\tau_w-q_{.975},\;2\hat\tau_w-q_{.025})$. This is the basic, or reflected, bootstrap interval. The weights and penalties are held fixed.
+\end{itemize}
+
+For the sandwich, question 2 requires separation after widening the interval by a factor of 1.25. Question 3 uses the unwidened bound. The factor was set for the earlier arthritis prototype, where the sandwich captured 0.88 of the true spread. That implies a factor of 1.14; the bootstrap suggested about 1.20, and the value was rounded up. It was not tuned for the patient world, and at the two worst decision points we examined there, the factors needed were 1.20 and 1.37.
+
+The bootstrap interval is not widened. Question 2 is then redundant, because a lower bound above 0.02 is also above zero. With the sandwich, question 2 adds something only when the unwidened half-width exceeds 0.08, which happens mainly in small cohorts. Study A used the sandwich. The bootstrap became the default after Study B.
+
+\section{The patient agents and the closed loop}\label{sec:patients}
+
+\subsection{What a patient agent is}
+
+A patient agent is a simulated person who carries a persona and hidden traits, responds to each treatment, and reports what a care record would show (Figure~\ref{fig:patient}). It has three parts.
+\begin{itemize}
+\item \textbf{Persona.} Age band, comorbidity, fitness, physical activity, social support and symptom-reporting style. The attributes are drawn together, so that older patients carry more comorbidity and fitter patients are more active. No attribute encodes race or ethnicity.
+\item \textbf{Hidden traits.} Tumor sensitivity, susceptibility to toxicity, and speed of recovery. Age and comorbidity raise susceptibility. Fitness and activity speed recovery. Tumor sensitivity is drawn independently of the persona, so lifestyle cannot act on the tumor. The traits never change and are never shown to the agent or the clinician.
+\item \textbf{Clinical state.} Disease (controlled, active or advanced) and physical function (0 to 3), updated every six months.
+\end{itemize}
+Two patients with the same record can therefore respond differently, because their traits differ. History is informative because a patient whose function fell under intensified therapy is more likely to be susceptible.
+
+In the main experiments patient agents follow all orders and report disease and function without error. Visible support has no direct effect on transitions. Reporting style is hidden and inactive. Explicit probability tables govern responses. Section~\ref{sec:next} describes a separate refusal experiment.
+
+\begin{figure}[bt]
+\centering
+\begin{tikzpicture}[
+  font=\scriptsize,
+  seen/.style={draw=corange, line width=.9pt, rounded corners=2pt, align=center, inner sep=3.5pt, minimum height=1cm, text width=2.5cm, execute at begin node={\hyphenpenalty=10000 }, fill=white},
+  hid/.style={seen, draw=black!55, dashed, line width=.7pt},
+  trt/.style={seen, draw=cblue},
+  lab/.style={font=\scriptsize, text=black!75, align=center},
+  arr/.style={-{Stealth[length=4.5pt]}, line width=.7pt, draw=black!70}]
+\node[hid] (t0) at (3.5,0) {\textbf{tumor sensitivity}\\ pure chance};
+\node[hid] (t1) at (3.5,-2.3) {\textbf{susceptibility}\\ to toxicity};
+\node[hid] (t2) at (3.5,-3.6) {\textbf{recovery}\\ speed};
+\node[seen] (p1) at (0,-2.3) {\textbf{persona}\\ age, comorbidity};
+\node[seen] (p2) at (0,-3.6) {\textbf{persona}\\ fitness, activity, age};
+\node[seen] (d) at (7.6,0) {\textbf{disease}\\ six months later};
+\node[trt] (a) at (7.6,-1.48) {\textbf{treatment given,}\\ current disease and function};
+\node[seen] (f) at (7.6,-2.95) {\textbf{function}\\ six months later};
+\node[seen, text width=2cm] (b) at (11.2,-1.48) {\textbf{benefit}\\ at 24 months};
+\draw[arr] (p1)--(t1); \draw[arr] (p2)--(t2);
+\draw[arr] (t0)--(d);
+\draw[arr] (t1.east)--([yshift=1.5mm]f.west); \draw[arr] (t2.east)--([yshift=-1.5mm]f.west);
+\draw[arr] (a)--(d); \draw[arr] (a)--(f);
+\draw[arr] (d.east)--([yshift=1.5mm]b.west); \draw[arr] (f.east)--([yshift=-1.5mm]b.west);
+\end{tikzpicture}
+\caption{Inside a patient agent, over one six-month interval. Solid boxes denote recorded variables and dashed boxes denote hidden traits. The step repeats four times, and benefit is read from the last state. How much intensified therapy helps the disease depends on tumor sensitivity. How much function it costs depends on susceptibility, and whether that loss lasts depends on recovery speed.}
+\label{fig:patient}
+\end{figure}
+
+\subsection{What happens between visits}
+
+After each order, the patient agent moves forward six months in two steps. Disease and function updates are conditionally independent given the starting state, traits and treatment.
+\begin{enumerate}
+\item \textbf{Disease.} Controlled disease may relapse. Active disease may come under control, stay active or become advanced. Advanced disease is permanent. Sensitivity denotes response under standard treatment. For active disease, intensification raises the assumed probability of control from 0.50 to 0.70 in the high stratum and from 0.15 to 0.45 in the low stratum. The larger increment in the low stratum is a design assumption.
+\item \textbf{Function.} Function may fall by one level, because of toxicity or uncontrolled disease. Intensified therapy makes a fall more likely, most of all in susceptible patients. If function does not fall, it may recover by one level, usually in fast recoverers.
+\end{enumerate}
+Intensifying thus trades disease control against function, and the relative value of the actions depends on traits hidden from the advisor. At 24 months the patient agent's benefit is
+\begin{equation}
+\Bend=\frac{f_{24}}{3}\,\max\bigl(0,\,1-0.5\,d_{24}\bigr),
+\end{equation}
+where $f_{24}$ is function and $d_{24}$ is 0, 1 or 2 for controlled, active or advanced disease. Full function with controlled disease scores 1, active disease halves the score, and advanced disease scores 0. The measured value adds Gaussian error (standard deviation 0.05). Appendix~\ref{app:development} gives the transition probabilities and a matched comparison of initial orders.
+
+On this scale, the agent's threshold of 0.02 is small but not trivial. It is the mean gain if 6 in 100 patients kept one more level of function with controlled disease. It is also the gain if 4 in 100 moved from active to controlled disease at full function. These are translations of a synthetic score, not statements about clinical importance.
+
+This is world S1, which the closed loop uses. Two earlier families have two decisions, treatment intensity before surgery and adjuvant escalation after it. The W worlds include variants with misread scans and missed treatment, and the H worlds strengthen the benefit and harm of escalation. They informed early model development and are excluded from the primary comparisons.
+
+\subsection{How the two agents interact}
+
+\begin{figure}[bt]
+\centering
+\begin{tikzpicture}[
+  font=\footnotesize,
+  box/.style={draw=cgray, rounded corners=2pt, align=center, inner sep=5pt, minimum height=1.35cm, text width=3.7cm, execute at begin node={\hyphenpenalty=10000 }, fill=white},
+  lab/.style={font=\scriptsize, align=center, text=black!75},
+  arr/.style={-{Stealth[length=5pt]}, line width=.7pt, draw=black!70}]
+\node[box, draw=cblue, line width=1pt] (agent) {\textbf{TreatmentRx agent}\\ recommends or abstains};
+\node[box, right=3.4cm of agent] (clin) {\textbf{Clinician}\\ follows a recommendation with probability 0.9};
+\node[box, draw=corange, line width=1pt, below=1.75cm of clin] (pat) {\textbf{Patient agents}\\ respond to the treatment given};
+\node[box, dashed, below=1.75cm of agent] (eval) {\textbf{Evaluator}\\ uses latent states to value policies};
+\draw[arr] (agent) -- node[lab, above] {2. recommendation\\ or abstention} (clin);
+\draw[arr] ([xshift=8mm]clin.south) -- node[lab, right] {3. order and\\ receipt in S1} ([xshift=8mm]pat.north);
+\draw[arr] ([xshift=-8mm]pat.north) -- node[lab, left] {1. observation} ([xshift=-8mm]clin.south);
+\draw[arr] ([yshift=-1mm]pat.north west) -- node[lab, sloped, above] {1. observation} node[lab, sloped, below] {4. outcome, month 24} ([yshift=1mm]agent.south east);
+\draw[arr, dashed] ([yshift=-3mm]pat.west) -- node[lab, below] {truth (evaluation only)} ([yshift=-3mm]eval.east);
+\end{tikzpicture}
+\caption{The closed loop. Messages 1 to 3 repeat at months 0, 6, 12 and 18. Hidden traits reach only the evaluator, and nothing the evaluator computes returns to the agent.}
+\label{fig:loop}
+\end{figure}
+
+At each visit, three messages pass between the components (Figure~\ref{fig:loop}). The patient agent sends an \emph{observation}. TreatmentRx answers with a \emph{recommendation} or an abstention. The clinician issues an \emph{order}, and the patient agent responds to the treatment received, which equals the order in S1. A fourth message, the \emph{outcome}, follows at month 24. Table~\ref{tab:sees} lists what each component can see.
+
+\begin{table}[bt]
+\caption{Who sees what in the closed loop.}
+\label{tab:sees}
+\begin{threeparttable}
+\begin{tabular}{lccc}
+\headrow
+\thead{Information} & \thead{TreatmentRx} & \thead{Clinician} & \thead{Evaluator}\\
+Persona, except reporting style & yes & yes\tnote{a} & yes\\
+Disease, function and treatments so far & yes & yes & yes\\
+TreatmentRx's recommendation & yes & yes & yes\\
+Probability of each past order & when refitting & yes & yes\\
+Measured benefit at 24 months & when refitting & no & yes\\
+Hidden traits and error-free benefit & no & no & yes\\
+\hline
+\end{tabular}
+\begin{tablenotes}
+\item \textsuperscript{a}\,Available to the clinician, but the usual-care rule uses only disease and function.
+\end{tablenotes}
+\end{threeparttable}
+\end{table}
+
+The clinician is a fixed rule. \emph{Usual care} intensifies with probability 0.75 when disease is active, 0.35 when it is active and function has just fallen, and 0.15 when it is controlled. \emph{Assisted care} follows a recommendation with probability 0.9. When the clinician declines it, or when the agent abstains, usual care applies. The simulation permits only standard treatment once disease becomes advanced. Only one option then remains, so the agent returns \status{review}.
+
+The loop closes at two speeds. Within a patient, each treatment changes the state on which the next recommendation is based. Between cohorts, completed records return to TreatmentRx, which refits its learners and weights.
+
+\subsection{How policies are valued}
+
+Disease and function are observed without error in S1, so the set of possible histories is finite. The evaluator walks through all of them, about 220,000 in total, and asks the policy what it would do at each. It weights each path by its probability for every combination of persona and traits. The result is the exact mean benefit, with no simulation error. The assisted system can be valued in the same way, because the agent and the clinician both act on the observed history alone. Two checks support the calculation. Backward and forward versions agree to about $10^{-14}$. In a test with 2,000 patient agents, the message-passing loop agreed with its exact value within four MCSEs.
+
+
+For each fit let $d_c$ be expected $\Bend$ under the evaluated policy minus expected $\Bend$ under a reference within class $c$. Classes combine the visible baseline persona and hidden traits. We integrate over initial states and subsequent paths. With population weights $p_c$, define
+\[
+  \Delta=\sum_c p_c d_c,\qquad M=\sum_c p_c\,\mathbf 1\{d_c\leq-0.01\}.
+\]
+A fit underperforms if $\Delta<-10^{-9}$. We report the mean of $\min(\Delta,0)$ across all fits as signed shortfall and the minimum $\Delta$ as the worst fit. $M$ is the population share with material expected loss, abbreviated class loss share. It is a property of class means. Individual adverse events cannot be inferred from it. The 0.01 loss threshold and 0.02 recommendation threshold serve different purposes and have no clinical validation.
+
+\section{Study design}
+We distinguish aims, data generation, estimands, methods and performance measures following the ADEMP framework \citep{morris2019}. Each comparison pairs policies within a training fit. Exact evaluation in S1 removes assessment sampling error conditional on that fit. Variation across cohorts includes uncertainty in learning and excludes uncertainty about the design of S1.
+
+\subsection{Development and prespecification}
+Study A tests the whole loop in world S1. Each training cohort consisted of patient agents treated by usual care. TreatmentRx then fitted four learners. The \emph{current-state} learner uses disease and function. The \emph{history} learner adds recent changes and past treatment. The \emph{persona} learner adds the visible persona. The \emph{table} learner averages outcomes within cells of similar patients and shrinks them toward the current-state learner. Their weights were chosen from 35 vectors by cross-validated doubly robust value, using the recorded treatment probabilities. We valued the combination, each single learner, usual care and the assisted system exactly. Before this replication, we ran the full message-passing loop once, from retrospective records through silent use and a simulated trial to two rounds of refitting. Study A used sandwich intervals.
+
+Study B compared four intervals within each fresh fit, including the sandwich, an HC3 sandwich \citep{mackinnon1985}, the bootstrap of Section~\ref{sec:interval}, and an envelope of the sandwich and bootstrap. To replace the sandwich, an alternative had to meet three conditions at every $N$, with mean class loss share no more than 0.25 percentage points higher, no more cohorts with the system below usual care, and mean system value no more than 0.002 lower. Among qualifying methods, the lowest pooled loss share won, with higher mean value breaking ties within 0.0005.
+
+Study A's 300- and 500-person replications and model-alone comparison were post hoc. The original 1,000- and 4,000-person replications were specified before replication. Study B used 80 fresh cohorts after an earlier interval screen retained the sandwich. The revised rule was set before these fresh data. Appendix~\ref{app:workflow} gives the supporting results. Study C examines different learners in disease-neutral settings (Appendix~\ref{app:bench}).
+
+\subsection{Study D. Downside under selective advice}
+On new seeds we compared usual care (U), selective advice with the ordinary bootstrap (A), the leading action at every two-option visit (F), and the same leader at randomly selected two-option visits (R). All advice arms used 90\% acceptance. For each fit, R used a single probability equal to expected offers under A divided by expected two-option visits under A. Its own later histories can differ, so expected totals need not match. F and R may speak on histories that A excludes for low support or failed calibration.
+
+The prespecified main experiment used 400 training cohorts each of 300 and 500 patients, and 100 each of 1,000 and 4,000. A separate sensitivity analysis used 40 cohorts at each of 500 and 4,000 under each of two alternative usual-care rules. Tests were one-sided at 0.05 in fixed order, stopping at the first failure. The first three pooled the two small sizes equally. Exact paired McNemar tests compared underperformance of A with F and then R. A paired sign-flip test with 100,000 flips compared mean class loss share for the bootstrap versus widened sandwich. The final planned paired $t$ test compared F with A on mean benefit at 4,000. The pre-run interpretation required class loss share under A to be less than half that under F with a difference exceeding two paired SEs, and a gain over R exceeding two paired SEs to claim better retention of benefit. These wording checks were separate from the tests.
+
+\subsection{Study E1. Separating timing and selection}
+After D and a 20-fit pilot, we fixed a separate protocol for 100 fresh fits, each trained on 1,000 usual-care trajectories. We crossed a learned action (L) or simple action (S, intensify exactly for active disease) with three timing rules. Eligible histories had two feasible actions and passed calibration and support. The native gate (G) offered advice whenever TreatmentRx recommended. Random timing (R) used LG's conditional offer probability at each eligible visit number within that fit. Always (A) offered at every eligible visit. These suffixes apply only to E1. S-full bypassed support and calibration and suggested the simple action at every two-option visit. All offer policies retained the same simulated clinician. We propagated each policy's own history distribution.
+
+The primary differences were LG minus LR for timing and LG minus SG for selection. We used two-sided paired $t$ intervals with 99 degrees of freedom and 97.5\% coverage each (Bonferroni family error 0.05). We also resampled paired fits 5,000 times. A difference within $10^{-10}$ counted as a tie. We retained silent fits. The two contrasts share LG and cannot be added. Other comparisons are descriptive. The joint direction counts and paired 95\% intervals for disease and function were calculated post hoc without multiplicity adjustment.

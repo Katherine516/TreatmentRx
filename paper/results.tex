@@ -1,0 +1,95 @@
+\section{Results}
+\subsection{Simple comparators in S1}\label{sec:headroom}
+Simulated usual care achieved mean $\Bend=0.59897$. With perfect execution, the prespecified rule that intensifies active disease unless function just fell achieved 0.6345. The post hoc rule that intensifies whenever disease is active achieved 0.6366, close to the optimum of 0.6394 using the same information. The latter rule was fixed before E1. With 90\% clinician acceptance it scored 0.63283 (S-full). Removing all persona information from the optimal policy cost approximately 0.0006. The patient world offers little room to improve action selection over a simple rule.
+
+\subsection{Study D. Selective advice limited the downside}\label{sec:resE}
+All 1,000 main and 160 sensitivity fits completed. In the 800 small cohorts, selective advice fell below usual care in 20 fits versus 267 with forced advice (discordant pairs 3 versus 250, $p=1.86\times10^{-70}$) and 187 with randomly timed advice (2 versus 169, $p=4.91\times10^{-48}$). Forced advice yielded the highest pooled mean gain and the largest losses (Table~\ref{tab:downside}).
+
+\begin{table}[htbp]
+\caption{Study D. Downside relative to usual care across the 800 small training cohorts.}
+\label{tab:downside}
+\begin{threeparttable}\small
+\begin{tabular}{lrrrrr}
+\headrow
+\thead{Policy}&\thead{Below usual}&\thead{Class loss share}&\thead{Mean gain}&\thead{Shortfall}&\thead{Worst gain}\\
+Selective&20/800&0.547\%&$+$0.003890&$-$0.000057&$-$0.008858\\
+Forced&267/800&23.880\%&$+$0.005242&$-$0.006284&$-$0.090655\\
+Random&187/800&0.893\%&$+$0.001318&$-$0.000290&$-$0.010759\\
+\hline
+\end{tabular}
+\begin{tablenotes}
+\item The loss share averages the population weight of classes with expected loss of at least 0.01. Shortfall includes zero for fits at or above usual care. The worst gain is the smallest fit-level population difference.
+\end{tablenotes}
+\end{threeparttable}
+\end{table}
+
+Randomly timed advice avoided most of the material expected loss seen under forced advice. Selective timing retained more benefit than randomly timed advice (paired gain 0.00257, SE about 0.0001). Its class loss share was 0.35 percentage points lower (SE 0.16), with little separation at 300 alone. Both prespecified criteria for interpreting effect sizes were met. Even so, the largest class loss share in a selective fit was 46.78\%.
+
+\begin{table}[bt]
+\caption{Study D. Mean outcomes by training size with 90\% clinician acceptance.}
+\label{tab:silent}
+\begin{threeparttable}\setlength{\tabcolsep}{4pt}\small
+\begin{tabular}{llrrrr}
+\headrow
+\thead{Measure} & \thead{Arm} & \thead{$\boldsymbol{N=300}$} & \thead{$\boldsymbol{N=500}$} & \thead{$\boldsymbol{N=1{,}000}$} & \thead{$\boldsymbol{N=4{,}000}$}\\
+Cohorts below usual care & Selective & 19/400 & 1/400 & 0/100 & 0/100\\
+ & Forced & 180/400 & 87/400 & 1/100 & 0/100\\
+ & Random timing & 117/400 & 70/400 & 1/100 & 0/100\\
+Class loss share & Selective & 0.88\% & 0.21\% & 0.05\% & 0\%\\
+ & Forced & 30.8\% & 16.9\% & 3.2\% & 0.02\%\\
+ & Random timing & 1.01\% & 0.77\% & 0.13\% & 0.002\%\\
+Gain over usual care & Selective & $+$0.0026 & $+$0.0052 & $+$0.0091 & $+$0.0217\\
+ & Forced & $-$0.0010 & $+$0.0115 & $+$0.0257 & $+$0.0330\\
+ & Random timing & $+$0.0005 & $+$0.0022 & $+$0.0064 & $+$0.0190\\
+Recommendations per patient & Selective & 0.31 & 0.53 & 0.89 & 2.20\\
+\hline
+\end{tabular}
+\begin{tablenotes}
+\item Each arm is valued exactly for each fit. Class loss share uses usual care as reference. Offers per starter follow the selective system's own histories with 90\% clinician acceptance. Randomly timed advice uses one offer rate per fit.
+\end{tablenotes}
+\end{threeparttable}
+\end{table}
+
+The bootstrap yielded a mean class loss share of 0.547\% versus 0.531\% under the widened sandwich ($p=0.55$). Test 3 failed and testing stopped. The bootstrap remains a convention. The forced arm's advantage of 0.01126 at 4,000 (SE 0.00034) is descriptive. At 300 the forced arm averaged less than usual care. From 500 upward its observed mean exceeded selective advice (Table~\ref{tab:silent}).
+
+Changing the reference changed the result. With a stronger clinician rule (intensify 90\% of active and 10\% of controlled disease) at 500, selective advice gained 0.0023, fell below the reference in 5/40 fits and had a 3.1\% class loss share. Forced advice fell below in 31/40 fits with a 43\% loss share. Under uniform random usual care all arms gained on average.
+
+\subsection{Study E1. Timing and action selection}\label{sec:e1}
+The timing contrast LG minus LR was $+0.002130$ (97.5\% interval 0.001654 to 0.002607, adjusted $p<10^{-15}$). The action contrast LG minus SG was $-0.0000215$ ($-0.0000554$ to $+0.0000123$, adjusted $p=0.301$). The action comparison was inconclusive. The protocol did not test equivalence. Corresponding pilot means were $+0.002307$ and $-0.0000133$. No pilot fit entered confirmation.
+
+\begin{table}[htbp]
+\caption{Study E1. Mean outcomes and advice volume across 100 independent fits.}
+\label{tab:e1}
+\begin{threeparttable}\small
+\begin{tabular}{lrrrrr}
+\headrow
+\thead{Advice policy}&\thead{Offers}&\thead{Mean $\Bend$}&\thead{Function}&\thead{Advanced}&\thead{Loss vs U}\\
+Usual care (U)&0&0.598970&2.2688&11.559\%&0\%\\
+Simple, unrestricted (S-full)&3.876&0.632825&2.2856&7.537\%&0\%\\
+Simple, eligible (SA)&3.797&0.632344&2.2857&7.717\%&0\%\\
+Learned, eligible (LA)&3.772&0.625078&2.3190&10.054\%&2.8563\%\\
+Simple, random (SR)&0.938&0.607695&2.2739&10.609\%&0\%\\
+Learned, random (LR)&0.936&0.606285&2.2836&11.155\%&0.1933\%\\
+Simple, selective (SG)&0.936&0.608437&2.2948&11.282\%&0\%\\
+Learned, selective (LG)&0.936&0.608415&2.2955&11.314\%&0.0023\%\\
+\hline
+\end{tabular}
+\begin{tablenotes}
+\item Offers per starting patient. Function (0--3) and advanced-state prevalence are assessed at month 24. Loss denotes mean class loss share. The same eligibility rule can generate different numbers of offers as histories diverge.
+\end{tablenotes}
+\end{threeparttable}
+\end{table}
+
+The two selectors disagreed on just 0.370\% of LG offers. The action comparison yielded 21 positive, 68 tied and 11 negative differences. One calibration failure suppressed all advice and remained in the analysis. Timing yielded 88 positive, one tied and 11 negative differences. Paired bootstrap intervals (97.5\%) were 0.001671 to 0.002605 for timing and $-0.0000592$ to $+0.0000072$ for selection. A separate random control matched total expected offers exactly and gave a timing advantage of 0.002662. With simple actions the timing difference SG minus SR was 0.000741. The descriptive interaction was 0.001389.
+
+S-full outscored LG in all 100 fits, averaging 2.940 additional offers and 0.02441 more benefit (Table~\ref{tab:e1}). LG exceeded usual care in 99 fits and tied once. Switching its reference from usual care to S-full increased the mean class loss share from 0.0023\% to 94.53\%. Against usual care the 95th percentile was zero and the maximum 0.230\%. Mean gain alone can obscure losses within a fit.
+
+\subsection{Disease and function moved in different directions}
+Compared with LR, LG raised mean function by 0.01186 (descriptive 95\% interval 0.00942 to 0.01430) and increased the proportion with advanced disease by 0.159 percentage points (0.048 to 0.270). In 47 of the 88 fits with a positive timing contrast the advanced proportion also rose (Figure~\ref{fig:tradeoff}). It fell in the other 41. Relative to usual care, LG reduced the mean advanced proportion by 0.245 percentage points. These post hoc comparisons describe policies under a specified simulator.
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=\linewidth]{figures/e1_tradeoff.png}
+\caption{Paired timing differences in S1. Points above zero on the vertical axis indicate more advanced disease with selective advice. Each point represents a training cohort, with outcomes averaged over the full synthetic population.}
+\label{fig:tradeoff}
+\end{figure}

@@ -1,0 +1,85 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[margin=0.85in,headheight=15pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage[default]{lato}
+\usepackage{booktabs,tabularx,xcolor,fancyhdr,enumitem}
+\definecolor{ink}{HTML}{142F48}
+\definecolor{accent}{HTML}{006760}
+\usepackage[colorlinks,urlcolor=accent]{hyperref}
+\pagestyle{fancy}\fancyhf{}
+\lhead{\small\color{accent}\bfseries TreatmentRx \quad / \quad Methods review}
+\rhead{\small Historical simulation \quad K-postoperative-1}
+\lfoot{\small Research draft \quad 15 December 2026 \quad / \quad Clinical review pending}
+\rfoot{\small\thepage\ of 2}
+\setlength\parindent{0pt}\setlength\parskip{6pt}
+\newcommand{\heading}[1]{\par\medskip{\Large\bfseries\color{ink}#1}\par}
+\newcommand{\major}[1]{{\huge\bfseries\color{ink}#1\par}}
+\newcommand{\ask}[2]{\item \textbf{#1}\enspace #2}
+\begin{document}
+\major{Can one trial landmark support a patient model?}
+\textbf{Proposed scope.} Use a single historical postoperative assignment to study what an aggregate survival curve can tell us. Keep the four-stage simulation separate. No treatment or reassessment change is proposed.
+
+\heading{Which patients and which outcome?}
+The proposed population is the hormone receptor (HR) negative subgroup of KATHERINE. Patients had HER2-positive early breast cancer and residual invasive disease in the breast or axillary nodes after taxane- and trastuzumab-based neoadjuvant therapy and surgery. The source groups ER-negative patients with negative or unknown PgR together.
+
+Start at randomization to trastuzumab or trastuzumab emtansine (T-DM1). Count the first invasive local, regional or distant recurrence, contralateral invasive breast cancer or death from any cause. Model invasive disease-free survival (IDFS) by assigned arm. The historical arms cannot establish appropriate options today.
+
+\heading{What the data constrain}
+\begin{tabularx}{\linewidth}{@{}Xrr@{}}
+\toprule
+Reported IDFS & Trastuzumab & T-DM1\\\midrule
+HR negative at 3 years, calibration & 66.6\% ($n=203$)&82.1\% ($n=209$)\\
+HR positive at 3 years, mixture check & 80.7\% ($n=540$)&90.7\% ($n=534$)\\
+All HR groups at 3 years &77.0\%&88.3\%\\
+All HR groups at 7 years &67.1\%&80.8\%\\\bottomrule
+\end{tabularx}
+
+\heading{Why the six-month estimates remain uncertain}
+We fit the same three-year probabilities using three assumed Weibull shapes. The ranges below show sensitivity to assumptions. They exclude trial sampling uncertainty.
+
+\begin{tabularx}{\linewidth}{@{}Xrr@{}}
+\toprule
+Simulated IDFS & Trastuzumab & T-DM1\\\midrule
+HR negative at 6 months &89.05--96.75\%&94.53--98.41\%\\
+All HR groups at 7 years, constant hazard &54.65\%&74.99\%\\
+\bottomrule
+\end{tabularx}
+
+All three shapes underpredict both reported seven-year rates in the full trial. The simple subgroup mixture weights by randomized counts. It need not match a pooled Kaplan--Meier curve. These are checks within one trial. They provide no independent evidence for functional change or individual treatment response.
+
+{\small\textbf{Sources}\quad
+\href{https://www.medsafe.govt.nz/profs/datasheet/k/kadcylainj.pdf\#page=22}{Data sheet, Fig.~4}
+\quad\href{https://pubmed.ncbi.nlm.nih.gov/30516102/}{KATHERINE primary report}
+\quad\href{https://pubmed.ncbi.nlm.nih.gov/39813643/}{Long-term follow-up}
+\quad\href{https://www.fda.gov/drugs/cancer-approvals/fda-approves-two-separate-indications-fam-trastuzumab-deruxtecan-nxki-her2-positive-early-stage}{US context, 2026}}
+\newpage
+\major{Decisions for the review meeting}
+Record amendments, rationale, reviewer and date in a new protocol version. All items remain open. Agreement here concerns study design only.
+
+\heading{Clinical population and historical decision}
+\begin{enumerate}[leftmargin=1.7em,itemsep=4pt,topsep=2pt]
+\ask{Population.}{Which stage, nodal, residual burden and prior treatment restrictions are required? Can the published subgroup represent the intended population?}
+\ask{Testing.}{Which specimen, assay, timing and rules for unknown or discordant ER, PgR and HER2 results should determine eligibility?}
+\ask{Time zero.}{Which pathology and fitness results are available by the assignment date? How should delays and prior events be handled?}
+\ask{Alternatives.}{Is historical replication the right first question? A contemporary US study needs separate comparators and eligibility after DESTINY-Breast05.}
+\end{enumerate}
+\heading{Patient priorities and observable outcomes}
+\begin{enumerate}[resume,leftmargin=1.7em,itemsep=4pt,topsep=2pt]
+\ask{Disease.}{Which IDFS components, horizons, adjudication rules, competing events and censoring reasons are required?}
+\ask{Function.}{Select an instrument, baseline window, change threshold, persistence rule, recovery definition and handling of death or missing assessments.}
+\ask{Treatment burden.}{Which toxicities, discontinuations, extra visits, costs and delays matter to patients? When will they be collected?}
+\ask{Agency.}{How will preference, informed refusal, clinical override, access barriers and missing documentation be distinguished at each dose?}
+\end{enumerate}
+\heading{Evidence and decision criteria}
+\begin{enumerate}[resume,leftmargin=1.7em,itemsep=4pt,topsep=2pt]
+\ask{Estimand.}{Confirm assignment as the first comparison. What additional data and assumptions would be needed to examine received exposure?}
+\ask{Outcome limits.}{Set separate tolerances and uncertainty requirements for disease, sustained decline and toxicity with patient input. No limits are approved.}
+\ask{Data access.}{Identify permitted sources for dated pathology, treatment, function, recurrence and vital status. Confirm governance before accessing records.}
+\ask{Validation.}{Choose an independent site or era, subgroup sizes, calibration targets, interval method and stopping rules before fitting new trajectories.}
+\end{enumerate}
+
+\smallskip
+\textbf{Review record}\quad Breast oncology \textit{pending}\quad Methods \textit{pending}\quad Patient partner \textit{pending}
+
+{\small The fictional S1 score and scheduling thresholds have no clinical interpretation. The historical simulator remains separate from the treatment registry.}
+\end{document}

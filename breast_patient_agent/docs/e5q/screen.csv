@@ -1,0 +1,5 @@
+policy,service,gain,lower,upper,activity,value,own_progression,original,provisional_guard,joint,both_services
+CW,base,0.000646513580247,0.000507547749307,0.000785479411186,True,False,False,False,False,False,False
+CW,rolling,0.000393909567901,0.000300663298761,0.000487155837041,False,False,False,False,False,False,False
+DCW,base,0.000611990432099,0.000486430427097,0.000737550437101,True,False,False,False,False,False,False
+DCW,rolling,0.000422772222222,0.000325680397408,0.000519864047037,True,False,False,False,False,False,False

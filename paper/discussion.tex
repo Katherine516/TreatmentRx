@@ -1,0 +1,28 @@
+\section{Discussion}
+Selective advice reduced the frequency and magnitude of underperformance when the model was trained on small cohorts. Simply speaking less accounted for much of the reduction in expected class loss. Choosing when to offer advice retained more benefit than random timing. The learned selector rarely disagreed with a simple rule at the visits where the system spoke. These findings apply to that subset of histories. They leave open whether other approaches could improve action selection elsewhere.
+
+Unrestricted simple advice was the strongest practical comparator in E1. There was no observed cost per interruption. Offers, acceptances and changed orders measure different things. In E1, LG averaged 0.843 accepted offers per starter and changed at least one order in 13.10\% of histories coupled to usual care. Any future budget should reflect measured workflow burden, including the value of reassurance when the clinician already agrees.
+
+The simulator lets us compare policies within groups defined by hidden traits. For example, LG's mean gain over usual care was 0.01057 in the slow-recovery stratum and 0.00809 in the fast stratum. Gains in high and low susceptibility were 0.01301 and 0.00743. The effect of changing just the initial order could even reverse sign across recovery groups for agents with the same observed state (Table~\ref{tab:response}). These overlapping latent strata were available only to the evaluator. Their performance reflects assumed response mechanisms. A trait can strongly influence outcomes while adding little information for choosing an action once longitudinal history is available.
+
+\subsection{Limitations}
+S1 was developed through three tuning rounds and failed to meet all intended targets for improvement over simple rules. It has complete observation, known ordering probabilities, perfect receipt, no death or censoring, binary actions and one fixed acceptance model. Its synthetic usual care creates much of the opportunity for improvement. The threshold for offering advice, loss threshold and disease weights are illustrative. Advanced disease and zero function both score zero. Recovery can conceal earlier functional losses. Neither clinical importance nor safety follows from a higher score. Human evaluation would require a separate study \citep{vasey2022}.
+
+The ensemble benchmark addresses a separate question. With eleven learners in eight disease-neutral worlds, the original criterion failed (four of eight hypotheses met). On 1,295 new datasets both combinations passed a revised, easier criterion. Smooth loss fitting gained 0.0094 (SE 0.0007) over value-based weighting in those units. These experiments cannot establish a gain in the four-learner system (Appendix~\ref{app:bench}).
+
+\subsection{Exploratory extensions and next steps}\label{sec:next}
+A transparent timing rule with simple actions, matched to SG's visit workloads in the 20 development fits, gained 0.001023 over SG and reduced advanced disease by 1.24 percentage points while lowering function by 0.0372. A separate variable-delay experiment found that a guarded eleven-learner adaptation increased advanced disease by 1.195 percentage points over simple advice on the last report. Restoring timely information to both participants reduced it by 1.812 points under simple advice. This idealized information comparison assumes no acquisition cost.
+
+An isolated refusal experiment allowed an intensified order to lead to standard exposure. With acceptance reduced after a recent functional fall, mean benefit under simple advice fell by 0.00579 versus full receipt across 100,000 paired synthetic patients. Mean function rose and advanced disease increased. Refusal may reflect preferences, and the score contains no measure of preference alignment. A future analysis must distinguish recommendation, clinician order, actual exposure and reasons for changes. Order probabilities alone cannot identify the effects of receipt.
+
+\input{extensions}
+
+\section{Conclusion}
+Under the assumed model, selective advice limited downside and improved the composite score relative to random timing. Learned action selection had no clear advantage at the chosen visits. Both the comparison policy and the separate trajectories of disease and function are essential to interpreting this result.
+
+\section*{Acknowledgements}
+This discussion draft used Claude (Anthropic) and Codex (OpenAI) for software, analysis and manuscript assistance. Author verification and journal-specific declarations remain pending.
+\section*{Conflict of interest}
+Author declarations are pending.
+\section*{Data availability}
+The policy experiments used synthetic populations. The accompanying project contains the manuscript inputs. The research workspace holds separate protocols, simulation code and archived results. The raw second interval-screen file was unavailable for this revision, so its table was checked against the archived report. A public research archive has yet to be deposited.

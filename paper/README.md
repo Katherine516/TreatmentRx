@@ -1,44 +1,37 @@
-# TreatmentRx stage paper
+# TreatmentRx discussion draft • 15 December 2026
 
-Working draft in the Wiley `wiley-article` template, December 2026. Simulation
-only; no clinical claim. Read [main.pdf](main.pdf); edit [main.tex](main.tex).
+[Read the paper](main.pdf) · [Overleaf ZIP](TreatmentRx-Overleaf.zip) · [Numerical audit](review_20261215/checked_results.txt) · [Clinician discussion packet](../breast_patient_agent/docs/postoperative_v1/clinician_review.pdf)
 
-```bash
-latexmk -pdf main.tex        # run inside paper/
-```
+The draft concerns timing and action selection in the fictional S1 model. Studies D and E1 provide the central evidence. The clinical research protocol is pending review. No clinical action follows from these simulations.
 
-## Still to be filled in by the authors
+## Share the manuscript
 
-Names, affiliations, correspondence, funding, conflict of interest,
-acknowledgements, the AI-assistance wording the journal requires, and a public
-archive link. Placeholders are in square brackets.
+1. In Overleaf choose **New project → Existing project (.zip)** and select **TreatmentRx-Overleaf.zip** without unpacking it. See [Overleaf’s import guide](https://docs.overleaf.com/managing-projects-and-files/uploading-a-project).
+2. Compile **main.tex** at the project root with **pdfLaTeX**. The project uses BibTeX. The Wiley class, bibliography style, references, figure assets and input data for the two editable plots are included.
+3. Check the title page and references. Invite collaborators through the project’s Share control. Keep the research workspace and the local audit archive private.
 
-## Where each number comes from
+The ZIP was tested by extraction into a clean directory. No Python, network access, simulation data or shell escape is needed on Overleaf. Its default uses vector PDFs for the two expensive plots. To edit them change `\liveplotsfalse` to `\liveplotstrue` in main.tex and edit the associated .tex or .dat file. A slower live build can exceed an account’s compile allowance. Refresh the PDFs locally after changing the plots. The E1 scatterplot is a PNG generated from fit-level results.
 
-| Paper | Source |
-| --- | --- |
-| Patient world; Section 5.1, Table 4, "what it learned" in Section 5.2 | `patient_world_checks.py --agent` (deterministic); tuning rounds in `breast_patient_agent/docs/BREAST_PATIENT_AGENT_FOUR_DECISION_DRAFT_20261030.md` |
-| A closed loop; Table 5, Figure 4 | `breast_patient_agent/docs/BREAST_PATIENT_AGENT_INTERACTION_ARCHITECTURE_20261114.md`, Section 6 (single full run) and Section 7; per-cohort values in `data/loop.dat` from a deterministic rerun |
-| B intervals; Table 7 | Same document, Section 7b. The bootstrap-to-sandwich widths in the text are from Section 7a |
-| C1 ceiling; Figure 5, Table 8 column 1 | `artifacts/terminal-headroom-v1/summary.json`; `docs/TERMINAL_HEADROOM_RESULTS_20261022.md` and its amendment |
-| C2 learned weights; Figure 5, Table 8 | `artifacts/terminal-stack-learning-v1/summary.json`; `docs/TERMINAL_STACK_LEARNING_RESULTS_20261023.md`. The 12-39% is `realized_fraction_of_screen_headroom`, whose comparator is the learner truly best in each dataset. Mean weights are `groups[world].weights.mean_weight` |
-| C3 audit; Table 9 | `docs/TERMINAL_SCORE_AUDIT_RESULTS_20261023.md` |
-| C4 revised criterion; Table 10 | `artifacts/terminal-loss-stack-v1/summary.json` and its records; `docs/TERMINAL_LOSS_STACK_RESULTS_20261208.md`; wording rules in `docs/TERMINAL_LOSS_STACK_READING_20261208.md` |
-| D abstention; Table 6, Sections 5.4 and 5.5 | `artifacts/agent-loop-abstention-v1/summary.json` and its records; `breast_patient_agent/docs/BREAST_PATIENT_AGENT_ABSTENTION_RESULTS_20261208.md`; wording rules in `..._ABSTENTION_READING_20261208.md` |
-| Standard error of about 0.09, Section 5.6 | sqrt((0.25 x (2 + 4 + 8 + 16) + 1) / 1000): visit noise 0.5^2 times the squared matching weights, plus baseline variance 1 |
-| Agent logic (Sections 2 and 3, Figures 1 to 3) | `src/treatmentrx/decision/`, `src/treatmentrx/estimation/inference.py` (intervals and the 1.25 factor), `breast_patient_agent/agent_loop/`, `breast_patient_agent/patient_agents/{persona,world,sequential}.py` |
-| Factors 1.20 and 1.37, Section 2.5 | 1/0.83 and 1/0.73, Section 7b of the architecture document |
-| Worked example; Table 2 | `worked_example.py` (deterministic) |
-| Learner settings; Table 12 | `src/treatmentrx/estimation/terminal_{ensemble,headroom}.py`, `breast_patient_agent/agent_loop/learners.py` |
-| Section 6, Appendix E | `docs/TERMINAL_LOSS_STACK_PROTOCOL_20261116.md`, `docs/TERMINAL_LOSS_STACK_READING_20261208.md`, `docs/TERMINAL_CONFOUNDING_PROTOCOL_20261207.md`, `breast_patient_agent/docs/BREAST_PATIENT_AGENT_EVIDENCE_AND_DATA_PLAN_20261112.md` |
+## Edit and verify locally
 
-Study letters changed on 2026-12-08, when the paper was reordered around the
-system: the closed loop was B and is now A, the intervals were C and are now B,
-and combining learners was A and is now C. The earlier version is in
-`artifacts/paper-backups/2026-12-08-before-system-first/`.
+- [main.tex](main.tex) contains front matter, abstract and introduction. [authors.tex](authors.tex) contains the pending author fields.
+- [Methods](methods.tex), [results](results.tex), [discussion and disclosures](discussion.tex) and [exploratory work](extensions.tex) form the main paper. [Supporting material](supporting.tex) and [ensemble studies](ensemble.tex) follow the bibliography.
+- From the project root, run `python3 paper/build_overleaf.py` with TeX Live and latexmk. Add `--refresh --check-live` to regenerate both plot PDFs and check both modes. The builder verifies the ZIP inventory and runs BibTeX via latexmk. It rejects undefined references, missing characters, overfull boxes and bibliography warnings before replacing the local PDF and ZIP.
+- The [original review](review_20261215/REVIEW.md) examined the December 9 source at Git revision 0beaf20. Use that revision for the old paper and its table numbers.
+- Names, affiliations, correspondence, funding, conflicts, contributor roles, AI disclosure and the public archive link need author verification before submission. There is no recorded clinical approval. The discussion draft has not been uploaded.
 
-The model-alone comparison ("model followed without abstention") is new to this
-paper and post hoc. It is computed from `data/loop.dat`.
+## Evidence and reproducibility
 
-`build_data.py` writes `data/`. It pins the artifact hashes. Tables 6 and 10
-is not built by it.
+All commands below are relative to the repository root. Research code uses `PYTHONPATH=src:breast_patient_agent`. The research artifacts directory is local and ignored by Git.
+
+| Material | Evidence and scope |
+|---|---|
+| S1 and workflow | [World checks](patient_world_checks.py), [worked example](worked_example.py), [architecture report](../breast_patient_agent/docs/BREAST_PATIENT_AGENT_INTERACTION_ARCHITECTURE_20261114.md) §§6–7b. Study A’s small-size and model-only comparisons were post hoc. |
+| Study B | The fresh 80-cohort comparison was checked against §7b. The second raw file is missing. A future frozen reproduction would use 8807b83 and seed 20261115. |
+| Study C | [Original headroom study](../docs/TERMINAL_HEADROOM_RESULTS_20261022.md), [weights](../docs/TERMINAL_STACK_LEARNING_RESULTS_20261023.md), [score audit](../docs/TERMINAL_SCORE_AUDIT_RESULTS_20261023.md), [revised criterion](../docs/TERMINAL_LOSS_STACK_RESULTS_20261208.md). [build_data.py](build_data.py) generates plot inputs from pinned summaries and optional replication records. |
+| Study D | [Results](../breast_patient_agent/docs/BREAST_PATIENT_AGENT_ABSTENTION_RESULTS_20261208.md), source 9397b1f. 1,000 main fits and 160 sensitivity fits. |
+| Study E1 | [Protocol](../breast_patient_agent/docs/STUDY_E1_CONFIRMATION_PROTOCOL_20261212.md), [results](../breast_patient_agent/docs/STUDY_E1_CONFIRMATION_RESULTS_20261212.md), source 2a499dc. Separate 20-fit pilot and 100 confirmation fits. [Pilot threshold analysis](loss_sensitivity.py) reads the original pilot grids. [Class loss output](data/pilot_loss.csv) is separate from the confirmation. |
+| Components and figure | Run `python3 paper/review_20261215/check_results.py --export` with SciPy, then `python3 paper/review_20261215/plot_tradeoff.py` with Matplotlib. Copy its e1_tradeoff.png to figures/. Component intervals and sign counts are descriptive. |
+| Later exploratory work | [Timing and receipt](../breast_patient_agent/docs/FOLLOWUP_RESULTS_20261212.md), [delays](../breast_patient_agent/docs/STUDY_E4_DEVELOPMENT_RESULTS_20261212.md), [capacity](../breast_patient_agent/docs/STUDY_E5P_DEVELOPMENT_RESULTS_20261215.md), [replay and response](../breast_patient_agent/e5q/README.md) and [historical evidence supplement](../breast_patient_agent/docs/postoperative_v1/README.md). |
+
+Run `python3 paper/build_audit.py` for a **separate local D/E1 audit archive**. It checks original source identities, D summary hash and E1 record digests. It reruns the report from the extracted files and compares the output. It includes frozen code, protocols, synthetic fit records, checksums and figure inputs for the main results. This is a record-level reproduction. It excludes pilot training grids, other studies, and package binaries. Review metadata and distribution permissions before any public release.

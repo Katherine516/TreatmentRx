@@ -1,5 +1,228 @@
 # Research status: notes by study
 
+## Study E5q development, 2026-12-15
+
+The [trajectory reconstruction](../breast_patient_agent/docs/STUDY_E5Q_RESULTS_20261215.md)
+reused E5p's 40 cohorts under the original allocation and a shift of 100
+slots from month 12 to month 6. In rolling service with oldest first at
+month 6 and optimization thereafter, the primary 36 had 1.37 fewer advanced
+cases per 10,000 at month 12. At month 24 the change was −0.50 [−1.20,
++0.20]. Displaced appointments accounted for much of the offset. The
+[supplement](../breast_patient_agent/docs/STUDY_E5Q_EARLY_RESULTS_20261215.md)
+traces service, orders and progression by recovery group and varies the
+month-6 optimizer fit. Keep equal CW as a research reference, retain the
+original thresholds and hold fresh confirmation.
+
+## Study E5p development, 2026-12-15
+
+The [priority and capacity replay](../breast_patient_agent/docs/STUDY_E5P_DEVELOPMENT_RESULTS_20261215.md)
+used 40 archived synthetic cohorts with three paired futures. On the primary
+36, oldest first at month 6 followed by protected optimization increased
+month-24 progression by 1.04 per 10,000 in batch and 0.76 in rolling versus
+optimization throughout. Moving 100 slots from month 12 to month 6 improved
+rolling net benefit under the hybrid policy, with little change in batch.
+No transfer excluded excess progression in both recovery groups at both
+checkpoints. No schedule met the 0.001 net target in both services. Keep
+the original split as a reference and study paired onset times, displaced
+requests and rolling assignment stability before using fresh cohorts.
+
+## Study E5o development, 2026-12-14
+
+The [factorial replay](../breast_patient_agent/docs/STUDY_E5O_DEVELOPMENT_RESULTS_20261214.md)
+used 40 archived synthetic cohorts. On the 36 outside the earlier solver
+probe, an independent larger fit halved month-18 allocation forecast error.
+The combined score and search changes improved net B24 over E5n NB in
+both services. Gains over oldest first were 0.000640 in batch and
+0.000321 in rolling, below the 0.001 target. Both recovery groups had
+less progression than under oldest first. Compared with E5h, progression
+fell in the slow-recovery group and rose in the other group. E5p tested
+month-6 prioritization and small shifts in reassessment capacity.
+
+## Study E5n development, 2026-12-13
+
+The [grouped solver study](../breast_patient_agent/docs/STUDY_E5N_DEVELOPMENT_RESULTS_20261213.md)
+replayed 40 archived cohorts. Both protected rules passed the activity
+checks at months 6, 12 and 18 in batch and rolling services. In the 36
+cohorts outside the earlier solver probe, the access rule gained 0.001099
+in batch and 0.000560 in rolling over oldest first. Adding progression
+protection by function band yielded 0.000404 and 0.000222. Neither passed
+the [two-service value requirement](../breast_patient_agent/docs/e5n_replay/decision.json).
+No fresh 20-cohort experiment was launched. Keep confirmation on hold.
+Check forecast calibration at month 18 and test a combined search on
+archived trajectories before considering new cohorts.
+
+## Study E5m development, 2026-12-13
+
+The [function-based access study](../breast_patient_agent/docs/STUDY_E5M_DEVELOPMENT_RESULTS_20261213.md)
+tested two scheduling rules at months 6, 12 and 18. Preserving reassessment
+counts by observed function and prior request (A) passed all six replay
+settings. Adding per-category progression floors (B) passed only rolling
+month 18. In 20 independent synthetic cohorts, A reduced progression in
+both recovery groups compared with oldest first but missed the net B24
+threshold. Against E5h, A improved slow-group access and progression but
+increased progression in the other group and reduced net benefit. A separate
+four-cohort solver diagnostic improved B in 113 of 132 windows. Keep oldest
+first as the research reference and hold confirmation. Compare solvers
+under identical protections on the larger archive next.
+
+## Study E5l development, 2026-12-13
+
+The [recovery and access study](../breast_patient_agent/docs/STUDY_E5L_DEVELOPMENT_RESULTS_20261213.md)
+replayed 12 schedules on 40 archived synthetic cohorts. All three visits
+contributed to higher progression in slow recovery under HHH versus DDD.
+Months 12 and 18 accounted for 81% of the batch reach loss. The frozen
+month-6 substitution DHH improved slow reach in 20 fresh cohorts by
+0.286 percentage points in batch and 0.227 in rolling versus HHH. Slow
+progression changed by −1.15 and −0.70 per 10,000, with the rolling interval
+crossing zero. Other progression rose by 4.08 and 3.30. The cross-service
+mechanism test failed. DHH also failed the additional protection check
+versus DDD in both services. Retain DDD as reference, hold confirmation
+and evaluate access by observable function level and change at all visits.
+
+## Study E5k development, 2026-12-13
+
+The [repeated-trajectory experiment](../breast_patient_agent/docs/STUDY_E5K_DEVELOPMENT_RESULTS_20261213.md)
+replayed 20 paired futures on each of 40 archived E5i and E5j cohorts. In
+batch service, the full switch and midpoint reduced advanced outcomes by 1.23
+and 0.65 per 10,000 relative to E5h. The full switch added 5.62 sustained
+declines per 10,000. The midpoint estimate was near zero, with poor forecast
+ranking for this endpoint. Both reduced mean function and net benefit.
+E5h and E5j passed the combined batch screen against oldest first. Neither
+passed rolling. The exploratory slow-recovery subgroup showed lower reach
+and more advanced outcomes with both. Retain oldest first, investigate
+the subgroup difference and hold confirmation.
+
+## Study E5j development, 2026-12-13
+
+The [month-6 midpoint study](../breast_patient_agent/docs/STUDY_E5J_DEVELOPMENT_RESULTS_20261213.md)
+recovered 39.2% of the available predicted progression improvement in batch
+replay and 25.4% under rolling deadlines. On 200,000 fresh simulated histories,
+E5j had three more advanced outcomes and 14 more sustained declines than E5h.
+Both event differences were uncertain. Mean function and net benefit were
+lower. E5i's full month-6 switch yielded six fewer advanced outcomes than
+E5h in these cohorts, compared with 61 fewer in the original experiment.
+Retain oldest first and assess forecast reliability before further optimization.
+
+## Study E5i development, 2026-12-13
+
+The [20-cohort factorial experiment](../breast_patient_agent/docs/STUDY_E5I_DEVELOPMENT_RESULTS_20261213.md)
+found that switching from E5h to E5d at months 6, 12 and 18 reduced advanced
+outcomes by an estimated 2.750, 1.300 and 0.125 per 10,000 starters respectively.
+The month-18 interval included zero. Switching only month 6 yielded 61 fewer
+advanced outcomes and 117 more sustained declines than E5h, with 23 more
+advanced outcomes and 301 fewer sustained declines than E5d. No schedule
+qualified. Keep oldest reports first and evaluate a partial month-6 progression
+target while preserving E5h's predicted prevention of sustained decline.
+
+## Study E5h development, 2026-12-13
+
+The [protected month-12 study](../breast_patient_agent/docs/STUDY_E5H_DEVELOPMENT_RESULTS_20261213.md)
+produced 94 fewer sustained declines than full E5f and 202 fewer than oldest
+reports first. Changing the month-18 rule had little effect on this contrast.
+Against E5d, H produced 459 fewer sustained declines and 68 more advanced
+outcomes. Overall and observed-group progression missed the decision rule.
+Hold confirmation and isolate the progression effect of each visit.
+
+## Study E5g development, 2026-12-12
+
+The [E5g study](../breast_patient_agent/docs/STUDY_E5G_DEVELOPMENT_RESULTS_20261212.md)
+found full joint forecast protection feasible in 371/480 archived groups and
+359/480 on fresh base-service histories. Switching from E5e to E5f at month
+12 increased sustained decline by 3.95 per 10,000 on average across the two
+month-6 strategies. The excess emerged at month 24. The joint policy lowered
+net benefit versus E5f without a clear reduction in either event. No arm met
+all requirements. Hold confirmation and test retaining E5e's forecast
+protection against sustained decline at month 12 with E5f at month 6.
+
+## Study E5f development, 2026-12-12
+
+The [E5f replay and 20-cohort experiment](../breast_patient_agent/docs/STUDY_E5F_DEVELOPMENT_RESULTS_20261212.md)
+found valid whole-patient assignments for 91 of 91 month-6 and 107 of 116
+month-12 E5e fallbacks. Across 200,000 new simulated histories, E5f produced
+360 fewer sustained declines and 78 more advanced outcomes than E5d. It
+produced 159 more sustained declines than E5e. Net benefit cleared the base
+threshold against oldest reports first. Overall progression, observed-group
+progression and sustained decline missed their bounds. Hold confirmation
+and test whether both protections can be retained on the same queues.
+
+## Study E5e development, 2026-12-12
+
+The [E5e development study](../breast_patient_agent/docs/STUDY_E5E_DEVELOPMENT_RESULTS_20261212.md)
+isolated the E5d progression buffer and tested a separate policy for sustained
+functional decline. On 200,000 simulated histories the new policy produced 443
+fewer sustained declines and 116 more advanced outcomes than E5d. It missed the
+overall and subgroup progression criteria and the net benefit requirement relative
+to oldest reports first. Hold confirmation. Check feasibility of the early
+allocations and validate the functional outcome against a real workflow.
+
+## Study E5d development, 2026-12-12
+
+The [paired 20-cohort E5d experiment](../breast_patient_agent/docs/STUDY_E5D_DEVELOPMENT_RESULTS_20261212.md)
+reached 2,260 more simulated patients than E5c with the same 100,000 requests.
+All six observed subgroup levels passed the access checks. Against oldest reports
+first, overall progression, subgroup progression and minimum net benefit missed
+their bounds. More patients experienced consecutive visits below starting function
+despite a higher terminal mean. Keep oldest reports first as the research reference.
+Review sustained decline and the site workflow before further development.
+
+## Study E5c development, 2026-12-12
+
+The [E5b decisions](../breast_patient_agent/docs/STUDY_E5B_DECISIONS_20261212.md)
+led to [a separate 20-cohort low-capacity study](../breast_patient_agent/docs/STUDY_E5C_DEVELOPMENT_RESULTS_20261212.md).
+Joint ranking improved function and net benefit relative to oldest reports first.
+The advanced-disease difference was −0.0365 percentage points with a 95% interval
+from −0.0783 to +0.0053. Retain oldest reports first as the research reference.
+Investigate subgroup access and [audit the site workflow](../breast_patient_agent/e5c/README.md#local-workflow-timing-audit)
+before planning confirmation. The original E5b decisions remain on record.
+
+## Study E5b development, 2026-12-12
+
+In [20 new paired synthetic cohorts](../breast_patient_agent/docs/STUDY_E5B_DEVELOPMENT_RESULTS_20261212.md),
+the constrained reassessment policy reduced advanced disease relative to oldest
+reports first by 0.1155 and 0.1195 percentage points at 0.5 and 1.0 requests per
+starting patient. Only the 0.5 setting cleared all development criteria. Mean
+function fell slightly at both settings. Retain the 1.0 failure, resolve the
+functional margin and [calibrate the workflow](../breast_patient_agent/docs/E5B_WORKFLOW_DATA_20261212.md)
+before independent confirmation. E4 and E5 remain completed studies.
+
+## Study E5 development, 2026-12-12
+
+The [E5 report](../breast_patient_agent/docs/STUDY_E5_DEVELOPMENT_RESULTS_20261212.md)
+compares adaptive reassessment in 20 paired synthetic cohorts. At one request per starting
+patient, prioritizing estimated benefit passed the development criteria against random
+allocation and no reassessment. It increased advanced disease by 0.343 percentage points
+against prioritizing the oldest reports. At half a request it also missed the progression
+criterion against random allocation. Use oldest reports first as the active comparator
+in a separately specified follow-up. E4 remains a completed result, including its
+unsuccessful treatment-selection hypotheses.
+
+## Study E4 development, 2026-12-12
+
+The [E4 results](../breast_patient_agent/docs/STUDY_E4_DEVELOPMENT_RESULTS_20261212.md)
+compare eight policies in 20 paired development cohorts per scenario. The learned
+filter improved disease probabilities. Under variable delays, the guarded LS-11 policy
+increased simulated advanced disease by 1.195 percentage points versus simple advice.
+Prioritize an audit of assessment and release times before a prospective study of
+targeted reassessment. No confirmation of this policy is recommended.
+
+## Exploratory follow-up, 2026-12-12
+
+The [development report](../breast_patient_agent/docs/FOLLOWUP_RESULTS_20261212.md)
+compares timing rules on 20 archived development fits and examines what the agents can
+learn with imperfect information. The delayed-report scenario exposed a conflict between
+the composite endpoint and disease progression. The report includes a separate progression
+check, an adapted LS-11 comparison and an isolated patient-choice experiment.
+These results do not extend the E1 confirmation sample.
+
+## Study E1 confirmation, 2026-12-12
+
+The [confirmation report](../breast_patient_agent/docs/STUDY_E1_CONFIRMATION_RESULTS_20261212.md)
+compares 100 fresh S1 fits with the separate 20-fit pilot. The estimated gain from timing learned advice was
++0.002130 B24 (97.5% interval 0.001654 to 0.002607). Switching to a learned action at the same gate yielded
+−0.000022 (−0.000055 to +0.000012). All fits passed integrity checks, including a fit where calibration
+prevented any advice. The unrestricted simple rule beat the selective agent in all 100 fits while offering
+advice about four times as often. This is a simulation result under one observation and clinician model.
+
 ## Two-part ensemble gate, 2026-12-08
 
 [Results](TERMINAL_LOSS_STACK_RESULTS_20261208.md): 1,295 of 1,295 datasets, no
