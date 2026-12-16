@@ -71,3 +71,28 @@ If LS-11 beats "intensify if active" but not the stronger simple rule, the repor
 ## Limits fixed in advance
 
 A qualifying world shows that personalization could matter *if patients were like that*. It says nothing about whether real patients are. The features were chosen to leave room, so the share of worlds that qualify is not an estimate of anything clinical.
+
+---
+
+# Amendment 1: second round
+
+Written 15 December 2026, after the screen was computed and **before any learner was fitted in any of these worlds**.
+
+**What the screen showed.** No world qualifies (0 of 96). The largest room beyond the best one-question rule is 0.0195. Part B as written above therefore stops, and that is its result.
+
+**Why a second round.** The simple rule in Part A was chosen with full knowledge of each world. No clinic has that; it would have to learn such a rule from the same records as everyone else. The second round asks the question a clinic faces: given the same 1,000 records, is the eleven-learner combination better than the rule of thumb, and better than a simple rule learned from those records?
+
+This is an easier test than Part B's. A pass may not be described as beating the best simple rule, and the screen's negative result must be reported next to it.
+
+**Worlds.** Same three conditions as before, with "intensify if active" as the comparison: gain of at least 0.02, advanced disease at most 0.5 points higher, function at most 1 point lower. This is already computed and leaves 29 worlds, all with late disease reports. Three are used: the smallest gain, the median and the largest. S1 is fitted as well, for reference only.
+
+**Learned one-question rule.** From the same records and folds: a shared rule on reported disease and function, plus the answer to one yes/no question or none, with or without products of the terms. The question and form are those with the lowest cross-validated contrast loss. Same advice schedule as LS-11.
+
+**It passes only if all of these hold**, each one-sided at 0.05:
+
+1. In every test world, LS-11 beats "intensify if active".
+2. In every test world, LS-11 beats the learned one-question rule.
+3. Averaged over the three worlds, LS-11 beats each of the eleven learners.
+4. In every test world, LS-11 beats the single learner with the lowest cross-validated loss.
+
+**Unchanged:** training, learners, exact valuation, 20 pilot cohorts per world, the stop on a zero or negative pilot mean for any hypothesis, the sizing rule (now joint over hypotheses 1, 2 and 4), the limit of 300 cohorts per world, separate reporting of advanced disease and function, and the distance to the best simple rule of Part A.

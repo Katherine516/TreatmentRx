@@ -1,0 +1,7502 @@
+{
+ "clinical_release": false,
+ "criteria": {
+  "advanced": 0.005,
+  "function": 0.01,
+  "gain": 0.02
+ },
+ "median_gain": 0.008134749479639714,
+ "qualifying": 0,
+ "rows": [
+  {
+   "factors": {
+    "delay": 0,
+    "marker": 0.5,
+    "predictable": "S1",
+    "relapse": "S1",
+    "sensitive": "S1",
+    "toxicity": "S1"
+   },
+   "gain": {
+    "advanced": 0.0047230002360725415,
+    "b24": 0.0005751322487723698,
+    "function": 0.004046321415560161
+   },
+   "gain_over_if_active": 0.002524496217596761,
+   "name": "m50-tox_S1-pred_S1-sens_S1-rel_S1-d0",
+   "qualifies": false,
+   "simple_rule": {
+    "detail": {
+     "question": "support",
+     "tables": [
+      [
+       1,
+       0,
+       0,
+       0,
+       1,
+       0,
+       1,
+       1
+      ],
+      [
+       1,
+       0,
+       0,
+       0,
+       1,
+       0,
+       1,
+       1
+      ]
+     ]
+    },
+    "name": "one-question table"
+   },
+   "values": {
+    "if_active": {
+     "advanced": 0.07536780260503234,
+     "b24": 0.6328253895359518,
+     "function": 0.7618700920568287
+    },
+    "no_question": {
+     "advanced": 0.08887184859938477,
+     "b24": 0.6347747535047762,
+     "function": 0.7715418527105917
+    },
+    "optimum": {
+     "advanced": 0.09359484883545734,
+     "b24": 0.6353498857535486,
+     "function": 0.7755881741261521
+    },
+    "simple": {
+     "advanced": 0.0888718485993848,
+     "b24": 0.6347747535047762,
+     "function": 0.771541852710592
+    },
+    "unless_fell": {
+     "advanced": 0.0988816591651894,
+     "b24": 0.6309688567213829,
+     "function": 0.777642469363254
+    },
+    "usual": {
+     "advanced": 0.11558835395690503,
+     "b24": 0.5989704189148395,
+     "function": 0.756258470226119
+    }
+   }
+  },
+  {
+   "factors": {
+    "delay": 1,
+    "marker": 0.5,
+    "predictable": "S1",
+    "relapse": "S1",
+    "sensitive": "S1",
+    "toxicity": "S1"
+   },
+   "gain": {
+    "advanced": -0.020406598098178547,
+    "b24": 0.005760683064147787,
+    "function": -0.012899711932532809
+   },
+   "gain_over_if_active": 0.02016024746055567,
+   "name": "m50-tox_S1-pred_S1-sens_S1-rel_S1-d1",
+   "qualifies": false,
+   "simple_rule": {
+    "detail": {
+     "question": "comorbidity",
+     "tables": [
+      [
+       1,
+       0,
+       0,
+       0,
+       1,
+       0,
+       0,
+       1
+      ],
+      [
+       1,
+       0,
+       0,
+       0,
+       1,
+       0,
+       0,
+       1
+      ]
+     ]
+    },
+    "name": "one-question table"
+   },
+   "values": {
+    "if_active": {
+     "advanced": 0.1182258488966573,
+     "b24": 0.5867834571396886,
+     "function": 0.7527560690995857
+    },
+    "no_question": {
+     "advanced": 0.16559711101576624,
+     "b24": 0.6011830215360965,
+     "function": 0.8087847989524748
+    },
+    "optimum": {
+     "advanced": 0.1451905129175877,
+     "b24": 0.6069437046002443,
+     "function": 0.7958850870199421
+    },
+    "simple": {
+     "advanced": 0.16559711101576624,
+     "b24": 0.6011830215360965,
+     "function": 0.8087847989524749
+    },
+    "unless_fell": {
+     "advanced": 0.13940678524585057,
+     "b24": 0.5988661722085471,
+     "function": 0.783635851239765
+    },
+    "usual": {
+     "advanced": 0.1399281108363139,
+     "b24": 0.5772988621706973,
+     "function": 0.7569854177448767
+    }
+   }
+  },
+  {
+   "factors": {
+    "delay": 0,
+    "marker": 0.5,
+    "predictable": "S1",
+    "relapse": "high",
+    "sensitive": "S1",
+    "toxicity": "S1"
+   },
+   "gain": {
+    "advanced": 0.010455164066343656,
+    "b24": 0.006928584394619519,
+    "function": -0.002171332949821858
+   },
+   "gain_over_if_active": 0.009707066519138663,
+   "name": "m50-tox_S1-pred_S1-sens_S1-rel_high-d0",
+   "qualifies": false,
+   "simple_rule": {
+    "detail": {
+     "question": "fitness",
+     "tables": [
+      [
+       1,
+       0,
+       0,
+       0,
+       1,
+       0,
+       1,
+       1
+      ],
+      [
+       1,
+       0,
+       0,
+       0,
+       1,
+       0,
+       1,
+       1
+      ]
+     ]
+    },
+    "name": "one-question table"
+   },
+   "values": {
+    "if_active": {
+     "advanced": 0.09579888589523056,
+     "b24": 0.567907183816494,
+     "function": 0.7278212803291413
+    },
+    "no_question": {
+     "advanced": 0.11372580811452282,
+     "b24": 0.5706856659410129,
+     "function": 0.740782440183642
+    },
+    "optimum": {
+     "advanced": 0.12418097218086652,
+     "b24": 0.5776142503356326,
+     "function": 0.7386111072338202
+    },
+    "simple": {
+     "advanced": 0.11372580811452286,
+     "b24": 0.5706856659410131,
+     "function": 0.740782440183642
+    },
+    "unless_fell": {
+     "advanced": 0.12553396047119178,
+     "b24": 0.566912564911296,
+     "function": 0.748399984001838
+    },
+    "usual": {
+     "advanced": 0.1440582578596569,
+     "b24": 0.5412701907923921,
+     "function": 0.7348962205901717
+    }
+   }
+  },
+  {
+   "factors": {
+    "delay": 1,
+    "marker": 0.5,
+    "predictable": "S1",
+    "relapse": "high",
+    "sensitive": "S1",
+    "toxicity": "S1"
+   },
+   "gain": {
+    "advanced": -0.013323748707051164,
+    "b24": 0.006992406608860913,
+    "function": -0.008168989171315921
+   },
+   "gain_over_if_active": 0.02315974714057889,
+   "name": "m50-tox_S1-pred_S1-sens_S1-rel_high-d1",
+   "qualifies": false,
+   "simple_rule": {
+    "detail": {
+     "question": "fitness",
+     "tables": [
+      [
+       1,
+       0,
+       0,
+       0,
+       1,
+       0,
+       0,
+       1
+      ],
+      [
+       1,
+       0,
+       0,
+       1,
+       1,
+       0,
+       0,
+       1
+      ]
+     ]
+    },
+    "name": "one-question table"
+   },
+   "values": {
+    "if_active": {
+     "advanced": 0.1526679865770646,
+     "b24": 0.5321490580812994,
+     "function": 0.7296870239305326
+    },
+    "no_question": {
+     "advanced": 0.20867106850717376,
+     "b24": 0.5429051549365935,
+     "function": 0.7915474927104148
+    },
+    "optimum": {
+     "advanced": 0.1675325530101639,
+     "b24": 0.5553088052218783,
+     "function": 0.753279630342018
+    },
+    "simple": {
+     "advanced": 0.18085630171721506,
+     "b24": 0.5483163986130174,
+     "function": 0.7614486195133339
+    },
+    "unless_fell": {
+     "advanced": 0.18014891846836942,
+     "b24": 0.5407107860719674,
+     "function": 0.7631868472628202
+    },
+    "usual": {
+     "advanced": 0.17708273623960913,
+     "b24": 0.523383514151172,
+     "function": 0.7412603286760453
+    }
+   }
+  },
+  {
+   "factors": {
+    "delay": 0,
+    "marker": 0.5,
+    "predictable": "S1",
+    "relapse": "S1",
+    "sensitive": "no_benefit",
+    "toxicity": "S1"
+   },
+   "gain": {
+    "advanced": 0.00487255754629376,
+    "b24": 0.001467836882777518,
+    "function": 0.005233904253429178
+   },
+   "gain_over_if_active": 0.007077097210245742,
+   "name": "m50-tox_S1-pred_S1-sens_no_benefit-rel_S1-d0",
+   "qualifies": false,
+   "simple_rule": {
+    "detail": {
+     "question": "comorbidity",
+     "tables": [
+      [
+       1,
+       0,
+       0,
+       0,
+       1,
+       0,
+       1,
+       1
+      ],
+      [
+       1,
+       0,
+       0,
+       0,
+       1,
+       0,
+       0,
+       1
+      ]
+     ]
+    },
+    "name": "one-question table"
+   },
+   "values": {
+    "if_active": {
+     "advanced": 0.10037693773798782,
+     "b24": 0.603304242738843,
+     "function": 0.7506113957041717
+    },
+    "no_question": {
+     "advanced": 0.15302078505220432,
+     "b24": 0.6073709049336914,
+     "function": 0.8008006007050433
+    },
+    "optimum": {
+     "advanced": 0.1323971185414476,
+     "b24": 0.6103813399490887,
+     "function": 0.7832820440250164
+    },
+    "simple": {
+     "advanced": 0.12752456099515383,
+     "b24": 0.6089135030663112,
+     "function": 0.7780481397715873
+    },
+    "unless_fell": {
+     "advanced": 0.12144587387782442,
+     "b24": 0.6058697875511609,
+     "function": 0.770458603018389
+    },
+    "usual": {
+     "advanced": 0.13472746339070024,
+     "b24": 0.5772822795583132,
+     "function": 0.7503832037167729
+    }
+   }
+  },
+  {
+   "factors": {
+    "delay": 1,
+    "marker": 0.5,
+    "predictable": "S1",
+    "relapse": "S1",
+    "sensitive": "no_benefit",
+    "toxicity": "S1"
+   },
+   "gain": {
+    "advanced": -0.007712950993726153,
+    "b24": 0.002942200389217331,
+    "function": -0.003547143843546041
+   },
+   "gain_over_if_active": 0.024627199520152687,
+   "name": "m50-tox_S1-pred_S1-sens_no_benefit-rel_S1-d1",
+   "qualifies": false,
+   "simple_rule": {
+    "detail": {
+     "question": "age_band",
+     "tables": [
+      [
+       1,
+       0,
+       0,
+       0,
+       1,
+       0,
+       0,
+       1
+      ],
+      [
+       1,
+       0,
+       0,
+       0,
+       1,
+       0,
+       0,
+       1
+      ]
+     ]
+    },
+    "name": "one-question table"
+   },
+   "values": {
+    "if_active": {
+     "advanced": 0.1381206914566164,
+     "b24": 0.5652316628696243,
+     "function": 0.7446903685163405
+    },
+    "no_question": {
+     "advanced": 0.17825107485175695,
+     "b24": 0.5869166620005598,
+     "function": 0.8051507647331491
+    },
+    "optimum": {
+     "advanced": 0.1705381238580308,
+     "b24": 0.589858862389777,
+     "function": 0.8016036208896031
+    },
+    "simple": {
+     "advanced": 0.17825107485175695,
+     "b24": 0.5869166620005597,
+     "function": 0.8051507647331492
+    },
+    "unless_fell": {
+     "advanced": 0.15696220931765004,
+     "b24": 0.5794762731488985,
+     "function": 0.7770927798336573
+    },
+    "usual": {
+     "advanced": 0.15608318132427174,
+     "b24": 0.5593751557765343,
+     "function": 0.7519764195538164
+    }
+   }
+  },
+  {
+   "factors": {
+    "delay": 0,
+    "marker": 0.5,
+    "predictable": "S1",
+    "relapse": "high",
+    "sensitive": "no_benefit",
+    "toxicity": "S1"
+   },
+   "gain": {
+    "advanced": 0.009562400872517862,
+    "b24": 0.009393798831588307,
+    "function": 0.0013612691541444732
+   },
+   "gain_over_if_active": 0.016634401654368025,
+   "name": "m50-tox_S1-pred_S1-sens_no_benefit-rel_high-d0",
+   "qualifies": false,
+   "simple_rule": {
+    "detail": {
+     "question": "comorbidity",
+     "tables": [
+      [
+       1,
+       0,
+       0,
+       0,
+       1,
+       0,
+       1,
+       1
+      ],
+      [
+       1,
+       0,
+       0,
+       0,
+       1,
+       0,
+       0,
+       1
+      ]
+     ]
+    },
+    "name": "one-question table"
+   },
+   "values": {
+    "if_active": {
+     "advanced": 0.12080802102818604,
+     "b24": 0.5383860370193849,
+     "function": 0.7165625839764845
+    },
+    "no_question": {
+     "advanced": 0.18826610319955286,
+     "b24": 0.5445166374723166,
+     "function": 0.7797089180420272
+    },
+    "optimum": {
+     "advanced": 0.16521880037943953,
+     "b24": 0.555020438673753,
+     "function": 0.7522491442070705
+    },
+    "simple": {
+     "advanced": 0.15565639950692167,
+     "b24": 0.5456266398421646,
+     "function": 0.750887875052926
+    },
+    "unless_fell": {
+     "advanced": 0.14809817518382676,
+     "b24": 0.5418134957410741,
+     "function": 0.7412161176569733
+    },
+    "usual": {
+     "advanced": 0.16319736729345208,
+     "b24": 0.5195820514358659,
+     "function": 0.7290209540808259
+    }
+   }
+  },
+  {
+   "factors": {
+    "delay": 1,
+    "marker": 0.5,
+    "predictable": "S1",
+    "relapse": "high",
+    "sensitive": "no_benefit",
+    "toxicity": "S1"
+   },
+   "gain": {
+    "advanced": 0.006804300835540289,
+    "b24": 0.008246190617642646,
+    "function": 0.013566281092765808
+   },
+   "gain_over_if_active": 0.02788320229561536,
+   "name": "m50-tox_S1-pred_S1-sens_no_benefit-rel_high-d1",
+   "qualifies": false,
+   "simple_rule": {
+    "detail": {
+     "question": "fitness",
+     "tables": [
+      [
+       1,
+       0,
+       0,
+       0,
+       1,
+       0,
+       0,
+       1
+      ],
+      [
+       1,
+       0,
+       0,
+       1,
+       1,
+       0,
+       0,
+       1
+      ]
+     ]
+    },
+    "name": "one-question table"
+   },
+   "values": {
+    "if_active": {
+     "advanced": 0.17256282913702375,
+     "b24": 0.5105972638112352,
+     "function": 0.7216213233472875
+    },
+    "no_question": {
+     "advanced": 0.22132503234316447,
+     "b24": 0.5286387954010567,
+     "function": 0.7879134584910892
+    },
+    "optimum": {
+     "advanced": 0.20227105454201635,
+     "b24": 0.5384804661068505,
+     "function": 0.7717714715551381
+    },
+    "simple": {
+     "advanced": 0.19546675370647607,
+     "b24": 0.5302342754892079,
+     "function": 0.7582051904623723
+    },
+    "unless_fell": {
+     "advanced": 0.19770434254016886,
+     "b24": 0.5213208870123187,
+     "function": 0.7566437758567126
+    },
+    "usual": {
+     "advanced": 0.19323780672756696,
+     "b24": 0.505459807757009,
+     "function": 0.7362513304849853
+    }
+   }
+  },
+  {
+   "factors": {
+    "delay": 0,
+    "marker": 0.5,
+    "predictable": "strong",
+    "relapse": "S1",
+    "sensitive": "S1",
+    "toxicity": "S1"
+   },
+   "gain": {
+    "advanced": 0.007851074454694795,
+    "b24": 0.0010345851153537033,
+    "function": 0.00706661104787909
+   },
+   "gain_over_if_active": 0.0031345776350251153,
+   "name": "m50-tox_S1-pred_strong-sens_S1-rel_S1-d0",
+   "qualifies": false,
+   "simple_rule": {
+    "detail": {
+     "question": "age_band",
+     "tables": [
+      [
+       1,
+       0,
+       0,
+       0,
+       1,
+       0,
+       1,
+       1
+      ],
+      [
+       1,
+       0,
+       0,
+       0,
+       1,
+       0,
+       1,
+       1
+      ]
+     ]
+    },
+    "name": "one-question table"
+   },
+   "values": {
+    "if_active": {
+     "advanced": 0.07537306315264311,
+     "b24": 0.6316833364832241,
+     "function": 0.7604396878113303
+    },
+    "no_question": {
+     "advanced": 0.08905328846010059,
+     "b24": 0.6337833290028954,
+     "function": 0.7703608586456735
+    },
+    "optimum": {
+     "advanced": 0.0969043629147954,
+     "b24": 0.6348179141182492,
+     "function": 0.7774274696935526
+    },
+    "simple": {
+     "advanced": 0.0890532884601006,
+     "b24": 0.6337833290028955,
+     "function": 0.7703608586456735
+    },
+    "unless_fell": {
+     "advanced": 0.09899402375051786,
+     "b24": 0.6298680031280716,
+     "function": 0.7762516109048228
+    },
+    "usual": {
+     "advanced": 0.11563382885846735,
+     "b24": 0.5977600155995304,
+     "function": 0.7547398587645068
+    }
+   }
+  },
+  {
+   "factors": {
+    "delay": 1,
+    "marker": 0.5,
+    "predictable": "strong",
+    "relapse": "S1",
+    "sensitive": "S1",
+    "toxicity": "S1"
+   },
+   "gain": {
+    "advanced": -0.020928240602005405,
+    "b24": 0.006182603908055695,
+    "function": -0.013605104333473061
+   },
+   "gain_over_if_active": 0.021186970387020887,
+   "name": "m50-tox_S1-pred_strong-sens_S1-rel_S1-d1",
+   "qualifies": false,
+   "simple_rule": {
+    "detail": {
+     "question": "age_band",
+     "tables": [
+      [
+       1,
+       0,
+       0,
+       0,
+       1,
+       0,
+       0,
+       1
+      ],
+      [
+       1,
+       0,
+       0,
+       0,
+       1,
+       0,
+       0,
+       1
+      ]
+     ]
+    },
+    "name": "one-question table"
+   },
+   "values": {
+    "if_active": {
+     "advanced": 0.11822979693003748,
+     "b24": 0.5856906511366315,
+     "function": 0.751375619067639
+    },
+    "no_question": {
+     "advanced": 0.16556606127833204,
+     "b24": 0.6006950176155965,
+     "function": 0.8080513864664054
+    },
+    "optimum": {
+     "advanced": 0.1446378206763266,
+     "b24": 0.6068776215236524,
+     "function": 0.7944462821329322
+    },
+    "simple": {
+     "advanced": 0.165566061278332,
+     "b24": 0.6006950176155967,
+     "function": 0.8080513864664053
+    },
+    "unless_fell": {
+     "advanced": 0.13949009107657842,
+     "b24": 0.5978921443630583,
+     "function": 0.7823852518920124
+    },
+    "usual": {
+     "advanced": 0.13996261226538628,
+     "b24": 0.5761444196792345,
+     "function": 0.7555253440494876
+    }
+   }
+  },
+  {
+   "factors": {
+    "delay": 0,
+    "marker": 0.5,
+    "predictable": "strong",
+    "relapse": "high",
+    "sensitive": "S1",
+    "toxicity": "S1"
+   },
+   "gain": {
+    "advanced": -0.008508292854137706,
+    "b24": 0.0069531602430658035,
+    "function": -0.019042771318657725
+   },
+   "gain_over_if_active": 0.010688098589403006,
+   "name": "m50-tox_S1-pred_strong-sens_S1-rel_high-d0",
+   "qualifies": false,
+   "simple_rule": {
+    "detail": {
+     "question": "comorbidity",
+     "tables": [
+      [
+       1,
+       0,
+       0,
+       0,
+       1,
+       0,
+       1,
+       1
+      ],
+      [
+       1,
+       0,
+       0,
+       0,
+       1,
+       0,
+       0,
+       1
+      ]
+     ]
+    },
+    "name": "one-question table"
+   },
+   "values": {
+    "if_active": {
+     "advanced": 0.09580571668405753,
+     "b24": 0.5667629500558995,
+     "function": 0.7262746528147007
+    },
+    "no_question": {
+     "advanced": 0.11396748049671142,
+     "b24": 0.5697274262110849,
+     "function": 0.7395653478984973
+    },
+    "optimum": {
+     "advanced": 0.1266626424441741,
+     "b24": 0.5774510486453025,
+     "function": 0.7398746951412218
+    },
+    "simple": {
+     "advanced": 0.1351709352983118,
+     "b24": 0.5704978884022367,
+     "function": 0.7589174664598796
+    },
+    "unless_fell": {
+     "advanced": 0.12567809346756587,
+     "b24": 0.5658074098623608,
+     "function": 0.746892709735392
+    },
+    "usual": {
+     "advanced": 0.1441146616914712,
+     "b24": 0.5401030601210027,
+     "function": 0.7333218068314165
+    }
+   }
+  },
+  {
+   "factors": {
+    "delay": 1,
+    "marker": 0.5,
+    "predictable": "strong",
+    "relapse": "high",
+    "sensitive": "S1",
+    "toxicity": "S1"
+   },
+   "gain": {
+    "advanced": 0.004853176724647801,
+    "b24": 0.007277465716560627,
+    "function": 0.01170147849422376
+   },
+   "gain_over_if_active": 0.02449165125034236,
+   "name": "m50-tox_S1-pred_strong-sens_S1-rel_high-d1",
+   "qualifies": false,
+   "simple_rule": {
+    "detail": {
+     "question": "fitness",
+     "tables": [
+      [
+       1,
+       0,
+       0,
+       0,
+       1,
+       0,
+       0,
+       1
+      ],
+      [
+       1,
+       0,
+       0,
+       1,
+       1,
+       0,
+       1,
+       1
+      ]
+     ]
+    },
+    "name": "one-question table"
+   },
+   "values": {
+    "if_active": {
+     "advanced": 0.15267312655577492,
+     "b24": 0.5310754417542649,
+     "function": 0.7282467522415611
+    },
+    "no_question": {
+     "advanced": 0.20863420312674738,
+     "b24": 0.5424636034517575,
+     "function": 0.7908206221152047
+    },
+    "optimum": {
+     "advanced": 0.1674247466922903,
+     "b24": 0.5555670930046073,
+     "function": 0.7535911176559091
+    },
+    "simple": {
+     "advanced": 0.1625715699676425,
+     "b24": 0.5482896272880466,
+     "function": 0.7418896391616854
+    },
+    "unless_fell": {
+     "advanced": 0.18025338850826084,
+     "b24": 0.5397500152163235,
+     "function": 0.7618796195294111
+    },
+    "usual": {
+     "advanced": 0.17712752870143442,
+     "b24": 0.5222841313821283,
+     "function": 0.7397815545558629
+    }
+   }
+  },
+  {
+   "factors": {
+    "delay": 0,
+    "marker": 0.5,
+    "predictable": "strong",
+    "relapse": "S1",
+    "sensitive": "no_benefit",
+    "toxicity": "S1"
+   },
+   "gain": {
+    "advanced": 0.006116702364437149,
+    "b24": 0.0013242762550337295,
+    "function": 0.006268947011073722
+   },
+   "gain_over_if_active": 0.008059732292899469,
+   "name": "m50-tox_S1-pred_strong-sens_no_benefit-rel_S1-d0",
+   "qualifies": false,
+   "simple_rule": {
+    "detail": {
+     "question": "comorbidity",
+     "tables": [
+      [
+       1,
+       0,
+       0,
+       0,
+       1,
+       0,
+       1,
+       1
+      ],
+      [
+       1,
+       0,
+       0,
+       0,
+       1,
+       0,
+       0,
+       1
+      ]
+     ]
+    },
+    "name": "one-question table"
+   },
+   "values": {
+    "if_active": {
+     "advanced": 0.10038163814340215,
+     "b24": 0.6022177576457974,
+     "function": 0.749187315817947
+    },
+    "no_question": {
+     "advanced": 0.1529946565079816,
+     "b24": 0.606885939451223,
+     "function": 0.800068797913434
+    },
+    "optimum": {
+     "advanced": 0.13375669629635298,
+     "b24": 0.6102774899386969,
+     "function": 0.7844615371385899
+    },
+    "simple": {
+     "advanced": 0.12763999393191583,
+     "b24": 0.6089532136836632,
+     "function": 0.7781925901275162
+    },
+    "unless_fell": {
+     "advanced": 0.12154587117507061,
+     "b24": 0.60482621576883,
+     "function": 0.7690781800577907
+    },
+    "usual": {
+     "advanced": 0.13476772506978835,
+     "b24": 0.5761253792463279,
+     "function": 0.7488764183190239
+    }
+   }
+  },
+  {
+   "factors": {
+    "delay": 1,
+    "marker": 0.5,
+    "predictable": "strong",
+    "relapse": "S1",
+    "sensitive": "no_benefit",
+    "toxicity": "S1"
+   },
+   "gain": {
+    "advanced": -0.007596280526219357,
+    "b24": 0.0034498943745125965,
+    "function": -0.0028736997801419584
+   },
+   "gain_over_if_active": 0.025677182372074836,
+   "name": "m50-tox_S1-pred_strong-sens_no_benefit-rel_S1-d1",
+   "qualifies": false,
+   "simple_rule": {
+    "detail": {
+     "question": "age_band",
+     "tables": [
+      [
+       1,
+       0,
+       0,
+       0,
+       1,
+       0,
+       0,
+       1
+      ],
+      [
+       1,
+       0,
+       0,
+       0,
+       1,
+       0,
+       0,
+       1
+      ]
+     ]
+    },
+    "name": "one-question table"
+   },
+   "values": {
+    "if_active": {
+     "advanced": 0.13812418404064705,
+     "b24": 0.5642062047354155,
+     "function": 0.7433428773134068
+    },
+    "no_question": {
+     "advanced": 0.1782240315159963,
+     "b24": 0.5864334927329776,
+     "function": 0.8044227269418184
+    },
+    "optimum": {
+     "advanced": 0.17062775098977695,
+     "b24": 0.5898833871074903,
+     "function": 0.8015490271616764
+    },
+    "simple": {
+     "advanced": 0.1782240315159963,
+     "b24": 0.5864334927329777,
+     "function": 0.8044227269418184
+    },
+    "unless_fell": {
+     "advanced": 0.1570355405648916,
+     "b24": 0.5785377183526323,
+     "function": 0.7758428844516276
+    },
+    "usual": {
+     "advanced": 0.1561136780644186,
+     "b24": 0.558266155013569,
+     "function": 0.75052807793172
+    }
+   }
+  },
+  {
+   "factors": {
+    "delay": 0,
+    "marker": 0.5,
+    "predictable": "strong",
+    "relapse": "high",
+    "sensitive": "no_benefit",
+    "toxicity": "S1"
+   },
+   "gain": {
+    "advanced": 0.010887926466199044,
+    "b24": 0.00932657683571625,
+    "function": 0.0019302040507420681
+   },
+   "gain_over_if_active": 0.017836961215641156,
+   "name": "m50-tox_S1-pred_strong-sens_no_benefit-rel_high-d0",
+   "qualifies": false,
+   "simple_rule": {
+    "detail": {
+     "question": "comorbidity",
+     "tables": [
+      [
+       1,
+       0,
+       0,
+       0,
+       1,
+       0,
+       1,
+       1
+      ],
+      [
+       1,
+       0,
+       0,
+       0,
+       1,
+       0,
+       0,
+       1
+      ]
+     ]
+    },
+    "name": "one-question table"
+   },
+   "values": {
+    "if_active": {
+     "advanced": 0.12081429167481658,
+     "b24": 0.537297371218473,
+     "function": 0.7150222808213174
+    },
+    "no_question": {
+     "advanced": 0.18823297662771019,
+     "b24": 0.5440825464295447,
+     "function": 0.7789810757847693
+    },
+    "optimum": {
+     "advanced": 0.1667055237239864,
+     "b24": 0.5551343324341141,
+     "function": 0.7531912315906486
+    },
+    "simple": {
+     "advanced": 0.15581759725778735,
+     "b24": 0.5458077555983979,
+     "function": 0.7512610275399065
+    },
+    "unless_fell": {
+     "advanced": 0.14822994089211863,
+     "b24": 0.5407656225031193,
+     "function": 0.7397192788883599
+    },
+    "usual": {
+     "advanced": 0.16324855790279216,
+     "b24": 0.5184684237678001,
+     "function": 0.7274583663859333
+    }
+   }
+  },
+  {
+   "factors": {
+    "delay": 1,
+    "marker": 0.5,
+    "predictable": "strong",
+    "relapse": "high",
+    "sensitive": "no_benefit",
+    "toxicity": "S1"
+   },
+   "gain": {
+    "advanced": 0.002946930362528438,
+    "b24": 0.008615118581312475,
+    "function": 0.010324692284014558
+   },
+   "gain_over_if_active": 0.029176637160045482,
+   "name": "m50-tox_S1-pred_strong-sens_no_benefit-rel_high-d1",
+   "qualifies": false,
+   "simple_rule": {
+    "detail": {
+     "question": "fitness",
+     "tables": [
+      [
+       1,
+       0,
+       0,
+       0,
+       1,
+       0,
+       0,
+       1
+      ],
+      [
+       1,
+       0,
+       0,
+       1,
+       1,
+       0,
+       0,
+       1
+      ]
+     ]
+    },
+    "name": "one-question table"
+   },
+   "values": {
+    "if_active": {
+     "advanced": 0.17256751366638454,
+     "b24": 0.509590995353049,
+     "function": 0.720214010487329
+    },
+    "no_question": {
+     "advanced": 0.22129217336441162,
+     "b24": 0.5282020785691386,
+     "function": 0.7871919625906176
+    },
+    "optimum": {
+     "advanced": 0.19826689041761417,
+     "b24": 0.5387676325130945,
+     "function": 0.7680067958393278
+    },
+    "simple": {
+     "advanced": 0.19531996005508573,
+     "b24": 0.530152513931782,
+     "function": 0.7576821035553133
+    },
+    "unless_fell": {
+     "advanced": 0.19779883799657402,
+     "b24": 0.5203955892058976,
+     "function": 0.7553372520890265
+    },
+    "usual": {
+     "advanced": 0.19327859450046675,
+     "b24": 0.5044058667164628,
+     "function": 0.7347842884380951
+    }
+   }
+  },
+  {
+   "factors": {
+    "delay": 0,
+    "marker": 0.5,
+    "predictable": "S1",
+    "relapse": "S1",
+    "sensitive": "S1",
+    "toxicity": "wide"
+   },
+   "gain": {
+    "advanced": -0.008541573050753537,
+    "b24": 0.00654891168110161,
+    "function": -0.011551401032742548
+   },
+   "gain_over_if_active": 0.012385487878457724,
+   "name": "m50-tox_wide-pred_S1-sens_S1-rel_S1-d0",
+   "qualifies": false,
+   "simple_rule": {
+    "detail": {
+     "question": "comorbidity",
+     "tables": [
+      [
+       1,
+       0,
+       0,
+       0,
+       1,
+       0,
+       1,
+       1
+      ],
+      [
+       1,
+       0,
+       0,
+       0,
+       1,
+       0,
+       0,
+       1
+      ]
+     ]
+    },
+    "name": "one-question table"
+   },
+   "values": {
+    "if_active": {
+     "advanced": 0.07528266658769969,
+     "b24": 0.6402224993730159,
+     "function": 0.7718729228102086
+    },
+    "no_question": {
+     "advanced": 0.08844844314869427,
+     "b24": 0.6445909638299319,
+     "function": 0.7844079242287528
+    },
+    "optimum": {
+     "advanced": 0.09752300601111832,
+     "b24": 0.6526079872514736,
+     "function": 0.790410076111596
+    },
+    "simple": {
+     "advanced": 0.10606457906187186,
+     "b24": 0.646059075570372,
+     "function": 0.8019614771443385
+    },
+    "unless_fell": {
+     "advanced": 0.09660341472628046,
+     "b24": 0.6413260183951919,
+     "function": 0.7892109406707167
+    },
+    "usual": {
+     "advanced": 0.11485120805078032,
+     "b24": 0.6063338339688215,
+     "function": 0.765220002103863
+    }
+   }
+  },
+  {
+   "factors": {
+    "delay": 1,
+    "marker": 0.5,
+    "predictable": "S1",
+    "relapse": "S1",
+    "sensitive": "S1",
+    "toxicity": "wide"
+   },
+   "gain": {
+    "advanced": 0.004948848891552365,
+    "b24": 0.009637696910299032,
+    "function": 0.018577660756664893
+   },
+   "gain_over_if_active": 0.042292983800152784,
+   "name": "m50-tox_wide-pred_S1-sens_S1-rel_S1-d1",
+   "qualifies": false,
+   "simple_rule": {
+    "detail": {
+     "question": "comorbidity",
+     "tables": [
+      [
+       1,
+       0,
+       0,
+       1,
+       1,
+       0,
+       1,
+       1
+      ],
+      [
+       1,
+       0,
+       0,
+       0,
+       1,
+       0,
+       0,
+       1
+      ]
+     ]
+    },
+    "name": "one-question table"
+   },
+   "values": {
+    "if_active": {
+     "advanced": 0.11815413563400237,
+     "b24": 0.5945085480713455,
+     "function": 0.7624493026667916
+    },
+    "no_question": {
+     "advanced": 0.12998361948374454,
+     "b24": 0.6192002321364787,
+     "function": 0.7722462613922573
+    },
+    "optimum": {
+     "advanced": 0.11969182548921029,
+     "b24": 0.6368015318714982,
+     "function": 0.790436458215551
+    },
+    "simple": {
+     "advanced": 0.11474297659765792,
+     "b24": 0.6271638349611992,
+     "function": 0.7718587974588861
+    },
+    "unless_fell": {
+     "advanced": 0.13753421967745752,
+     "b24": 0.6111780769526612,
+     "function": 0.7970907905265523
+    },
+    "usual": {
+     "advanced": 0.13929850333029675,
+     "b24": 0.5856533078144015,
+     "function": 0.7666906706024239
+    }
+   }
+  },
+  {
+   "factors": {
+    "delay": 0,
+    "marker": 0.5,
+    "predictable": "S1",
+    "relapse": "high",
+    "sensitive": "S1",
+    "toxicity": "wide"
+   },
+   "gain": {
+    "advanced": -0.006064610832550679,
+    "b24": 0.011256009838273795,
+    "function": 0.002879313193036026
+   },
+   "gain_over_if_active": 0.03541579151021934,
+   "name": "m50-tox_wide-pred_S1-sens_S1-rel_high-d0",
+   "qualifies": false,
+   "simple_rule": {
+    "detail": {
+     "question": "comorbidity",
+     "tables": [
+      [
+       1,
+       0,
+       0,
+       1,
+       1,
+       0,
+       1,
+       1
+      ],
+      [
+       1,
+       0,
+       0,
+       0,
+       1,
+       0,
+       0,
+       1
+      ]
+     ]
+    },
+    "name": "one-question table"
+   },
+   "values": {
+    "if_active": {
+     "advanced": 0.09569360256801801,
+     "b24": 0.5766337233454906,
+     "function": 0.7402276026951906
+    },
+    "no_question": {
+     "advanced": 0.09676589495712033,
+     "b24": 0.5926119852114939,
+     "function": 0.7225009220027223
+    },
+    "optimum": {
+     "advanced": 0.11384110663976987,
+     "b24": 0.6120495148557099,
+     "function": 0.7599714458630438
+    },
+    "simple": {
+     "advanced": 0.11990571747232055,
+     "b24": 0.6007935050174361,
+     "function": 0.7570921326700077
+    },
+    "unless_fell": {
+     "advanced": 0.12263987604678518,
+     "b24": 0.578982593328812,
+     "function": 0.7627161230785922
+    },
+    "usual": {
+     "advanced": 0.14317199177219575,
+     "b24": 0.5495467962071232,
+     "function": 0.7455338816649448
+    }
+   }
+  },
+  {
+   "factors": {
+    "delay": 1,
+    "marker": 0.5,
+    "predictable": "S1",
+    "relapse": "high",
+    "sensitive": "S1",
+    "toxicity": "wide"
+   },
+   "gain": {
+    "advanced": -0.006914198947653216,
+    "b24": 0.011136686242320781,
+    "function": 0.0024089080303500987
+   },
+   "gain_over_if_active": 0.06114708333014074,
+   "name": "m50-tox_wide-pred_S1-sens_S1-rel_high-d1",
+   "qualifies": false,
+   "simple_rule": {
+    "detail": {
+     "question": "comorbidity",
+     "tables": [
+      [
+       1,
+       0,
+       0,
+       1,
+       1,
+       0,
+       1,
+       1
+      ],
+      [
+       1,
+       0,
+       0,
+       0,
+       1,
+       0,
+       0,
+       1
+      ]
+     ]
+    },
+    "name": "one-question table"
+   },
+   "values": {
+    "if_active": {
+     "advanced": 0.15258055396785078,
+     "b24": 0.5405432135627477,
+     "function": 0.7404808366617053
+    },
+    "no_question": {
+     "advanced": 0.15498056846483346,
+     "b24": 0.5852626889274493,
+     "function": 0.7656132778189741
+    },
+    "optimum": {
+     "advanced": 0.13281290871391643,
+     "b24": 0.6016902968928884,
+     "function": 0.7630376079080722
+    },
+    "simple": {
+     "advanced": 0.13972710766156965,
+     "b24": 0.5905536106505677,
+     "function": 0.7606286998777221
+    },
+    "unless_fell": {
+     "advanced": 0.17777814385902196,
+     "b24": 0.554084554820977,
+     "function": 0.7781980112206512
+    },
+    "usual": {
+     "advanced": 0.17628853298122216,
+     "b24": 0.5324608076550934,
+     "function": 0.7520442232539769
+    }
+   }
+  },
+  {
+   "factors": {
+    "delay": 0,
+    "marker": 0.5,
+    "predictable": "S1",
+    "relapse": "S1",
+    "sensitive": "no_benefit",
+    "toxicity": "wide"
+   },
+   "gain": {
+    "advanced": 0.0025147521164025632,
+    "b24": 0.004991630266802161,
+    "function": 0.00035353197680587645
+   },
+   "gain_over_if_active": 0.015478837955102853,
+   "name": "m50-tox_wide-pred_S1-sens_no_benefit-rel_S1-d0",
+   "qualifies": false,
+   "simple_rule": {
+    "detail": {
+     "question": "comorbidity",
+     "tables": [
+      [
+       1,
+       0,
+       0,
+       0,
+       1,
+       0,
+       1,
+       1
+      ],
+      [
+       1,
+       0,
+       0,
+       0,
+       1,
+       0,
+       0,
+       1
+      ]
+     ]
+    },
+    "name": "one-question table"
+   },
+   "values": {
+    "if_active": {
+     "advanced": 0.10029985441065116,
+     "b24": 0.6113353217475569,
+     "function": 0.7619845852443385
+    },
+    "no_question": {
+     "advanced": 0.15023242067769987,
+     "b24": 0.6176767480226261,
+     "function": 0.8122852129483766
+    },
+    "optimum": {
+     "advanced": 0.12930565618398043,
+     "b24": 0.6268141597026597,
+     "function": 0.7960904259001997
+    },
+    "simple": {
+     "advanced": 0.12679090406757787,
+     "b24": 0.6218225294358576,
+     "function": 0.7957368939233939
+    },
+    "unless_fell": {
+     "advanced": 0.11938375501613768,
+     "b24": 0.6164758936239456,
+     "function": 0.783205771018776
+    },
+    "usual": {
+     "advanced": 0.13406433159741168,
+     "b24": 0.5848742048074214,
+     "function": 0.7601823639539282
+    }
+   }
+  },
+  {
+   "factors": {
+    "delay": 1,
+    "marker": 0.5,
+    "predictable": "S1",
+    "relapse": "S1",
+    "sensitive": "no_benefit",
+    "toxicity": "wide"
+   },
+   "gain": {
+    "advanced": -0.0006135098325677768,
+    "b24": 0.008861732954006385,
+    "function": 0.009227884032018574
+   },
+   "gain_over_if_active": 0.039175159204141274,
+   "name": "m50-tox_wide-pred_S1-sens_no_benefit-rel_S1-d1",
+   "qualifies": false,
+   "simple_rule": {
+    "detail": {
+     "question": "age_band",
+     "tables": [
+      [
+       1,
+       0,
+       0,
+       1,
+       1,
+       0,
+       1,
+       1
+      ],
+      [
+       1,
+       0,
+       0,
+       0,
+       1,
+       0,
+       0,
+       1
+      ]
+     ]
+    },
+    "name": "one-question table"
+   },
+   "values": {
+    "if_active": {
+     "advanced": 0.1380564844441561,
+     "b24": 0.5741087493115854,
+     "function": 0.7561948957581119
+    },
+    "no_question": {
+     "advanced": 0.17621658318259975,
+     "b24": 0.5971927755189889,
+     "function": 0.8163089627983987
+    },
+    "optimum": {
+     "advanced": 0.14840354477379877,
+     "b24": 0.6132839085157267,
+     "function": 0.7984490282903863
+    },
+    "simple": {
+     "advanced": 0.14901705460636655,
+     "b24": 0.6044221755617203,
+     "function": 0.7892211442583678
+    },
+    "unless_fell": {
+     "advanced": 0.15529107754419308,
+     "b24": 0.5914030603676124,
+     "function": 0.7908586943127439
+    },
+    "usual": {
+     "advanced": 0.15551993676839554,
+     "b24": 0.5677089213779503,
+     "function": 0.7621460506916737
+    }
+   }
+  },
+  {
+   "factors": {
+    "delay": 0,
+    "marker": 0.5,
+    "predictable": "S1",
+    "relapse": "high",
+    "sensitive": "no_benefit",
+    "toxicity": "wide"
+   },
+   "gain": {
+    "advanced": 0.00481546758044793,
+    "b24": 0.012930399605685428,
+    "function": 0.01547683625900631
+   },
+   "gain_over_if_active": 0.037985113771073165,
+   "name": "m50-tox_wide-pred_S1-sens_no_benefit-rel_high-d0",
+   "qualifies": false,
+   "simple_rule": {
+    "detail": {
+     "question": "comorbidity",
+     "tables": [
+      [
+       1,
+       0,
+       0,
+       1,
+       1,
+       0,
+       1,
+       1
+      ],
+      [
+       1,
+       0,
+       0,
+       0,
+       1,
+       0,
+       0,
+       1
+      ]
+     ]
+    },
+    "name": "one-question table"
+   },
+   "values": {
+    "if_active": {
+     "advanced": 0.1207107903909695,
+     "b24": 0.5477465457200313,
+     "function": 0.7303392651293206
+    },
+    "no_question": {
+     "advanced": 0.16922902869664005,
+     "b24": 0.5630244071286578,
+     "function": 0.7613694610250719
+    },
+    "optimum": {
+     "advanced": 0.14603380350937928,
+     "b24": 0.5857316594911045,
+     "function": 0.7663588545895477
+    },
+    "simple": {
+     "advanced": 0.14121833592893135,
+     "b24": 0.5728012598854191,
+     "function": 0.7508820183305414
+    },
+    "unless_fell": {
+     "advanced": 0.1454202163366424,
+     "b24": 0.5541324685575656,
+     "function": 0.7567109534266515
+    },
+    "usual": {
+     "advanced": 0.1623851153188271,
+     "b24": 0.5280871670457231,
+     "function": 0.7404962435150102
+    }
+   }
+  },
+  {
+   "factors": {
+    "delay": 1,
+    "marker": 0.5,
+    "predictable": "S1",
+    "relapse": "high",
+    "sensitive": "no_benefit",
+    "toxicity": "wide"
+   },
+   "gain": {
+    "advanced": -0.018270663914378843,
+    "b24": 0.010848315066751768,
+    "function": -0.007669120335766055
+   },
+   "gain_over_if_active": 0.05639235436122503,
+   "name": "m50-tox_wide-pred_S1-sens_no_benefit-rel_high-d1",
+   "qualifies": false,
+   "simple_rule": {
+    "detail": {
+     "question": "comorbidity",
+     "tables": [
+      [
+       1,
+       0,
+       0,
+       1,
+       1,
+       0,
+       0,
+       1
+      ],
+      [
+       1,
+       0,
+       0,
+       0,
+       1,
+       0,
+       0,
+       1
+      ]
+     ]
+    },
+    "name": "one-question table"
+   },
+   "values": {
+    "if_active": {
+     "advanced": 0.17248290277800454,
+     "b24": 0.5201434148029876,
+     "function": 0.7342264297530258
+    },
+    "no_question": {
+     "advanced": 0.17143802137191738,
+     "b24": 0.5621423156691953,
+     "function": 0.7619902272188563
+    },
+    "optimum": {
+     "advanced": 0.16110225465542302,
+     "b24": 0.5765357691642127,
+     "function": 0.7687482139906641
+    },
+    "simple": {
+     "advanced": 0.17937291856980186,
+     "b24": 0.5656874540974609,
+     "function": 0.7764173343264301
+    },
+    "unless_fell": {
+     "advanced": 0.19553500172575752,
+     "b24": 0.534309538235928,
+     "function": 0.771965915006843
+    },
+    "usual": {
+     "advanced": 0.19250996641932094,
+     "b24": 0.5145164212186419,
+     "function": 0.7474996033432266
+    }
+   }
+  },
+  {
+   "factors": {
+    "delay": 0,
+    "marker": 0.5,
+    "predictable": "strong",
+    "relapse": "S1",
+    "sensitive": "S1",
+    "toxicity": "wide"
+   },
+   "gain": {
+    "advanced": -0.007063891846823822,
+    "b24": 0.007972053903186005,
+    "function": 0.0018519699189335492
+   },
+   "gain_over_if_active": 0.017818029622712617,
+   "name": "m50-tox_wide-pred_strong-sens_S1-rel_S1-d0",
+   "qualifies": false,
+   "simple_rule": {
+    "detail": {
+     "question": "age_band",
+     "tables": [
+      [
+       1,
+       0,
+       0,
+       1,
+       1,
+       0,
+       1,
+       1
+      ],
+      [
+       1,
+       0,
+       0,
+       0,
+       1,
+       0,
+       0,
+       1
+      ]
+     ]
+    },
+    "name": "one-question table"
+   },
+   "values": {
+    "if_active": {
+     "advanced": 0.07529777006426239,
+     "b24": 0.6373389103647892,
+     "function": 0.7682069477830451
+    },
+    "no_question": {
+     "advanced": 0.08898128657025298,
+     "b24": 0.642194407039053,
+     "function": 0.7815583269734739
+    },
+    "optimum": {
+     "advanced": 0.10415251978966297,
+     "b24": 0.6551569399875018,
+     "function": 0.7971163174658159
+    },
+    "simple": {
+     "advanced": 0.1112164116364868,
+     "b24": 0.6471848860843158,
+     "function": 0.7952643475468824
+    },
+    "unless_fell": {
+     "advanced": 0.09692295608309881,
+     "b24": 0.6385568621306115,
+     "function": 0.7856603805001546
+    },
+    "usual": {
+     "advanced": 0.11497814680387422,
+     "b24": 0.6030692745545445,
+     "function": 0.7611355177040572
+    }
+   }
+  },
+  {
+   "factors": {
+    "delay": 1,
+    "marker": 0.5,
+    "predictable": "strong",
+    "relapse": "S1",
+    "sensitive": "S1",
+    "toxicity": "wide"
+   },
+   "gain": {
+    "advanced": 0.008433075667713313,
+    "b24": 0.008832943978965169,
+    "function": 0.02149422941835788
+   },
+   "gain_over_if_active": 0.05022794674237918,
+   "name": "m50-tox_wide-pred_strong-sens_S1-rel_S1-d1",
+   "qualifies": false,
+   "simple_rule": {
+    "detail": {
+     "question": "comorbidity",
+     "tables": [
+      [
+       1,
+       0,
+       0,
+       1,
+       1,
+       0,
+       1,
+       1
+      ],
+      [
+       1,
+       0,
+       0,
+       0,
+       1,
+       0,
+       0,
+       1
+      ]
+     ]
+    },
+    "name": "one-question table"
+   },
+   "values": {
+    "if_active": {
+     "advanced": 0.11816602380334475,
+     "b24": 0.5916639091486358,
+     "function": 0.758884874200473
+    },
+    "no_question": {
+     "advanced": 0.12987141016325432,
+     "b24": 0.6185424865514211,
+     "function": 0.7711333890466506
+    },
+    "optimum": {
+     "advanced": 0.122469123400461,
+     "b24": 0.6418918558910149,
+     "function": 0.7985933689922613
+    },
+    "simple": {
+     "advanced": 0.11403604773274768,
+     "b24": 0.6330589119120498,
+     "function": 0.7770991395739034
+    },
+    "unless_fell": {
+     "advanced": 0.13778395674751007,
+     "b24": 0.6087738094096067,
+     "function": 0.7940278064777702
+    },
+    "usual": {
+     "advanced": 0.13939993940437673,
+     "b24": 0.5825290890374342,
+     "function": 0.7627946901441642
+    }
+   }
+  },
+  {
+   "factors": {
+    "delay": 0,
+    "marker": 0.5,
+    "predictable": "strong",
+    "relapse": "high",
+    "sensitive": "S1",
+    "toxicity": "wide"
+   },
+   "gain": {
+    "advanced": 0.0012202303413486326,
+    "b24": 0.010980608406516601,
+    "function": 0.00897683589655851
+   },
+   "gain_over_if_active": 0.04368268805554665,
+   "name": "m50-tox_wide-pred_strong-sens_S1-rel_high-d0",
+   "qualifies": false,
+   "simple_rule": {
+    "detail": {
+     "question": "comorbidity",
+     "tables": [
+      [
+       1,
+       0,
+       0,
+       1,
+       1,
+       0,
+       1,
+       1
+      ],
+      [
+       1,
+       0,
+       0,
+       0,
+       1,
+       0,
+       0,
+       1
+      ]
+     ]
+    },
+    "name": "one-question table"
+   },
+   "values": {
+    "if_active": {
+     "advanced": 0.09571297683479918,
+     "b24": 0.5736350208041205,
+     "function": 0.7361023357496681
+    },
+    "no_question": {
+     "advanced": 0.0974367837165074,
+     "b24": 0.5903639668469678,
+     "function": 0.7194860058508737
+    },
+    "optimum": {
+     "advanced": 0.12097295379254015,
+     "b24": 0.6173177088596672,
+     "function": 0.7710016444723325
+    },
+    "simple": {
+     "advanced": 0.11975272345119152,
+     "b24": 0.6063371004531506,
+     "function": 0.762024808575774
+    },
+    "unless_fell": {
+     "advanced": 0.12304125295281725,
+     "b24": 0.5760774141307201,
+     "function": 0.7586865679295388
+    },
+    "usual": {
+     "advanced": 0.14332544264316255,
+     "b24": 0.5463440569162472,
+     "function": 0.7412229879140699
+    }
+   }
+  },
+  {
+   "factors": {
+    "delay": 1,
+    "marker": 0.5,
+    "predictable": "strong",
+    "relapse": "high",
+    "sensitive": "S1",
+    "toxicity": "wide"
+   },
+   "gain": {
+    "advanced": -0.002550384178149373,
+    "b24": 0.011790085442541343,
+    "function": 0.00823376382248775
+   },
+   "gain_over_if_active": 0.07125146827638318,
+   "name": "m50-tox_wide-pred_strong-sens_S1-rel_high-d1",
+   "qualifies": false,
+   "simple_rule": {
+    "detail": {
+     "question": "comorbidity",
+     "tables": [
+      [
+       1,
+       0,
+       0,
+       1,
+       1,
+       0,
+       1,
+       1
+      ],
+      [
+       1,
+       0,
+       0,
+       0,
+       1,
+       0,
+       0,
+       1
+      ]
+     ]
+    },
+    "name": "one-question table"
+   },
+   "values": {
+    "if_active": {
+     "advanced": 0.1525958911509478,
+     "b24": 0.5376683683138037,
+     "function": 0.7366630167327937
+    },
+    "no_question": {
+     "advanced": 0.15482618807136608,
+     "b24": 0.584773644872894,
+     "function": 0.7645143268998412
+    },
+    "optimum": {
+     "advanced": 0.13602831412131058,
+     "b24": 0.6089198365901869,
+     "function": 0.7742928593709671
+    },
+    "simple": {
+     "advanced": 0.13857869829945996,
+     "b24": 0.5971297511476455,
+     "function": 0.7660590955484794
+    },
+    "unless_fell": {
+     "advanced": 0.17808448946695404,
+     "b24": 0.5516251195947522,
+     "function": 0.7748940644076365
+    },
+    "usual": {
+     "advanced": 0.17641923109205634,
+     "b24": 0.5294464760445272,
+     "function": 0.7480626297224529
+    }
+   }
+  },
+  {
+   "factors": {
+    "delay": 0,
+    "marker": 0.5,
+    "predictable": "strong",
+    "relapse": "S1",
+    "sensitive": "no_benefit",
+    "toxicity": "wide"
+   },
+   "gain": {
+    "advanced": 0.0036682387886547707,
+    "b24": 0.0068239938642667974,
+    "function": 0.00386132130082828
+   },
+   "gain_over_if_active": 0.02109369243225434,
+   "name": "m50-tox_wide-pred_strong-sens_no_benefit-rel_S1-d0",
+   "qualifies": false,
+   "simple_rule": {
+    "detail": {
+     "question": "comorbidity",
+     "tables": [
+      [
+       1,
+       0,
+       0,
+       0,
+       1,
+       0,
+       1,
+       1
+      ],
+      [
+       1,
+       0,
+       0,
+       0,
+       1,
+       0,
+       0,
+       1
+      ]
+     ]
+    },
+    "name": "one-question table"
+   },
+   "values": {
+    "if_active": {
+     "advanced": 0.10031335155247925,
+     "b24": 0.6085959965308011,
+     "function": 0.7583216243158607
+    },
+    "no_question": {
+     "advanced": 0.1501591836078515,
+     "b24": 0.6169681466041576,
+     "function": 0.8111882856360098
+    },
+    "optimum": {
+     "advanced": 0.13074990708928827,
+     "b24": 0.6296896889630554,
+     "function": 0.8014395584186469
+    },
+    "simple": {
+     "advanced": 0.1270816683006335,
+     "b24": 0.6228656950987886,
+     "function": 0.7975782371178186
+    },
+    "unless_fell": {
+     "advanced": 0.119668368500236,
+     "b24": 0.6138584031028247,
+     "function": 0.7796724466583482
+    },
+    "usual": {
+     "advanced": 0.13417672740400743,
+     "b24": 0.5817612398673968,
+     "function": 0.7561300527142445
+    }
+   }
+  },
+  {
+   "factors": {
+    "delay": 1,
+    "marker": 0.5,
+    "predictable": "strong",
+    "relapse": "S1",
+    "sensitive": "no_benefit",
+    "toxicity": "wide"
+   },
+   "gain": {
+    "advanced": -0.004456751365712275,
+    "b24": 0.009273261324394655,
+    "function": 0.0056492423085579
+   },
+   "gain_over_if_active": 0.0467505327789689,
+   "name": "m50-tox_wide-pred_strong-sens_no_benefit-rel_S1-d1",
+   "qualifies": false,
+   "simple_rule": {
+    "detail": {
+     "question": "age_band",
+     "tables": [
+      [
+       1,
+       0,
+       0,
+       1,
+       1,
+       0,
+       1,
+       1
+      ],
+      [
+       1,
+       0,
+       0,
+       0,
+       1,
+       0,
+       0,
+       1
+      ]
+     ]
+    },
+    "name": "one-question table"
+   },
+   "values": {
+    "if_active": {
+     "advanced": 0.13806696210922667,
+     "b24": 0.5714726337749132,
+     "function": 0.7527414378353849
+    },
+    "no_question": {
+     "advanced": 0.1761429068013478,
+     "b24": 0.596480339338986,
+     "function": 0.8152215408575009
+    },
+    "optimum": {
+     "advanced": 0.1440439844798932,
+     "b24": 0.6182231665538821,
+     "function": 0.7991296861217998
+    },
+    "simple": {
+     "advanced": 0.14850073584560547,
+     "b24": 0.6089499052294874,
+     "function": 0.7934804438132419
+    },
+    "unless_fell": {
+     "advanced": 0.15551032525581912,
+     "b24": 0.5890797287138159,
+     "function": 0.787775154856574
+    },
+    "usual": {
+     "advanced": 0.155609497612735,
+     "b24": 0.5647137010107068,
+     "function": 0.7582822551638877
+    }
+   }
+  },
+  {
+   "factors": {
+    "delay": 0,
+    "marker": 0.5,
+    "predictable": "strong",
+    "relapse": "high",
+    "sensitive": "no_benefit",
+    "toxicity": "wide"
+   },
+   "gain": {
+    "advanced": 0.007359830103773696,
+    "b24": 0.012997362161397574,
+    "function": 0.018870386305336773
+   },
+   "gain_over_if_active": 0.046301897142280835,
+   "name": "m50-tox_wide-pred_strong-sens_no_benefit-rel_high-d0",
+   "qualifies": false,
+   "simple_rule": {
+    "detail": {
+     "question": "comorbidity",
+     "tables": [
+      [
+       1,
+       0,
+       0,
+       1,
+       1,
+       0,
+       1,
+       1
+      ],
+      [
+       1,
+       0,
+       0,
+       0,
+       1,
+       0,
+       0,
+       1
+      ]
+     ]
+    },
+    "name": "one-question table"
+   },
+   "values": {
+    "if_active": {
+     "advanced": 0.12072855832301603,
+     "b24": 0.5448921069701324,
+     "function": 0.7262170122824836
+    },
+    "no_question": {
+     "advanced": 0.16909275364388623,
+     "b24": 0.5625179444236263,
+     "function": 0.760234857302212
+    },
+    "optimum": {
+     "advanced": 0.1484119612799318,
+     "b24": 0.5911940041124132,
+     "function": 0.7748829352882698
+    },
+    "simple": {
+     "advanced": 0.1410521311761581,
+     "b24": 0.5781966419510156,
+     "function": 0.756012548982933
+    },
+    "unless_fell": {
+     "advanced": 0.1457866653699544,
+     "b24": 0.5513789551029333,
+     "function": 0.7526986340877323
+    },
+    "usual": {
+     "advanced": 0.16252402324329576,
+     "b24": 0.5250360222290995,
+     "function": 0.7362175229242574
+    }
+   }
+  },
+  {
+   "factors": {
+    "delay": 1,
+    "marker": 0.5,
+    "predictable": "strong",
+    "relapse": "high",
+    "sensitive": "no_benefit",
+    "toxicity": "wide"
+   },
+   "gain": {
+    "advanced": -0.009797600714318372,
+    "b24": 0.011780211081138914,
+    "function": 0.0003233136463125508
+   },
+   "gain_over_if_active": 0.06621028382378924,
+   "name": "m50-tox_wide-pred_strong-sens_no_benefit-rel_high-d1",
+   "qualifies": false,
+   "simple_rule": {
+    "detail": {
+     "question": "comorbidity",
+     "tables": [
+      [
+       1,
+       0,
+       0,
+       1,
+       1,
+       0,
+       1,
+       1
+      ],
+      [
+       1,
+       0,
+       0,
+       0,
+       1,
+       0,
+       0,
+       0
+      ]
+     ]
+    },
+    "name": "one-question table"
+   },
+   "values": {
+    "if_active": {
+     "advanced": 0.1724968294568297,
+     "b24": 0.5174770929400809,
+     "function": 0.7305195803677056
+    },
+    "no_question": {
+     "advanced": 0.17129760187068901,
+     "b24": 0.5616401989857908,
+     "function": 0.7608835898249695
+    },
+    "optimum": {
+     "advanced": 0.15835382493668856,
+     "b24": 0.5836873767638702,
+     "function": 0.7746976827836656
+    },
+    "simple": {
+     "advanced": 0.16815142565100694,
+     "b24": 0.5719071656827313,
+     "function": 0.774374369137353
+    },
+    "unless_fell": {
+     "advanced": 0.19581085797526307,
+     "b24": 0.5319310388989613,
+     "function": 0.7686414127864402
+    },
+    "usual": {
+     "advanced": 0.19262878930041463,
+     "b24": 0.5116310880177998,
+     "function": 0.7435501947421763
+    }
+   }
+  },
+  {
+   "factors": {
+    "delay": 0,
+    "marker": 0.75,
+    "predictable": "S1",
+    "relapse": "S1",
+    "sensitive": "S1",
+    "toxicity": "S1"
+   },
+   "gain": {
+    "advanced": -0.010272123379876888,
+    "b24": 0.001408856027009464,
+    "function": -0.007808194755980269
+   },
+   "gain_over_if_active": 0.003579246417851456,
+   "name": "m75-tox_S1-pred_S1-sens_S1-rel_S1-d0",
+   "qualifies": false,
+   "simple_rule": {
+    "detail": {
+     "question": "marker",
+     "tables": [
+      [
+       1,
+       0,
+       0,
+       0,
+       1,
+       0,
+       0,
+       1
+      ],
+      [
+       1,
+       0,
+       0,
+       0,
+       1,
+       0,
+       1,
+       1
+      ]
+     ]
+    },
+    "name": "one-question table"
+   },
+   "values": {
+    "if_active": {
+     "advanced": 0.07536780260503234,
+     "b24": 0.6328253895359518,
+     "function": 0.7618700920568285
+    },
+    "no_question": {
+     "advanced": 0.08887184859938475,
+     "b24": 0.634774753504776,
+     "function": 0.7715418527105918
+    },
+    "optimum": {
+     "advanced": 0.09425897038830068,
+     "b24": 0.6364046359538033,
+     "function": 0.7780567173294584
+    },
+    "simple": {
+     "advanced": 0.10453109376817757,
+     "b24": 0.6349957799267938,
+     "function": 0.7858649120854386
+    },
+    "unless_fell": {
+     "advanced": 0.0988816591651894,
+     "b24": 0.6309688567213828,
+     "function": 0.7776424693632539
+    },
+    "usual": {
+     "advanced": 0.11558835395690502,
+     "b24": 0.5989704189148395,
+     "function": 0.756258470226119
+    }
+   }
+  },
+  {
+   "factors": {
+    "delay": 1,
+    "marker": 0.75,
+    "predictable": "S1",
+    "relapse": "S1",
+    "sensitive": "S1",
+    "toxicity": "S1"
+   },
+   "gain": {
+    "advanced": -0.00528125544193675,
+    "b24": 0.008023308341636781,
+    "function": 0.00012610527493350787
+   },
+   "gain_over_if_active": 0.023694306287168287,
+   "name": "m75-tox_S1-pred_S1-sens_S1-rel_S1-d1",
+   "qualifies": false,
+   "simple_rule": {
+    "detail": {
+     "question": "marker",
+     "tables": [
+      [
+       1,
+       0,
+       0,
+       0,
+       1,
+       0,
+       0,
+       1
+      ],
+      [
+       1,
+       0,
+       0,
+       0,
+       1,
+       0,
+       1,
+       1
+      ]
+     ]
+    },
+    "name": "one-question table"
+   },
+   "values": {
+    "if_active": {
+     "advanced": 0.1182258488966573,
+     "b24": 0.5867834571396887,
+     "function": 0.7527560690995857
+    },
+    "no_question": {
+     "advanced": 0.16559711101576624,
+     "b24": 0.6011830215360964,
+     "function": 0.8087847989524748
+    },
+    "optimum": {
+     "advanced": 0.1359285757126405,
+     "b24": 0.610477763426857,
+     "function": 0.7877559149787923
+    },
+    "simple": {
+     "advanced": 0.14120983115457725,
+     "b24": 0.6024544550852202,
+     "function": 0.7876298097038588
+    },
+    "unless_fell": {
+     "advanced": 0.13940678524585054,
+     "b24": 0.5988661722085471,
+     "function": 0.783635851239765
+    },
+    "usual": {
+     "advanced": 0.1399281108363139,
+     "b24": 0.5772988621706973,
+     "function": 0.7569854177448766
+    }
+   }
+  },
+  {
+   "factors": {
+    "delay": 0,
+    "marker": 0.75,
+    "predictable": "S1",
+    "relapse": "high",
+    "sensitive": "S1",
+    "toxicity": "S1"
+   },
+   "gain": {
+    "advanced": -0.0031409798746772633,
+    "b24": 0.007125420239518676,
+    "function": -0.001543895663074113
+   },
+   "gain_over_if_active": 0.012988967945088192,
+   "name": "m75-tox_S1-pred_S1-sens_S1-rel_high-d0",
+   "qualifies": false,
+   "simple_rule": {
+    "detail": {
+     "question": "marker",
+     "tables": [
+      [
+       1,
+       0,
+       0,
+       0,
+       1,
+       0,
+       0,
+       1
+      ],
+      [
+       1,
+       0,
+       0,
+       1,
+       1,
+       0,
+       1,
+       1
+      ]
+     ]
+    },
+    "name": "one-question table"
+   },
+   "values": {
+    "if_active": {
+     "advanced": 0.09579888589523057,
+     "b24": 0.5679071838164939,
+     "function": 0.7278212803291412
+    },
+    "no_question": {
+     "advanced": 0.11372580811452282,
+     "b24": 0.5706856659410128,
+     "function": 0.7407824401836419
+    },
+    "optimum": {
+     "advanced": 0.11778061076265342,
+     "b24": 0.580896151761582,
+     "function": 0.7342172840050897
+    },
+    "simple": {
+     "advanced": 0.12092159063733068,
+     "b24": 0.5737707315220634,
+     "function": 0.7357611796681638
+    },
+    "unless_fell": {
+     "advanced": 0.12553396047119175,
+     "b24": 0.566912564911296,
+     "function": 0.748399984001838
+    },
+    "usual": {
+     "advanced": 0.1440582578596569,
+     "b24": 0.5412701907923921,
+     "function": 0.7348962205901717
+    }
+   }
+  },
+  {
+   "factors": {
+    "delay": 1,
+    "marker": 0.75,
+    "predictable": "S1",
+    "relapse": "high",
+    "sensitive": "S1",
+    "toxicity": "S1"
+   },
+   "gain": {
+    "advanced": 0.004761771787350683,
+    "b24": 0.00479949183660433,
+    "function": 0.0026285025005269302
+   },
+   "gain_over_if_active": 0.03221382164382858,
+   "name": "m75-tox_S1-pred_S1-sens_S1-rel_high-d1",
+   "qualifies": false,
+   "simple_rule": {
+    "detail": {
+     "question": "marker",
+     "tables": [
+      [
+       1,
+       0,
+       0,
+       0,
+       1,
+       0,
+       0,
+       1
+      ],
+      [
+       1,
+       0,
+       0,
+       1,
+       1,
+       0,
+       1,
+       1
+      ]
+     ]
+    },
+    "name": "one-question table"
+   },
+   "values": {
+    "if_active": {
+     "advanced": 0.1526679865770646,
+     "b24": 0.5321490580812995,
+     "function": 0.7296870239305326
+    },
+    "no_question": {
+     "advanced": 0.20867106850717376,
+     "b24": 0.5429051549365934,
+     "function": 0.7915474927104147
+    },
+    "optimum": {
+     "advanced": 0.1526704013674829,
+     "b24": 0.5643628797251281,
+     "function": 0.7442469275754359
+    },
+    "simple": {
+     "advanced": 0.1479086295801322,
+     "b24": 0.5595633878885238,
+     "function": 0.7416184250749089
+    },
+    "unless_fell": {
+     "advanced": 0.1801489184683694,
+     "b24": 0.5407107860719673,
+     "function": 0.7631868472628202
+    },
+    "usual": {
+     "advanced": 0.17708273623960913,
+     "b24": 0.523383514151172,
+     "function": 0.7412603286760453
+    }
+   }
+  },
+  {
+   "factors": {
+    "delay": 0,
+    "marker": 0.75,
+    "predictable": "S1",
+    "relapse": "S1",
+    "sensitive": "no_benefit",
+    "toxicity": "S1"
+   },
+   "gain": {
+    "advanced": 0.004056632014956846,
+    "b24": 0.002210676002371903,
+    "function": 0.007293988308185062
+   },
+   "gain_over_if_active": 0.012419413210112418,
+   "name": "m75-tox_S1-pred_S1-sens_no_benefit-rel_S1-d0",
+   "qualifies": false,
+   "simple_rule": {
+    "detail": {
+     "question": "marker",
+     "tables": [
+      [
+       1,
+       0,
+       0,
+       0,
+       1,
+       0,
+       0,
+       1
+      ],
+      [
+       1,
+       0,
+       0,
+       0,
+       1,
+       0,
+       1,
+       1
+      ]
+     ]
+    },
+    "name": "one-question table"
+   },
+   "values": {
+    "if_active": {
+     "advanced": 0.10037693773798781,
+     "b24": 0.6033042427388429,
+     "function": 0.7506113957041718
+    },
+    "no_question": {
+     "advanced": 0.15302078505220434,
+     "b24": 0.6073709049336914,
+     "function": 0.8008006007050433
+    },
+    "optimum": {
+     "advanced": 0.12671371539968448,
+     "b24": 0.6157236559489553,
+     "function": 0.7873445141271462
+    },
+    "simple": {
+     "advanced": 0.12265708338472764,
+     "b24": 0.6135129799465834,
+     "function": 0.7800505258189612
+    },
+    "unless_fell": {
+     "advanced": 0.1214458738778244,
+     "b24": 0.6058697875511609,
+     "function": 0.7704586030183889
+    },
+    "usual": {
+     "advanced": 0.13472746339070021,
+     "b24": 0.5772822795583132,
+     "function": 0.750383203716773
+    }
+   }
+  },
+  {
+   "factors": {
+    "delay": 1,
+    "marker": 0.75,
+    "predictable": "S1",
+    "relapse": "S1",
+    "sensitive": "no_benefit",
+    "toxicity": "S1"
+   },
+   "gain": {
+    "advanced": -0.02660643078338551,
+    "b24": 0.007335652890215871,
+    "function": -0.020328579906223387
+   },
+   "gain_over_if_active": 0.03186988501045074,
+   "name": "m75-tox_S1-pred_S1-sens_no_benefit-rel_S1-d1",
+   "qualifies": false,
+   "simple_rule": {
+    "detail": {
+     "question": "marker",
+     "tables": [
+      [
+       1,
+       0,
+       0,
+       0,
+       1,
+       0,
+       0,
+       0
+      ],
+      [
+       1,
+       0,
+       0,
+       0,
+       1,
+       0,
+       0,
+       1
+      ]
+     ]
+    },
+    "name": "one-question table"
+   },
+   "values": {
+    "if_active": {
+     "advanced": 0.13812069145661643,
+     "b24": 0.5652316628696243,
+     "function": 0.7446903685163405
+    },
+    "no_question": {
+     "advanced": 0.17825107485175695,
+     "b24": 0.5869166620005597,
+     "function": 0.8051507647331491
+    },
+    "optimum": {
+     "advanced": 0.1633923668531356,
+     "b24": 0.5971015478800751,
+     "function": 0.8019537743168588
+    },
+    "simple": {
+     "advanced": 0.1899987976365211,
+     "b24": 0.5897658949898592,
+     "function": 0.8222823542230822
+    },
+    "unless_fell": {
+     "advanced": 0.15696220931765004,
+     "b24": 0.5794762731488984,
+     "function": 0.7770927798336573
+    },
+    "usual": {
+     "advanced": 0.15608318132427174,
+     "b24": 0.5593751557765343,
+     "function": 0.7519764195538164
+    }
+   }
+  },
+  {
+   "factors": {
+    "delay": 0,
+    "marker": 0.75,
+    "predictable": "S1",
+    "relapse": "high",
+    "sensitive": "no_benefit",
+    "toxicity": "S1"
+   },
+   "gain": {
+    "advanced": 0.012951968908706007,
+    "b24": 0.009607547269735117,
+    "function": 0.016794215917543043
+   },
+   "gain_over_if_active": 0.02306277575985094,
+   "name": "m75-tox_S1-pred_S1-sens_no_benefit-rel_high-d0",
+   "qualifies": false,
+   "simple_rule": {
+    "detail": {
+     "question": "marker",
+     "tables": [
+      [
+       1,
+       0,
+       0,
+       0,
+       1,
+       0,
+       0,
+       1
+      ],
+      [
+       1,
+       0,
+       0,
+       1,
+       1,
+       0,
+       1,
+       1
+      ]
+     ]
+    },
+    "name": "one-question table"
+   },
+   "values": {
+    "if_active": {
+     "advanced": 0.12080802102818604,
+     "b24": 0.538386037019385,
+     "function": 0.7165625839764844
+    },
+    "no_question": {
+     "advanced": 0.1882661031995529,
+     "b24": 0.5445166374723166,
+     "function": 0.7797089180420272
+    },
+    "optimum": {
+     "advanced": 0.15215492428575592,
+     "b24": 0.561448812779236,
+     "function": 0.7470246057776356
+    },
+    "simple": {
+     "advanced": 0.1392029553770499,
+     "b24": 0.5518412655095009,
+     "function": 0.7302303898600926
+    },
+    "unless_fell": {
+     "advanced": 0.14809817518382673,
+     "b24": 0.541813495741074,
+     "function": 0.7412161176569729
+    },
+    "usual": {
+     "advanced": 0.16319736729345208,
+     "b24": 0.5195820514358658,
+     "function": 0.7290209540808257
+    }
+   }
+  },
+  {
+   "factors": {
+    "delay": 1,
+    "marker": 0.75,
+    "predictable": "S1",
+    "relapse": "high",
+    "sensitive": "no_benefit",
+    "toxicity": "S1"
+   },
+   "gain": {
+    "advanced": 0.003973604494747707,
+    "b24": 0.006228266846843966,
+    "function": 0.0022584696830902917
+   },
+   "gain_over_if_active": 0.03993661651754399,
+   "name": "m75-tox_S1-pred_S1-sens_no_benefit-rel_high-d1",
+   "qualifies": false,
+   "simple_rule": {
+    "detail": {
+     "question": "marker",
+     "tables": [
+      [
+       1,
+       0,
+       0,
+       0,
+       1,
+       0,
+       0,
+       0
+      ],
+      [
+       1,
+       0,
+       0,
+       1,
+       1,
+       0,
+       1,
+       1
+      ]
+     ]
+    },
+    "name": "one-question table"
+   },
+   "values": {
+    "if_active": {
+     "advanced": 0.17256282913702375,
+     "b24": 0.5105972638112352,
+     "function": 0.7216213233472875
+    },
+    "no_question": {
+     "advanced": 0.22132503234316453,
+     "b24": 0.5286387954010566,
+     "function": 0.7879134584910892
+    },
+    "optimum": {
+     "advanced": 0.18047777991719238,
+     "b24": 0.5505338803287791,
+     "function": 0.7579121793889778
+    },
+    "simple": {
+     "advanced": 0.17650417542244468,
+     "b24": 0.5443056134819352,
+     "function": 0.7556537097058875
+    },
+    "unless_fell": {
+     "advanced": 0.1977043425401689,
+     "b24": 0.5213208870123187,
+     "function": 0.7566437758567124
+    },
+    "usual": {
+     "advanced": 0.19323780672756696,
+     "b24": 0.505459807757009,
+     "function": 0.7362513304849853
+    }
+   }
+  },
+  {
+   "factors": {
+    "delay": 0,
+    "marker": 0.75,
+    "predictable": "strong",
+    "relapse": "S1",
+    "sensitive": "S1",
+    "toxicity": "S1"
+   },
+   "gain": {
+    "advanced": -0.008094276362806019,
+    "b24": 0.0016361352355258596,
+    "function": -0.005578145680364743
+   },
+   "gain_over_if_active": 0.004186363084123901,
+   "name": "m75-tox_S1-pred_strong-sens_S1-rel_S1-d0",
+   "qualifies": false,
+   "simple_rule": {
+    "detail": {
+     "question": "marker",
+     "tables": [
+      [
+       1,
+       0,
+       0,
+       0,
+       1,
+       0,
+       0,
+       1
+      ],
+      [
+       1,
+       0,
+       0,
+       0,
+       1,
+       0,
+       1,
+       1
+      ]
+     ]
+    },
+    "name": "one-question table"
+   },
+   "values": {
+    "if_active": {
+     "advanced": 0.0753730631526431,
+     "b24": 0.6316833364832238,
+     "function": 0.7604396878113302
+    },
+    "no_question": {
+     "advanced": 0.08905328846010058,
+     "b24": 0.6337833290028951,
+     "function": 0.7703608586456735
+    },
+    "optimum": {
+     "advanced": 0.09655310763872359,
+     "b24": 0.6358696995673477,
+     "function": 0.7793177452272032
+    },
+    "simple": {
+     "advanced": 0.1046473840015296,
+     "b24": 0.6342335643318219,
+     "function": 0.784895890907568
+    },
+    "unless_fell": {
+     "advanced": 0.09899402375051781,
+     "b24": 0.6298680031280716,
+     "function": 0.7762516109048225
+    },
+    "usual": {
+     "advanced": 0.11563382885846735,
+     "b24": 0.5977600155995304,
+     "function": 0.7547398587645067
+    }
+   }
+  },
+  {
+   "factors": {
+    "delay": 1,
+    "marker": 0.75,
+    "predictable": "strong",
+    "relapse": "S1",
+    "sensitive": "S1",
+    "toxicity": "S1"
+   },
+   "gain": {
+    "advanced": -0.0050164878321300455,
+    "b24": 0.008731354648004563,
+    "function": 0.0013094316198134504
+   },
+   "gain_over_if_active": 0.024824831445781403,
+   "name": "m75-tox_S1-pred_strong-sens_S1-rel_S1-d1",
+   "qualifies": false,
+   "simple_rule": {
+    "detail": {
+     "question": "marker",
+     "tables": [
+      [
+       1,
+       0,
+       0,
+       0,
+       1,
+       0,
+       0,
+       1
+      ],
+      [
+       1,
+       0,
+       0,
+       0,
+       1,
+       0,
+       1,
+       1
+      ]
+     ]
+    },
+    "name": "one-question table"
+   },
+   "values": {
+    "if_active": {
+     "advanced": 0.11822979693003743,
+     "b24": 0.5856906511366312,
+     "function": 0.7513756190676388
+    },
+    "no_question": {
+     "advanced": 0.16556606127833193,
+     "b24": 0.6006950176155965,
+     "function": 0.8080513864664053
+    },
+    "optimum": {
+     "advanced": 0.13626014887820095,
+     "b24": 0.6105154825824126,
+     "function": 0.7880503109568818
+    },
+    "simple": {
+     "advanced": 0.141276636710331,
+     "b24": 0.601784127934408,
+     "function": 0.7867408793370684
+    },
+    "unless_fell": {
+     "advanced": 0.1394900910765784,
+     "b24": 0.597892144363058,
+     "function": 0.7823852518920124
+    },
+    "usual": {
+     "advanced": 0.13996261226538625,
+     "b24": 0.5761444196792344,
+     "function": 0.7555253440494876
+    }
+   }
+  },
+  {
+   "factors": {
+    "delay": 0,
+    "marker": 0.75,
+    "predictable": "strong",
+    "relapse": "high",
+    "sensitive": "S1",
+    "toxicity": "S1"
+   },
+   "gain": {
+    "advanced": 0.00013699749764677083,
+    "b24": 0.00787543576998817,
+    "function": 0.002017105841457867
+   },
+   "gain_over_if_active": 0.0141945250923049,
+   "name": "m75-tox_S1-pred_strong-sens_S1-rel_high-d0",
+   "qualifies": false,
+   "simple_rule": {
+    "detail": {
+     "question": "marker",
+     "tables": [
+      [
+       1,
+       0,
+       0,
+       0,
+       1,
+       0,
+       0,
+       1
+      ],
+      [
+       1,
+       0,
+       0,
+       1,
+       1,
+       0,
+       1,
+       1
+      ]
+     ]
+    },
+    "name": "one-question table"
+   },
+   "values": {
+    "if_active": {
+     "advanced": 0.0958057166840575,
+     "b24": 0.5667629500558994,
+     "function": 0.7262746528147006
+    },
+    "no_question": {
+     "advanced": 0.11396748049671139,
+     "b24": 0.5697274262110847,
+     "function": 0.7395653478984971
+    },
+    "optimum": {
+     "advanced": 0.12120819887087834,
+     "b24": 0.5809574751482043,
+     "function": 0.7367957114092899
+    },
+    "simple": {
+     "advanced": 0.12107120137323157,
+     "b24": 0.5730820393782161,
+     "function": 0.734778605567832
+    },
+    "unless_fell": {
+     "advanced": 0.12567809346756584,
+     "b24": 0.5658074098623608,
+     "function": 0.7468927097353919
+    },
+    "usual": {
+     "advanced": 0.14411466169147114,
+     "b24": 0.5401030601210026,
+     "function": 0.7333218068314165
+    }
+   }
+  },
+  {
+   "factors": {
+    "delay": 1,
+    "marker": 0.75,
+    "predictable": "strong",
+    "relapse": "high",
+    "sensitive": "S1",
+    "toxicity": "S1"
+   },
+   "gain": {
+    "advanced": 0.007051031420869602,
+    "b24": 0.00576575899361953,
+    "function": 0.00607531891238744
+   },
+   "gain_over_if_active": 0.0336424767645912,
+   "name": "m75-tox_S1-pred_strong-sens_S1-rel_high-d1",
+   "qualifies": false,
+   "simple_rule": {
+    "detail": {
+     "question": "marker",
+     "tables": [
+      [
+       1,
+       0,
+       0,
+       0,
+       1,
+       0,
+       0,
+       1
+      ],
+      [
+       1,
+       0,
+       0,
+       1,
+       1,
+       0,
+       1,
+       1
+      ]
+     ]
+    },
+    "name": "one-question table"
+   },
+   "values": {
+    "if_active": {
+     "advanced": 0.1526731265557749,
+     "b24": 0.5310754417542648,
+     "function": 0.728246752241561
+    },
+    "no_question": {
+     "advanced": 0.20863420312674727,
+     "b24": 0.5424636034517575,
+     "function": 0.7908206221152044
+    },
+    "optimum": {
+     "advanced": 0.15503026280715737,
+     "b24": 0.564717918518856,
+     "function": 0.7467859557834904
+    },
+    "simple": {
+     "advanced": 0.14797923138628777,
+     "b24": 0.5589521595252365,
+     "function": 0.740710636871103
+    },
+    "unless_fell": {
+     "advanced": 0.18025338850826078,
+     "b24": 0.5397500152163233,
+     "function": 0.761879619529411
+    },
+    "usual": {
+     "advanced": 0.17712752870143436,
+     "b24": 0.5222841313821281,
+     "function": 0.7397815545558626
+    }
+   }
+  },
+  {
+   "factors": {
+    "delay": 0,
+    "marker": 0.75,
+    "predictable": "strong",
+    "relapse": "S1",
+    "sensitive": "no_benefit",
+    "toxicity": "S1"
+   },
+   "gain": {
+    "advanced": 0.005413102901019776,
+    "b24": 0.00251001522806793,
+    "function": 0.00886633694740846
+   },
+   "gain_over_if_active": 0.013064820304845792,
+   "name": "m75-tox_S1-pred_strong-sens_no_benefit-rel_S1-d0",
+   "qualifies": false,
+   "simple_rule": {
+    "detail": {
+     "question": "marker",
+     "tables": [
+      [
+       1,
+       0,
+       0,
+       0,
+       1,
+       0,
+       0,
+       1
+      ],
+      [
+       1,
+       0,
+       0,
+       0,
+       1,
+       0,
+       1,
+       1
+      ]
+     ]
+    },
+    "name": "one-question table"
+   },
+   "values": {
+    "if_active": {
+     "advanced": 0.10038163814340213,
+     "b24": 0.6022177576457974,
+     "function": 0.7491873158179467
+    },
+    "no_question": {
+     "advanced": 0.1529946565079816,
+     "b24": 0.6068859394512229,
+     "function": 0.8000687979134341
+    },
+    "optimum": {
+     "advanced": 0.12818368819317222,
+     "b24": 0.6152825779506432,
+     "function": 0.7879584038885187
+    },
+    "simple": {
+     "advanced": 0.12277058529215244,
+     "b24": 0.6127725627225753,
+     "function": 0.7790920669411102
+    },
+    "unless_fell": {
+     "advanced": 0.12154587117507058,
+     "b24": 0.6048262157688299,
+     "function": 0.7690781800577904
+    },
+    "usual": {
+     "advanced": 0.13476772506978832,
+     "b24": 0.5761253792463278,
+     "function": 0.7488764183190234
+    }
+   }
+  },
+  {
+   "factors": {
+    "delay": 1,
+    "marker": 0.75,
+    "predictable": "strong",
+    "relapse": "S1",
+    "sensitive": "no_benefit",
+    "toxicity": "S1"
+   },
+   "gain": {
+    "advanced": -0.02854691058174999,
+    "b24": 0.007792891617772302,
+    "function": -0.02249872171416445
+   },
+   "gain_over_if_active": 0.03286836867537746,
+   "name": "m75-tox_S1-pred_strong-sens_no_benefit-rel_S1-d1",
+   "qualifies": false,
+   "simple_rule": {
+    "detail": {
+     "question": "marker",
+     "tables": [
+      [
+       1,
+       0,
+       0,
+       0,
+       1,
+       0,
+       0,
+       0
+      ],
+      [
+       1,
+       0,
+       0,
+       0,
+       1,
+       0,
+       0,
+       1
+      ]
+     ]
+    },
+    "name": "one-question table"
+   },
+   "values": {
+    "if_active": {
+     "advanced": 0.13812418404064702,
+     "b24": 0.5642062047354153,
+     "function": 0.7433428773134066
+    },
+    "no_question": {
+     "advanced": 0.17822403151599625,
+     "b24": 0.5864334927329776,
+     "function": 0.8044227269418182
+    },
+    "optimum": {
+     "advanced": 0.16142830958186888,
+     "b24": 0.5970745734107927,
+     "function": 0.7990581177365498
+    },
+    "simple": {
+     "advanced": 0.18997522016361887,
+     "b24": 0.5892816817930204,
+     "function": 0.8215568394507142
+    },
+    "unless_fell": {
+     "advanced": 0.15703554056489158,
+     "b24": 0.5785377183526322,
+     "function": 0.7758428844516274
+    },
+    "usual": {
+     "advanced": 0.15611367806441856,
+     "b24": 0.5582661550135689,
+     "function": 0.7505280779317197
+    }
+   }
+  },
+  {
+   "factors": {
+    "delay": 0,
+    "marker": 0.75,
+    "predictable": "strong",
+    "relapse": "high",
+    "sensitive": "no_benefit",
+    "toxicity": "S1"
+   },
+   "gain": {
+    "advanced": 0.015530197986757505,
+    "b24": 0.010293701692306034,
+    "function": 0.020060728128259098
+   },
+   "gain_over_if_active": 0.024168632727057493,
+   "name": "m75-tox_S1-pred_strong-sens_no_benefit-rel_high-d0",
+   "qualifies": false,
+   "simple_rule": {
+    "detail": {
+     "question": "marker",
+     "tables": [
+      [
+       1,
+       0,
+       0,
+       0,
+       1,
+       0,
+       0,
+       1
+      ],
+      [
+       1,
+       0,
+       0,
+       1,
+       1,
+       0,
+       1,
+       1
+      ]
+     ]
+    },
+    "name": "one-question table"
+   },
+   "values": {
+    "if_active": {
+     "advanced": 0.12081429167481654,
+     "b24": 0.5372973712184729,
+     "function": 0.7150222808213171
+    },
+    "no_question": {
+     "advanced": 0.18823297662771013,
+     "b24": 0.5440825464295447,
+     "function": 0.7789810757847692
+    },
+    "optimum": {
+     "advanced": 0.1548801492915154,
+     "b24": 0.5614660039455304,
+     "function": 0.7493173600299984
+    },
+    "simple": {
+     "advanced": 0.13934995130475789,
+     "b24": 0.5511723022532243,
+     "function": 0.7292566319017393
+    },
+    "unless_fell": {
+     "advanced": 0.1482299408921186,
+     "b24": 0.540765622503119,
+     "function": 0.7397192788883598
+    },
+    "usual": {
+     "advanced": 0.16324855790279214,
+     "b24": 0.5184684237677999,
+     "function": 0.7274583663859332
+    }
+   }
+  },
+  {
+   "factors": {
+    "delay": 1,
+    "marker": 0.75,
+    "predictable": "strong",
+    "relapse": "high",
+    "sensitive": "no_benefit",
+    "toxicity": "S1"
+   },
+   "gain": {
+    "advanced": 0.0031230893004245974,
+    "b24": 0.007133637024304917,
+    "function": 0.0023746032991248667
+   },
+   "gain_over_if_active": 0.04125130320394732,
+   "name": "m75-tox_S1-pred_strong-sens_no_benefit-rel_high-d1",
+   "qualifies": false,
+   "simple_rule": {
+    "detail": {
+     "question": "marker",
+     "tables": [
+      [
+       1,
+       0,
+       0,
+       0,
+       1,
+       0,
+       0,
+       0
+      ],
+      [
+       1,
+       0,
+       0,
+       1,
+       1,
+       0,
+       1,
+       1
+      ]
+     ]
+    },
+    "name": "one-question table"
+   },
+   "values": {
+    "if_active": {
+     "advanced": 0.1725675136663845,
+     "b24": 0.5095909953530487,
+     "function": 0.7202140104873288
+    },
+    "no_question": {
+     "advanced": 0.22129217336441154,
+     "b24": 0.5282020785691385,
+     "function": 0.7871919625906174
+    },
+    "optimum": {
+     "advanced": 0.17970141548091478,
+     "b24": 0.5508422985569961,
+     "function": 0.7571304564221358
+    },
+    "simple": {
+     "advanced": 0.17657832618049019,
+     "b24": 0.5437086615326912,
+     "function": 0.754755853123011
+    },
+    "unless_fell": {
+     "advanced": 0.19779883799657397,
+     "b24": 0.5203955892058975,
+     "function": 0.7553372520890264
+    },
+    "usual": {
+     "advanced": 0.19327859450046667,
+     "b24": 0.5044058667164628,
+     "function": 0.7347842884380948
+    }
+   }
+  },
+  {
+   "factors": {
+    "delay": 0,
+    "marker": 0.75,
+    "predictable": "S1",
+    "relapse": "S1",
+    "sensitive": "S1",
+    "toxicity": "wide"
+   },
+   "gain": {
+    "advanced": -0.010384642266341212,
+    "b24": 0.008892035171899293,
+    "function": -0.010948922127799743
+   },
+   "gain_over_if_active": 0.014728611369255296,
+   "name": "m75-tox_wide-pred_S1-sens_S1-rel_S1-d0",
+   "qualifies": false,
+   "simple_rule": {
+    "detail": {
+     "question": "comorbidity",
+     "tables": [
+      [
+       1,
+       0,
+       0,
+       0,
+       1,
+       0,
+       1,
+       1
+      ],
+      [
+       1,
+       0,
+       0,
+       0,
+       1,
+       0,
+       0,
+       1
+      ]
+     ]
+    },
+    "name": "one-question table"
+   },
+   "values": {
+    "if_active": {
+     "advanced": 0.07528266658769968,
+     "b24": 0.640222499373016,
+     "function": 0.7718729228102087
+    },
+    "no_question": {
+     "advanced": 0.08844844314869425,
+     "b24": 0.6445909638299319,
+     "function": 0.7844079242287528
+    },
+    "optimum": {
+     "advanced": 0.09567993679553065,
+     "b24": 0.6549511107422713,
+     "function": 0.7910125550165391
+    },
+    "simple": {
+     "advanced": 0.10606457906187186,
+     "b24": 0.646059075570372,
+     "function": 0.8019614771443389
+    },
+    "unless_fell": {
+     "advanced": 0.09660341472628046,
+     "b24": 0.6413260183951919,
+     "function": 0.7892109406707167
+    },
+    "usual": {
+     "advanced": 0.11485120805078032,
+     "b24": 0.6063338339688213,
+     "function": 0.7652200021038631
+    }
+   }
+  },
+  {
+   "factors": {
+    "delay": 1,
+    "marker": 0.75,
+    "predictable": "S1",
+    "relapse": "S1",
+    "sensitive": "S1",
+    "toxicity": "wide"
+   },
+   "gain": {
+    "advanced": -0.00016281701765355483,
+    "b24": 0.011833093219308255,
+    "function": 0.011854246589327877
+   },
+   "gain_over_if_active": 0.04577841605782207,
+   "name": "m75-tox_wide-pred_S1-sens_S1-rel_S1-d1",
+   "qualifies": false,
+   "simple_rule": {
+    "detail": {
+     "question": "marker",
+     "tables": [
+      [
+       1,
+       0,
+       0,
+       0,
+       1,
+       0,
+       0,
+       1
+      ],
+      [
+       1,
+       0,
+       0,
+       1,
+       1,
+       0,
+       1,
+       1
+      ]
+     ]
+    },
+    "name": "one-question table"
+   },
+   "values": {
+    "if_active": {
+     "advanced": 0.11815413563400236,
+     "b24": 0.5945085480713455,
+     "function": 0.7624493026667915
+    },
+    "no_question": {
+     "advanced": 0.1299836194837445,
+     "b24": 0.6192002321364788,
+     "function": 0.772246261392257
+    },
+    "optimum": {
+     "advanced": 0.11722524674514251,
+     "b24": 0.6402869641291675,
+     "function": 0.7918523689233135
+    },
+    "simple": {
+     "advanced": 0.11738806376279606,
+     "b24": 0.6284538709098593,
+     "function": 0.7799981223339856
+    },
+    "unless_fell": {
+     "advanced": 0.13753421967745752,
+     "b24": 0.6111780769526612,
+     "function": 0.7970907905265523
+    },
+    "usual": {
+     "advanced": 0.13929850333029675,
+     "b24": 0.5856533078144015,
+     "function": 0.7666906706024239
+    }
+   }
+  },
+  {
+   "factors": {
+    "delay": 0,
+    "marker": 0.75,
+    "predictable": "S1",
+    "relapse": "high",
+    "sensitive": "S1",
+    "toxicity": "wide"
+   },
+   "gain": {
+    "advanced": -0.004064795214115388,
+    "b24": 0.014426249446007677,
+    "function": 0.0036481756603208293
+   },
+   "gain_over_if_active": 0.04023734704759785,
+   "name": "m75-tox_wide-pred_S1-sens_S1-rel_high-d0",
+   "qualifies": false,
+   "simple_rule": {
+    "detail": {
+     "question": "marker",
+     "tables": [
+      [
+       1,
+       0,
+       0,
+       0,
+       1,
+       0,
+       0,
+       1
+      ],
+      [
+       1,
+       0,
+       0,
+       1,
+       1,
+       0,
+       1,
+       1
+      ]
+     ]
+    },
+    "name": "one-question table"
+   },
+   "values": {
+    "if_active": {
+     "advanced": 0.09569360256801801,
+     "b24": 0.5766337233454906,
+     "function": 0.7402276026951907
+    },
+    "no_question": {
+     "advanced": 0.09676589495712033,
+     "b24": 0.5926119852114938,
+     "function": 0.7225009220027222
+    },
+    "optimum": {
+     "advanced": 0.11437347316620297,
+     "b24": 0.6168710703930884,
+     "function": 0.7656735684904098
+    },
+    "simple": {
+     "advanced": 0.11843826838031836,
+     "b24": 0.6024448209470807,
+     "function": 0.762025392830089
+    },
+    "unless_fell": {
+     "advanced": 0.12263987604678518,
+     "b24": 0.578982593328812,
+     "function": 0.762716123078592
+    },
+    "usual": {
+     "advanced": 0.14317199177219575,
+     "b24": 0.5495467962071232,
+     "function": 0.7455338816649448
+    }
+   }
+  },
+  {
+   "factors": {
+    "delay": 1,
+    "marker": 0.75,
+    "predictable": "S1",
+    "relapse": "high",
+    "sensitive": "S1",
+    "toxicity": "wide"
+   },
+   "gain": {
+    "advanced": -0.007272448924131841,
+    "b24": 0.0166974200598049,
+    "function": 0.00920054471355225
+   },
+   "gain_over_if_active": 0.06670781714762497,
+   "name": "m75-tox_wide-pred_S1-sens_S1-rel_high-d1",
+   "qualifies": false,
+   "simple_rule": {
+    "detail": {
+     "question": "comorbidity",
+     "tables": [
+      [
+       1,
+       0,
+       0,
+       1,
+       1,
+       0,
+       1,
+       1
+      ],
+      [
+       1,
+       0,
+       0,
+       0,
+       1,
+       0,
+       0,
+       1
+      ]
+     ]
+    },
+    "name": "one-question table"
+   },
+   "values": {
+    "if_active": {
+     "advanced": 0.15258055396785078,
+     "b24": 0.5405432135627476,
+     "function": 0.7404808366617054
+    },
+    "no_question": {
+     "advanced": 0.15498056846483343,
+     "b24": 0.5852626889274493,
+     "function": 0.765613277818974
+    },
+    "optimum": {
+     "advanced": 0.1324546587374378,
+     "b24": 0.6072510307103726,
+     "function": 0.7698292445912746
+    },
+    "simple": {
+     "advanced": 0.13972710766156965,
+     "b24": 0.5905536106505677,
+     "function": 0.7606286998777223
+    },
+    "unless_fell": {
+     "advanced": 0.17777814385902194,
+     "b24": 0.554084554820977,
+     "function": 0.7781980112206514
+    },
+    "usual": {
+     "advanced": 0.17628853298122213,
+     "b24": 0.5324608076550933,
+     "function": 0.7520442232539769
+    }
+   }
+  },
+  {
+   "factors": {
+    "delay": 0,
+    "marker": 0.75,
+    "predictable": "S1",
+    "relapse": "S1",
+    "sensitive": "no_benefit",
+    "toxicity": "wide"
+   },
+   "gain": {
+    "advanced": 0.002861429536492738,
+    "b24": 0.008549654678564278,
+    "function": 0.004298871595260434
+   },
+   "gain_over_if_active": 0.02074770440635887,
+   "name": "m75-tox_wide-pred_S1-sens_no_benefit-rel_S1-d0",
+   "qualifies": false,
+   "simple_rule": {
+    "detail": {
+     "question": "marker",
+     "tables": [
+      [
+       1,
+       0,
+       0,
+       0,
+       1,
+       0,
+       0,
+       1
+      ],
+      [
+       1,
+       0,
+       0,
+       0,
+       1,
+       0,
+       1,
+       1
+      ]
+     ]
+    },
+    "name": "one-question table"
+   },
+   "values": {
+    "if_active": {
+     "advanced": 0.10029985441065116,
+     "b24": 0.6113353217475568,
+     "function": 0.7619845852443387
+    },
+    "no_question": {
+     "advanced": 0.15023242067769987,
+     "b24": 0.6176767480226261,
+     "function": 0.8122852129483766
+    },
+    "optimum": {
+     "advanced": 0.12452680416071875,
+     "b24": 0.6320830261539157,
+     "function": 0.7974540218706766
+    },
+    "simple": {
+     "advanced": 0.12166537462422601,
+     "b24": 0.6235333714753514,
+     "function": 0.7931551502754162
+    },
+    "unless_fell": {
+     "advanced": 0.11938375501613767,
+     "b24": 0.6164758936239455,
+     "function": 0.783205771018776
+    },
+    "usual": {
+     "advanced": 0.13406433159741168,
+     "b24": 0.5848742048074214,
+     "function": 0.7601823639539282
+    }
+   }
+  },
+  {
+   "factors": {
+    "delay": 1,
+    "marker": 0.75,
+    "predictable": "S1",
+    "relapse": "S1",
+    "sensitive": "no_benefit",
+    "toxicity": "wide"
+   },
+   "gain": {
+    "advanced": 0.011207993042201853,
+    "b24": 0.01013501816620932,
+    "function": 0.025206231534306456
+   },
+   "gain_over_if_active": 0.0463924152681352,
+   "name": "m75-tox_wide-pred_S1-sens_no_benefit-rel_S1-d1",
+   "qualifies": false,
+   "simple_rule": {
+    "detail": {
+     "question": "marker",
+     "tables": [
+      [
+       1,
+       0,
+       0,
+       0,
+       1,
+       0,
+       0,
+       1
+      ],
+      [
+       1,
+       0,
+       0,
+       1,
+       1,
+       0,
+       1,
+       1
+      ]
+     ]
+    },
+    "name": "one-question table"
+   },
+   "values": {
+    "if_active": {
+     "advanced": 0.13805648444415614,
+     "b24": 0.5741087493115853,
+     "function": 0.7561948957581119
+    },
+    "no_question": {
+     "advanced": 0.17621658318259975,
+     "b24": 0.5971927755189887,
+     "function": 0.8163089627983986
+    },
+    "optimum": {
+     "advanced": 0.14385063141317897,
+     "b24": 0.6205011645797205,
+     "function": 0.8011175996193901
+    },
+    "simple": {
+     "advanced": 0.13264263837097712,
+     "b24": 0.6103661464135112,
+     "function": 0.7759113680850837
+    },
+    "unless_fell": {
+     "advanced": 0.15529107754419308,
+     "b24": 0.5914030603676124,
+     "function": 0.7908586943127439
+    },
+    "usual": {
+     "advanced": 0.15551993676839554,
+     "b24": 0.5677089213779503,
+     "function": 0.7621460506916735
+    }
+   }
+  },
+  {
+   "factors": {
+    "delay": 0,
+    "marker": 0.75,
+    "predictable": "S1",
+    "relapse": "high",
+    "sensitive": "no_benefit",
+    "toxicity": "wide"
+   },
+   "gain": {
+    "advanced": 0.005753893414936567,
+    "b24": 0.013846541420548308,
+    "function": 0.014988821524982598
+   },
+   "gain_over_if_active": 0.046040602083383564,
+   "name": "m75-tox_wide-pred_S1-sens_no_benefit-rel_high-d0",
+   "qualifies": false,
+   "simple_rule": {
+    "detail": {
+     "question": "marker",
+     "tables": [
+      [
+       1,
+       0,
+       0,
+       0,
+       1,
+       0,
+       0,
+       1
+      ],
+      [
+       1,
+       0,
+       0,
+       1,
+       1,
+       0,
+       1,
+       1
+      ]
+     ]
+    },
+    "name": "one-question table"
+   },
+   "values": {
+    "if_active": {
+     "advanced": 0.12071079039096949,
+     "b24": 0.5477465457200315,
+     "function": 0.7303392651293207
+    },
+    "no_question": {
+     "advanced": 0.16922902869664008,
+     "b24": 0.5630244071286576,
+     "function": 0.761369461025072
+    },
+    "optimum": {
+     "advanced": 0.14271310559358455,
+     "b24": 0.593787147803415,
+     "function": 0.7721425831366783
+    },
+    "simple": {
+     "advanced": 0.13695921217864798,
+     "b24": 0.5799406063828667,
+     "function": 0.7571537616116957
+    },
+    "unless_fell": {
+     "advanced": 0.14542021633664237,
+     "b24": 0.5541324685575656,
+     "function": 0.7567109534266513
+    },
+    "usual": {
+     "advanced": 0.1623851153188271,
+     "b24": 0.5280871670457231,
+     "function": 0.7404962435150102
+    }
+   }
+  },
+  {
+   "factors": {
+    "delay": 1,
+    "marker": 0.75,
+    "predictable": "S1",
+    "relapse": "high",
+    "sensitive": "no_benefit",
+    "toxicity": "wide"
+   },
+   "gain": {
+    "advanced": -0.0007208726259747278,
+    "b24": 0.014297356401044459,
+    "function": 0.013189121078130972
+   },
+   "gain_over_if_active": 0.06605677723580894,
+   "name": "m75-tox_wide-pred_S1-sens_no_benefit-rel_high-d1",
+   "qualifies": false,
+   "simple_rule": {
+    "detail": {
+     "question": "marker",
+     "tables": [
+      [
+       1,
+       0,
+       0,
+       0,
+       1,
+       0,
+       0,
+       1
+      ],
+      [
+       1,
+       0,
+       0,
+       1,
+       1,
+       0,
+       1,
+       1
+      ]
+     ]
+    },
+    "name": "one-question table"
+   },
+   "values": {
+    "if_active": {
+     "advanced": 0.17248290277800454,
+     "b24": 0.5201434148029875,
+     "function": 0.7342264297530257
+    },
+    "no_question": {
+     "advanced": 0.17143802137191738,
+     "b24": 0.5621423156691953,
+     "function": 0.7619902272188563
+    },
+    "optimum": {
+     "advanced": 0.15810928518777928,
+     "b24": 0.5862001920387965,
+     "function": 0.776908205436265
+    },
+    "simple": {
+     "advanced": 0.158830157813754,
+     "b24": 0.571902835637752,
+     "function": 0.7637190843581341
+    },
+    "unless_fell": {
+     "advanced": 0.19553500172575755,
+     "b24": 0.534309538235928,
+     "function": 0.7719659150068429
+    },
+    "usual": {
+     "advanced": 0.19250996641932094,
+     "b24": 0.5145164212186419,
+     "function": 0.7474996033432266
+    }
+   }
+  },
+  {
+   "factors": {
+    "delay": 0,
+    "marker": 0.75,
+    "predictable": "strong",
+    "relapse": "S1",
+    "sensitive": "S1",
+    "toxicity": "wide"
+   },
+   "gain": {
+    "advanced": -0.011035448717825483,
+    "b24": 0.01032509936264181,
+    "function": 0.0006258530925590255
+   },
+   "gain_over_if_active": 0.020171075082168644,
+   "name": "m75-tox_wide-pred_strong-sens_S1-rel_S1-d0",
+   "qualifies": false,
+   "simple_rule": {
+    "detail": {
+     "question": "age_band",
+     "tables": [
+      [
+       1,
+       0,
+       0,
+       1,
+       1,
+       0,
+       1,
+       1
+      ],
+      [
+       1,
+       0,
+       0,
+       0,
+       1,
+       0,
+       0,
+       1
+      ]
+     ]
+    },
+    "name": "one-question table"
+   },
+   "values": {
+    "if_active": {
+     "advanced": 0.07529777006426235,
+     "b24": 0.6373389103647891,
+     "function": 0.7682069477830449
+    },
+    "no_question": {
+     "advanced": 0.08898128657025296,
+     "b24": 0.6421944070390527,
+     "function": 0.7815583269734738
+    },
+    "optimum": {
+     "advanced": 0.1001809629186613,
+     "b24": 0.6575099854469577,
+     "function": 0.7958902006394413
+    },
+    "simple": {
+     "advanced": 0.11121641163648678,
+     "b24": 0.6471848860843159,
+     "function": 0.7952643475468822
+    },
+    "unless_fell": {
+     "advanced": 0.09692295608309878,
+     "b24": 0.6385568621306114,
+     "function": 0.7856603805001543
+    },
+    "usual": {
+     "advanced": 0.11497814680387422,
+     "b24": 0.6030692745545445,
+     "function": 0.7611355177040571
+    }
+   }
+  },
+  {
+   "factors": {
+    "delay": 1,
+    "marker": 0.75,
+    "predictable": "strong",
+    "relapse": "S1",
+    "sensitive": "S1",
+    "toxicity": "wide"
+   },
+   "gain": {
+    "advanced": 0.0035503238193505954,
+    "b24": 0.011913806267966232,
+    "function": 0.018820871504306003
+   },
+   "gain_over_if_active": 0.053308809031380244,
+   "name": "m75-tox_wide-pred_strong-sens_S1-rel_S1-d1",
+   "qualifies": false,
+   "simple_rule": {
+    "detail": {
+     "question": "comorbidity",
+     "tables": [
+      [
+       1,
+       0,
+       0,
+       1,
+       1,
+       0,
+       1,
+       1
+      ],
+      [
+       1,
+       0,
+       0,
+       0,
+       1,
+       0,
+       0,
+       1
+      ]
+     ]
+    },
+    "name": "one-question table"
+   },
+   "values": {
+    "if_active": {
+     "advanced": 0.11816602380334473,
+     "b24": 0.5916639091486358,
+     "function": 0.7588848742004729
+    },
+    "no_question": {
+     "advanced": 0.1298714101632543,
+     "b24": 0.6185424865514209,
+     "function": 0.7711333890466503
+    },
+    "optimum": {
+     "advanced": 0.11758637155209826,
+     "b24": 0.644972718180016,
+     "function": 0.7959200110782093
+    },
+    "simple": {
+     "advanced": 0.11403604773274767,
+     "b24": 0.6330589119120498,
+     "function": 0.7770991395739033
+    },
+    "unless_fell": {
+     "advanced": 0.13778395674751004,
+     "b24": 0.6087738094096066,
+     "function": 0.7940278064777698
+    },
+    "usual": {
+     "advanced": 0.1393999394043767,
+     "b24": 0.5825290890374341,
+     "function": 0.7627946901441639
+    }
+   }
+  },
+  {
+   "factors": {
+    "delay": 0,
+    "marker": 0.75,
+    "predictable": "strong",
+    "relapse": "high",
+    "sensitive": "S1",
+    "toxicity": "wide"
+   },
+   "gain": {
+    "advanced": 0.00042739885277427725,
+    "b24": 0.014864844223888563,
+    "function": 0.013070201690790317
+   },
+   "gain_over_if_active": 0.04756692387291872,
+   "name": "m75-tox_wide-pred_strong-sens_S1-rel_high-d0",
+   "qualifies": false,
+   "simple_rule": {
+    "detail": {
+     "question": "comorbidity",
+     "tables": [
+      [
+       1,
+       0,
+       0,
+       1,
+       1,
+       0,
+       1,
+       1
+      ],
+      [
+       1,
+       0,
+       0,
+       0,
+       1,
+       0,
+       0,
+       1
+      ]
+     ]
+    },
+    "name": "one-question table"
+   },
+   "values": {
+    "if_active": {
+     "advanced": 0.09571297683479912,
+     "b24": 0.5736350208041204,
+     "function": 0.7361023357496679
+    },
+    "no_question": {
+     "advanced": 0.09743678371650737,
+     "b24": 0.5903639668469677,
+     "function": 0.7194860058508737
+    },
+    "optimum": {
+     "advanced": 0.12018012230396578,
+     "b24": 0.6212019446770392,
+     "function": 0.7750950102665644
+    },
+    "simple": {
+     "advanced": 0.1197527234511915,
+     "b24": 0.6063371004531506,
+     "function": 0.762024808575774
+    },
+    "unless_fell": {
+     "advanced": 0.1230412529528172,
+     "b24": 0.5760774141307201,
+     "function": 0.7586865679295385
+    },
+    "usual": {
+     "advanced": 0.14332544264316255,
+     "b24": 0.546344056916247,
+     "function": 0.7412229879140698
+    }
+   }
+  },
+  {
+   "factors": {
+    "delay": 1,
+    "marker": 0.75,
+    "predictable": "strong",
+    "relapse": "high",
+    "sensitive": "S1",
+    "toxicity": "wide"
+   },
+   "gain": {
+    "advanced": -0.005868624059772565,
+    "b24": 0.016118523614587987,
+    "function": 0.010253005010256722
+   },
+   "gain_over_if_active": 0.07557990644843005,
+   "name": "m75-tox_wide-pred_strong-sens_S1-rel_high-d1",
+   "qualifies": false,
+   "simple_rule": {
+    "detail": {
+     "question": "comorbidity",
+     "tables": [
+      [
+       1,
+       0,
+       0,
+       1,
+       1,
+       0,
+       1,
+       1
+      ],
+      [
+       1,
+       0,
+       0,
+       0,
+       1,
+       0,
+       0,
+       1
+      ]
+     ]
+    },
+    "name": "one-question table"
+   },
+   "values": {
+    "if_active": {
+     "advanced": 0.1525958911509478,
+     "b24": 0.5376683683138035,
+     "function": 0.7366630167327936
+    },
+    "no_question": {
+     "advanced": 0.15482618807136603,
+     "b24": 0.5847736448728938,
+     "function": 0.7645143268998411
+    },
+    "optimum": {
+     "advanced": 0.13271007423968736,
+     "b24": 0.6132482747622335,
+     "function": 0.7763121005587361
+    },
+    "simple": {
+     "advanced": 0.13857869829945993,
+     "b24": 0.5971297511476455,
+     "function": 0.7660590955484794
+    },
+    "unless_fell": {
+     "advanced": 0.17808448946695402,
+     "b24": 0.551625119594752,
+     "function": 0.7748940644076362
+    },
+    "usual": {
+     "advanced": 0.17641923109205632,
+     "b24": 0.5294464760445271,
+     "function": 0.7480626297224529
+    }
+   }
+  },
+  {
+   "factors": {
+    "delay": 0,
+    "marker": 0.75,
+    "predictable": "strong",
+    "relapse": "S1",
+    "sensitive": "no_benefit",
+    "toxicity": "wide"
+   },
+   "gain": {
+    "advanced": -0.0006702506626295734,
+    "b24": 0.011730614424484642,
+    "function": 0.0032589479929087117
+   },
+   "gain_over_if_active": 0.026000312992472407,
+   "name": "m75-tox_wide-pred_strong-sens_no_benefit-rel_S1-d0",
+   "qualifies": false,
+   "simple_rule": {
+    "detail": {
+     "question": "comorbidity",
+     "tables": [
+      [
+       1,
+       0,
+       0,
+       0,
+       1,
+       0,
+       1,
+       1
+      ],
+      [
+       1,
+       0,
+       0,
+       0,
+       1,
+       0,
+       0,
+       1
+      ]
+     ]
+    },
+    "name": "one-question table"
+   },
+   "values": {
+    "if_active": {
+     "advanced": 0.10031335155247924,
+     "b24": 0.608595996530801,
+     "function": 0.7583216243158606
+    },
+    "no_question": {
+     "advanced": 0.15015918360785147,
+     "b24": 0.6169681466041573,
+     "function": 0.8111882856360096
+    },
+    "optimum": {
+     "advanced": 0.1264114176380039,
+     "b24": 0.6345963095232734,
+     "function": 0.8008371851107273
+    },
+    "simple": {
+     "advanced": 0.12708166830063347,
+     "b24": 0.6228656950987888,
+     "function": 0.7975782371178186
+    },
+    "unless_fell": {
+     "advanced": 0.11966836850023597,
+     "b24": 0.6138584031028245,
+     "function": 0.7796724466583481
+    },
+    "usual": {
+     "advanced": 0.13417672740400743,
+     "b24": 0.5817612398673967,
+     "function": 0.7561300527142443
+    }
+   }
+  },
+  {
+   "factors": {
+    "delay": 1,
+    "marker": 0.75,
+    "predictable": "strong",
+    "relapse": "S1",
+    "sensitive": "no_benefit",
+    "toxicity": "wide"
+   },
+   "gain": {
+    "advanced": 0.009176595298699547,
+    "b24": 0.01523420920313201,
+    "function": 0.029488734078774725
+   },
+   "gain_over_if_active": 0.052835679008956915,
+   "name": "m75-tox_wide-pred_strong-sens_no_benefit-rel_S1-d1",
+   "qualifies": false,
+   "simple_rule": {
+    "detail": {
+     "question": "marker",
+     "tables": [
+      [
+       1,
+       0,
+       0,
+       0,
+       1,
+       0,
+       0,
+       1
+      ],
+      [
+       1,
+       0,
+       0,
+       1,
+       1,
+       0,
+       1,
+       1
+      ]
+     ]
+    },
+    "name": "one-question table"
+   },
+   "values": {
+    "if_active": {
+     "advanced": 0.13806696210922662,
+     "b24": 0.571472633774913,
+     "function": 0.7527414378353846
+    },
+    "no_question": {
+     "advanced": 0.17614290680134775,
+     "b24": 0.5964803393389859,
+     "function": 0.8152215408575008
+    },
+    "optimum": {
+     "advanced": 0.14200383385924495,
+     "b24": 0.6243083127838699,
+     "function": 0.8036229020419087
+    },
+    "simple": {
+     "advanced": 0.1328272385605454,
+     "b24": 0.6090741035807379,
+     "function": 0.774134167963134
+    },
+    "unless_fell": {
+     "advanced": 0.15551032525581907,
+     "b24": 0.5890797287138158,
+     "function": 0.7877751548565738
+    },
+    "usual": {
+     "advanced": 0.15560949761273496,
+     "b24": 0.5647137010107067,
+     "function": 0.7582822551638875
+    }
+   }
+  },
+  {
+   "factors": {
+    "delay": 0,
+    "marker": 0.75,
+    "predictable": "strong",
+    "relapse": "high",
+    "sensitive": "no_benefit",
+    "toxicity": "wide"
+   },
+   "gain": {
+    "advanced": 0.010221108874755996,
+    "b24": 0.019459021798588383,
+    "function": 0.026260193605270765
+   },
+   "gain_over_if_active": 0.05305716242395486,
+   "name": "m75-tox_wide-pred_strong-sens_no_benefit-rel_high-d0",
+   "qualifies": false,
+   "simple_rule": {
+    "detail": {
+     "question": "marker",
+     "tables": [
+      [
+       1,
+       0,
+       0,
+       0,
+       1,
+       0,
+       0,
+       1
+      ],
+      [
+       1,
+       0,
+       0,
+       1,
+       1,
+       0,
+       1,
+       1
+      ]
+     ]
+    },
+    "name": "one-question table"
+   },
+   "values": {
+    "if_active": {
+     "advanced": 0.120728558323016,
+     "b24": 0.5448921069701325,
+     "function": 0.7262170122824835
+    },
+    "no_question": {
+     "advanced": 0.1690927536438862,
+     "b24": 0.5625179444236262,
+     "function": 0.7602348573022117
+    },
+    "optimum": {
+     "advanced": 0.1476166948260148,
+     "b24": 0.5979492693940873,
+     "function": 0.7812579880854565
+    },
+    "simple": {
+     "advanced": 0.1373955859512588,
+     "b24": 0.5784902475954989,
+     "function": 0.7549977944801858
+    },
+    "unless_fell": {
+     "advanced": 0.14578666536995438,
+     "b24": 0.5513789551029332,
+     "function": 0.7526986340877323
+    },
+    "usual": {
+     "advanced": 0.16252402324329573,
+     "b24": 0.5250360222290994,
+     "function": 0.7362175229242572
+    }
+   }
+  },
+  {
+   "factors": {
+    "delay": 1,
+    "marker": 0.75,
+    "predictable": "strong",
+    "relapse": "high",
+    "sensitive": "no_benefit",
+    "toxicity": "wide"
+   },
+   "gain": {
+    "advanced": -0.00949246830675593,
+    "b24": 0.019473002362506597,
+    "function": 0.009263924843872284
+   },
+   "gain_over_if_active": 0.07390307510515692,
+   "name": "m75-tox_wide-pred_strong-sens_no_benefit-rel_high-d1",
+   "qualifies": false,
+   "simple_rule": {
+    "detail": {
+     "question": "comorbidity",
+     "tables": [
+      [
+       1,
+       0,
+       0,
+       1,
+       1,
+       0,
+       1,
+       1
+      ],
+      [
+       1,
+       0,
+       0,
+       0,
+       1,
+       0,
+       0,
+       0
+      ]
+     ]
+    },
+    "name": "one-question table"
+   },
+   "values": {
+    "if_active": {
+     "advanced": 0.17249682945682968,
+     "b24": 0.5174770929400808,
+     "function": 0.7305195803677054
+    },
+    "no_question": {
+     "advanced": 0.171297601870689,
+     "b24": 0.5616401989857907,
+     "function": 0.7608835898249694
+    },
+    "optimum": {
+     "advanced": 0.158658957344251,
+     "b24": 0.5913801680452377,
+     "function": 0.7836382939812251
+    },
+    "simple": {
+     "advanced": 0.16815142565100694,
+     "b24": 0.5719071656827311,
+     "function": 0.7743743691373528
+    },
+    "unless_fell": {
+     "advanced": 0.19581085797526307,
+     "b24": 0.5319310388989612,
+     "function": 0.76864141278644
+    },
+    "usual": {
+     "advanced": 0.19262878930041458,
+     "b24": 0.5116310880177997,
+     "function": 0.7435501947421763
+    }
+   }
+  },
+  {
+   "factors": {
+    "delay": 0,
+    "marker": 0.9,
+    "predictable": "S1",
+    "relapse": "S1",
+    "sensitive": "S1",
+    "toxicity": "S1"
+   },
+   "gain": {
+    "advanced": -0.004606057888783335,
+    "b24": 0.0008680885830923968,
+    "function": -0.002286873840638526
+   },
+   "gain_over_if_active": 0.005560716116258413,
+   "name": "m90-tox_S1-pred_S1-sens_S1-rel_S1-d0",
+   "qualifies": false,
+   "simple_rule": {
+    "detail": {
+     "question": "marker",
+     "tables": [
+      [
+       1,
+       0,
+       0,
+       0,
+       1,
+       0,
+       0,
+       1
+      ],
+      [
+       1,
+       0,
+       0,
+       0,
+       1,
+       0,
+       1,
+       1
+      ]
+     ]
+    },
+    "name": "one-question table"
+   },
+   "values": {
+    "if_active": {
+     "advanced": 0.07536780260503237,
+     "b24": 0.6328253895359519,
+     "function": 0.7618700920568287
+    },
+    "no_question": {
+     "advanced": 0.08887184859938478,
+     "b24": 0.6347747535047763,
+     "function": 0.771541852710592
+    },
+    "optimum": {
+     "advanced": 0.09495989780182566,
+     "b24": 0.6383861056522103,
+     "function": 0.7820002785854393
+    },
+    "simple": {
+     "advanced": 0.099565955690609,
+     "b24": 0.6375180170691179,
+     "function": 0.7842871524260778
+    },
+    "unless_fell": {
+     "advanced": 0.09888165916518941,
+     "b24": 0.630968856721383,
+     "function": 0.777642469363254
+    },
+    "usual": {
+     "advanced": 0.11558835395690506,
+     "b24": 0.5989704189148397,
+     "function": 0.756258470226119
+    }
+   }
+  },
+  {
+   "factors": {
+    "delay": 1,
+    "marker": 0.9,
+    "predictable": "S1",
+    "relapse": "S1",
+    "sensitive": "S1",
+    "toxicity": "S1"
+   },
+   "gain": {
+    "advanced": 0.013796421561155361,
+    "b24": 0.006756241021382392,
+    "function": 0.026619648217114822
+   },
+   "gain_over_if_active": 0.03025239457721851,
+   "name": "m90-tox_S1-pred_S1-sens_S1-rel_S1-d1",
+   "qualifies": false,
+   "simple_rule": {
+    "detail": {
+     "question": "marker",
+     "tables": [
+      [
+       1,
+       0,
+       0,
+       0,
+       1,
+       0,
+       0,
+       1
+      ],
+      [
+       1,
+       0,
+       0,
+       1,
+       1,
+       0,
+       1,
+       1
+      ]
+     ]
+    },
+    "name": "one-question table"
+   },
+   "values": {
+    "if_active": {
+     "advanced": 0.11822584889665733,
+     "b24": 0.5867834571396887,
+     "function": 0.7527560690995859
+    },
+    "no_question": {
+     "advanced": 0.16559711101576624,
+     "b24": 0.6011830215360965,
+     "function": 0.808784798952475
+    },
+    "optimum": {
+     "advanced": 0.12698044754591378,
+     "b24": 0.6170358517169072,
+     "function": 0.7818838679527168
+    },
+    "simple": {
+     "advanced": 0.11318402598475842,
+     "b24": 0.6102796106955248,
+     "function": 0.755264219735602
+    },
+    "unless_fell": {
+     "advanced": 0.1394067852458506,
+     "b24": 0.5988661722085472,
+     "function": 0.7836358512397653
+    },
+    "usual": {
+     "advanced": 0.13992811083631396,
+     "b24": 0.5772988621706973,
+     "function": 0.7569854177448768
+    }
+   }
+  },
+  {
+   "factors": {
+    "delay": 0,
+    "marker": 0.9,
+    "predictable": "S1",
+    "relapse": "high",
+    "sensitive": "S1",
+    "toxicity": "S1"
+   },
+   "gain": {
+    "advanced": 0.0007998710482654964,
+    "b24": 0.003882443773513322,
+    "function": -0.004995440287675401
+   },
+   "gain_over_if_active": 0.020404119582813074,
+   "name": "m90-tox_S1-pred_S1-sens_S1-rel_high-d0",
+   "qualifies": false,
+   "simple_rule": {
+    "detail": {
+     "question": "marker",
+     "tables": [
+      [
+       1,
+       0,
+       0,
+       0,
+       1,
+       0,
+       0,
+       1
+      ],
+      [
+       1,
+       0,
+       0,
+       1,
+       1,
+       0,
+       1,
+       1
+      ]
+     ]
+    },
+    "name": "one-question table"
+   },
+   "values": {
+    "if_active": {
+     "advanced": 0.0957988858952306,
+     "b24": 0.567907183816494,
+     "function": 0.7278212803291415
+    },
+    "no_question": {
+     "advanced": 0.11372580811452285,
+     "b24": 0.5706856659410129,
+     "function": 0.740782440183642
+    },
+    "optimum": {
+     "advanced": 0.11310965945092387,
+     "b24": 0.588311303399307,
+     "function": 0.732479027154472
+    },
+    "simple": {
+     "advanced": 0.11230978840265837,
+     "b24": 0.5844288596257937,
+     "function": 0.7374744674421474
+    },
+    "unless_fell": {
+     "advanced": 0.12553396047119175,
+     "b24": 0.5669125649112962,
+     "function": 0.7483999840018383
+    },
+    "usual": {
+     "advanced": 0.14405825785965692,
+     "b24": 0.5412701907923922,
+     "function": 0.7348962205901718
+    }
+   }
+  },
+  {
+   "factors": {
+    "delay": 1,
+    "marker": 0.9,
+    "predictable": "S1",
+    "relapse": "high",
+    "sensitive": "S1",
+    "toxicity": "S1"
+   },
+   "gain": {
+    "advanced": -0.003104153174616514,
+    "b24": 0.006255291673957664,
+    "function": -0.005701691752429738
+   },
+   "gain_over_if_active": 0.045837707086264556,
+   "name": "m90-tox_S1-pred_S1-sens_S1-rel_high-d1",
+   "qualifies": false,
+   "simple_rule": {
+    "detail": {
+     "question": "marker",
+     "tables": [
+      [
+       1,
+       0,
+       0,
+       0,
+       1,
+       0,
+       0,
+       1
+      ],
+      [
+       1,
+       0,
+       0,
+       1,
+       1,
+       0,
+       1,
+       1
+      ]
+     ]
+    },
+    "name": "one-question table"
+   },
+   "values": {
+    "if_active": {
+     "advanced": 0.15266798657706462,
+     "b24": 0.5321490580812996,
+     "function": 0.7296870239305329
+    },
+    "no_question": {
+     "advanced": 0.20867106850717382,
+     "b24": 0.5429051549365937,
+     "function": 0.7915474927104149
+    },
+    "optimum": {
+     "advanced": 0.13451338996856066,
+     "b24": 0.5779867651675642,
+     "function": 0.7380321700260073
+    },
+    "simple": {
+     "advanced": 0.13761754314317717,
+     "b24": 0.5717314734936065,
+     "function": 0.743733861778437
+    },
+    "unless_fell": {
+     "advanced": 0.18014891846836947,
+     "b24": 0.5407107860719674,
+     "function": 0.7631868472628205
+    },
+    "usual": {
+     "advanced": 0.17708273623960918,
+     "b24": 0.523383514151172,
+     "function": 0.7412603286760455
+    }
+   }
+  },
+  {
+   "factors": {
+    "delay": 0,
+    "marker": 0.9,
+    "predictable": "S1",
+    "relapse": "S1",
+    "sensitive": "no_benefit",
+    "toxicity": "S1"
+   },
+   "gain": {
+    "advanced": -0.004731426089351218,
+    "b24": 0.0006096592805330259,
+    "function": -0.0030408805271391337
+   },
+   "gain_over_if_active": 0.021369803126704445,
+   "name": "m90-tox_S1-pred_S1-sens_no_benefit-rel_S1-d0",
+   "qualifies": false,
+   "simple_rule": {
+    "detail": {
+     "question": "marker",
+     "tables": [
+      [
+       1,
+       0,
+       0,
+       0,
+       1,
+       0,
+       0,
+       0
+      ],
+      [
+       1,
+       0,
+       0,
+       0,
+       1,
+       0,
+       1,
+       1
+      ]
+     ]
+    },
+    "name": "one-question table"
+   },
+   "values": {
+    "if_active": {
+     "advanced": 0.10037693773798784,
+     "b24": 0.603304242738843,
+     "function": 0.7506113957041719
+    },
+    "no_question": {
+     "advanced": 0.15302078505220437,
+     "b24": 0.6073709049336916,
+     "function": 0.8008006007050436
+    },
+    "optimum": {
+     "advanced": 0.11884244815805599,
+     "b24": 0.6246740458655474,
+     "function": 0.7935314619963372
+    },
+    "simple": {
+     "advanced": 0.1235738742474072,
+     "b24": 0.6240643865850144,
+     "function": 0.7965723425234763
+    },
+    "unless_fell": {
+     "advanced": 0.12144587387782443,
+     "b24": 0.605869787551161,
+     "function": 0.7704586030183891
+    },
+    "usual": {
+     "advanced": 0.13472746339070027,
+     "b24": 0.5772822795583135,
+     "function": 0.7503832037167731
+    }
+   }
+  },
+  {
+   "factors": {
+    "delay": 1,
+    "marker": 0.9,
+    "predictable": "S1",
+    "relapse": "S1",
+    "sensitive": "no_benefit",
+    "toxicity": "S1"
+   },
+   "gain": {
+    "advanced": 0.010834662717597171,
+    "b24": 0.004683545314823845,
+    "function": 0.020106916940876962
+   },
+   "gain_over_if_active": 0.043736473180383095,
+   "name": "m90-tox_S1-pred_S1-sens_no_benefit-rel_S1-d1",
+   "qualifies": false,
+   "simple_rule": {
+    "detail": {
+     "question": "marker",
+     "tables": [
+      [
+       1,
+       0,
+       0,
+       0,
+       1,
+       0,
+       0,
+       0
+      ],
+      [
+       1,
+       0,
+       0,
+       1,
+       1,
+       0,
+       1,
+       1
+      ]
+     ]
+    },
+    "name": "one-question table"
+   },
+   "values": {
+    "if_active": {
+     "advanced": 0.13812069145661648,
+     "b24": 0.5652316628696245,
+     "function": 0.7446903685163405
+    },
+    "no_question": {
+     "advanced": 0.178251074851757,
+     "b24": 0.5869166620005597,
+     "function": 0.8051507647331493
+    },
+    "optimum": {
+     "advanced": 0.14230244232647862,
+     "b24": 0.6089681360500075,
+     "function": 0.7885040434106747
+    },
+    "simple": {
+     "advanced": 0.13146777960888145,
+     "b24": 0.6042845907351837,
+     "function": 0.7683971264697977
+    },
+    "unless_fell": {
+     "advanced": 0.1569622093176501,
+     "b24": 0.5794762731488985,
+     "function": 0.7770927798336575
+    },
+    "usual": {
+     "advanced": 0.1560831813242718,
+     "b24": 0.5593751557765343,
+     "function": 0.7519764195538168
+    }
+   }
+  },
+  {
+   "factors": {
+    "delay": 0,
+    "marker": 0.9,
+    "predictable": "S1",
+    "relapse": "high",
+    "sensitive": "no_benefit",
+    "toxicity": "S1"
+   },
+   "gain": {
+    "advanced": -9.139059198734478e-05,
+    "b24": 0.00401302813987392,
+    "function": -0.005553154944043293
+   },
+   "gain_over_if_active": 0.036510469324685824,
+   "name": "m90-tox_S1-pred_S1-sens_no_benefit-rel_high-d0",
+   "qualifies": false,
+   "simple_rule": {
+    "detail": {
+     "question": "marker",
+     "tables": [
+      [
+       1,
+       0,
+       0,
+       0,
+       1,
+       0,
+       0,
+       0
+      ],
+      [
+       1,
+       0,
+       0,
+       1,
+       1,
+       0,
+       1,
+       1
+      ]
+     ]
+    },
+    "name": "one-question table"
+   },
+   "values": {
+    "if_active": {
+     "advanced": 0.12080802102818605,
+     "b24": 0.538386037019385,
+     "function": 0.7165625839764846
+    },
+    "no_question": {
+     "advanced": 0.18826610319955292,
+     "b24": 0.5445166374723167,
+     "function": 0.7797089180420274
+    },
+    "optimum": {
+     "advanced": 0.13774053924704885,
+     "b24": 0.5748965063440709,
+     "function": 0.7451913529608778
+    },
+    "simple": {
+     "advanced": 0.1378319298390362,
+     "b24": 0.5708834782041969,
+     "function": 0.7507445079049211
+    },
+    "unless_fell": {
+     "advanced": 0.14809817518382679,
+     "b24": 0.5418134957410742,
+     "function": 0.7412161176569734
+    },
+    "usual": {
+     "advanced": 0.16319736729345213,
+     "b24": 0.519582051435866,
+     "function": 0.7290209540808259
+    }
+   }
+  },
+  {
+   "factors": {
+    "delay": 1,
+    "marker": 0.9,
+    "predictable": "S1",
+    "relapse": "high",
+    "sensitive": "no_benefit",
+    "toxicity": "S1"
+   },
+   "gain": {
+    "advanced": -0.006306669789844149,
+    "b24": 0.0043788138089798645,
+    "function": -0.012238732289789667
+   },
+   "gain_over_if_active": 0.059182923343430116,
+   "name": "m90-tox_S1-pred_S1-sens_no_benefit-rel_high-d1",
+   "qualifies": false,
+   "simple_rule": {
+    "detail": {
+     "question": "marker",
+     "tables": [
+      [
+       1,
+       0,
+       0,
+       0,
+       1,
+       0,
+       0,
+       0
+      ],
+      [
+       1,
+       0,
+       0,
+       1,
+       1,
+       0,
+       1,
+       1
+      ]
+     ]
+    },
+    "name": "one-question table"
+   },
+   "values": {
+    "if_active": {
+     "advanced": 0.1725628291370238,
+     "b24": 0.5105972638112353,
+     "function": 0.7216213233472876
+    },
+    "no_question": {
+     "advanced": 0.22132503234316458,
+     "b24": 0.5286387954010567,
+     "function": 0.7879134584910892
+    },
+    "optimum": {
+     "advanced": 0.15034146999185247,
+     "b24": 0.5697801871546654,
+     "function": 0.7451545181491069
+    },
+    "simple": {
+     "advanced": 0.15664813978169662,
+     "b24": 0.5654013733456855,
+     "function": 0.7573932504388966
+    },
+    "unless_fell": {
+     "advanced": 0.19770434254016894,
+     "b24": 0.5213208870123188,
+     "function": 0.7566437758567127
+    },
+    "usual": {
+     "advanced": 0.19323780672756705,
+     "b24": 0.5054598077570092,
+     "function": 0.7362513304849854
+    }
+   }
+  },
+  {
+   "factors": {
+    "delay": 0,
+    "marker": 0.9,
+    "predictable": "strong",
+    "relapse": "S1",
+    "sensitive": "S1",
+    "toxicity": "S1"
+   },
+   "gain": {
+    "advanced": -0.005260779779641206,
+    "b24": 0.001218402874877289,
+    "function": -0.0029605690561061992
+   },
+   "gain_over_if_active": 0.006278091507668115,
+   "name": "m90-tox_S1-pred_strong-sens_S1-rel_S1-d0",
+   "qualifies": false,
+   "simple_rule": {
+    "detail": {
+     "question": "marker",
+     "tables": [
+      [
+       1,
+       0,
+       0,
+       0,
+       1,
+       0,
+       0,
+       1
+      ],
+      [
+       1,
+       0,
+       0,
+       0,
+       1,
+       0,
+       1,
+       1
+      ]
+     ]
+    },
+    "name": "one-question table"
+   },
+   "values": {
+    "if_active": {
+     "advanced": 0.0753730631526431,
+     "b24": 0.6316833364832238,
+     "function": 0.7604396878113302
+    },
+    "no_question": {
+     "advanced": 0.08905328846010059,
+     "b24": 0.6337833290028954,
+     "function": 0.7703608586456735
+    },
+    "optimum": {
+     "advanced": 0.0944456710059531,
+     "b24": 0.637961427990892,
+     "function": 0.7803514453840122
+    },
+    "simple": {
+     "advanced": 0.0997064507855943,
+     "b24": 0.6367430251160147,
+     "function": 0.7833120144401184
+    },
+    "unless_fell": {
+     "advanced": 0.09899402375051784,
+     "b24": 0.6298680031280715,
+     "function": 0.7762516109048225
+    },
+    "usual": {
+     "advanced": 0.11563382885846733,
+     "b24": 0.5977600155995304,
+     "function": 0.7547398587645067
+    }
+   }
+  },
+  {
+   "factors": {
+    "delay": 1,
+    "marker": 0.9,
+    "predictable": "strong",
+    "relapse": "S1",
+    "sensitive": "S1",
+    "toxicity": "S1"
+   },
+   "gain": {
+    "advanced": 0.013923037597294796,
+    "b24": 0.007528487537125095,
+    "function": 0.027286737508721903
+   },
+   "gain_over_if_active": 0.03145670869612949,
+   "name": "m90-tox_S1-pred_strong-sens_S1-rel_S1-d1",
+   "qualifies": false,
+   "simple_rule": {
+    "detail": {
+     "question": "marker",
+     "tables": [
+      [
+       1,
+       0,
+       0,
+       0,
+       1,
+       0,
+       0,
+       1
+      ],
+      [
+       1,
+       0,
+       0,
+       1,
+       1,
+       0,
+       1,
+       1
+      ]
+     ]
+    },
+    "name": "one-question table"
+   },
+   "values": {
+    "if_active": {
+     "advanced": 0.11822979693003745,
+     "b24": 0.5856906511366313,
+     "function": 0.7513756190676388
+    },
+    "no_question": {
+     "advanced": 0.165566061278332,
+     "b24": 0.6006950176155965,
+     "function": 0.8080513864664053
+    },
+    "optimum": {
+     "advanced": 0.1271821433208799,
+     "b24": 0.6171473598327608,
+     "function": 0.7816606500683015
+    },
+    "simple": {
+     "advanced": 0.11325910572358511,
+     "b24": 0.6096188722956357,
+     "function": 0.7543739125595796
+    },
+    "unless_fell": {
+     "advanced": 0.13949009107657842,
+     "b24": 0.5978921443630582,
+     "function": 0.7823852518920122
+    },
+    "usual": {
+     "advanced": 0.13996261226538625,
+     "b24": 0.5761444196792345,
+     "function": 0.7555253440494876
+    }
+   }
+  },
+  {
+   "factors": {
+    "delay": 0,
+    "marker": 0.9,
+    "predictable": "strong",
+    "relapse": "high",
+    "sensitive": "S1",
+    "toxicity": "S1"
+   },
+   "gain": {
+    "advanced": 0.0013031692610124962,
+    "b24": 0.004445469662820001,
+    "function": -0.0038582268012922194
+   },
+   "gain_over_if_active": 0.021407794425686855,
+   "name": "m90-tox_S1-pred_strong-sens_S1-rel_high-d0",
+   "qualifies": false,
+   "simple_rule": {
+    "detail": {
+     "question": "marker",
+     "tables": [
+      [
+       1,
+       0,
+       0,
+       0,
+       1,
+       0,
+       0,
+       1
+      ],
+      [
+       1,
+       0,
+       0,
+       1,
+       1,
+       0,
+       1,
+       1
+      ]
+     ]
+    },
+    "name": "one-question table"
+   },
+   "values": {
+    "if_active": {
+     "advanced": 0.09580571668405753,
+     "b24": 0.5667629500558994,
+     "function": 0.7262746528147005
+    },
+    "no_question": {
+     "advanced": 0.1139674804967114,
+     "b24": 0.5697274262110847,
+     "function": 0.739565347898497
+    },
+    "optimum": {
+     "advanced": 0.11379497578142622,
+     "b24": 0.5881707444815862,
+     "function": 0.7326171992898208
+    },
+    "simple": {
+     "advanced": 0.11249180652041373,
+     "b24": 0.5837252748187662,
+     "function": 0.736475426091113
+    },
+    "unless_fell": {
+     "advanced": 0.12567809346756584,
+     "b24": 0.5658074098623607,
+     "function": 0.7468927097353919
+    },
+    "usual": {
+     "advanced": 0.14411466169147114,
+     "b24": 0.5401030601210026,
+     "function": 0.7333218068314163
+    }
+   }
+  },
+  {
+   "factors": {
+    "delay": 1,
+    "marker": 0.9,
+    "predictable": "strong",
+    "relapse": "high",
+    "sensitive": "S1",
+    "toxicity": "S1"
+   },
+   "gain": {
+    "advanced": -0.001904885332274009,
+    "b24": 0.00713592967846044,
+    "function": -0.0034254589710664973
+   },
+   "gain_over_if_active": 0.047173130465304025,
+   "name": "m90-tox_S1-pred_strong-sens_S1-rel_high-d1",
+   "qualifies": false,
+   "simple_rule": {
+    "detail": {
+     "question": "marker",
+     "tables": [
+      [
+       1,
+       0,
+       0,
+       0,
+       1,
+       0,
+       0,
+       1
+      ],
+      [
+       1,
+       0,
+       0,
+       1,
+       1,
+       0,
+       1,
+       1
+      ]
+     ]
+    },
+    "name": "one-question table"
+   },
+   "values": {
+    "if_active": {
+     "advanced": 0.1526731265557749,
+     "b24": 0.5310754417542648,
+     "function": 0.728246752241561
+    },
+    "no_question": {
+     "advanced": 0.20863420312674733,
+     "b24": 0.5424636034517576,
+     "function": 0.7908206221152045
+    },
+    "optimum": {
+     "advanced": 0.13580141194252382,
+     "b24": 0.5782485722195688,
+     "function": 0.7393903862454823
+    },
+    "simple": {
+     "advanced": 0.13770629727479783,
+     "b24": 0.5711126425411084,
+     "function": 0.7428158452165488
+    },
+    "unless_fell": {
+     "advanced": 0.18025338850826086,
+     "b24": 0.5397500152163234,
+     "function": 0.7618796195294111
+    },
+    "usual": {
+     "advanced": 0.1771275287014344,
+     "b24": 0.5222841313821281,
+     "function": 0.7397815545558628
+    }
+   }
+  },
+  {
+   "factors": {
+    "delay": 0,
+    "marker": 0.9,
+    "predictable": "strong",
+    "relapse": "S1",
+    "sensitive": "no_benefit",
+    "toxicity": "S1"
+   },
+   "gain": {
+    "advanced": -0.005845059736568264,
+    "b24": 0.0007216071449325234,
+    "function": -0.004043005733746496
+   },
+   "gain_over_if_active": 0.02180774631289273,
+   "name": "m90-tox_S1-pred_strong-sens_no_benefit-rel_S1-d0",
+   "qualifies": false,
+   "simple_rule": {
+    "detail": {
+     "question": "marker",
+     "tables": [
+      [
+       1,
+       0,
+       0,
+       0,
+       1,
+       0,
+       0,
+       0
+      ],
+      [
+       1,
+       0,
+       0,
+       0,
+       1,
+       0,
+       1,
+       1
+      ]
+     ]
+    },
+    "name": "one-question table"
+   },
+   "values": {
+    "if_active": {
+     "advanced": 0.10038163814340213,
+     "b24": 0.6022177576457974,
+     "function": 0.7491873158179467
+    },
+    "no_question": {
+     "advanced": 0.15299465650798155,
+     "b24": 0.6068859394512229,
+     "function": 0.8000687979134339
+    },
+    "optimum": {
+     "advanced": 0.11787157586666869,
+     "b24": 0.6240255039586902,
+     "function": 0.7915648979874427
+    },
+    "simple": {
+     "advanced": 0.12371663560323695,
+     "b24": 0.6233038968137576,
+     "function": 0.7956079037211892
+    },
+    "unless_fell": {
+     "advanced": 0.1215458711750706,
+     "b24": 0.6048262157688299,
+     "function": 0.7690781800577905
+    },
+    "usual": {
+     "advanced": 0.13476772506978835,
+     "b24": 0.5761253792463278,
+     "function": 0.7488764183190236
+    }
+   }
+  },
+  {
+   "factors": {
+    "delay": 1,
+    "marker": 0.9,
+    "predictable": "strong",
+    "relapse": "S1",
+    "sensitive": "no_benefit",
+    "toxicity": "S1"
+   },
+   "gain": {
+    "advanced": 0.01065989181137214,
+    "b24": 0.005234739712914993,
+    "function": 0.020421590582915927
+   },
+   "gain_over_if_active": 0.04466322268802991,
+   "name": "m90-tox_S1-pred_strong-sens_no_benefit-rel_S1-d1",
+   "qualifies": false,
+   "simple_rule": {
+    "detail": {
+     "question": "marker",
+     "tables": [
+      [
+       1,
+       0,
+       0,
+       0,
+       1,
+       0,
+       0,
+       0
+      ],
+      [
+       1,
+       0,
+       0,
+       1,
+       1,
+       0,
+       1,
+       1
+      ]
+     ]
+    },
+    "name": "one-question table"
+   },
+   "values": {
+    "if_active": {
+     "advanced": 0.13812418404064702,
+     "b24": 0.5642062047354154,
+     "function": 0.7433428773134066
+    },
+    "no_question": {
+     "advanced": 0.17822403151599625,
+     "b24": 0.5864334927329776,
+     "function": 0.8044227269418182
+    },
+    "optimum": {
+     "advanced": 0.1422064733499716,
+     "b24": 0.6088694274234453,
+     "function": 0.7879384072897526
+    },
+    "simple": {
+     "advanced": 0.13154658153859947,
+     "b24": 0.6036346877105303,
+     "function": 0.7675168167068367
+    },
+    "unless_fell": {
+     "advanced": 0.15703554056489155,
+     "b24": 0.5785377183526322,
+     "function": 0.7758428844516276
+    },
+    "usual": {
+     "advanced": 0.1561136780644186,
+     "b24": 0.558266155013569,
+     "function": 0.75052807793172
+    }
+   }
+  },
+  {
+   "factors": {
+    "delay": 0,
+    "marker": 0.9,
+    "predictable": "strong",
+    "relapse": "high",
+    "sensitive": "no_benefit",
+    "toxicity": "S1"
+   },
+   "gain": {
+    "advanced": 0.00048521831703302043,
+    "b24": 0.004434941731053632,
+    "function": -0.004588685249500846
+   },
+   "gain_over_if_active": 0.0373306122893593,
+   "name": "m90-tox_S1-pred_strong-sens_no_benefit-rel_high-d0",
+   "qualifies": false,
+   "simple_rule": {
+    "detail": {
+     "question": "marker",
+     "tables": [
+      [
+       1,
+       0,
+       0,
+       0,
+       1,
+       0,
+       0,
+       0
+      ],
+      [
+       1,
+       0,
+       0,
+       1,
+       1,
+       0,
+       1,
+       1
+      ]
+     ]
+    },
+    "name": "one-question table"
+   },
+   "values": {
+    "if_active": {
+     "advanced": 0.12081429167481657,
+     "b24": 0.5372973712184729,
+     "function": 0.7150222808213172
+    },
+    "no_question": {
+     "advanced": 0.18823297662771016,
+     "b24": 0.5440825464295447,
+     "function": 0.7789810757847692
+    },
+    "optimum": {
+     "advanced": 0.1385017047879483,
+     "b24": 0.5746279835078322,
+     "function": 0.7451661329687499
+    },
+    "simple": {
+     "advanced": 0.13801648647091527,
+     "b24": 0.5701930417767785,
+     "function": 0.7497548182182507
+    },
+    "unless_fell": {
+     "advanced": 0.14822994089211858,
+     "b24": 0.5407656225031191,
+     "function": 0.7397192788883599
+    },
+    "usual": {
+     "advanced": 0.16324855790279214,
+     "b24": 0.5184684237678001,
+     "function": 0.7274583663859333
+    }
+   }
+  },
+  {
+   "factors": {
+    "delay": 1,
+    "marker": 0.9,
+    "predictable": "strong",
+    "relapse": "high",
+    "sensitive": "no_benefit",
+    "toxicity": "S1"
+   },
+   "gain": {
+    "advanced": -0.005718090426734629,
+    "b24": 0.005110254100839651,
+    "function": -0.010622311598881495
+   },
+   "gain_over_if_active": 0.0603126825771676,
+   "name": "m90-tox_S1-pred_strong-sens_no_benefit-rel_high-d1",
+   "qualifies": false,
+   "simple_rule": {
+    "detail": {
+     "question": "marker",
+     "tables": [
+      [
+       1,
+       0,
+       0,
+       0,
+       1,
+       0,
+       0,
+       0
+      ],
+      [
+       1,
+       0,
+       0,
+       1,
+       1,
+       0,
+       1,
+       1
+      ]
+     ]
+    },
+    "name": "one-question table"
+   },
+   "values": {
+    "if_active": {
+     "advanced": 0.17256751366638448,
+     "b24": 0.5095909953530489,
+     "function": 0.7202140104873288
+    },
+    "no_question": {
+     "advanced": 0.22129217336441157,
+     "b24": 0.5282020785691385,
+     "function": 0.7871919625906174
+    },
+    "optimum": {
+     "advanced": 0.15102262690834276,
+     "b24": 0.5699036779302165,
+     "function": 0.7458624720243558
+    },
+    "simple": {
+     "advanced": 0.15674071733507738,
+     "b24": 0.5647934238293768,
+     "function": 0.7564847836232373
+    },
+    "unless_fell": {
+     "advanced": 0.197798837996574,
+     "b24": 0.5203955892058976,
+     "function": 0.7553372520890264
+    },
+    "usual": {
+     "advanced": 0.1932785945004667,
+     "b24": 0.5044058667164628,
+     "function": 0.7347842884380951
+    }
+   }
+  },
+  {
+   "factors": {
+    "delay": 0,
+    "marker": 0.9,
+    "predictable": "S1",
+    "relapse": "S1",
+    "sensitive": "S1",
+    "toxicity": "wide"
+   },
+   "gain": {
+    "advanced": 0.00023902405342400568,
+    "b24": 0.007380412980380058,
+    "function": 0.0131275694716938
+   },
+   "gain_over_if_active": 0.018813402956944114,
+   "name": "m90-tox_wide-pred_S1-sens_S1-rel_S1-d0",
+   "qualifies": false,
+   "simple_rule": {
+    "detail": {
+     "question": "marker",
+     "tables": [
+      [
+       1,
+       0,
+       0,
+       0,
+       1,
+       0,
+       0,
+       1
+      ],
+      [
+       1,
+       0,
+       0,
+       1,
+       1,
+       0,
+       1,
+       1
+      ]
+     ]
+    },
+    "name": "one-question table"
+   },
+   "values": {
+    "if_active": {
+     "advanced": 0.0752826665876997,
+     "b24": 0.6402224993730161,
+     "function": 0.7718729228102088
+    },
+    "no_question": {
+     "advanced": 0.08844844314869432,
+     "b24": 0.6445909638299321,
+     "function": 0.7844079242287529
+    },
+    "optimum": {
+     "advanced": 0.09220426736288684,
+     "b24": 0.6590359023299602,
+     "function": 0.7918781021202989
+    },
+    "simple": {
+     "advanced": 0.09196524330946283,
+     "b24": 0.6516554893495802,
+     "function": 0.778750532648605
+    },
+    "unless_fell": {
+     "advanced": 0.09660341472628048,
+     "b24": 0.6413260183951922,
+     "function": 0.7892109406707168
+    },
+    "usual": {
+     "advanced": 0.11485120805078036,
+     "b24": 0.6063338339688216,
+     "function": 0.7652200021038632
+    }
+   }
+  },
+  {
+   "factors": {
+    "delay": 1,
+    "marker": 0.9,
+    "predictable": "S1",
+    "relapse": "S1",
+    "sensitive": "S1",
+    "toxicity": "wide"
+   },
+   "gain": {
+    "advanced": 0.0021832160282651003,
+    "b24": 0.008608250125560435,
+    "function": 0.012134682258617246
+   },
+   "gain_over_if_active": 0.05151278475982968,
+   "name": "m90-tox_wide-pred_S1-sens_S1-rel_S1-d1",
+   "qualifies": false,
+   "simple_rule": {
+    "detail": {
+     "question": "marker",
+     "tables": [
+      [
+       1,
+       0,
+       0,
+       0,
+       1,
+       0,
+       0,
+       1
+      ],
+      [
+       1,
+       0,
+       0,
+       1,
+       1,
+       0,
+       1,
+       1
+      ]
+     ]
+    },
+    "name": "one-question table"
+   },
+   "values": {
+    "if_active": {
+     "advanced": 0.11815413563400239,
+     "b24": 0.5945085480713457,
+     "function": 0.7624493026667918
+    },
+    "no_question": {
+     "advanced": 0.12998361948374457,
+     "b24": 0.6192002321364789,
+     "function": 0.7722462613922573
+    },
+    "optimum": {
+     "advanced": 0.11227531442178455,
+     "b24": 0.6460213328311754,
+     "function": 0.7931690139876568
+    },
+    "simple": {
+     "advanced": 0.11009209839351945,
+     "b24": 0.6374130827056149,
+     "function": 0.7810343317290396
+    },
+    "unless_fell": {
+     "advanced": 0.13753421967745755,
+     "b24": 0.6111780769526614,
+     "function": 0.7970907905265524
+    },
+    "usual": {
+     "advanced": 0.13929850333029675,
+     "b24": 0.5856533078144016,
+     "function": 0.7666906706024241
+    }
+   }
+  },
+  {
+   "factors": {
+    "delay": 0,
+    "marker": 0.9,
+    "predictable": "S1",
+    "relapse": "high",
+    "sensitive": "S1",
+    "toxicity": "wide"
+   },
+   "gain": {
+    "advanced": -0.0017416989814073996,
+    "b24": 0.01132848990685642,
+    "function": 0.005397145276398119
+   },
+   "gain_over_if_active": 0.04786991484383751,
+   "name": "m90-tox_wide-pred_S1-sens_S1-rel_high-d0",
+   "qualifies": false,
+   "simple_rule": {
+    "detail": {
+     "question": "marker",
+     "tables": [
+      [
+       1,
+       0,
+       0,
+       0,
+       1,
+       0,
+       0,
+       1
+      ],
+      [
+       1,
+       0,
+       0,
+       1,
+       1,
+       0,
+       1,
+       1
+      ]
+     ]
+    },
+    "name": "one-question table"
+   },
+   "values": {
+    "if_active": {
+     "advanced": 0.09569360256801802,
+     "b24": 0.5766337233454907,
+     "function": 0.740227602695191
+    },
+    "no_question": {
+     "advanced": 0.09676589495712037,
+     "b24": 0.5926119852114939,
+     "function": 0.7225009220027224
+    },
+    "optimum": {
+     "advanced": 0.1083744273230104,
+     "b24": 0.6245036381893282,
+     "function": 0.7685118391689953
+    },
+    "simple": {
+     "advanced": 0.1101161263044178,
+     "b24": 0.6131751482824718,
+     "function": 0.7631146938925972
+    },
+    "unless_fell": {
+     "advanced": 0.12263987604678524,
+     "b24": 0.5789825933288122,
+     "function": 0.7627161230785922
+    },
+    "usual": {
+     "advanced": 0.1431719917721958,
+     "b24": 0.5495467962071232,
+     "function": 0.745533881664945
+    }
+   }
+  },
+  {
+   "factors": {
+    "delay": 1,
+    "marker": 0.9,
+    "predictable": "S1",
+    "relapse": "high",
+    "sensitive": "S1",
+    "toxicity": "wide"
+   },
+   "gain": {
+    "advanced": 0.00888754211535936,
+    "b24": 0.01124801017557131,
+    "function": 0.024233875235495916
+   },
+   "gain_over_if_active": 0.07603789445448872,
+   "name": "m90-tox_wide-pred_S1-sens_S1-rel_high-d1",
+   "qualifies": false,
+   "simple_rule": {
+    "detail": {
+     "question": "marker",
+     "tables": [
+      [
+       1,
+       0,
+       0,
+       0,
+       1,
+       0,
+       0,
+       1
+      ],
+      [
+       1,
+       0,
+       1,
+       1,
+       1,
+       0,
+       1,
+       1
+      ]
+     ]
+    },
+    "name": "one-question table"
+   },
+   "values": {
+    "if_active": {
+     "advanced": 0.1525805539678508,
+     "b24": 0.5405432135627479,
+     "function": 0.7404808366617055
+    },
+    "no_question": {
+     "advanced": 0.1549805684648335,
+     "b24": 0.5852626889274495,
+     "function": 0.7656132778189741
+    },
+    "optimum": {
+     "advanced": 0.1207869383258215,
+     "b24": 0.6165811080172366,
+     "function": 0.7693810262960455
+    },
+    "simple": {
+     "advanced": 0.11189939621046215,
+     "b24": 0.6053330978416653,
+     "function": 0.7451471510605496
+    },
+    "unless_fell": {
+     "advanced": 0.177778143859022,
+     "b24": 0.554084554820977,
+     "function": 0.7781980112206516
+    },
+    "usual": {
+     "advanced": 0.1762885329812222,
+     "b24": 0.5324608076550934,
+     "function": 0.7520442232539771
+    }
+   }
+  },
+  {
+   "factors": {
+    "delay": 0,
+    "marker": 0.9,
+    "predictable": "S1",
+    "relapse": "S1",
+    "sensitive": "no_benefit",
+    "toxicity": "wide"
+   },
+   "gain": {
+    "advanced": -0.0004963801820510871,
+    "b24": 0.006883633479791373,
+    "function": 0.0108966212382694
+   },
+   "gain_over_if_active": 0.029962450331599166,
+   "name": "m90-tox_wide-pred_S1-sens_no_benefit-rel_S1-d0",
+   "qualifies": false,
+   "simple_rule": {
+    "detail": {
+     "question": "marker",
+     "tables": [
+      [
+       1,
+       0,
+       0,
+       0,
+       1,
+       0,
+       0,
+       0
+      ],
+      [
+       1,
+       0,
+       0,
+       1,
+       1,
+       0,
+       1,
+       1
+      ]
+     ]
+    },
+    "name": "one-question table"
+   },
+   "values": {
+    "if_active": {
+     "advanced": 0.10029985441065117,
+     "b24": 0.6113353217475569,
+     "function": 0.7619845852443387
+    },
+    "no_question": {
+     "advanced": 0.15023242067769993,
+     "b24": 0.6176767480226261,
+     "function": 0.8122852129483767
+    },
+    "optimum": {
+     "advanced": 0.11608627551896725,
+     "b24": 0.6412977720791561,
+     "function": 0.7986197327038221
+    },
+    "simple": {
+     "advanced": 0.11658265570101833,
+     "b24": 0.6344141385993647,
+     "function": 0.7877231114655527
+    },
+    "unless_fell": {
+     "advanced": 0.1193837550161377,
+     "b24": 0.6164758936239456,
+     "function": 0.7832057710187761
+    },
+    "usual": {
+     "advanced": 0.1340643315974117,
+     "b24": 0.5848742048074215,
+     "function": 0.7601823639539282
+    }
+   }
+  },
+  {
+   "factors": {
+    "delay": 1,
+    "marker": 0.9,
+    "predictable": "S1",
+    "relapse": "S1",
+    "sensitive": "no_benefit",
+    "toxicity": "wide"
+   },
+   "gain": {
+    "advanced": 0.003626039774405787,
+    "b24": 0.006369552212386775,
+    "function": 0.013103765484105412
+   },
+   "gain_over_if_active": 0.05923053920614929,
+   "name": "m90-tox_wide-pred_S1-sens_no_benefit-rel_S1-d1",
+   "qualifies": false,
+   "simple_rule": {
+    "detail": {
+     "question": "marker",
+     "tables": [
+      [
+       1,
+       0,
+       0,
+       0,
+       1,
+       0,
+       0,
+       0
+      ],
+      [
+       1,
+       0,
+       0,
+       1,
+       1,
+       0,
+       1,
+       1
+      ]
+     ]
+    },
+    "name": "one-question table"
+   },
+   "values": {
+    "if_active": {
+     "advanced": 0.1380564844441562,
+     "b24": 0.5741087493115854,
+     "function": 0.7561948957581122
+    },
+    "no_question": {
+     "advanced": 0.17621658318259978,
+     "b24": 0.5971927755189889,
+     "function": 0.8163089627983988
+    },
+    "optimum": {
+     "advanced": 0.13245498204204514,
+     "b24": 0.6333392885177347,
+     "function": 0.8029952007482463
+    },
+    "simple": {
+     "advanced": 0.12882894226763936,
+     "b24": 0.6269697363053479,
+     "function": 0.7898914352641409
+    },
+    "unless_fell": {
+     "advanced": 0.15529107754419313,
+     "b24": 0.5914030603676124,
+     "function": 0.7908586943127441
+    },
+    "usual": {
+     "advanced": 0.15551993676839557,
+     "b24": 0.5677089213779503,
+     "function": 0.7621460506916737
+    }
+   }
+  },
+  {
+   "factors": {
+    "delay": 0,
+    "marker": 0.9,
+    "predictable": "S1",
+    "relapse": "high",
+    "sensitive": "no_benefit",
+    "toxicity": "wide"
+   },
+   "gain": {
+    "advanced": -0.0039032150125982157,
+    "b24": 0.010989542543245134,
+    "function": 0.0031414177811547317
+   },
+   "gain_over_if_active": 0.059060701330536536,
+   "name": "m90-tox_wide-pred_S1-sens_no_benefit-rel_high-d0",
+   "qualifies": false,
+   "simple_rule": {
+    "detail": {
+     "question": "marker",
+     "tables": [
+      [
+       1,
+       0,
+       0,
+       0,
+       1,
+       0,
+       0,
+       0
+      ],
+      [
+       1,
+       0,
+       0,
+       1,
+       1,
+       0,
+       1,
+       1
+      ]
+     ]
+    },
+    "name": "one-question table"
+   },
+   "values": {
+    "if_active": {
+     "advanced": 0.12071079039096952,
+     "b24": 0.5477465457200316,
+     "function": 0.7303392651293208
+    },
+    "no_question": {
+     "advanced": 0.16922902869664008,
+     "b24": 0.5630244071286578,
+     "function": 0.761369461025072
+    },
+    "optimum": {
+     "advanced": 0.1323874238735937,
+     "b24": 0.6068072470505681,
+     "function": 0.7758332498745785
+    },
+    "simple": {
+     "advanced": 0.13629063888619192,
+     "b24": 0.595817704507323,
+     "function": 0.7726918320934237
+    },
+    "unless_fell": {
+     "advanced": 0.14542021633664245,
+     "b24": 0.5541324685575657,
+     "function": 0.7567109534266515
+    },
+    "usual": {
+     "advanced": 0.16238511531882716,
+     "b24": 0.5280871670457232,
+     "function": 0.7404962435150102
+    }
+   }
+  },
+  {
+   "factors": {
+    "delay": 1,
+    "marker": 0.9,
+    "predictable": "S1",
+    "relapse": "high",
+    "sensitive": "no_benefit",
+    "toxicity": "wide"
+   },
+   "gain": {
+    "advanced": 0.01089908679571519,
+    "b24": 0.008638703055599217,
+    "function": 0.025237492109349446
+   },
+   "gain_over_if_active": 0.08291177746549439,
+   "name": "m90-tox_wide-pred_S1-sens_no_benefit-rel_high-d1",
+   "qualifies": false,
+   "simple_rule": {
+    "detail": {
+     "question": "marker",
+     "tables": [
+      [
+       1,
+       0,
+       0,
+       0,
+       1,
+       0,
+       0,
+       0
+      ],
+      [
+       1,
+       0,
+       1,
+       1,
+       1,
+       0,
+       1,
+       1
+      ]
+     ]
+    },
+    "name": "one-question table"
+   },
+   "values": {
+    "if_active": {
+     "advanced": 0.1724829027780046,
+     "b24": 0.5201434148029878,
+     "function": 0.7342264297530259
+    },
+    "no_question": {
+     "advanced": 0.17143802137191744,
+     "b24": 0.5621423156691954,
+     "function": 0.7619902272188566
+    },
+    "optimum": {
+     "advanced": 0.14249033171617279,
+     "b24": 0.6030551922684821,
+     "function": 0.7798154592550681
+    },
+    "simple": {
+     "advanced": 0.1315912449204576,
+     "b24": 0.5944164892128829,
+     "function": 0.7545779671457187
+    },
+    "unless_fell": {
+     "advanced": 0.19553500172575758,
+     "b24": 0.5343095382359281,
+     "function": 0.7719659150068433
+    },
+    "usual": {
+     "advanced": 0.192509966419321,
+     "b24": 0.514516421218642,
+     "function": 0.7474996033432268
+    }
+   }
+  },
+  {
+   "factors": {
+    "delay": 0,
+    "marker": 0.9,
+    "predictable": "strong",
+    "relapse": "S1",
+    "sensitive": "S1",
+    "toxicity": "wide"
+   },
+   "gain": {
+    "advanced": 0.0060051174969463494,
+    "b24": 0.011331847361032876,
+    "function": 0.021855548669365454
+   },
+   "gain_over_if_active": 0.02405661033760964,
+   "name": "m90-tox_wide-pred_strong-sens_S1-rel_S1-d0",
+   "qualifies": false,
+   "simple_rule": {
+    "detail": {
+     "question": "marker",
+     "tables": [
+      [
+       1,
+       0,
+       0,
+       0,
+       1,
+       0,
+       0,
+       1
+      ],
+      [
+       1,
+       0,
+       0,
+       1,
+       1,
+       0,
+       1,
+       1
+      ]
+     ]
+    },
+    "name": "one-question table"
+   },
+   "values": {
+    "if_active": {
+     "advanced": 0.07529777006426236,
+     "b24": 0.6373389103647891,
+     "function": 0.7682069477830449
+    },
+    "no_question": {
+     "advanced": 0.08898128657025296,
+     "b24": 0.6421944070390528,
+     "function": 0.7815583269734739
+    },
+    "optimum": {
+     "advanced": 0.09836452141370639,
+     "b24": 0.6613955207023987,
+     "function": 0.798549607826023
+    },
+    "simple": {
+     "advanced": 0.09235940391676004,
+     "b24": 0.6500636733413658,
+     "function": 0.7766940591566576
+    },
+    "unless_fell": {
+     "advanced": 0.09692295608309881,
+     "b24": 0.6385568621306115,
+     "function": 0.7856603805001545
+    },
+    "usual": {
+     "advanced": 0.11497814680387422,
+     "b24": 0.6030692745545445,
+     "function": 0.7611355177040571
+    }
+   }
+  },
+  {
+   "factors": {
+    "delay": 1,
+    "marker": 0.9,
+    "predictable": "strong",
+    "relapse": "S1",
+    "sensitive": "S1",
+    "toxicity": "wide"
+   },
+   "gain": {
+    "advanced": 0.003260310658022153,
+    "b24": 0.013730481633796865,
+    "function": 0.017268878745213767
+   },
+   "gain_over_if_active": 0.05813963689516877,
+   "name": "m90-tox_wide-pred_strong-sens_S1-rel_S1-d1",
+   "qualifies": false,
+   "simple_rule": {
+    "detail": {
+     "question": "marker",
+     "tables": [
+      [
+       1,
+       0,
+       0,
+       0,
+       1,
+       0,
+       0,
+       1
+      ],
+      [
+       1,
+       0,
+       0,
+       1,
+       1,
+       0,
+       1,
+       1
+      ]
+     ]
+    },
+    "name": "one-question table"
+   },
+   "values": {
+    "if_active": {
+     "advanced": 0.11816602380334475,
+     "b24": 0.5916639091486358,
+     "function": 0.7588848742004729
+    },
+    "no_question": {
+     "advanced": 0.12987141016325432,
+     "b24": 0.6185424865514209,
+     "function": 0.7711333890466504
+    },
+    "optimum": {
+     "advanced": 0.11358215041691744,
+     "b24": 0.6498035460438045,
+     "function": 0.7964864726110936
+    },
+    "simple": {
+     "advanced": 0.11032183975889528,
+     "b24": 0.6360730644100077,
+     "function": 0.7792175938658799
+    },
+    "unless_fell": {
+     "advanced": 0.13778395674751004,
+     "b24": 0.6087738094096066,
+     "function": 0.79402780647777
+    },
+    "usual": {
+     "advanced": 0.13939993940437673,
+     "b24": 0.582529089037434,
+     "function": 0.7627946901441642
+    }
+   }
+  },
+  {
+   "factors": {
+    "delay": 0,
+    "marker": 0.9,
+    "predictable": "strong",
+    "relapse": "high",
+    "sensitive": "S1",
+    "toxicity": "wide"
+   },
+   "gain": {
+    "advanced": 0.004890208603137658,
+    "b24": 0.016211335911009428,
+    "function": 0.01762639319984427
+   },
+   "gain_over_if_active": 0.054219415495415646,
+   "name": "m90-tox_wide-pred_strong-sens_S1-rel_high-d0",
+   "qualifies": false,
+   "simple_rule": {
+    "detail": {
+     "question": "marker",
+     "tables": [
+      [
+       1,
+       0,
+       0,
+       0,
+       1,
+       0,
+       0,
+       1
+      ],
+      [
+       1,
+       0,
+       0,
+       1,
+       1,
+       0,
+       1,
+       1
+      ]
+     ]
+    },
+    "name": "one-question table"
+   },
+   "values": {
+    "if_active": {
+     "advanced": 0.09571297683479915,
+     "b24": 0.5736350208041204,
+     "function": 0.7361023357496679
+    },
+    "no_question": {
+     "advanced": 0.09743678371650738,
+     "b24": 0.5903639668469677,
+     "function": 0.7194860058508737
+    },
+    "optimum": {
+     "advanced": 0.11554370993011788,
+     "b24": 0.6278544362995361,
+     "function": 0.7784973518418584
+    },
+    "simple": {
+     "advanced": 0.11065350132698022,
+     "b24": 0.6116431003885267,
+     "function": 0.7608709586420142
+    },
+    "unless_fell": {
+     "advanced": 0.12304125295281722,
+     "b24": 0.5760774141307202,
+     "function": 0.7586865679295386
+    },
+    "usual": {
+     "advanced": 0.14332544264316255,
+     "b24": 0.546344056916247,
+     "function": 0.7412229879140699
+    }
+   }
+  },
+  {
+   "factors": {
+    "delay": 1,
+    "marker": 0.9,
+    "predictable": "strong",
+    "relapse": "high",
+    "sensitive": "S1",
+    "toxicity": "wide"
+   },
+   "gain": {
+    "advanced": 0.013617168356376302,
+    "b24": 0.017494082767763763,
+    "function": 0.0359284071086845
+   },
+   "gain_over_if_active": 0.08294675265717288,
+   "name": "m90-tox_wide-pred_strong-sens_S1-rel_high-d1",
+   "qualifies": false,
+   "simple_rule": {
+    "detail": {
+     "question": "marker",
+     "tables": [
+      [
+       1,
+       0,
+       0,
+       0,
+       1,
+       0,
+       0,
+       1
+      ],
+      [
+       1,
+       0,
+       1,
+       1,
+       1,
+       0,
+       1,
+       1
+      ]
+     ]
+    },
+    "name": "one-question table"
+   },
+   "values": {
+    "if_active": {
+     "advanced": 0.1525958911509478,
+     "b24": 0.5376683683138035,
+     "function": 0.7366630167327936
+    },
+    "no_question": {
+     "advanced": 0.15482618807136606,
+     "b24": 0.5847736448728938,
+     "function": 0.7645143268998411
+    },
+    "optimum": {
+     "advanced": 0.12653691088003594,
+     "b24": 0.6206151209709764,
+     "function": 0.7787196346816299
+    },
+    "simple": {
+     "advanced": 0.11291974252365963,
+     "b24": 0.6031210382032126,
+     "function": 0.7427912275729454
+    },
+    "unless_fell": {
+     "advanced": 0.17808448946695402,
+     "b24": 0.551625119594752,
+     "function": 0.7748940644076363
+    },
+    "usual": {
+     "advanced": 0.17641923109205632,
+     "b24": 0.5294464760445271,
+     "function": 0.7480626297224529
+    }
+   }
+  },
+  {
+   "factors": {
+    "delay": 0,
+    "marker": 0.9,
+    "predictable": "strong",
+    "relapse": "S1",
+    "sensitive": "no_benefit",
+    "toxicity": "wide"
+   },
+   "gain": {
+    "advanced": 0.004377316808095208,
+    "b24": 0.01011038644324147,
+    "function": 0.018103187786582375
+   },
+   "gain_over_if_active": 0.0343932522479925,
+   "name": "m90-tox_wide-pred_strong-sens_no_benefit-rel_S1-d0",
+   "qualifies": false,
+   "simple_rule": {
+    "detail": {
+     "question": "marker",
+     "tables": [
+      [
+       1,
+       0,
+       0,
+       0,
+       1,
+       0,
+       0,
+       0
+      ],
+      [
+       1,
+       0,
+       0,
+       1,
+       1,
+       0,
+       1,
+       1
+      ]
+     ]
+    },
+    "name": "one-question table"
+   },
+   "values": {
+    "if_active": {
+     "advanced": 0.10031335155247924,
+     "b24": 0.6085959965308011,
+     "function": 0.7583216243158606
+    },
+    "no_question": {
+     "advanced": 0.15015918360785144,
+     "b24": 0.6169681466041574,
+     "function": 0.8111882856360096
+    },
+    "optimum": {
+     "advanced": 0.12136296327683563,
+     "b24": 0.6429892487787936,
+     "function": 0.8038228511501101
+    },
+    "simple": {
+     "advanced": 0.11698564646874042,
+     "b24": 0.6328788623355521,
+     "function": 0.7857196633635277
+    },
+    "unless_fell": {
+     "advanced": 0.11966836850023599,
+     "b24": 0.6138584031028245,
+     "function": 0.7796724466583482
+    },
+    "usual": {
+     "advanced": 0.13417672740400743,
+     "b24": 0.5817612398673967,
+     "function": 0.7561300527142445
+    }
+   }
+  },
+  {
+   "factors": {
+    "delay": 1,
+    "marker": 0.9,
+    "predictable": "strong",
+    "relapse": "S1",
+    "sensitive": "no_benefit",
+    "toxicity": "wide"
+   },
+   "gain": {
+    "advanced": 0.004428890220724152,
+    "b24": 0.010040426116885937,
+    "function": 0.017555471549840385
+   },
+   "gain_over_if_active": 0.06425078070676804,
+   "name": "m90-tox_wide-pred_strong-sens_no_benefit-rel_S1-d1",
+   "qualifies": false,
+   "simple_rule": {
+    "detail": {
+     "question": "marker",
+     "tables": [
+      [
+       1,
+       0,
+       0,
+       0,
+       1,
+       0,
+       0,
+       0
+      ],
+      [
+       1,
+       0,
+       0,
+       1,
+       1,
+       0,
+       1,
+       1
+      ]
+     ]
+    },
+    "name": "one-question table"
+   },
+   "values": {
+    "if_active": {
+     "advanced": 0.13806696210922664,
+     "b24": 0.5714726337749131,
+     "function": 0.7527414378353848
+    },
+    "no_question": {
+     "advanced": 0.17614290680134773,
+     "b24": 0.5964803393389859,
+     "function": 0.8152215408575009
+    },
+    "optimum": {
+     "advanced": 0.13349960059566188,
+     "b24": 0.6357234144816811,
+     "function": 0.8056873452143255
+    },
+    "simple": {
+     "advanced": 0.12907071037493772,
+     "b24": 0.6256829883647952,
+     "function": 0.7881318736644851
+    },
+    "unless_fell": {
+     "advanced": 0.15551032525581907,
+     "b24": 0.5890797287138158,
+     "function": 0.7877751548565739
+    },
+    "usual": {
+     "advanced": 0.155609497612735,
+     "b24": 0.5647137010107067,
+     "function": 0.7582822551638876
+    }
+   }
+  },
+  {
+   "factors": {
+    "delay": 0,
+    "marker": 0.9,
+    "predictable": "strong",
+    "relapse": "high",
+    "sensitive": "no_benefit",
+    "toxicity": "wide"
+   },
+   "gain": {
+    "advanced": 0.0022139873544887168,
+    "b24": 0.015065604248126085,
+    "function": 0.014098108930902797
+   },
+   "gain_over_if_active": 0.06451408400184278,
+   "name": "m90-tox_wide-pred_strong-sens_no_benefit-rel_high-d0",
+   "qualifies": false,
+   "simple_rule": {
+    "detail": {
+     "question": "marker",
+     "tables": [
+      [
+       1,
+       0,
+       0,
+       0,
+       1,
+       0,
+       0,
+       0
+      ],
+      [
+       1,
+       0,
+       0,
+       1,
+       1,
+       0,
+       1,
+       1
+      ]
+     ]
+    },
+    "name": "one-question table"
+   },
+   "values": {
+    "if_active": {
+     "advanced": 0.12072855832301602,
+     "b24": 0.5448921069701325,
+     "function": 0.7262170122824837
+    },
+    "no_question": {
+     "advanced": 0.1690927536438862,
+     "b24": 0.5625179444236262,
+     "function": 0.7602348573022119
+    },
+    "optimum": {
+     "advanced": 0.13905134346493264,
+     "b24": 0.6094061909719752,
+     "function": 0.7845975870991589
+    },
+    "simple": {
+     "advanced": 0.13683735611044393,
+     "b24": 0.5943405867238492,
+     "function": 0.7704994781682561
+    },
+    "unless_fell": {
+     "advanced": 0.14578666536995438,
+     "b24": 0.5513789551029333,
+     "function": 0.7526986340877322
+    },
+    "usual": {
+     "advanced": 0.16252402324329576,
+     "b24": 0.5250360222290993,
+     "function": 0.7362175229242572
+    }
+   }
+  },
+  {
+   "factors": {
+    "delay": 1,
+    "marker": 0.9,
+    "predictable": "strong",
+    "relapse": "high",
+    "sensitive": "no_benefit",
+    "toxicity": "wide"
+   },
+   "gain": {
+    "advanced": 0.015502421749428424,
+    "b24": 0.013467414021070323,
+    "function": 0.03593083621762094
+   },
+   "gain_over_if_active": 0.08825737226378383,
+   "name": "m90-tox_wide-pred_strong-sens_no_benefit-rel_high-d1",
+   "qualifies": false,
+   "simple_rule": {
+    "detail": {
+     "question": "marker",
+     "tables": [
+      [
+       1,
+       0,
+       0,
+       0,
+       1,
+       0,
+       0,
+       0
+      ],
+      [
+       1,
+       0,
+       1,
+       1,
+       1,
+       0,
+       1,
+       1
+      ]
+     ]
+    },
+    "name": "one-question table"
+   },
+   "values": {
+    "if_active": {
+     "advanced": 0.17249682945682965,
+     "b24": 0.5174770929400808,
+     "function": 0.7305195803677055
+    },
+    "no_question": {
+     "advanced": 0.171297601870689,
+     "b24": 0.5616401989857908,
+     "function": 0.7608835898249695
+    },
+    "optimum": {
+     "advanced": 0.14812057923871785,
+     "b24": 0.6057344652038646,
+     "function": 0.7882071084679912
+    },
+    "simple": {
+     "advanced": 0.13261815748928943,
+     "b24": 0.5922670511827943,
+     "function": 0.7522762722503703
+    },
+    "unless_fell": {
+     "advanced": 0.19581085797526304,
+     "b24": 0.5319310388989612,
+     "function": 0.7686414127864402
+    },
+    "usual": {
+     "advanced": 0.1926287893004146,
+     "b24": 0.5116310880177997,
+     "function": 0.7435501947421763
+    }
+   }
+  }
+ ],
+ "selected": [],
+ "worlds": 96
+}
