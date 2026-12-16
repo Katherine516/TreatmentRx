@@ -1,5 +1,24 @@
 # Research status: notes by study
 
+## Where personalizing can matter, and the non-randomized test's size, 2026-12-15
+
+The [world screen](../breast_patient_agent/docs/WORLD_SCREEN_RESULTS_20261215.md)
+valued the best possible policy exactly in 96 fictional worlds. None leaves 0.02
+benefit beyond the best one-question rule chosen with full knowledge of the
+world (largest 0.0195). In a pilot of three late-report worlds, LS-11 beat
+"intensify if active" and a simple rule learned from the same records, but the
+single learner `q_shared_Y` averaged 0.0022 higher, so the study stopped as
+frozen. It does not establish that the combination beats every learner, beats
+the best simple rule, or reduces advanced disease (higher in two of three).
+
+The [diagnosis](TERMINAL_CONFOUNDING_DIAGNOSIS_20261215.md) traces the
+non-randomized test's 4,762 datasets mainly to one patient's misestimated
+treatment probability, which broke the cross-validated comparator. Keep the cap;
+re-plan with self-normalized scores on fresh data. The repaired size, 1,328, is
+post hoc and is not a study size.
+
+The E5 reassessment-scheduling studies are closed; no confirmation is planned.
+
 ## Study E5q development, 2026-12-15
 
 The [trajectory reconstruction](../breast_patient_agent/docs/STUDY_E5Q_RESULTS_20261215.md)
