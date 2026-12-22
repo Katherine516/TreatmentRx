@@ -66,7 +66,7 @@ Table~\ref{tab:case} follows one patient agent through the loop, with TreatmentR
 0 & active & 3 & Intensified, 0.074 (0.038, 0.110) & Recommend intensified & Intensified (followed)\\
 6 & controlled & 2 & Standard, 0.091 (0.050, 0.132) & Recommend standard & Intensified (declined)\\
 12 & controlled & 3 & Standard, 0.057 (0.021, 0.093) & Recommend standard & Standard (usual care)\tnote{a}\\
-18 & controlled & 2 & Standard, 0.071 ($-$0.013, 0.155) & Abstain (equipoise)s & Standard (usual care)\\
+18 & controlled & 2 & Standard, 0.071 ($-$0.013, 0.155) & Abstain (equipoise) & Standard (usual care)\\
 24 & controlled & 2 & \multicolumn{3}{l}{Benefit 0.667; measured as 0.714}\\
 \hline
 \end{tabular}
@@ -229,3 +229,16 @@ LG&S-full&99.95\%&98.01\%&62.90\%\\
 \item Otherwise return \status{recommend} with the leading treatment.
 \end{enumerate}
 
+\section{Known-answer test in the other two worlds}\label{app:known}
+Table~\ref{tab:known-other} completes Table~\ref{tab:known}. With good timing and good actions together, the interaction is large. The moments chosen for the good action are not good moments for the reference action, so the timing share is smaller than the timing skill. This is why both are reported.
+
+\begin{table}[htbp]
+\caption{Known-answer test. Measured skill for nine planted agents in the remaining worlds.}
+\label{tab:known-other}
+\begin{threeparttable}\small
+\input{data/known_other}
+\begin{tablenotes}
+\item Same definitions as Table~\ref{tab:known}.
+\end{tablenotes}
+\end{threeparttable}
+\end{table}

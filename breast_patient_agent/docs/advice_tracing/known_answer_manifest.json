@@ -1,0 +1,24 @@
+{
+ "frozen_utc": "2026-12-16T02:44:50.214365+00:00",
+ "inputs": {
+  "numpy": "1.26.4",
+  "python": "3.9.7",
+  "sources": {
+   "advice_tracing/known.py": "6453d20561665308a7f2a3dd3ec8f0c9941cff8f87310d8feec5d7b508649868",
+   "advice_tracing/trace.py": "8275a196b11751264aa8f198584b5155ea799c7370573e9a1885f811aa0dd5bc",
+   "docs/ADVICE_TRACING_KNOWN_ANSWER_PROTOCOL_20261215.md": "24c70c6c2a67d4a360d610116ca27f65396670fa7250df9502d94cdd82d2f24a",
+   "docs/world_screen/screen.json": "d312bda5843061b32153d32cd61356449f31cdd24f7fed594e0c53c185ac1845",
+   "patient_agents/persona.py": "7de19b346f39aca016ccaae5e2830b3e6ceff9a9f4c0c77c2057a9fcf834fd49",
+   "patient_agents/sequential.py": "7aa24f3d8f16aeda542ca54ecbe2fcb08fe3789c7e02c9930ea7aa86c4297cb6",
+   "patient_agents/world.py": "6cff7421fbf09ac2e46b8213ab18ed892b2863941708ed5b09129703e9d0fef4",
+   "tests/test_advice_tracing.py": "532107c1d634159d4ecd04bacb3530bda92462f87bc7a6b04fdf8ce214564153",
+   "worldscreen/world.py": "629382f7b174fee60641ecbf32f8c6225be8485de4ed6c9629533b01dccb2409"
+  },
+  "worlds": [
+   "m50-tox_S1-pred_S1-sens_S1-rel_S1-d0",
+   "m75-tox_S1-pred_S1-sens_S1-rel_high-d1",
+   "m90-tox_S1-pred_S1-sens_no_benefit-rel_high-d1",
+   "m90-tox_wide-pred_strong-sens_no_benefit-rel_high-d1"
+  ]
+ }
+}

@@ -9,10 +9,12 @@ import subprocess
 import re
 
 HERE = Path(__file__).resolve().parent
-FILES = """main.tex authors.tex methods.tex results.tex discussion.tex extensions.tex
+FILES = """main.tex authors.tex methods.tex tracing.tex results.tex discussion.tex extensions.tex
 supporting.tex ensemble.tex references.bib wiley-article.cls vancouver-authoryear.bst
 figures/e1_tradeoff.png figures/loop.tex figures/benchmark.tex figures/loop.pdf
-figures/benchmark.pdf data/loop.dat data/benchmark.dat""".split()
+figures/benchmark.pdf data/loop.dat data/benchmark.dat figures/account.tex
+data/known_main.tex data/known_other.tex data/known_twins.tex
+data/eleven_account.tex data/eleven_silence.tex""".split()
 
 
 def refresh():

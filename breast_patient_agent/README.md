@@ -55,6 +55,8 @@ TreatmentRx serving.
 - [Project review and interpretation](../docs/TREATMENTRX_PROJECT_REVIEW_20261212.md)
 - [Study E1 development results, plots and confirmation sizing](docs/STUDY_E1_DEVELOPMENT_PILOT_20261212.md)
 - [Study E1 implementation and reproduction instructions](selection_timing/README.md)
+- [Advice tracing: known-answer test and the account for the E1 agent](docs/ADVICE_TRACING_RESULTS_20261215.md). From this folder with `PYTHONPATH=../src:.`, run `python3 -m advice_tracing.known` (about 20 minutes) and `python3 -m advice_tracing.e1`.
+- [Advice tracing: the eleven-learner agent](docs/ADVICE_TRACING_ELEVEN_RESULTS_20261216.md). The runner is `python3 -m advice_tracing.eleven` (about two hours with eight jobs).
 - [Study E1 plan for separating treatment selection from recommendation timing](docs/TREATMENT_SELECTION_AND_TIMING_PLAN_20261212.md)
 - [Real-data sources, inspected fields and access routes](docs/REAL_DATA_SOURCES_20261212.md)
 

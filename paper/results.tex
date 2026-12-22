@@ -1,8 +1,92 @@
 \section{Results}
-\subsection{Simple comparators in S1}\label{sec:headroom}
+\subsection{Tracing recovers planted skills}\label{sec:known}
+All seven checks passed. Each of the 24 planted timing skills and 24 planted action skills had the right sign, and skill that was not planted came out as zero (Table~\ref{tab:known}; Appendix~\ref{app:known} gives the other two worlds). The separate evaluator agreed to $10^{-13}$.
+
+\begin{table}[htbp]
+\caption{Known-answer test. Measured skill for nine planted agents in two of the four worlds.}
+\label{tab:known}
+\begin{threeparttable}\small
+\input{data/known_main}
+\begin{tablenotes}
+\item The right-hand columns give measured timing skill and action skill in each world, as differences in exact mean benefit. ``None'' means speaking at random (timing) or using the reference action (action). Zero denotes less than $10^{-10}$.
+\end{tablenotes}
+\end{threeparttable}
+\end{table}
+
+Table~\ref{tab:twins} shows why the method is needed. In each late-report world the two agents have the same gain over usual care, so the usual comparison cannot tell them apart. Tracing can. One gains through timing alone and the other through its actions alone.
+
+\begin{table}[htbp]
+\caption{Two agents with the same gain over usual care, for different reasons.}
+\label{tab:twins}
+\begin{threeparttable}\small
+\input{data/known_twins}
+\begin{tablenotes}
+\item Gain is the exact mean benefit minus usual care. Offers are per starting patient. Speaking, timing and action add up to the gain, apart from rounding.
+\end{tablenotes}
+\end{threeparttable}
+\end{table}
+
+Two patterns matter for reading a trace. First, skill is relative. An agent with bad actions and good timing shows a positive timing skill, because it stays silent where its own advice would do most damage. It also shows a negative action skill, and in S1 it still does worse than usual care. Second, a world can leave little to find. In S1 an agent that always names the better action, speaking at random, gains only 0.0007 over the reference. No learner could have shown a large action skill there.
+
+\subsection{How much room S1 leaves}\label{sec:headroom}
 Simulated usual care achieved mean $\Bend=0.59897$. With perfect execution, the prespecified rule that intensifies active disease unless function just fell achieved 0.6345. The post hoc rule that intensifies whenever disease is active achieved 0.6366, close to the optimum of 0.6394 using the same information. The latter rule was fixed before E1. With 90\% clinician acceptance it scored 0.63283 (S-full). Removing all persona information from the optimal policy cost approximately 0.0006. The patient world offers little room to improve action selection over a simple rule.
 
-\subsection{Study D. Selective advice limited the downside}\label{sec:resE}
+\subsection{Where the benefit of TreatmentRx comes from (Study E1)}\label{sec:e1}
+TreatmentRx had timing skill in S1 and no demonstrable action skill. The timing skill was $+0.002130$ (97.5\% interval 0.001654 to 0.002607, adjusted $p<10^{-15}$). The action skill was $-0.0000215$ ($-0.0000554$ to $+0.0000123$, adjusted $p=0.301$), which is inconclusive. The protocol did not test equivalence, and the known-answer test shows that S1 offers little action skill to detect. Corresponding pilot means were $+0.002307$ and $-0.0000133$. No pilot fit entered confirmation.
+
+The account puts these numbers in proportion (Figure~\ref{fig:account}). TreatmentRx gained 0.0094 over usual care. Speaking contributed 0.0087 (95\% interval 0.0079 to 0.0095), timing 0.0014 (0.0012 to 0.0017) and action $-0.0007$ ($-0.0009$ to $-0.0005$). Offering the one-line rule at random moments, as often as the agent spoke, would therefore have given 92\% of the gain. The interaction was 0.0014 (0.0010 to 0.0018), about two thirds of the timing skill. That part was specific to the learned action, as expected if the agent stays silent where its own advice is poor.
+
+\begin{figure}[htbp]
+\centering
+\input{figures/account}
+\caption{Where the gain of TreatmentRx over usual care comes from, averaged over 100 training cohorts (post hoc). In each panel the three parts add up to the total. Blue marks a change for the better and orange a change for the worse. Timing preserves function and gives up some disease control.}
+\label{fig:account}
+\end{figure}
+
+\begin{table}[htbp]
+\caption{Study E1. Mean outcomes and advice volume across 100 independent fits.}
+\label{tab:e1}
+\begin{threeparttable}\small
+\begin{tabular}{lrrrrr}
+\headrow
+\thead{Advice policy}&\thead{Offers}&\thead{Mean $\Bend$}&\thead{Function}&\thead{Advanced}&\thead{Loss vs U}\\
+Usual care (U)&0&0.598970&2.2688&11.559\%&0\%\\
+Simple, unrestricted (S-full)&3.876&0.632825&2.2856&7.537\%&0\%\\
+Simple, eligible (SA)&3.797&0.632344&2.2857&7.717\%&0\%\\
+Learned, eligible (LA)&3.772&0.625078&2.3190&10.054\%&2.8563\%\\
+Simple, random (SR)&0.938&0.607695&2.2739&10.609\%&0\%\\
+Learned, random (LR)&0.936&0.606285&2.2836&11.155\%&0.1933\%\\
+Simple, selective (SG)&0.936&0.608437&2.2948&11.282\%&0\%\\
+Learned, selective (LG)&0.936&0.608415&2.2955&11.314\%&0.0023\%\\
+\hline
+\end{tabular}
+\begin{tablenotes}
+\item Offers per starting patient. Function (0--3) and advanced-state prevalence are assessed at month 24. Loss denotes mean class loss share. The same eligibility rule can generate different numbers of offers as histories diverge.
+\end{tablenotes}
+\end{threeparttable}
+\end{table}
+
+The two action rules disagreed on just 0.370\% of LG offers. The action comparison yielded 21 positive, 68 tied and 11 negative differences. One calibration failure suppressed all advice and remained in the analysis. Timing yielded 88 positive, one tied and 11 negative differences. Paired bootstrap intervals (97.5\%) were 0.001671 to 0.002605 for timing and $-0.0000592$ to $+0.0000072$ for action. A separate random control matched total expected offers exactly and gave a timing advantage of 0.002662.
+
+S-full outscored TreatmentRx in all 100 fits, averaging 2.940 additional offers and 0.02441 more benefit (Table~\ref{tab:e1}). TreatmentRx exceeded usual care in 99 fits and tied once.
+
+\subsection{Who gains and who is harmed}\label{sec:harm}
+\paragraph{Disease and function.} The account splits differently for each outcome. Speaking lowered advanced disease by 0.95 percentage points. Timing gave back 0.42 of them and action a further 0.29, while both raised function. Compared with random timing, the agent's timing raised mean function by 0.01186 (descriptive 95\% interval 0.00942 to 0.01430) and the proportion with advanced disease by 0.159 percentage points (0.048 to 0.270). In 47 of the 88 fits with a positive timing skill the advanced proportion also rose (Figure~\ref{fig:tradeoff}). The score favors this exchange. A patient or clinician might not.
+
+\paragraph{Patient groups.} The timing share was 0.0039 (0.0036 to 0.0043) in patients highly susceptible to toxicity and close to zero in the others ($0.0000$, $-0.0004$ to $+0.0004$). Speaking helped both groups by a similar amount, 0.0092 and 0.0085. The agent never sees susceptibility. Its timing helped the patients whom intensified therapy harms most.
+
+\paragraph{Harm.} The class loss share against usual care was 0.193\% with learned actions at random moments and 0.002\% with the agent's own timing. With the simple action it was zero under either timing. In S1, then, the harm came from learned actions, and the agent's silence removed almost all of it. The worst single fit still had a class loss share of 0.230\%. Harm also depends on the reference. Judged against S-full instead of usual care, the mean class loss share was 94.53\%.
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=\linewidth]{figures/e1_tradeoff.png}
+\caption{Paired timing differences in S1. Points above zero on the vertical axis indicate more advanced disease with selective advice. Each point represents a training cohort, with outcomes averaged over the full synthetic population.}
+\label{fig:tradeoff}
+\end{figure}
+
+\subsection{What silence protects against (Study D)}\label{sec:resE}
+Study E1 used cohorts of 1,000. Study D asked what happens with fewer training patients, where a fitted agent is more likely to be wrong.
+
 All 1,000 main and 160 sensitivity fits completed. In the 800 small cohorts, selective advice fell below usual care in 20 fits versus 267 with forced advice (discordant pairs 3 versus 250, $p=1.86\times10^{-70}$) and 187 with randomly timed advice (2 versus 169, $p=4.91\times10^{-48}$). Forced advice yielded the highest pooled mean gain and the largest losses (Table~\ref{tab:downside}).
 
 \begin{table}[htbp]
@@ -54,42 +138,35 @@ The bootstrap yielded a mean class loss share of 0.547\% versus 0.531\% under th
 
 Changing the reference changed the result. With a stronger clinician rule (intensify 90\% of active and 10\% of controlled disease) at 500, selective advice gained 0.0023, fell below the reference in 5/40 fits and had a 3.1\% class loss share. Forced advice fell below in 31/40 fits with a 43\% loss share. Under uniform random usual care all arms gained on average.
 
-\subsection{Study E1. Timing and action selection}\label{sec:e1}
-The timing contrast LG minus LR was $+0.002130$ (97.5\% interval 0.001654 to 0.002607, adjusted $p<10^{-15}$). The action contrast LG minus SG was $-0.0000215$ ($-0.0000554$ to $+0.0000123$, adjusted $p=0.301$). The action comparison was inconclusive. The protocol did not test equivalence. Corresponding pilot means were $+0.002307$ and $-0.0000133$. No pilot fit entered confirmation.
+\subsection{A second agent, in worlds with room for better actions}\label{sec:eleven}
+All 110 cohorts completed, and all five predictions fixed in advance held. The eleven-learner agent had timing skill and action skill in all three late-report worlds (Table~\ref{tab:eleven}). Action skill was largest where the best policy has most room over the reference, at 0.0216 in Late C.
 
 \begin{table}[htbp]
-\caption{Study E1. Mean outcomes and advice volume across 100 independent fits.}
-\label{tab:e1}
-\begin{threeparttable}\small
-\begin{tabular}{lrrrrr}
-\headrow
-\thead{Advice policy}&\thead{Offers}&\thead{Mean $\Bend$}&\thead{Function}&\thead{Advanced}&\thead{Loss vs U}\\
-Usual care (U)&0&0.598970&2.2688&11.559\%&0\%\\
-Simple, unrestricted (S-full)&3.876&0.632825&2.2856&7.537\%&0\%\\
-Simple, eligible (SA)&3.797&0.632344&2.2857&7.717\%&0\%\\
-Learned, eligible (LA)&3.772&0.625078&2.3190&10.054\%&2.8563\%\\
-Simple, random (SR)&0.938&0.607695&2.2739&10.609\%&0\%\\
-Learned, random (LR)&0.936&0.606285&2.2836&11.155\%&0.1933\%\\
-Simple, selective (SG)&0.936&0.608437&2.2948&11.282\%&0\%\\
-Learned, selective (LG)&0.936&0.608415&2.2955&11.314\%&0.0023\%\\
-\hline
-\end{tabular}
+\caption{Trace of the eleven-learner agent with its silence rule.}
+\label{tab:eleven}
+\begin{threeparttable}\footnotesize\setlength{\tabcolsep}{3.5pt}
+\input{data/eleven_account}
 \begin{tablenotes}
-\item Offers per starting patient. Function (0--3) and advanced-state prevalence are assessed at month 24. Loss denotes mean class loss share. The same eligibility rule can generate different numbers of offers as histories diverge.
+\item Differences in exact mean benefit (0 to 1), averaged over 30 training cohorts (20 in S1). Intervals have 99.17\% coverage in the late-report worlds (primary) and 95\% in S1 (descriptive). The last three columns add up to the gain over usual care, apart from rounding.
 \end{tablenotes}
 \end{threeparttable}
 \end{table}
 
-The two selectors disagreed on just 0.370\% of LG offers. The action comparison yielded 21 positive, 68 tied and 11 negative differences. One calibration failure suppressed all advice and remained in the analysis. Timing yielded 88 positive, one tied and 11 negative differences. Paired bootstrap intervals (97.5\%) were 0.001671 to 0.002605 for timing and $-0.0000592$ to $+0.0000072$ for selection. A separate random control matched total expected offers exactly and gave a timing advantage of 0.002662. With simple actions the timing difference SG minus SR was 0.000741. The descriptive interaction was 0.001389.
+The source of the gain changed with the world. In S1 speaking supplied 95\% of it, much as for TreatmentRx. In Late A, B and C it supplied 32\%, 14\% and 6\%. The agent's offers differed from the reference action in 0.4\% of cases in S1 and in 15\%, 21\% and 29\% in the late-report worlds. Part of this reflects a weak reference, which acts on a report that is one visit old. In Late C the interaction was 0.0079, so the split depends on the order of the swaps. The action part is 0.0138 at random moments and 0.0216 at the agent's own.
 
-S-full outscored LG in all 100 fits, averaging 2.940 additional offers and 0.02441 more benefit (Table~\ref{tab:e1}). LG exceeded usual care in 99 fits and tied once. Switching its reference from usual care to S-full increased the mean class loss share from 0.0023\% to 94.53\%. Against usual care the 95th percentile was zero and the maximum 0.230\%. Mean gain alone can obscure losses within a fit.
+Timing again favored function over disease control. Timing skill raised function in every world. It raised advanced disease by 0.45, 0.20 and 0.34 percentage points in S1, Late B and Late C. In Late A the change was 0.04 points and inconclusive.
 
-\subsection{Disease and function moved in different directions}
-Compared with LR, LG raised mean function by 0.01186 (descriptive 95\% interval 0.00942 to 0.01430) and increased the proportion with advanced disease by 0.159 percentage points (0.048 to 0.270). In 47 of the 88 fits with a positive timing contrast the advanced proportion also rose (Figure~\ref{fig:tradeoff}). It fell in the other 41. Relative to usual care, LG reduced the mean advanced proportion by 0.245 percentage points. These post hoc comparisons describe policies under a specified simulator.
+\begin{table}[htbp]
+\caption{What silence costs and prevents. Each policy compared with usual care.}
+\label{tab:silence}
+\begin{threeparttable}\small
+\input{data/eleven_silence}
+\begin{tablenotes}
+\item Offers are per starting patient. Gain is in mean benefit (0 to 1), function is on the 0 to 3 scale, and advanced disease is in percentage points. Loss share is the share of patients in classes whose expected benefit falls by at least 0.01. All advice is followed with probability 0.90.
+\end{tablenotes}
+\end{threeparttable}
+\end{table}
 
-\begin{figure}[htbp]
-\centering
-\includegraphics[width=\linewidth]{figures/e1_tradeoff.png}
-\caption{Paired timing differences in S1. Points above zero on the vertical axis indicate more advanced disease with selective advice. Each point represents a training cohort, with outcomes averaged over the full synthetic population.}
-\label{fig:tradeoff}
-\end{figure}
+\paragraph{The price of silence.} In the late-report worlds silence cut the class loss share from between 14\% and 25\% to between 0.6\% and 2.3\% (Table~\ref{tab:silence}). It also gave up 66\% to 77\% of the gain that the same fitted agent had when it always spoke. No cohort fell below usual care with silence. Without it, two of 30 did in Late A and one of 20 in S1.
+
+\paragraph{Against the one-line rule at every visit.} The agent with silence scored higher than this rule in Late B (by 0.0044, 95\% interval 0.0028 to 0.0060) and Late C (0.0190, 0.0158 to 0.0221). It scored lower in every cohort in Late A (by 0.0059) and S1 (0.0219). In all four worlds it left 1.6 to 3.5 percentage points more advanced disease than the rule, which speaks far more often.
