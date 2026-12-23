@@ -80,7 +80,9 @@ class TemporalFirewall:
                 sources = by_name.get(key)
                 if not sources:
                     continue
-                if not any(obs.days_from_baseline <= stage.start_day for obs in sources):
+                if not any(obs.days_from_baseline <= stage.start_day
+                           and (obs.available_day is None or obs.available_day <= stage.start_day)
+                           for obs in sources):
                     violations.append(
                         f"stage {stage.stage}: feature '{key}' only available after decision day {stage.start_day}"
                     )

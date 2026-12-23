@@ -1,0 +1,22 @@
+\begin{tikzpicture}
+\begin{axis}[
+  width=11.6cm, height=8.1cm,
+  xmin=-.024, xmax=.074, ymin=.4, ymax=8.6,
+  ytick={8,7,6,5,4,3,2,1},
+  yticklabels={Complementary,Region specialists,Stage specialists,Nonlinear,Shared,Near ties,Stage-varying,Delayed},
+  xtick={-.02,0,.02,.04,.06}, xticklabels={$-0.02$,0,0.02,0.04,0.06}, scaled x ticks=false,
+  xlabel={Gain in mean benefit over the comparator},
+  axis x line*=bottom, axis y line*=left, axis line style={cgray}, tick style={cgray},
+  xmajorgrids, grid style={cgrid}, label style={font=\footnotesize}, tick label style={font=\footnotesize},
+  legend style={at={(0.5,1.03)},anchor=south,draw=none,font=\footnotesize,legend columns=1,cells={anchor=west}},
+  error bars/x dir=both, error bars/x explicit, error bars/error mark=none]
+\draw[cgray,line width=.8pt] (axis cs:0,.4) -- (axis cs:0,8.6);
+\draw[cgray,dashed] (axis cs:-.024,4.5) -- (axis cs:.074,4.5);
+\node[font=\scriptsize,anchor=south east,text=black!70] at (axis cs:.074,4.52) {headroom};
+\node[font=\scriptsize,anchor=north east,text=black!70] at (axis cs:.074,4.48) {no headroom};
+\addplot[only marks,mark=o,mark size=2.6pt,black!65,line width=.9pt,error bars/error bar style={black!45}] table[x=ceiling,y expr=\thisrow{row}+.24,x error=ceiling_ci]{data/benchmark.dat};
+\addplot[only marks,mark=*,mark size=2.6pt,cblue,error bars/error bar style={cblue,line width=.9pt}] table[x=best,y=row,x error=best_ci]{data/benchmark.dat};
+\addplot[only marks,mark=square*,mark size=2.4pt,corange,error bars/error bar style={corange,line width=.9pt}] table[x=cv,y expr=\thisrow{row}-.24,x error=cv_ci]{data/benchmark.dat};
+\legend{Ideal weights vs each dataset's best learner (C1),Learned weights vs the world's best learner (C2; primary),Learned weights vs CV-chosen learner (C2)}
+\end{axis}
+\end{tikzpicture}

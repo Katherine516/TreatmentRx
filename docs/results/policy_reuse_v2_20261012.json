@@ -1,0 +1,195 @@
+{
+  "cells": {
+    "800/independent/integrated_complete/stage1": {
+      "assessments": 1200,
+      "below_margin_recommendations": 0,
+      "contrast_rmse": 0.00961861229823271,
+      "dataset_mcse": 0.00936388697865613,
+      "datasets_completed": 100,
+      "family_coverage_normal": 0.9366666666666669,
+      "family_coverage_t": 0.9583333333333335,
+      "intervals_available": 100,
+      "mean_signed_error": -0.00011547710448070861,
+      "median_halfwidth_t": 0.028200233313368864,
+      "recommendations": 197,
+      "reference_budget_met": true,
+      "signed_error_mcse": 0.0002221119641185155
+    },
+    "800/independent/integrated_retained_full/stage1": {
+      "assessments": 1200,
+      "below_margin_recommendations": 0,
+      "contrast_rmse": 0.01907976780691351,
+      "dataset_mcse": 0.007987785287845049,
+      "datasets_completed": 100,
+      "family_coverage_normal": 0.9358333333333332,
+      "family_coverage_t": 0.9566666666666666,
+      "intervals_available": 100,
+      "mean_signed_error": 0.0005538055057901481,
+      "median_halfwidth_t": 0.05487799080495834,
+      "recommendations": 68,
+      "reference_budget_met": true,
+      "signed_error_mcse": 0.0004747939279881075
+    },
+    "800/same_data/integrated_complete/stage1": {
+      "assessments": 1200,
+      "below_margin_recommendations": 0,
+      "contrast_rmse": 0.009597285536129542,
+      "dataset_mcse": 0.007432354875132044,
+      "datasets_completed": 100,
+      "family_coverage_normal": 0.9241666666666667,
+      "family_coverage_t": 0.9625000000000002,
+      "intervals_available": 100,
+      "mean_signed_error": -0.00011059318608864318,
+      "median_halfwidth_t": 0.028118396875963757,
+      "recommendations": 210,
+      "reference_budget_met": true,
+      "signed_error_mcse": 0.00022139461230181955
+    },
+    "800/same_data/integrated_retained_full/stage1": {
+      "assessments": 1200,
+      "below_margin_recommendations": 0,
+      "contrast_rmse": 0.019089363481605413,
+      "dataset_mcse": 0.007432354875132043,
+      "datasets_completed": 100,
+      "family_coverage_normal": 0.9425,
+      "family_coverage_t": 0.9625,
+      "intervals_available": 100,
+      "mean_signed_error": 0.0005596168125452231,
+      "median_halfwidth_t": 0.05447874592943108,
+      "recommendations": 81,
+      "reference_budget_met": true,
+      "signed_error_mcse": 0.00047474986905924097
+    },
+    "800/split/integrated_complete/stage1": {
+      "assessments": 1200,
+      "below_margin_recommendations": 0,
+      "contrast_rmse": 0.014005228989875142,
+      "dataset_mcse": 0.009414688716912718,
+      "datasets_completed": 100,
+      "family_coverage_normal": 0.9250000000000002,
+      "family_coverage_t": 0.9516666666666667,
+      "intervals_available": 100,
+      "mean_signed_error": 0.0003180084149438596,
+      "median_halfwidth_t": 0.04108753822370284,
+      "recommendations": 59,
+      "reference_budget_met": true,
+      "signed_error_mcse": 0.00029297001674560835
+    },
+    "800/split/integrated_retained_full/stage1": {
+      "assessments": 1200,
+      "below_margin_recommendations": 0,
+      "contrast_rmse": 0.02816889308826312,
+      "dataset_mcse": 0.00721396186510892,
+      "datasets_completed": 100,
+      "family_coverage_normal": 0.95,
+      "family_coverage_t": 0.9658333333333335,
+      "intervals_available": 100,
+      "mean_signed_error": 0.0009097845688799403,
+      "median_halfwidth_t": 0.08018492884751044,
+      "recommendations": 6,
+      "reference_budget_met": true,
+      "signed_error_mcse": 0.0006428475982543071
+    }
+  },
+  "clinical_release": false,
+  "confirmatory": false,
+  "integration_audit": {
+    "integrated_complete": null,
+    "integrated_retained_full": null
+  },
+  "integration_audit_count": 0,
+  "paired": {
+    "800/same_data_minus_independent/integrated_complete/stage1": {
+      "coverage_difference": 0.004166666666666665,
+      "dataset_mcse": 0.004937175453539686
+    },
+    "800/same_data_minus_independent/integrated_retained_full/stage1": {
+      "coverage_difference": 0.00583333333333333,
+      "dataset_mcse": 0.007421020739867852
+    },
+    "800/split_minus_independent/integrated_complete/stage1": {
+      "coverage_difference": -0.006666666666666665,
+      "dataset_mcse": 0.011706281947614158
+    },
+    "800/split_minus_independent/integrated_retained_full/stage1": {
+      "coverage_difference": 0.009166666666666663,
+      "dataset_mcse": 0.010250441396425277
+    },
+    "800/split_minus_same_data/integrated_complete/stage1": {
+      "coverage_difference": -0.01083333333333333,
+      "dataset_mcse": 0.010504595221291848
+    },
+    "800/split_minus_same_data/integrated_retained_full/stage1": {
+      "coverage_difference": 0.003333333333333335,
+      "dataset_mcse": 0.010720403362764929
+    }
+  },
+  "policy_agreement_same_vs_independent": {
+    "800": 0.8799999999999997
+  },
+  "predictions": {
+    "Q1": true,
+    "Q2": true,
+    "Q3": true,
+    "Q4": true,
+    "Q5": true
+  },
+  "protocol": {
+    "alpha_per_pair": 0.0033333333333333335,
+    "audit_datasets": 0,
+    "audit_paths": 4096,
+    "blocks": {
+      "800": 205070091
+    },
+    "bootstrap": "estimation_cohort_resampled_policy_held_fixed",
+    "bootstrap_replicates": 40,
+    "clinical_release": false,
+    "confirmatory": false,
+    "datasets": 100,
+    "designs": [
+      "independent",
+      "same_data",
+      "split"
+    ],
+    "integration_contrast_budget": 0.001,
+    "integration_nodes": 64,
+    "joint_paths": 512,
+    "methods": [
+      "integrated_complete",
+      "integrated_retained_full"
+    ],
+    "minimum_benefit": 0.02,
+    "normal_critical": 2.9351994688666982,
+    "observation_window_id": "synthetic_ra_next_decision_variable_intervals_v1",
+    "panel_patients": 12,
+    "panel_seed": 204510092,
+    "policy_learning": "QLearningModel_pooled_greedy_frozen_snapshot",
+    "predictions": {
+      "Q1_independent_coverage_at_least": 0.94,
+      "Q2_same_data_coverage_at_least": 0.94,
+      "Q2_same_minus_independent_at_least": -0.02,
+      "Q3_split_intervals_available_share_at_least": 0.98,
+      "Q4_split_coverage_at_least": 0.93,
+      "Q5_split_over_same_halfwidth_at_least": 1.3
+    },
+    "prior_tnf_transition": "per_cell_with_same_prior_pooled_fallback_for_empty_cells",
+    "reference_draws": 8000,
+    "reference_error_budget": 0.002,
+    "reference_halfwidth_multiplier": 3.5,
+    "retention_probability_floor": 0.05,
+    "retention_stage_response_penalty": 0.1,
+    "scope": "single_cohort_policy_learning_designs_no_selection",
+    "sizes": [
+      800
+    ],
+    "split_rule": "seeded_shuffle_first_half_policy_second_half_estimation",
+    "stages": [
+      1
+    ],
+    "t_critical": 3.126868707352969,
+    "version": "policy-reuse-v2",
+    "world": "retention_worlds_baseline"
+  },
+  "selected_design": null,
+  "worker_failures": []
+}

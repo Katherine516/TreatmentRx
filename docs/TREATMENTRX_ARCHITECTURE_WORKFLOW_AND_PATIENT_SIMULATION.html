@@ -1,0 +1,1427 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="TreatmentRx research architecture, workflows, and patient-population simulation plan.">
+<meta name="source-markdown" content="TREATMENTRX_ARCHITECTURE_WORKFLOW_AND_PATIENT_SIMULATION.md">
+<meta name="source-sha256" content="ff617518aed557fd3d6a26610a8bebe0a680ae0aca1d2c579af46bba3cc0c8a8">
+<title>TreatmentRx: Architecture, Workflow, and Patient-Population Simulation</title>
+<style>
+:root { color-scheme:light; --ink:#192b3c; --line:#dce5ed; --accent:#135d7b; }
+* { box-sizing:border-box; }
+html { scroll-behavior:smooth; scroll-padding-top:24px; }
+body { margin:0; background:#f3f7fa; color:var(--ink); font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Arial,sans-serif; font-size:16px; line-height:1.7; }
+main { max-width:1180px; margin:40px auto; padding:54px 62px 70px; background:white; border:1px solid var(--line); border-radius:14px; box-shadow:0 12px 36px #213c5010; }
+h1,h2,h3,h4 { line-height:1.25; color:#143a52; letter-spacing:-.02em; }
+h1 { font-size:2.4rem; margin:0 0 24px; padding-bottom:25px; border-bottom:4px solid var(--accent); }
+h2 { margin:3rem 0 1.1rem; padding-top:.4rem; padding-bottom:.6rem; font-size:1.65rem; border-bottom:1px solid var(--line); }
+h3 { margin:2rem 0 .7rem; font-size:1.2rem; }
+p { margin:1rem 0; }
+p,li { overflow-wrap:break-word; }
+a { color:var(--accent); text-decoration:underline; text-underline-offset:3px; }
+a:hover { color:#0a354b; }
+a:focus-visible,.table-scroll:focus-visible { outline:3px solid #b18020; outline-offset:3px; }
+ul,ol { padding-left:1.5rem; }
+li { margin:.4rem 0; }
+strong { color:#183f57; font-weight:650; }
+code { font-family:ui-monospace,SFMono-Regular,Consolas,"Liberation Mono",monospace; font-size:.88em; background:#edf3f7; border-radius:4px; padding:.1em .3em; overflow-wrap:anywhere; }
+pre { padding:20px 22px; overflow:auto; border:1px solid #d4e0e9; background:#f1f6fa; border-radius:8px; line-height:1.5; font-size:14px; }
+pre code { padding:0; background:transparent; font-size:inherit; overflow-wrap:normal; white-space:pre; }
+.table-scroll { width:100%; margin:1.3rem 0 1.6rem; overflow-x:auto; border:1px solid var(--line); border-radius:8px; }
+table { width:100%; border-collapse:collapse; font-size:.9rem; line-height:1.55; }
+th,td { text-align:left; vertical-align:top; padding:12px 14px; border-bottom:1px solid var(--line); }
+th { background:#e9f1f6; color:#193d54; font-weight:650; }
+tbody tr:nth-child(even) { background:#f8fafc; }
+tbody tr:last-child td { border-bottom:0; }
+table code { font-size:.9em; }
+.contents { margin:2rem 0; padding:20px 26px; border:1px solid #cbdde7; background:#f6fafc; border-radius:9px; }
+.contents h2 { margin:0 0 12px; padding:0; border:0; font-size:1.2rem; }
+.contents ol { margin:0; columns:2; column-gap:40px; }
+.contents li { break-inside:avoid; margin:.5rem 0; font-size:.95rem; }
+.contents a { text-decoration:none; }
+.contents a:hover { text-decoration:underline; }
+blockquote { margin:1.2rem 0; padding:.1rem 1.1rem; border-left:4px solid var(--accent); background:#f5f9fc; }
+@media (max-width:760px) { body { font-size:15px; } main { margin:0; padding:28px 18px 40px; border:0; border-radius:0; box-shadow:none; } h1 { font-size:1.8rem; } h2 { font-size:1.35rem; } .contents { padding:18px; } .contents ol { columns:1; } th,td { padding:10px; min-width:125px; } pre { padding:14px; } }
+@media print { @page { size:A4; margin:17mm 14mm; } html { scroll-behavior:auto; } body { background:white; font-size:10pt; line-height:1.5; } main { max-width:none; margin:0; padding:0; border:0; box-shadow:none; } h1 { font-size:23pt; } h2 { font-size:16pt; margin-top:20pt; } h3 { font-size:12pt; } h1,h2,h3,h4 { break-after:avoid; } p,li { orphans:3; widows:3; } a { color:inherit; } .table-scroll { overflow:visible; border-radius:0; } table { font-size:8.3pt; table-layout:auto; } th,td { padding:6pt; min-width:0; overflow-wrap:anywhere; } thead { display:table-header-group; } tr { break-inside:avoid; } pre { font-size:8pt; white-space:pre-wrap; overflow:visible; } pre code { white-space:pre-wrap; overflow-wrap:anywhere; } .contents { break-inside:avoid; } .contents ol { columns:2; } }
+</style>
+</head>
+<body>
+<main><article id="document">
+<h1 id="treatmentrx-architecture-end-to-end-workflow-and-patient-population-simulation">TreatmentRx: Architecture, End-to-End Workflow, and Patient-Population Simulation</h1>
+<p>Consolidated: 2026-10-07. Language: English. Intended readers: biostatisticians,
+disease specialists, software engineers, data stewards and research collaborators.</p>
+<p>This document combines the original six-layer TreatmentRx architecture, its
+current executable workflows, and the revised patient-population simulation
+design into one technical reference. It reflects source inspection and existing
+study reports; this consolidation is not a new benchmark or clinical validation.
+Original documents and source files are retained.</p>
+<p><strong>TreatmentRx is research scaffolding, not a clinically validated medical device.</strong>
+Synthetic patients and fictional effects support software and statistical-method
+evaluation. They do not establish treatment efficacy, clinical safety or national
+representativeness. A research output labeled <code>recommend</code> is not authorization
+to direct real patient care.</p>
+<nav class="contents" aria-label="Table of contents"><h2 id="contents">Contents</h2>
+<ol>
+<li><a href="#1-system-purpose-and-current-scope">System purpose and current scope</a></li>
+<li><a href="#2-scientific-targets-and-contracts">Scientific targets and contracts</a></li>
+<li><a href="#3-overall-architecture">Overall architecture</a></li>
+<li><a href="#4-the-six-operational-layers">The six operational layers</a></li>
+<li><a href="#5-end-to-end-workflows">End-to-end workflows</a></li>
+<li><a href="#6-patient-population-simulation-architecture">Patient-population simulation architecture</a></li>
+<li><a href="#7-demographic-evidence-and-available-data">Demographic evidence and available data</a></li>
+<li><a href="#8-disease-specific-simulation-specifications">Disease-specific simulation specifications</a></li>
+<li><a href="#9-communication-profiles-and-external-persona-testing">Communication profiles and external persona testing</a></li>
+<li><a href="#10-worked-sequential-treatment-example">Worked sequential-treatment example</a></li>
+<li><a href="#11-evaluation-uncertainty-and-sample-size-requirements">Evaluation, uncertainty and sample-size requirements</a></li>
+<li><a href="#12-implementation-priorities-and-release-gates">Implementation priorities and release gates</a></li>
+<li><a href="#13-code-map-commands-and-maintenance">Code map, commands and maintenance</a></li>
+</ol></nav>
+<h2 id="1-system-purpose-and-current-scope">1. System purpose and current scope</h2>
+<p>TreatmentRx is designed to use longitudinal patient history to compare treatment
+strategies, quantify uncertainty, enforce a separate safety gate, explain the
+result and retain feedback for governed evaluation. Its central statistical
+question is not merely which treatment predicts the best next observation, but
+which action has the greatest value under a specified future treatment policy.</p>
+<p>Three distinctions govern the whole project:</p>
+<ul>
+<li>A prognosis prediction is not an individualized causal treatment contrast.</li>
+<li>A valid single-stage contrast is not automatically a valid sequential value.</li>
+<li>Correct software behavior is not evidence of clinical utility or safety.</li>
+</ul>
+<h3 id="11-status-map">1.1 Status map</h3>
+<div class="table-scroll" tabindex="0" role="region" aria-label="Scrollable reference table"><table>
+<thead>
+<tr>
+<th>Component</th>
+<th>Current status</th>
+<th>What it does not establish</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Six-layer RA workflow and local HTTP service</td>
+<td>Implemented research prototype</td>
+<td>Clinical readiness or validated inference for every stage</td>
+</tr>
+<tr>
+<td>Default disease registry</td>
+<td>RA only</td>
+<td>Breast cancer and brain tumors are not served workflows</td>
+</tr>
+<tr>
+<td>RA model fitting</td>
+<td>Synthetic cohort, cached within a process</td>
+<td>Training on a real treatment cohort</td>
+</tr>
+<tr>
+<td>Dose-aware study</td>
+<td>Implemented, opt-in synthetic research</td>
+<td>A clinically authorized dose recommendation or replacement of the RA service</td>
+</tr>
+<tr>
+<td>Three-stage patient-benefit study</td>
+<td>Implemented separate synthetic research target</td>
+<td>A globally optimal DTR or validated observational confidence intervals</td>
+</tr>
+<tr>
+<td>Assignment and continuation revisions</td>
+<td>Implemented development experiments</td>
+<td>Resolved probability-tail instability or calibrated first-stage inference</td>
+</tr>
+<tr>
+<td>Public oncology downloads</td>
+<td>Available locally with provenance and verification</td>
+<td>A complete sequential treatment dataset or representative treated-population joint distribution</td>
+</tr>
+<tr>
+<td>Shared demographic sampler and disease-specific oncology generators in the revised plan</td>
+<td>Proposed</td>
+<td>These modules are not made operational by this document</td>
+</tr>
+<tr>
+<td>Structured Patient Communication and Preference Profile (PCPP)</td>
+<td>Proposed</td>
+<td>Existing narrative memory is not a permission-governed patient profile</td>
+</tr>
+<tr>
+<td>MatrAIx integration</td>
+<td>Proposed external test harness</td>
+<td>No LLM-generated clinical truth or patient evidence</td>
+</tr>
+</tbody></table></div>
+<p>The runtime is Python 3.9-compatible and uses the standard library. The current
+explanation layer contains no LLM call and no independent planning agents. The
+term “agent” refers to the integrated decision-support workflow, not an autonomous
+language model authorized to choose or prescribe treatment.</p>
+<h2 id="2-scientific-targets-and-contracts">2. Scientific targets and contracts</h2>
+<h3 id="21-dtr-shared-parameters-and-policy-value">2.1 DTR, shared parameters and policy value</h3>
+<p>A dynamic treatment regime maps available history to an action at each decision:
+<code>A_t = d_t(H_t)</code>. History can include baseline characteristics, previous actions,
+responses, toxicity and measurements available by that decision time.</p>
+<p>Shared-parameter or shared-blip models constrain some treatment-effect terms
+across stages. Stage-specific models allow them to vary; partially pooled models
+shrink stage-specific terms toward shared values. These are modeling choices,
+not different licenses to use the system clinically. The current operational
+workflow does not have a separate autonomous “SPTR versus DTR” router.</p>
+<p>For additive rewards and a fixed continuation policy <code>d</code>, define:</p>
+<pre><code class="language-text">Q_t^d(h,a) = E[R_t + V_(t+1)^d(H_(t+1)) | H_t=h, do(A_t=a)]
+V_t^d(h)   = Q_t^d(h,d_t(h))
+Delta_t^d(h;a,b) = Q_t^d(h,a) - Q_t^d(h,b)
+V_target(d) = E_target[total reward under d]
+</code></pre>
+<p>The expectation integrates stochastic transitions under the declared policy and
+information set. A globally optimal finite-horizon policy uses backward
+maximization over feasible actions, whereas a fixed-policy contrast holds future
+decisions fixed. They are different estimands. A restricted shared-parameter
+policy class may also have a different best attainable value from an unrestricted
+history-dependent policy.</p>
+<p>An oracle that sees hidden state has an information advantage over a learner
+using observed history. Report that as a privileged benchmark, not an attainable
+policy comparator. Likewise, averaging contrasts under different continuation
+policies does not produce a well-defined common-target contrast.</p>
+<h3 id="22-required-target-specification">2.2 Required target specification</h3>
+<p>Before generating or analyzing a new cohort, declare:</p>
+<div class="table-scroll" tabindex="0" role="region" aria-label="Scrollable reference table"><table>
+<thead>
+<tr>
+<th>Element</th>
+<th>Required content</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Population</td>
+<td>Disease/subtype, setting, line, eligibility, geography and calendar period</td>
+</tr>
+<tr>
+<td>Time zero</td>
+<td>Eligibility, covariate availability, assignment and follow-up aligned at a defined landmark</td>
+</tr>
+<tr>
+<td>Actions</td>
+<td>Regimen, exact dose, units, route, frequency, duration and feasible-action rules</td>
+</tr>
+<tr>
+<td>Information</td>
+<td>Variables available before each decision; measured versus latent information</td>
+</tr>
+<tr>
+<td>Outcome and scale</td>
+<td>Immediate reward, total benefit or survival summary; direction and units</td>
+</tr>
+<tr>
+<td>Horizon</td>
+<td>Number of stages and/or calendar-time horizon, with no silent extrapolation</td>
+</tr>
+<tr>
+<td>Continuation</td>
+<td>Frozen named policy, complete learned policy or explicitly defined optimization class</td>
+</tr>
+<tr>
+<td>Intercurrent events</td>
+<td>Progression, toxicity, stopping, switching, rescue, death and observation loss</td>
+</tr>
+<tr>
+<td>Contrast</td>
+<td>Conditional, subgroup or population policy comparison, with target weighting</td>
+</tr>
+<tr>
+<td>Decision rule</td>
+<td>Contrast family, minimum benefit, uncertainty criterion, safety/support gates and fallback</td>
+</tr>
+</tbody></table></div>
+<p>The existing <a href="../src/treatmentrx/scientific.py">scientific contracts</a> distinguish
+<code>dtr_research</code>, <code>randomized_trial</code> and <code>biomarker_research</code>. They fingerprint the
+target and reject incompatible contracts. A common stamped fingerprint is a
+software consistency check, not proof that every estimator mathematically targets
+the declared quantity.</p>
+<h3 id="23-distinct-targets-already-present-in-the-project">2.3 Distinct targets already present in the project</h3>
+<div class="table-scroll" tabindex="0" role="region" aria-label="Scrollable reference table"><table>
+<thead>
+<tr>
+<th>Workflow</th>
+<th>Target/interpretation</th>
+<th>Principal limitation</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Legacy RA workflow</td>
+<td>Synthetic bounded-response research with stage-dependent scoring and ensemble contrasts</td>
+<td>Nonterminal compatibility between sequential Q and immediate-reward dWOLS remains unresolved</td>
+</tr>
+<tr>
+<td>Dose-aware workflow</td>
+<td>Two-stage fictional regimen-dose policy value in cumulative utility</td>
+<td>Complete synthetic trajectories and research-only inference</td>
+</tr>
+<tr>
+<td>Patient-benefit workflow</td>
+<td>Total remaining utility over three stages under an independently learned, frozen feasible continuation policy</td>
+<td>Fixed-policy target, not globally optimal care; observational support/inference remain unresolved</td>
+</tr>
+<tr>
+<td>Proposed oncology study</td>
+<td>One explicitly defined breast-cancer decision initially; endpoint and regimen decisions require review</td>
+<td>Not yet a registered or approved clinical workflow</td>
+</tr>
+</tbody></table></div>
+<p>Death is a clinical terminal event. Observation loss hides future benefit; it
+does not make that benefit zero. Any terminal penalty and zero post-death reward
+must belong to the target definition, not be improvised by the analysis.</p>
+<p>For oncology, OS, PFS, time to progression, absolute survival differences and
+restricted mean survival time (RMST) are distinct targets. PFS ends at progression
+or death; later post-progression treatment cannot improve an already-ended PFS
+endpoint. A hazard coefficient is not total sequential patient benefit. The
+<a href="https://www.fda.gov/regulatory-information/search-fda-guidance-documents/clinical-trial-endpoints-approval-cancer-drugs-and-biologics">oncology endpoint guidance</a>
+and the <a href="ONCOLOGY_ESTIMAND_SAP_DRAFT.md">local estimand draft</a> provide context;
+clinical choices remain subject to specialist and statistical review.</p>
+<h2 id="3-overall-architecture">3. Overall architecture</h2>
+<p>The operational agent has <strong>six layers</strong>. The proposed simulator has <strong>seven
+responsibilities</strong>. They are separate systems connected by observed-data
+interfaces; the simulator must never leak its truth into ordinary fitting or
+patient-level decisions.</p>
+<pre><code class="language-text">OFFLINE DEVELOPMENT / EVALUATION
+Population sources -&gt; accepted aggregate tables -&gt; synthetic clinical world
+                                                    |             |
+                                           observed records    truth sidecar
+                                                    |             |
+                              training / selection / calibration  independent audit
+                                                    |
+                                             frozen artifacts
+
+PATIENT-LEVEL RESEARCH WORKFLOW
+FHIR-style Bundle or PatientRecord
+             |
+Disease registry + scientific-mode/target resolution
+             |
+[1 Data] -&gt; [2 Estimation] -&gt; preliminary composite-feasibility projection
+                                      |
+                                [3 Decision]
+                                      |
+                                [4 Safety]
+                                      |
+                            [5 Explanation / memory]
+                                      |
+                            [6 Feedback / validation]
+                                      |
+                   Recommendation object + audit/provenance
+</code></pre>
+<p>The orchestrator sequences calls; clinical and statistical logic belongs to the
+corresponding layers. Preliminary feasibility prevents unsafe alternatives from
+being treated as relevant comparators, but the complete safety gate still runs
+after statistical decision-making and before the explanation.</p>
+<h3 id="31-cross-layer-objects">3.1 Cross-layer objects</h3>
+<div class="table-scroll" tabindex="0" role="region" aria-label="Scrollable reference table"><table>
+<thead>
+<tr>
+<th>Object</th>
+<th>Role</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>PatientRecord</code> / <code>StageRecord</code></td>
+<td>Parsed patient history and temporally organized decisions</td>
+</tr>
+<tr>
+<td><code>PatientState</code></td>
+<td>Validated state, stage history, features, diagnostics, target and versions</td>
+</tr>
+<tr>
+<td><code>RegimeEstimate</code></td>
+<td>One estimator&#39;s scores, contrasts/coefficients, uncertainty and provenance</td>
+</tr>
+<tr>
+<td><code>Decision</code></td>
+<td>Statistical leader, candidate set, model weights, contrasts and status</td>
+</tr>
+<tr>
+<td><code>SafeDecision</code></td>
+<td>Decision with feasible actions, safety findings and final gated status</td>
+</tr>
+<tr>
+<td><code>ContextBundle</code></td>
+<td>Explanation context with protected statistical content</td>
+</tr>
+<tr>
+<td><code>Recommendation</code></td>
+<td>Clinician card, patient summary, public action if permitted and audit fields</td>
+</tr>
+<tr>
+<td><code>FeedbackReceipt</code></td>
+<td>Evaluation-track registration, readiness assessment and retraining status</td>
+</tr>
+</tbody></table></div>
+<p>These contracts live in <a href="../src/treatmentrx/contracts.py">contracts.py</a>, with
+clinical/domain types in <a href="../src/treatmentrx/domain.py">domain.py</a>.</p>
+<h2 id="4-the-six-operational-layers">4. The six operational layers</h2>
+<h3 id="41-layer-1-data-temporal-history-and-causal-diagnostics">4.1 Layer 1: data, temporal history and causal diagnostics</h3>
+<p><strong>Input:</strong> one FHIR R4-style research Bundle or a <code>PatientRecord</code>.
+<strong>Output:</strong> <code>PatientState</code>, or a typed failure before downstream scoring.</p>
+<p>Processing order is explicit:</p>
+<ol>
+<li>Parse the supported FHIR subset and resolve eligible diagnosis assertions.</li>
+<li>Validate the RA record contract, units, values and treatment history.</li>
+<li>Construct decision stages from treatment events, not every encounter.</li>
+<li>Replace raw patient identifiers with the project&#39;s hash before cross-layer use.</li>
+<li>Annotate timing, treatment switching, filtered disease-activity belief and events.</li>
+<li>Run the leakage suite; a failed structural/temporal check stops the pipeline.</li>
+<li>Infer the research care goal, run causal-DAG diagnostics and encode history.</li>
+</ol>
+<p>The adapter reads Patient, Condition, medication requests/statements,
+dispense/administration records, Observations, Encounters and allergies within a
+deliberately limited schema. It is not a general-purpose production FHIR importer.
+Exactly one patient is required, and supported subject references cannot identify
+another patient. Hashing an identifier does not by itself de-identify a record or
+provide a complete privacy/security system.</p>
+<p>Observation measurement time and result availability are distinct. Missing or
+contradictory dates must not silently become day zero. Standard observation dates
+need the documented baseline/timezone conventions; other resources still use
+research-specific day fields. A result unavailable at a decision cannot become
+one of that decision&#39;s predictors.</p>
+<p>The requested current decision is an explicit open medication event, such as
+<code>current decision point</code>, with unknown outcome. The workflow does not silently
+answer for a previous completed visit. Concomitant steroid/rescue records do not
+automatically create new treatment lines; unrecognized treatment mappings require
+review. Decisions beyond the fitted stage horizon are rejected.</p>
+<p>The operational estimator mapping currently uses six variables:
+<code>das28</code>, <code>crp</code>, <code>anti_ccp</code>, <code>prior_tnf</code>, <code>egfr</code> and <code>alt</code>. The handcrafted encoded
+vector is not a trained neural representation, and not every recorded/encoded
+field enters the statistical model. Recorded age or gender does not mean the
+model adjusts for them. The DAG diagnostics explicitly expose unmodeled
+confounders and missing adjustment information.</p>
+<p>The default historical reward mapping is synthetic response-text based. Measured
+endpoint implementations are separate capabilities; changing the reward requires
+a compatible fitted model and protocol, not merely swapping the parser.</p>
+<p>Source: <a href="../src/treatmentrx/data/__init__.py">data layer</a>,
+<a href="../src/treatmentrx/estimation/features.py">feature mapping</a>, and
+<a href="INPUT_DATA.md">full input specification</a>.</p>
+<h3 id="42-layer-2-estimation-and-model-ownership">4.2 Layer 2: estimation and model ownership</h3>
+<p><strong>Input:</strong> validated stage history under a compatible research target.
+<strong>Output:</strong> estimator-specific <code>RegimeEstimate</code> objects.</p>
+<p>The default serving ensemble is <code>PooledQEstimator</code> plus <code>DWOLSSharedEstimator</code>.
+Other fitted shared/stage-specific models support research comparisons; they
+are not all active patient-level ensemble members. There is no independent
+adaptive SPTR/DTR regime-selection agent in front of them.</p>
+<p>The legacy canonical arm menu is <code>continue-current</code>,
+<code>methotrexate-optimization</code>, <code>TNF-inhibitor</code>, <code>IL-6 inhibitor</code>, <code>JAK-inhibitor</code>
+and <code>rituximab</code>. These are the prototype&#39;s configured action labels, not a
+comprehensive or clinically approved RA treatment taxonomy. <code>manual-review</code> is
+an unresolved-mapping marker, not an action to score. See the
+<a href="../src/treatmentrx/arms.py">arm vocabulary</a>.</p>
+<p>Training has one owner, <a href="../src/treatmentrx/estimation/training.py">training.py</a>.
+Current legacy constants specify 400 synthetic trajectories, seed 7 and a 30%
+holdout. Fitting is cached and can be warmed before requests. This is not online
+learning from incoming patient records. The holdout is reused for development,
+weighting and calibration-related work; it is not an untouched final test set.</p>
+<p>The layer checks scientific mode, target compatibility, action vocabulary and
+history endpoint provenance. It does not become oncology-capable because a
+diagnosis label is changed. dWOLS terminology also does not grant a universal
+double-robustness guarantee under arbitrary misspecification, regularization or
+sequential target mismatch.</p>
+<p>Important open issue: the sequential Q member and immediate-reward dWOLS member
+cannot be assumed to estimate the same nonterminal contrast simply because
+scores share a display scale. This is documented in the
+<a href="TARGET_ALIGNMENT_DIAGNOSTIC.md">target-alignment diagnostic</a> and
+<a href="TARGET_ALIGNMENT_RESULTS.md">results</a>.</p>
+<h3 id="43-layer-3-model-combination-uncertainty-and-statistical-decision">4.3 Layer 3: model combination, uncertainty and statistical decision</h3>
+<p><strong>Input:</strong> model estimates and a preliminary feasible-arm projection.
+<strong>Output:</strong> <code>Decision</code>, including a top-scored arm and a status that may abstain.</p>
+<p>The class named <code>BayesianModelAverager</code> uses softmax weights based on held-out
+policy scores minus complexity penalties. These are heuristic soft model weights,
+not demonstrated Bayesian posterior probabilities of a model being correct.
+It checks provided target fingerprints, but cannot prove target alignment when
+upstream code stamps all members with the same contract.</p>
+<p>Competing-event and disease-belief helpers annotate the result. They do not
+multiply a population policy value by an individual event penalty or arbitrarily
+add belief-filter uncertainty to confidence intervals. Some historical module
+comments describe earlier behavior; the executable methods define the current
+workflow.</p>
+<p>The decision builds contrasts against alternatives, a candidate set and a
+care-goal-specific minimum-benefit assessment. Rounded/clamped display scores
+must not substitute for the underlying treatment-contrast calculations.</p>
+<p>For a feasible leader <code>a*</code>, the research rule requires:</p>
+<pre><code class="language-text">For every other feasible action b:
+    simultaneous_lower_bound(Delta(a*, b)) &gt; minimum_benefit(care_goal)
+
+AND complete required contrasts
+AND acceptable calibration / support checks
+AND no overriding safety or data block
+</code></pre>
+<p>The implemented simultaneous family uses Bonferroni all-pairs logic, rather than
+an unadjusted top-two comparison selected after observing the scores. The
+minimum-benefit thresholds and support screens are research settings, not
+clinically approved MCIDs. A lower bound is not made clinically meaningful merely
+by choosing a conservative multiplicity correction.</p>
+<p>Uncertainty channels remain distinct:</p>
+<div class="table-scroll" tabindex="0" role="region" aria-label="Scrollable reference table"><table>
+<thead>
+<tr>
+<th>Reported field</th>
+<th>Actual interpretation</th>
+<th>What must not be inferred</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>epistemic</code></td>
+<td>Contrast-standard-error-based diagnostic, with bounded reporting</td>
+<td>Complete post-selection, nuisance and model-bias uncertainty</td>
+</tr>
+<tr>
+<td><code>aleatoric</code></td>
+<td>Legacy name for descriptive variation of completed observed outcomes</td>
+<td>Conditional irreducible outcome noise</td>
+</tr>
+<tr>
+<td><code>model</code></td>
+<td>Disagreement diagnostic between fitted methods</td>
+<td>Probability that the top action is truly optimal</td>
+</tr>
+<tr>
+<td><code>ood</code></td>
+<td>Limited range-based extrapolation screen</td>
+<td>A validated multivariate support or transportability certificate</td>
+</tr>
+<tr>
+<td><code>calibrated</code></td>
+<td>Held-out outcome-calibration status</td>
+<td>Simultaneous causal-effect coverage</td>
+</tr>
+<tr>
+<td>Belief/basis flags</td>
+<td>Proxy uncertainty and potential omitted-modifier warnings</td>
+<td>A statistically calibrated addition to a confidence interval</td>
+</tr>
+</tbody></table></div>
+<p>Insufficient history and unavailable variability are explicit flags. No single
+scalar combines all scientific uncertainty. Selection, weak overlap, source
+uncertainty and target mismatch require separate assessment.</p>
+<p>Source: <a href="../src/treatmentrx/decision/__init__.py">decision layer</a>,
+<a href="../src/treatmentrx/decision/bma.py">model averaging</a>, and
+<a href="../src/treatmentrx/decision/uncertainty.py">uncertainty diagnostics</a>.</p>
+<h3 id="44-layer-4-safety-and-action-feasibility">4.4 Layer 4: safety and action feasibility</h3>
+<p><strong>Input:</strong> <code>Decision</code> and validated patient state.
+<strong>Output:</strong> <code>SafeDecision</code> with final status, remaining actions and reasons.</p>
+<p>Safety filters composite drug/dose/route/timing/combination options. An arm
+survives only if at least one of its composite options remains feasible.
+Additional rules check data/identifiability failures, usable safety labs,
+allergies, delayed toxicity and extrapolation warnings.</p>
+<p>The legacy score is still class-level: having dose-aware safety options does not
+mean its model estimated separate causal effects for every dose. The separate
+dose-research workflow addresses that distinction explicitly.</p>
+<p>An infeasible highest-scored arm is never silently replaced by the runner-up.
+An empty feasible set blocks. Some previously abstaining cases may route to
+review after unsafe candidates are removed; hard block-severity findings still
+dominate. These are code-controlled transitions, not narrative judgments.</p>
+<p>The current safety-lab freshness bound is an illustrative research policy; stale
+labs warn by default, while missing/invalid required safety labs block. Existing
+formulary thresholds and medication mappings require clinical curation before
+real use. A canonical software mapping is not proof of pharmacologic equivalence.</p>
+<p>Source: <a href="../src/treatmentrx/safety/__init__.py">safety layer</a>,
+<a href="../src/treatmentrx/safety/rules.py">rules</a>, and
+<a href="../src/treatmentrx/formulary.py">formulary</a>.</p>
+<h3 id="45-layer-5-explanation-retrieval-and-memory">4.5 Layer 5: explanation, retrieval and memory</h3>
+<p><strong>Input:</strong> a safety-gated result.
+<strong>Output:</strong> clinician-facing card, patient-facing summary and provenance.</p>
+<p>This layer uses deterministic composition, a small prototype knowledge index,
+model-based attribution and episodic memory. It does not call an LLM, choose a
+new action, revise an interval, or override a block. Prototype knowledge passages
+are labeled unverified; retrieval is not guideline validation.</p>
+<p>Memory can retain prior recommendations, clinician actions, override reasons,
+outcome summaries and preference text. The memory application protects the
+statistical output against modification. Existing text memory does not implement
+the proposed structured PCPP provenance, consent and permission lifecycle.</p>
+<p><code>recommended_arm</code> is published only for a <code>RECOMMEND</code> status. <code>top_scored_arm</code>
+may remain as a diagnostic in an abstaining result; it is not a hidden treatment
+recommendation. Blocked results state the block rather than generating a
+persuasive treatment justification.</p>
+<p>Source: <a href="../src/treatmentrx/agent/__init__.py">agent layer</a> and
+<a href="../src/treatmentrx/agent/memory.py">memory</a>.</p>
+<h3 id="46-layer-6-feedback-off-policy-evaluation-and-release-governance">4.6 Layer 6: feedback, off-policy evaluation and release governance</h3>
+<p><strong>Input:</strong> patient state and completed research output.
+<strong>Output:</strong> feedback receipt, evaluation summaries and readiness metadata.</p>
+<p>Three records/scopes are kept separate:</p>
+<ul>
+<li><strong>Observational track:</strong> logs the encounter/status for audit, not immediate training.</li>
+<li><strong>Action-policy track:</strong> records recommended actions as candidates for later
+outcome-based evaluation; abstention is not replaced by the diagnostic leader.</li>
+<li><strong>Full human-agent track:</strong> records abstention as clinician-led usual care and
+requires the clinician&#39;s actual subsequent action to evaluate that system.</li>
+</ul>
+<p>At enqueue time, a record is not necessarily an outcome-complete evaluation
+record. Current in-memory lists are not a durable clinical feedback service.
+Descriptive, policy-matching and off-policy summaries answer different questions
+and must not be conflated with a prospective causal evaluation.</p>
+<p>Feedback does not revise the result already composed. Overrides are routed for
+review; an override with a later confirmed outcome may inform misspecification
+analysis. Neither overrides nor feedback automatically retrain models.</p>
+<p>The validation ladder is <code>silent -&gt; shadow -&gt; advisory -&gt; pragmatic trial</code>.
+This build remains at the research/silent boundary; real-data, independent-test,
+safety and clinical-utility requirements are not satisfied by synthetic results.
+Unmeasured gate criteria are blockers, not implicit successes.</p>
+<p>Source: <a href="../src/treatmentrx/feedback/__init__.py">feedback layer</a> and
+<a href="../src/treatmentrx/feedback/validation_ladder.py">validation ladder</a>.</p>
+<h2 id="5-end-to-end-workflows">5. End-to-end workflows</h2>
+<h3 id="51-current-single-patient-ra-workflow">5.1 Current single-patient RA workflow</h3>
+<ol>
+<li>Receive a supported Bundle or <code>PatientRecord</code>.</li>
+<li>Parse eligible Condition assertions and resolve the disease registry.</li>
+<li>Reject unsupported/ambiguous routing or unsupported scientific mode.</li>
+<li>Build validated stages and the current decision state; stop on invalid input
+or leakage before scoring.</li>
+<li>Obtain cached synthetic-trained models and produce estimator results.</li>
+<li>Project composite-action feasibility, combine estimates and assess all required
+contrasts against the minimum-benefit rule.</li>
+<li>Apply the complete safety gate without substituting an unsafe leader.</li>
+<li>Compose the clinician card and patient summary from the gated result.</li>
+<li>Record feedback scope and readiness assessment without retraining.</li>
+<li>Return structured output and an audit event containing target/version identity,
+method weights, contrasts, uncertainty, safety findings and release status.</li>
+</ol>
+<p>Only RA is registered by default. A cancer-only request must not fall back to RA.
+An RA record with an additional unregistered condition may still resolve to RA;
+that matching behavior does not establish support for the comorbidity. Active
+cancer, prior cancer, family history and negated diagnoses need appropriate
+clinical semantics and policy review.</p>
+<div class="table-scroll" tabindex="0" role="region" aria-label="Scrollable reference table"><table>
+<thead>
+<tr>
+<th>Output state</th>
+<th>Meaning in this research workflow</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>RECOMMEND</code></td>
+<td>The implemented statistical and safety checks permit publishing an arm; no clinical authorization is implied</td>
+</tr>
+<tr>
+<td><code>EQUIPOISE</code></td>
+<td>The rule does not establish enough advantage to recommend one option</td>
+</tr>
+<tr>
+<td><code>REVIEW</code></td>
+<td>Additional review is needed, for example because of support, calibration or unresolved comparison information</td>
+</tr>
+<tr>
+<td><code>BLOCKED</code></td>
+<td>A hard safety/data condition or an empty feasible set prevents a treatment suggestion</td>
+</tr>
+<tr>
+<td>Typed input/routing failure</td>
+<td>No valid recommendation object is produced; invalid or unsupported input is not converted into a default treatment</td>
+</tr>
+</tbody></table></div>
+<p>The table uses symbolic enum names; serialized values follow the domain schema.
+Statuses other than <code>RECOMMEND</code> do not publish a recommended arm, even when a
+diagnostic top-scored arm is retained.</p>
+<h3 id="52-offline-legacy-development">5.2 Offline legacy development</h3>
+<pre><code class="language-text">Synthetic RA trajectories
+  -&gt; patient-level training / development holdout
+  -&gt; shared, partially pooled, stage-specific and weighted-model fitting
+  -&gt; policy scoring and outcome-calibration diagnostics
+  -&gt; serving-member selection/weighting and cached artifacts
+  -&gt; patient-level research workflow and separate audit studies
+</code></pre>
+<p>The reused holdout prevents a claim of fully independent final evaluation.
+Historical fixed-profile coverage results are not full-pipeline coverage. The
+repository&#39;s corrected development assessment reported 74% all-pair coverage;
+this is a previously reported result, not a new measurement in this document.
+See <a href="../README.md">README</a> and <a href="TARGET_ALIGNMENT_RESULTS.md">target-alignment results</a>.</p>
+<h3 id="53-opt-in-dose-aware-research-workflow">5.3 Opt-in dose-aware research workflow</h3>
+<p>The <a href="DOSE_AWARE_WORKFLOW.md">dose profile</a> has its own synthetic data, contracts,
+models and artifact, separate from <code>/recommend</code>:</p>
+<ol>
+<li>Generate two-stage, exact-regimen/dose trajectories with fictional effects.</li>
+<li>Preserve six mandatory synthetic adjustment covariates; vary tailoring bases,
+not the confounding adjustment set merely to improve predictive scores.</li>
+<li>Fit 16 algorithm/feature specifications: shared Q, partially pooled Q,
+stage-specific Q and sequential generalized-overlap weighted learning crossed
+with four tailoring sets.</li>
+<li>Apply feasible-action restrictions during learning and policy evaluation.</li>
+<li>Compare complete candidate policies, voting policy and fixed-regimen benchmarks
+using patient-grouped out-of-fold sequential doubly robust evaluation.</li>
+<li>Select by the declared held-out value criterion, retain failure/support
+diagnostics, freeze the policy and assess a locked final test.</li>
+<li>Produce an HTML case, JSON trace and checksummed fitted-model artifact.</li>
+</ol>
+<p>Models&#39; raw Q-values can imply different future policies and are not averaged as
+if they estimated one common contrast. The mean-minus-SE selection score is a
+ranking heuristic, not a post-selection confidence lower bound. The result
+separates a research candidate from <code>recommended_action</code>, which remains absent
+under the current release boundary.</p>
+<p>The synthetic dose profile includes age/sex variables; this does not mean the
+legacy RA service has a sourced US demographic distribution or adjusts for age
+and sex. Those are different schemas and studies.</p>
+<h3 id="54-patient-benefit-and-continuation-research-workflow">5.4 Patient-benefit and continuation research workflow</h3>
+<p>The <a href="PATIENT_BENEFIT_PROTOCOL.md">patient-benefit protocol</a> defines a new fictional
+three-stage world with progression, toxicity, discontinuation and death:</p>
+<ol>
+<li>Learn a feasible anchor policy on an independent development cohort and freeze it.</li>
+<li>Generate complete clinical trajectories, then apply passive observation loss.</li>
+<li>Expose only immutable observed prefixes to outcome and nuisance fitting.</li>
+<li>Fit backward action-specific models under the same frozen continuation target.</li>
+<li>Select first-stage models using observed-data contrast pseudo-targets on a
+separate selection cohort; do not select using simulator truth.</li>
+<li>Evaluate with independent stochastic rollouts and separately reported reference
+Monte Carlo errors.</li>
+<li>Refit training/selection procedures within patient-level bootstrap diagnostics,
+retain failed draws, and keep policy-learning uncertainty outside a claim that
+conditions on the frozen anchor.</li>
+</ol>
+<p>The anchor is an independently learned feasible immediate-utility policy, not
+proof of an optimal DTR. <a href="BENEFIT_STABILITY_PROTOCOL.md">Assignment/continuation revisions</a>
+add observed-label assignment selection and cross-fitted continuation augmentation.
+<a href="BENEFIT_STABILITY_RESULTS.md">Reported development results</a> show improvement in
+some successful fits but unresolved observational support/bootstrap failures.</p>
+<p>The <a href="ASSIGNMENT_TAIL_DIAGNOSTIC.md">assignment-tail diagnostic</a> separates three
+questions: error at a patient/action, any failure across an audit panel, and
+success of every bootstrap refit. In its declared baseline world, the minimum
+true probability is about 0.02879 versus a research floor of 0.025. That narrow
+margin is a sampling-precision problem, not a demonstrated structural zero.
+Stronger shrinkage can hide failures by overestimating rare-action probabilities.
+These observations do not provide a clinical sample-size requirement.</p>
+<h2 id="6-patient-population-simulation-architecture">6. Patient-population simulation architecture</h2>
+<h3 id="61-purpose-and-separation-of-evidence">6.1 Purpose and separation of evidence</h3>
+<p>Simulation serves three different purposes:</p>
+<ol>
+<li><strong>Engineering fixtures:</strong> test ingestion, routing, safety and reproducibility.</li>
+<li><strong>Known-truth method studies:</strong> evaluate bias, policy value, uncertainty and
+failure modes under an explicit causal world.</li>
+<li><strong>Population-composition scenarios:</strong> explore how age/sex, setting and case mix
+affect support, abstention and transportability.</li>
+</ol>
+<p>Observed demographic proportions support only the third purpose unless separate
+clinical evidence supports the remaining mechanisms. No language model supplies
+counterfactual treatment truth. A fixture can be useful while explicitly
+illustrative and unrepresentative.</p>
+<h3 id="62-seven-simulation-responsibilities">6.2 Seven simulation responsibilities</h3>
+<div class="table-scroll" tabindex="0" role="region" aria-label="Scrollable reference table"><table>
+<thead>
+<tr>
+<th>Responsibility</th>
+<th>Inputs and outputs</th>
+<th>Required boundary</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>1. Population</td>
+<td>Accepted joint aggregate or labeled constructed scenario -&gt; baseline demographics</td>
+<td>Declare target, source population, unknowns and sampling design</td>
+</tr>
+<tr>
+<td>2. Disease baseline</td>
+<td>Demographics and clinical dependencies -&gt; eligibility and baseline state</td>
+<td>Label unsourced joint distributions and mechanisms illustrative</td>
+</tr>
+<tr>
+<td>3. Communication profile</td>
+<td>Explicit evidence/synthetic script -&gt; PCPP sidecar</td>
+<td>Presentation-only first version; no hidden effect on clinical decisions</td>
+</tr>
+<tr>
+<td>4. Assignment and exposure</td>
+<td>Observed history and feasible catalog -&gt; ordered action and realized exposure</td>
+<td>Dose is part of exposure; assignment, dispensing and adherence differ</td>
+</tr>
+<tr>
+<td>5. Clinical process</td>
+<td>State, exposure and exogenous noise -&gt; reward, events and next state</td>
+<td>Known, versioned causal mechanism with matched reference target</td>
+</tr>
+<tr>
+<td>6. Observation/monitoring</td>
+<td>Clinical process and monitoring policy -&gt; available history</td>
+<td>Preserve measurement/availability times, missingness and censoring</td>
+</tr>
+<tr>
+<td>7. Export and audit</td>
+<td>Observed records plus separately retained truth</td>
+<td>Learners cannot access latent outcomes, future information or oracle nuisance functions</td>
+</tr>
+</tbody></table></div>
+<p>The longitudinal ordering is:</p>
+<pre><code class="language-text">Observed history H_t -&gt; feasible regimen-dose choice -&gt; actual exposure E_t
+        ^                                                  |
+        |                                           clinical transition
+        |                                                  |
+        +---------- monitoring / recorded results &lt;--------+
+</code></pre>
+<p>A strictly one-way “clinical process then observation” architecture is suitable
+only for passive observation experiments. If scan timing changes available
+information and treatment, it can legitimately change later clinical outcomes.</p>
+<h3 id="63-reproducibility-and-invariance">6.3 Reproducibility and invariance</h3>
+<p>Use a canonical structured seed key containing world version, seed, patient,
+layer, stage and event identity. Avoid process-randomized hashes and ambiguous
+string concatenation. Separate random streams for demographics, clinical events,
+assignment, monitoring and communication; avoid branch-dependent draw consumption.</p>
+<p>The default RA cohort must remain unchanged. New demographics are opt-in.
+Presentation-only changes preserve all clinical quantities. Passive masking
+preserves a fixed complete trajectory. A changed causal intervention preserves
+exogenous draws where appropriate, not necessarily resulting actions/outcomes.</p>
+<p>IID recipes with stable IDs can have prefix stability. Exact quota designs may
+change when total sample size changes and need not have that property. Common
+random numbers support paired precision; their counterfactual coupling is a
+simulation assumption, not identified individual treatment effects.</p>
+<h3 id="64-demographic-roles">6.4 Demographic roles</h3>
+<p>Define separate scenarios for inert labels, correlated case mix, prognosis,
+assignment, confounding and effect modification. A variable&#39;s name does not
+determine its causal role. On clipped/nonlinear scales, a prognostic term may
+also modify the realized treatment contrast.</p>
+<p>Do not promise that assignment-only variation always creates no estimator bias,
+that omitted modifiers always destroy every estimand, or that confounding always
+produces a significant monotone bias. Identification, fitted nuisance families,
+target scale and cancellation matter. Use randomized and correctly specified
+controls alongside intentional misspecification. E-values are sensitivity tools,
+not automatic detectors of hidden confounding in sequential utility models.</p>
+<h3 id="65-recipes-oversampling-and-weights">6.5 Recipes, oversampling and weights</h3>
+<p>A recipe records target/table hashes, disease setting, baseline/clinical process,
+action catalog, assignment law, observation policy, role scenario, strata,
+allocation, cohort sizes, seeds and source-uncertainty assumptions.</p>
+<p>For disjoint exhaustive baseline strata with target shares <code>p_s</code> and design
+shares <code>q_s</code>, <code>w_sample = p_s/q_s</code> is valid only if within-stratum sampling matches
+the target conditional distribution. Otherwise include the appropriate additional
+selection ratio. Overlapping strata need valid inclusion probabilities. Do not
+define a baseline population by conditioning on future response or survival
+without an explicit new landmark/selection target.</p>
+<p>Keep sampling, assignment and censoring weights separate, even if an estimator
+uses their product. Report tails and <code>ESS = (sum w)^2/sum(w^2)</code>, with patient-level
+clustering. Dose-by-stage/history support matters more than total row count.
+Weight clipping cannot repair structural absence of feasible-action support.</p>
+<h2 id="7-demographic-evidence-and-available-data">7. Demographic evidence and available data</h2>
+<h3 id="71-which-population-does-the-table-describe">7.1 Which population does the table describe?</h3>
+<p>Incident diagnoses, prevalent survivors, trial participants, selected research
+cohorts and patients at a treatment-line decision are different populations.
+The desired clinical target is generally the last one, at its decision age and
+eligibility, not the age at initial diagnosis.</p>
+<p>Use a joint age-by-source-recorded-sex distribution conditional on the declared
+target when available. Additional stage/subtype/payer dimensions need actual
+joint evidence or explicit reconstruction assumptions. Separate marginals do
+not identify their joint distribution.</p>
+<p>Case shares can be calculated directly from compatible counts. Rates need
+matched denominators, periods and coverage. Never normalize age-adjusted rates
+into a patient distribution. Census balancing cannot by itself repair missing
+insurance groups, diagnosis selection or treatment eligibility.</p>
+<h3 id="72-local-snapshot-2026-10-06">7.2 Local snapshot: 2026-10-06</h3>
+<p>The snapshot has 39 verified files and three verified TCGA cohort counts, as
+recorded in the reviewed acquisition documentation. Download completion does
+not imply scientific acceptance for every use.</p>
+<div class="table-scroll" tabindex="0" role="region" aria-label="Scrollable reference table"><table>
+<thead>
+<tr>
+<th>Resource</th>
+<th>Available content</th>
+<th>Permitted interpretation / remaining gap</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>SEER female breast</td>
+<td>Eight diagnosis-age bands, SEER 21, 2019-2023</td>
+<td>Incident female age marginal; not metastatic treated-line composition or male breast cancer</td>
+</tr>
+<tr>
+<td>SEER brain/nervous-system cancer</td>
+<td>Eight age bands, both sexes combined, 2019-2023</td>
+<td>Not joint age/sex, all non-malignant tumors, metastases or molecularly defined GBM</td>
+</tr>
+<tr>
+<td>SEER breast subtypes</td>
+<td>HR/HER2 percentages including unknown</td>
+<td>Sampling remains blocked: high-precision total is approximately 99.6936%, with an unresolved discrepancy</td>
+</tr>
+<tr>
+<td>TCGA-BRCA</td>
+<td>1,098 unique cases</td>
+<td>Selected research cohort, not nationally representative</td>
+</tr>
+<tr>
+<td>TCGA-GBM</td>
+<td>617 unique cases</td>
+<td>Molecular eligibility and setting require verification</td>
+</tr>
+<tr>
+<td>TCGA-LGG</td>
+<td>516 unique cases</td>
+<td>Separate lower-grade glioma cohort, not a GBM substitute</td>
+</tr>
+<tr>
+<td>CBTRUS 2024</td>
+<td>Report and 18 extracted tables; mostly diagnoses 2017-2021</td>
+<td>Histology, headers, footnotes, coding and desired joint cells require adjudication</td>
+</tr>
+<tr>
+<td>Registered SEER/USCS exports</td>
+<td>Not acquired</td>
+<td>Registration/agreements and a suitable joint-count export remain necessary</td>
+</tr>
+</tbody></table></div>
+<p>The two SEER age marginals total 100.1% and 99.9% due to displayed rounding;
+derived normalization is explicitly labeled. That does not justify filling the
+unexplained subtype shortfall. TCGA age-at-index, diagnosis age in days and
+decision age are not interchangeable; multiple diagnosis rows are not independent
+patients. The downloaded CBTRUS edition is not a claim to have obtained the latest
+available report. See <a href="../data/public_oncology/README.md">snapshot documentation</a>
+and <a href="../data/public_oncology/2026-10-06/manifest.json">manifest</a>.</p>
+<h3 id="73-resource-map">7.3 Resource map</h3>
+<div class="table-scroll" tabindex="0" role="region" aria-label="Scrollable reference table"><table>
+<thead>
+<tr>
+<th>Need</th>
+<th>Main resources</th>
+<th>Important limitation</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Cancer incidence and joint registry counts</td>
+<td><a href="https://seer.cancer.gov/data/access.html">SEER</a>, <a href="https://www.cdc.gov/united-states-cancer-statistics/public-use/index.html">USCS</a></td>
+<td>Not complete recurrent disease or longitudinal dosing</td>
+</tr>
+<tr>
+<td>Primary brain/CNS tumor detail</td>
+<td><a href="https://cbtrus.org/reports/">CBTRUS</a></td>
+<td>Histology/molecular classification and setting must match</td>
+</tr>
+<tr>
+<td>Selected molecular research cohorts</td>
+<td><a href="https://gdc.cancer.gov/access-data">GDC/TCGA</a></td>
+<td>Selection and missingness; no US population claim</td>
+</tr>
+<tr>
+<td>Cancer treatment context</td>
+<td><a href="https://healthcaredelivery.cancer.gov/seermedicare/">SEER-Medicare</a>, <a href="https://www.facs.org/quality-programs/cancer-programs/national-cancer-database/puf/">NCDB</a></td>
+<td>Access governance and coverage; treatment detail still needs validation</td>
+</tr>
+<tr>
+<td>RA decision-time cohorts</td>
+<td><a href="https://rheumatology.org/rise-registry">RISE</a>, <a href="https://www.ppd.com/our-solutions/clinical/real-world-data/registries/rheumatology/">CorEvitas</a>, <a href="https://www.forwarddatabank.org/">FORWARD</a></td>
+<td>Governed access, selected populations and validated phenotype/line definitions</td>
+</tr>
+<tr>
+<td>Claims and treatment histories</td>
+<td><a href="https://www2.ccwdata.org/">CMS/CCW</a>, <a href="https://resdac.org/">ResDAC</a>, licensed commercial claims</td>
+<td>Insurance selection, incomplete clinical detail and exposure ascertainment</td>
+</tr>
+<tr>
+<td>Broad disease burden</td>
+<td><a href="https://vizhub.healthdata.org/gbd-results/">GBD</a></td>
+<td>Model-based release-specific estimates, not observed treated cohorts</td>
+</tr>
+<tr>
+<td>Survey context</td>
+<td><a href="https://www.cdc.gov/nchs/nhis/index.html">NHIS</a>, <a href="https://wwwn.cdc.gov/nchs/nhanes/default.aspx">NHANES</a>, <a href="https://www.cdc.gov/brfss/index.html">BRFSS</a>, <a href="https://meps.ahrq.gov/data_stats/download_data_files.jsp">MEPS</a></td>
+<td>Complex survey design, self-report and condition specificity</td>
+</tr>
+<tr>
+<td>Research/EHR cohort context</td>
+<td><a href="https://www.researchallofus.org/data-tools/data-access/">All of Us</a>, <a href="https://www.ohdsi.org/">OHDSI</a>, <a href="https://rochesterproject.org/">Rochester Epidemiology Project</a></td>
+<td>Selection, geographic coverage and disclosure constraints</td>
+</tr>
+<tr>
+<td>Trial demographics</td>
+<td><a href="https://clinicaltrials.gov/data-api/api">ClinicalTrials.gov</a>, <a href="https://www.fda.gov/drugs/drug-approvals-and-databases/drug-trials-snapshots">FDA snapshots</a></td>
+<td>Enrolled participants, not all eligible patients</td>
+</tr>
+<tr>
+<td>Population denominators</td>
+<td><a href="https://www.census.gov/programs-surveys/popest.html">Census</a>, <a href="https://www.census.gov/programs-surveys/acs/microdata/access.html">ACS</a>, <a href="https://wonder.cdc.gov/">CDC WONDER</a></td>
+<td>Must match the rate/source population; not disease counts themselves</td>
+</tr>
+<tr>
+<td>Communication research</td>
+<td><a href="https://hints.cancer.gov/data/download-data.aspx">HINTS</a></td>
+<td>Aggregate context, not individual preferences or permission</td>
+</tr>
+</tbody></table></div>
+<p>SEER, USCS and CBTRUS share registry inputs; they are not independent cohorts to
+pool. RA survey self-report is not clinical confirmation, and combined arthritis
+categories do not isolate RA. MEPS has numeric age fields; published display
+bins are not the only public age resolution. All of Us disclosure-controlled
+counts are not exact small-cell counts or a national probability sample.</p>
+<p>The <a href="DISEASE_DEMOGRAPHICS_SOURCES.md">full source guide</a> retains detailed links,
+phenotype caveats and acquisition priorities. Access to restricted data requires
+the applicable approvals; no agreement is signed by this workflow on a user&#39;s
+behalf.</p>
+<h3 id="74-accepted-demographic-artifact">7.4 Accepted demographic artifact</h3>
+<p>Freeze one versioned JSON aggregate with:</p>
+<ul>
+<li>Source/release, URL, table or variable IDs, extraction version, retrieval date
+and raw/derived hashes.</li>
+<li>Population, geography, period, unit, eligibility and index-time definition.</li>
+<li>Joint/marginal status, age bounds, sex semantics, unknowns and harmonization.</li>
+<li>Counts/rates/denominators, raw percentages, derived weights and rounding rules.</li>
+<li>Suppression, uncertainty, assumed associations and transportability limitations.</li>
+<li>License/redistribution permission, reviewer, evidence status, sampling status
+and approved use.</li>
+</ul>
+<p>Reject non-finite/negative mass, overlapping cells, unexplained totals and invalid
+uses. Preserve suppressed, unknown and structural-zero states separately. Do not
+silently drop unknown-sex cases or truncate an open-ended age band. A single
+under-20 bin cannot identify the 18-19 fraction for an adult target. Exact
+synthetic ages/birth dates within bins require stated assumptions.</p>
+<p>Keep source-estimation and transportability uncertainty separate from simulation
+sampling error. Draw coherent alternative population tables at an outer scenario
+level. Reproducing a calibration source is not independent external validation.
+Sampling is offline and reproducible; no runtime download is required.</p>
+<h2 id="8-disease-specific-simulation-specifications">8. Disease-specific simulation specifications</h2>
+<h3 id="81-rheumatoid-arthritis">8.1 Rheumatoid arthritis</h3>
+<p>Preserve the default generator and serving behavior. Introduce an optional
+demographic layer with an inert role first; then study case-mix, confounder and
+modifier scenarios separately. The preferred population for a treated-decision
+claim is a validated decision-time cohort, not generic prevalent RA.</p>
+<p>Maintain the distinction between the six legacy clinical features and other
+research schemas. If age or sex affects assignment and outcome, recording them
+without including them in appropriate nuisance/outcome designs is not adjustment.
+Check source-dependent missingness and case definitions rather than assuming
+survey or claims labels are equivalent.</p>
+<p>The legacy RA reference uses noise-free clamping and mean transitions. A nonlinear
+value evaluated at a mean next state need not equal expected future value.
+Preserve historical results, label the approximation and validate any replacement
+against an independent stochastic reference under a new version.</p>
+<h3 id="82-hr-positiveher2-negative-metastatic-breast-cancer">8.2 HR-positive/HER2-negative metastatic breast cancer</h3>
+<p>Define subtype, treatment-line transition, prior therapy, decision age and de novo
+versus recurrent setting. Start with fictional one-decision actions and a clear
+absolute survival/RMST target; add a small exactly checkable two-stage world
+before complicated continuous-time or interval-observed progression models.</p>
+<p>Do not use the incident female-breast age distribution as the treated metastatic
+joint distribution. A historical recurrence fraction alone cannot reconstruct
+covariates among recurrent patients. A mixture requires both setting-specific
+covariate distributions and a target-specific mixing proportion. Until available,
+label alternative mixtures hypothetical.</p>
+<p>Later extensions can include progression, acquired resistance, toxicity, line
+switching, interval-observed progression and monitoring interventions. Existing
+right-censoring survival dWOLS is a component comparator, not a validated
+interval-censored sequential-value estimator. Oncology registration remains off.</p>
+<h3 id="83-adult-idh-wildtype-glioblastoma">8.3 Adult IDH-wildtype glioblastoma</h3>
+<p>Keep newly diagnosed and recurrent settings separate. Primary CNS tumors,
+glioblastoma, lower-grade glioma, non-malignant tumors and brain metastases are
+not one population. Historical project/histology labels do not automatically
+establish current molecular eligibility.</p>
+<p>After simple endpoint-aligned fixtures pass, add functional status, steroid
+exposure, delayed toxicity, rescue and assessment ambiguity as explicit
+time-varying mechanisms. Event adjudication and pseudoprogression handling need a
+reviewed protocol. An omitted later-stage confounder can affect first-stage
+continuation estimates; it is not only a terminal-stage problem.</p>
+<h3 id="84-regimen-dose-and-exposure-contract-across-diseases">8.4 Regimen-dose and exposure contract across diseases</h3>
+<p>Different doses are separate actions from the start. Fictional examples are
+<code>drug-a_low</code>, <code>drug-a_high</code> and <code>drug-b_standard</code>, with declared fictional units,
+routes and schedules. Continue/reduce/switch/stop actions require explicit
+definitions; an empty feasible set produces a defined review/stop disposition,
+not an invented treatment.</p>
+<p>Assignment probabilities are defined over feasible actions. In a positive-support
+scenario with <code>K</code> feasible actions, a mixture such as
+<code>epsilon + (1-K*epsilon)*softmax(a)</code> is valid when <code>0 &lt;= K*epsilon &lt;= 1</code>.
+Infeasible actions have probability zero without violating a policy restricted
+to feasible actions. Weak/zero-support worlds remain deliberate stress scenarios.</p>
+<p>Separate ordered action, dispensing, actual simulated exposure and adherence
+measurement. If exposure changes, clinical trajectories may change even with an
+unchanged biological response function. Observational treatment-policy analyses
+are not randomized ITT analyses; per-protocol targets require their own
+interventions, assumptions and support.</p>
+<h2 id="9-communication-profiles-and-external-persona-testing">9. Communication profiles and external persona testing</h2>
+<h3 id="91-pcpp-evidence-backed-updateable-and-permission-controlled">9.1 PCPP: evidence-backed, updateable and permission-controlled</h3>
+<p>The proposed profile is a structured communication/preference record, not an
+inferred personality label. Each entry needs its value, source, timestamp,
+evidence status, uncertainty/conflict state, purpose/permissions, expiry or
+reconfirmation rule, and revision history.</p>
+<p>Initial fields may include stated language preference, explanation detail,
+accessibility needs and explicitly expressed concerns. Unknown is valid. Do not
+infer literacy, adherence, risk tolerance or treatment refusal from age, sex,
+race or population averages. Support correction, withdrawal, least-privilege
+access and review of conflicting evidence.</p>
+<p>Version 1 changes presentation only. It cannot change Q-values, actions, dose,
+safety eligibility, intervals, thresholds or abstention. In particular, the
+existing <code>CareGoal</code> changes numeric decision thresholds; automatically mapping
+persona text into <code>CareGoal</code> is not a harmless narrative update.</p>
+<p>Later preference-sensitive utility or adherence models require explicit patient
+evidence, approved causal/decision semantics and a new protocol version.
+Contraindications remain verified structured clinical data, not persona prose.</p>
+<h3 id="92-matraix-as-an-external-harness">9.2 MatrAIx as an external harness</h3>
+<p><a href="https://github.com/MatrAIx-ai/MatrAIx-Persona-8B">MatrAIx-Persona-8B</a> is a candidate
+external tool for testing rendered communication. Its version, terms, model
+configuration and task scripts should be frozen before a study.</p>
+<p>Use synthetic/de-identified scripts to test comprehension of uncertainty,
+equipoise, review/block messages, accessibility and unsupported advice. Include
+paired profiles and human-reviewed rubrics. Test prompt injection and unauthorized
+profile updates. Record model/version stochasticity rather than claiming a seed
+alone guarantees identical external-model outputs.</p>
+<p>The harness cannot supply treatment ground truth, patient consent, clinical
+adherence evidence or a real person&#39;s preferences. Its outputs must not feed
+clinical fitting, target selection or the oracle. Future external FHIR generators
+can similarly test ingestion realism without becoming causal evidence.</p>
+<h2 id="10-worked-sequential-treatment-example">10. Worked sequential-treatment example</h2>
+<p>This is an invented two-stage world, not fitted output, a real patient or a
+clinical dosing recommendation. All three first-stage actions are feasible.
+Under the same frozen continuation policy, stage-two utility is 0.50 in a fit
+state and 0.10 in an impaired state, with zero further utility after death.
+Immediate utility already includes the declared stage-one harm penalties.</p>
+<div class="table-scroll" tabindex="0" role="region" aria-label="Scrollable reference table"><table>
+<thead>
+<tr>
+<th>Action</th>
+<th>Immediate utility</th>
+<th>Probability alive at stage two</th>
+<th>Probability fit given alive</th>
+<th>Expected continuation</th>
+<th>Total value</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>drug-a_low</code></td>
+<td>0.55</td>
+<td>0.85</td>
+<td>0.75</td>
+<td>0.340</td>
+<td>0.890</td>
+</tr>
+<tr>
+<td><code>drug-a_high</code></td>
+<td>0.70</td>
+<td>0.50</td>
+<td>0.25</td>
+<td>0.100</td>
+<td>0.800</td>
+</tr>
+<tr>
+<td><code>drug-b_standard</code></td>
+<td>0.54</td>
+<td>0.90</td>
+<td>0.60</td>
+<td>0.306</td>
+<td>0.846</td>
+</tr>
+</tbody></table></div>
+<p>Low-dose continuation is <code>0.85*(0.75*0.50 + 0.25*0.10) = 0.34</code>. A myopic rule
+chooses the high dose, while the common-continuation target favors the low dose.
+Collapsing dose levels into one drug-A category hides this distinction.</p>
+<p>The intended research workflow is:</p>
+<ol>
+<li>Validate the observed history and feasible regimen-dose menu.</li>
+<li>Fit candidate models on development data and select using a common held-out
+sequential-value target, not majority voting over drug names alone.</li>
+<li>Estimate the chosen policy&#39;s relevant contrasts with their uncertainty.</li>
+<li>Require the minimum-benefit, support and safety rules before publishing an action.</li>
+<li>If those conditions fail, return review/equipoise/block as appropriate; a
+highest score is insufficient.</li>
+<li>Explain the result without allowing communication preferences to change it.</li>
+<li>Audit against the enumerated synthetic truth in an isolated evaluator.</li>
+</ol>
+<p>The current dose-research release boundary would still withhold a clinical
+recommendation. The example explains the target; it does not bypass that gate.</p>
+<h2 id="11-evaluation-uncertainty-and-sample-size-requirements">11. Evaluation, uncertainty and sample-size requirements</h2>
+<h3 id="111-separate-validation-claims">11.1 Separate validation claims</h3>
+<div class="table-scroll" tabindex="0" role="region" aria-label="Scrollable reference table"><table>
+<thead>
+<tr>
+<th>Level</th>
+<th>Evidence needed</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Software correctness</td>
+<td>Determinism, contracts, timestamps, units, routing and failure-path tests</td>
+</tr>
+<tr>
+<td>Population calibration</td>
+<td>Accepted source/target match and reproduced composition with stated uncertainty</td>
+</tr>
+<tr>
+<td>Synthetic estimator validity</td>
+<td>Bias, coverage, value and failures across independent declared worlds</td>
+</tr>
+<tr>
+<td>External empirical validity</td>
+<td>Independent real cohorts/sites/times and justified transportability</td>
+</tr>
+<tr>
+<td>Clinical utility and safety</td>
+<td>Approved prospective evaluation with patient-relevant outcomes and governance</td>
+</tr>
+</tbody></table></div>
+<p>Passing one level does not establish the next. A large abstention fraction can
+reflect uncertainty or support limitations; it is not itself proof of safety.</p>
+<h3 id="112-core-acceptance-checks">11.2 Core acceptance checks</h3>
+<p>The integrated simulation/agent program must check:</p>
+<ol>
+<li>Determinism and complete version/target fingerprints.</li>
+<li>Causal stream isolation and correct intervention-dependent invariance.</li>
+<li>Legacy RA compatibility or an explicitly approved versioned migration.</li>
+<li>Observed/truth separation and protection against future-data leakage.</li>
+<li>Null, constant-optimum and heterogeneous treatment-effect controls.</li>
+<li>Randomized, confounded and nuisance-misspecified assignment scenarios.</li>
+<li>Feasible-action probabilities and policy-reachable dose/history support.</li>
+<li>Sequential versus myopic <strong>value</strong>, not just action disagreement near ties.</li>
+<li>Independent reference correctness, integrating stochastic transitions.</li>
+<li>Repeated-sampling bias, RMSE, interval coverage and failure accounting.</li>
+<li>Passive observation versus closed-loop monitoring semantics.</li>
+<li>Population mass, boundary, rare-cell and sampling-design checks.</li>
+<li>Sampling/assignment/censoring weights and patient-level ESS.</li>
+<li>Routing, FHIR semantics and oncology/truth quarantine.</li>
+<li>Provenance, licensing and explicit fictional-mechanism labels.</li>
+<li>Clipped-outcome integration rather than pre-clamp-effect shortcuts.</li>
+<li>Exact dose/exposure identities and absorbing clinical terminal states.</li>
+<li>PCPP permissions, injection resistance and clinical-output invariance.</li>
+</ol>
+<p>Apply mechanism tests only to scenarios intended to contain that mechanism.
+Do not force every generator to have confounding, heterogeneity or a non-myopic
+optimum. One fitted estimate within three SDs is not validation, and agreement
+within 0.2 Monte Carlo SE is an excessively failure-prone oracle check. Use
+predeclared scientific tolerances and independent evaluators.</p>
+<h3 id="113-statistical-study-design">11.3 Statistical study design</h3>
+<p>Define aims, generating mechanisms, estimands, methods and performance measures
+before confirmation; the <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC6492164/">ADEMP framework</a>
+is a useful organizing reference. Keep lightweight unit tests separate from
+expensive simulation studies.</p>
+<p>Start with exactly enumerable worlds, then stochastic complete data, observational
+assignment, dose/history imbalance, missingness, interval observation and population
+shifts. Keep patient-level training, selection, calibration, independent profile
+audit and final confirmation roles distinct. Cross-fitting must include relevant
+preprocessing, nuisance fits and continuation targets.</p>
+<p>Report bias/RMSE, pointwise and simultaneous coverage, interval width, total
+policy value, qualified regret, false recommendations, abstention reasons,
+safety violations, nuisance tail errors and failed fits. Retain all attempted
+replications in failure denominators. Results conditional on successful fitting
+are supplementary, not the entire performance claim.</p>
+<p>Near treatment-switching boundaries, standard errors conditional on a selected
+regression and ordinary bootstrap stability do not automatically solve
+nonregular inference. Refit the relevant complete procedure, use a justified
+method and empirically assess its coverage. Reference Monte Carlo error remains
+separate from patient-sampling and model-selection uncertainty.</p>
+<p>Existing RA and survival references need special care: the former uses mean
+transitions/noise-free clamping; the latter sums uncensored expected line times
+without matching death/horizon. Arm-independent death does not subtract a common
+constant from sequential value. Neither shortcut becomes an exact clinical
+oracle by increasing the number of simulated patients.</p>
+<h3 id="114-prospective-sizing">11.4 Prospective sizing</h3>
+<p>Size these separately:</p>
+<ul>
+<li>Patients per fitted dataset and observations per regimen-dose/history cell.</li>
+<li>Events and follow-up at each stage, accounting for survival and censoring.</li>
+<li>Independent profile-audit patients and rare-profile counts.</li>
+<li>Independent simulated datasets for coverage/error-rate precision.</li>
+<li>Reference rollouts per state/action for numerical precision.</li>
+<li>External real-data cohorts under their own approved protocols.</li>
+</ul>
+<p>For a probability estimated from <code>R</code> independent simulated datasets,
+<code>MCSE = sqrt(p*(1-p)/R)</code>. At <code>p=0.95</code>, 20 datasets yield about 4.9 percentage
+points of MCSE; about 1,900 yield 0.5 percentage points. At <code>p=0.5</code>, the latter
+precision needs 10,000 datasets. Choose the precision target and handling of
+sparse events before inspecting favorable results.</p>
+<p>Expected subgroup size <code>n*p_s</code> is not a guaranteed count. Plan lower-tail counts,
+action allocation and late-stage reach; then verify by pilot simulation. More
+audit patients can expose more failures without making a fitted probability model
+worse. More bootstrap draws or stronger shrinkage do not repair target mismatch
+or establish rare-action support.</p>
+<h2 id="12-implementation-priorities-and-release-gates">12. Implementation priorities and release gates</h2>
+<p>The <a href="MULTI_DISEASE_SIMULATION_PLAN.md">detailed revised simulation plan</a> remains
+the phase-level implementation specification. The consolidated order is:</p>
+<div class="table-scroll" tabindex="0" role="region" aria-label="Scrollable reference table"><table>
+<thead>
+<tr>
+<th>Priority / phase</th>
+<th>Work</th>
+<th>Gate before progressing</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>P0 / 0</td>
+<td>Freeze current target, data/source status, baseline hashes and reference limitations</td>
+<td>No silent change to historical results or unsupported intended-use claims</td>
+</tr>
+<tr>
+<td>P0 / 1</td>
+<td>Observed/truth interfaces, exact small worlds and independent target-aligned references</td>
+<td>Horizon, death, continuation and stochastic integration agree</td>
+</tr>
+<tr>
+<td>P1 / 2</td>
+<td>JSON demographic validator, separate streams and illustrative sampler</td>
+<td>Unknowns, totals, permissions and source limitations are enforced</td>
+</tr>
+<tr>
+<td>P1 / 3</td>
+<td>Opt-in inert RA demographics and conservative export</td>
+<td>Default path unchanged; no false adjustment or sex/gender mapping claims</td>
+</tr>
+<tr>
+<td>P1 / 4</td>
+<td>Sampling weights, dose/history support and demographic-role diagnostics</td>
+<td>Assignment-tail precision and failure accounting remain explicit</td>
+</tr>
+<tr>
+<td>P1 / 5</td>
+<td>First-stage continuation/model-selection improvement and independent audit sizing</td>
+<td>Common-target selection, reference accuracy and fresh confirmation precision</td>
+</tr>
+<tr>
+<td>P2 / 6</td>
+<td>Breast one-decision fixture, then gated sequential/observation extensions</td>
+<td>Endpoint-compatible estimators; no oncology registration</td>
+</tr>
+<tr>
+<td>P2 / 7</td>
+<td>Separate newly diagnosed/recurrent GBM fixtures</td>
+<td>Molecular/setting definitions and event adjudication specified</td>
+</tr>
+<tr>
+<td>P2 / 8</td>
+<td>PCPP communication-only implementation</td>
+<td>Evidence/permission lifecycle and clinical invariance pass</td>
+</tr>
+<tr>
+<td>P2 / 9</td>
+<td>Mixed routing and external persona/FHIR tests</td>
+<td>Operational findings are not interpreted as causal or clinical validation</td>
+</tr>
+</tbody></table></div>
+<p>Simple routing tests can begin immediately. Population tooling can proceed once
+its contract is fixed; it need not wait for representative real data if labeled
+illustrative. Neither task should displace P0 reference/target work or hide the
+current observational assignment-tail problem.</p>
+<p>Required approvals are separate:</p>
+<div class="table-scroll" tabindex="0" role="region" aria-label="Scrollable reference table"><table>
+<thead>
+<tr>
+<th>Owner</th>
+<th>Decisions</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Professor / biostatistician</td>
+<td>Estimand, identification, continuation target, candidate-selection criterion, inference family, nonregularity, sizing and error tolerance</td>
+</tr>
+<tr>
+<td>Disease specialist</td>
+<td>Clinical eligibility, regimen-dose catalog, endpoints, event adjudication, safety and worthwhile benefit</td>
+</tr>
+<tr>
+<td>Data governance</td>
+<td>Access, linkage, retention, disclosure, licensing and permitted aggregate release</td>
+</tr>
+<tr>
+<td>Patient representative / governance lead</td>
+<td>Communication needs, evidence/permission lifecycle and any later preference-sensitive utility</td>
+</tr>
+<tr>
+<td>Engineering lead</td>
+<td>Compatibility, runtime/network boundaries, provenance, security and failure behavior</td>
+</tr>
+</tbody></table></div>
+<p>No threshold is weakened merely to reduce abstention. No missing clinical
+definition is replaced with a convenient synthetic assumption without labeling
+the resulting study as a different, illustrative target.</p>
+<h2 id="13-code-map-commands-and-maintenance">13. Code map, commands and maintenance</h2>
+<h3 id="131-where-the-responsibilities-live">13.1 Where the responsibilities live</h3>
+<div class="table-scroll" tabindex="0" role="region" aria-label="Scrollable reference table"><table>
+<thead>
+<tr>
+<th>Area</th>
+<th>Main files/directories</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Sequencing and disease isolation</td>
+<td><a href="../src/treatmentrx/orchestrator/__init__.py">orchestrator</a>, <a href="../src/treatmentrx/diseases.py">diseases</a></td>
+</tr>
+<tr>
+<td>Shared scientific/domain contracts</td>
+<td><a href="../src/treatmentrx/scientific.py">scientific</a>, <a href="../src/treatmentrx/contracts.py">contracts</a>, <a href="../src/treatmentrx/domain.py">domain</a></td>
+</tr>
+<tr>
+<td>Data and time</td>
+<td><a href="../src/treatmentrx/data/__init__.py">data layer</a>, <a href="../src/treatmentrx/data/fhir.py">FHIR</a>, <a href="../src/treatmentrx/data/stages.py">stages</a>, <a href="../src/treatmentrx/data/leakage.py">leakage</a></td>
+</tr>
+<tr>
+<td>Legacy model fitting</td>
+<td><a href="../src/treatmentrx/estimation/training.py">training</a>, <a href="../src/treatmentrx/estimation/q_learning.py">Q-learning</a>, <a href="../src/treatmentrx/estimation/dwols.py">dWOLS</a></td>
+</tr>
+<tr>
+<td>Dose studies</td>
+<td><a href="../src/treatmentrx/estimation/model_registry.py">model registry</a>, <a href="../src/treatmentrx/estimation/regimen_study.py">regimen study</a>, <a href="../src/treatmentrx/simulation/dose_cohort.py">dose simulator</a></td>
+</tr>
+<tr>
+<td>Patient benefit</td>
+<td><a href="../src/treatmentrx/patient_benefit.py">target/data types</a>, <a href="../src/treatmentrx/estimation/patient_benefit.py">estimation</a>, <a href="../src/treatmentrx/feedback/patient_benefit_reference.py">reference</a></td>
+</tr>
+<tr>
+<td>Assignment/continuation revisions</td>
+<td><a href="../src/treatmentrx/estimation/benefit_assignment.py">assignment</a>, <a href="../src/treatmentrx/estimation/benefit_continuation.py">continuation</a>, <a href="../src/treatmentrx/feedback/benefit_stability.py">study</a></td>
+</tr>
+<tr>
+<td>Decision and safety</td>
+<td><a href="../src/treatmentrx/decision/__init__.py">decision</a>, <a href="../src/treatmentrx/safety/__init__.py">safety</a></td>
+</tr>
+<tr>
+<td>Explanation and governance</td>
+<td><a href="../src/treatmentrx/agent/__init__.py">agent</a>, <a href="../src/treatmentrx/feedback/__init__.py">feedback</a></td>
+</tr>
+<tr>
+<td>Simulation and acquisition</td>
+<td><a href="../src/treatmentrx/simulation/ra_cohort.py">RA simulator</a>, <a href="../src/treatmentrx/simulation/survival_cohort.py">survival simulator</a>, <a href="../scripts/download_public_oncology.py">download script</a></td>
+</tr>
+<tr>
+<td>HTTP/CLI</td>
+<td><a href="../src/treatmentrx/service.py">service</a>, <a href="../src/treatmentrx/cli.py">CLI</a></td>
+</tr>
+</tbody></table></div>
+<p>New shared population, PCPP and disease-specific oncology modules are proposed
+in the detailed plan; they must not be inferred to exist from this code map.</p>
+<h3 id="132-existing-entry-points">13.2 Existing entry points</h3>
+<p>Run from the project root. Commands below are existing interfaces, not a claim
+that a fresh run was performed for this documentation task. Research studies
+may be computationally expensive and write their own versioned artifacts.</p>
+<pre><code class="language-bash"># Demonstrate and audit the legacy RA research workflow.
+PYTHONPATH=src python3 -m treatmentrx.cli demo
+PYTHONPATH=src python3 -m treatmentrx.cli audit
+
+# Generate the separate fictional dose study and case artifact.
+PYTHONPATH=src python3 -m treatmentrx.cli regimens --output artifacts/dose_case_study.html
+
+# Run the separate patient-benefit assignment/continuation development screen.
+PYTHONPATH=src python3 -m treatmentrx.feedback.benefit_stability
+
+# Verify the existing public-data snapshot without network access.
+python3 scripts/download_public_oncology.py --snapshot-date 2026-10-06 --verify
+
+# Start the local research service or run regression tests.
+PYTHONPATH=src python3 -m treatmentrx.cli serve
+PYTHONPATH=src python3 -m unittest discover -s tests
+</code></pre>
+<p>The service defaults to <code>127.0.0.1:8371</code>. Its routes include <code>GET /health</code>,
+<code>GET /capabilities</code>, <code>GET /model</code>, <code>GET /biomarkers</code>, <code>POST /recommend</code>,
+<code>POST /trial/precision</code> and <code>POST /trial/power</code>. Trial precision and biomarker
+services are statistically separate from individual treatment recommendation;
+there is no registered frozen biomarker by default. A complete-case randomized
+contrast is not automatically a verified ITT effect.</p>
+<p>The standard-library HTTP service lacks production authentication/TLS and is
+not a clinical deployment surface. Do not expose it or submit real patient data
+on the assumption that a local prototype supplies clinical security controls.</p>
+<h3 id="133-maintenance-and-source-of-truth-rules">13.3 Maintenance and source-of-truth rules</h3>
+<ul>
+<li>Update this overview when code, target contracts or measured research status
+changes. Preserve dates and distinguish existing results from fresh evaluation.</li>
+<li>Treat executable behavior as the source for “implemented” claims; reconcile
+stale comments instead of copying them into architecture prose.</li>
+<li>Keep detailed protocols/results linked rather than promoting a development
+screen into a general performance guarantee.</li>
+<li>Preserve original source data and hashes; public accessibility does not transfer
+the software license to third-party datasets. Keep credentials, restricted data
+and unapproved case-level exports out of version control.</li>
+<li>Maintain offline/no-network serving boundaries explicitly. Standard-library-only
+imports do not prove the absence of HTTP calls.</li>
+<li>Document any permitted legacy simulator import separately from the quarantine
+of new oncology fixtures and truth-sidecar access.</li>
+</ul>
+<p>Core companion references are the
+<a href="DISEASE_DEMOGRAPHICS_SOURCES.md">demographic source guide</a>,
+<a href="MULTI_DISEASE_SIMULATION_PLAN.md">multi-disease simulation plan</a>,
+<a href="DOSE_AWARE_WORKFLOW.md">dose workflow</a>,
+<a href="PATIENT_BENEFIT_PROTOCOL.md">patient-benefit protocol</a>,
+<a href="ONCOLOGY_DATA_FEASIBILITY.md">oncology feasibility</a>,
+<a href="ONCOLOGY_REVIEW_DECISION_SHEET.md">oncology review sheet</a>, and
+<a href="VALIDATION_PROTOCOL.md">clinical validation protocol</a>.</p>
+<p><strong>Bottom line:</strong> the six-layer agent provides a research decision pipeline;
+the simulation system supplies controlled populations, trajectories and independent
+evaluation truth; the communication profile supplies attributed presentation
+preferences. Keeping these roles separate is necessary for a scientifically
+interpretable and auditable multi-disease research program.</p>
+
+</article></main>
+</body>
+</html>

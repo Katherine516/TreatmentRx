@@ -1,0 +1,565 @@
+{
+  "scope": "development_diagnostic_not_confirmation",
+  "clinical_release": false,
+  "protocol": {
+    "variants": [
+      "baseline",
+      "bootstrap",
+      "true_censoring",
+      "no_dropout_training",
+      "pooling_ridge_0.1",
+      "pooling_ridge_10",
+      "pooling_ridge_100"
+    ],
+    "replications": 20,
+    "cohort_size": 400,
+    "patients": 40,
+    "base_seed": 202810081,
+    "reference_draws": 400,
+    "bootstrap_replicates": 1000,
+    "headline_reference": "retained_mean_path"
+  },
+  "variants": {
+    "baseline": {
+      "fits": 20,
+      "patients": 800,
+      "status_counts": {
+        "equipoise": 683,
+        "recommend": 117
+      },
+      "false_recommendations_legacy_reference": 12,
+      "all_pairs_covered_by_reference": {
+        "retained_mean_path": {
+          "mean": 0.7675,
+          "monte_carlo_se": 0.023724016257126893,
+          "fits": 20
+        },
+        "complete_followup": {
+          "mean": 0.81125,
+          "monte_carlo_se": 0.02631258204137728,
+          "fits": 20
+        },
+        "retained": {
+          "mean": 0.76625,
+          "monte_carlo_se": 0.023175176715388247,
+          "fits": 20
+        }
+      },
+      "by_stage": {
+        "1": {
+          "patients": 177,
+          "pairs_with_interval": 2655,
+          "all_pairs_retained_mean_path": 0.2881,
+          "single_pair_retained_mean_path": 0.8136,
+          "all_pairs_complete_followup": 0.4972,
+          "single_pair_complete_followup": 0.9141,
+          "all_pairs_retained": 0.2938,
+          "single_pair_retained": 0.8143,
+          "z_vs_complete_followup": {
+            "mean": 0.1868,
+            "sd": 1.7047
+          },
+          "median_standard_error": 0.0161,
+          "single_pair_normal_from_reported_se_complete_followup": 0.9141,
+          "share_of_intervals_conservative": 0.0
+        },
+        "2": {
+          "patients": 623,
+          "pairs_with_interval": 9345,
+          "all_pairs_retained_mean_path": 0.9037,
+          "single_pair_retained_mean_path": 0.988,
+          "all_pairs_complete_followup": 0.9005,
+          "single_pair_complete_followup": 0.9878,
+          "all_pairs_retained": 0.9005,
+          "single_pair_retained": 0.9878,
+          "z_vs_complete_followup": {
+            "mean": 0.089,
+            "sd": 1.0648
+          },
+          "median_standard_error": 0.0187,
+          "single_pair_normal_from_reported_se_complete_followup": 0.9878,
+          "share_of_intervals_conservative": 1.0
+        }
+      }
+    },
+    "bootstrap": {
+      "fits": 20,
+      "patients": 800,
+      "status_counts": {
+        "equipoise": 706,
+        "recommend": 94
+      },
+      "false_recommendations_legacy_reference": 6,
+      "all_pairs_covered_by_reference": {
+        "retained_mean_path": {
+          "mean": 0.82,
+          "monte_carlo_se": 0.01726343870118215,
+          "fits": 20
+        },
+        "complete_followup": {
+          "mean": 0.8524999999999998,
+          "monte_carlo_se": 0.01785357107135712,
+          "fits": 20
+        },
+        "retained": {
+          "mean": 0.8162499999999999,
+          "monte_carlo_se": 0.017040489707566626,
+          "fits": 20
+        }
+      },
+      "by_stage": {
+        "1": {
+          "patients": 177,
+          "pairs_with_interval": 2655,
+          "all_pairs_retained_mean_path": 0.3446,
+          "single_pair_retained_mean_path": 0.8437,
+          "all_pairs_complete_followup": 0.5028,
+          "single_pair_complete_followup": 0.9179,
+          "all_pairs_retained": 0.339,
+          "single_pair_retained": 0.8444,
+          "z_vs_complete_followup": {
+            "mean": 0.1709,
+            "sd": 1.5264
+          },
+          "median_standard_error": 0.0181,
+          "single_pair_normal_from_reported_se_complete_followup": 0.942,
+          "share_of_intervals_conservative": 1.0
+        },
+        "2": {
+          "patients": 623,
+          "pairs_with_interval": 9345,
+          "all_pairs_retained_mean_path": 0.9551,
+          "single_pair_retained_mean_path": 0.9937,
+          "all_pairs_complete_followup": 0.9518,
+          "single_pair_complete_followup": 0.9943,
+          "all_pairs_retained": 0.9518,
+          "single_pair_retained": 0.9943,
+          "z_vs_complete_followup": {
+            "mean": 0.0771,
+            "sd": 0.9294
+          },
+          "median_standard_error": 0.0214,
+          "single_pair_normal_from_reported_se_complete_followup": 0.9943,
+          "share_of_intervals_conservative": 1.0
+        }
+      }
+    },
+    "true_censoring": {
+      "fits": 20,
+      "patients": 800,
+      "status_counts": {
+        "equipoise": 687,
+        "recommend": 113
+      },
+      "false_recommendations_legacy_reference": 12,
+      "all_pairs_covered_by_reference": {
+        "retained_mean_path": {
+          "mean": 0.76375,
+          "monte_carlo_se": 0.024432708340298773,
+          "fits": 20
+        },
+        "complete_followup": {
+          "mean": 0.8075000000000001,
+          "monte_carlo_se": 0.025591682448137636,
+          "fits": 20
+        },
+        "retained": {
+          "mean": 0.76,
+          "monte_carlo_se": 0.022898517534180193,
+          "fits": 20
+        }
+      },
+      "by_stage": {
+        "1": {
+          "patients": 177,
+          "pairs_with_interval": 2655,
+          "all_pairs_retained_mean_path": 0.2881,
+          "single_pair_retained_mean_path": 0.8109,
+          "all_pairs_complete_followup": 0.4972,
+          "single_pair_complete_followup": 0.9141,
+          "all_pairs_retained": 0.2825,
+          "single_pair_retained": 0.809,
+          "z_vs_complete_followup": {
+            "mean": 0.1804,
+            "sd": 1.7008
+          },
+          "median_standard_error": 0.0161,
+          "single_pair_normal_from_reported_se_complete_followup": 0.9141,
+          "share_of_intervals_conservative": 0.0
+        },
+        "2": {
+          "patients": 623,
+          "pairs_with_interval": 9345,
+          "all_pairs_retained_mean_path": 0.8989,
+          "single_pair_retained_mean_path": 0.9875,
+          "all_pairs_complete_followup": 0.8957,
+          "single_pair_complete_followup": 0.9874,
+          "all_pairs_retained": 0.8957,
+          "single_pair_retained": 0.9874,
+          "z_vs_complete_followup": {
+            "mean": 0.0917,
+            "sd": 1.0701
+          },
+          "median_standard_error": 0.0187,
+          "single_pair_normal_from_reported_se_complete_followup": 0.9874,
+          "share_of_intervals_conservative": 1.0
+        }
+      }
+    },
+    "no_dropout_training": {
+      "fits": 20,
+      "patients": 800,
+      "status_counts": {
+        "equipoise": 645,
+        "recommend": 155
+      },
+      "false_recommendations_legacy_reference": 13,
+      "all_pairs_covered_by_reference": {
+        "retained_mean_path": {
+          "mean": 0.7387499999999999,
+          "monte_carlo_se": 0.020796238905907455,
+          "fits": 20
+        },
+        "complete_followup": {
+          "mean": 0.8012499999999999,
+          "monte_carlo_se": 0.018802557916691182,
+          "fits": 20
+        },
+        "retained": {
+          "mean": 0.73875,
+          "monte_carlo_se": 0.021648735832789284,
+          "fits": 20
+        }
+      },
+      "by_stage": {
+        "1": {
+          "patients": 177,
+          "pairs_with_interval": 2655,
+          "all_pairs_retained_mean_path": 0.1582,
+          "single_pair_retained_mean_path": 0.7454,
+          "all_pairs_complete_followup": 0.452,
+          "single_pair_complete_followup": 0.9006,
+          "all_pairs_retained": 0.1695,
+          "single_pair_retained": 0.7446,
+          "z_vs_complete_followup": {
+            "mean": -0.0346,
+            "sd": 1.774
+          },
+          "median_standard_error": 0.0141,
+          "single_pair_normal_from_reported_se_complete_followup": 0.9006,
+          "share_of_intervals_conservative": 0.0
+        },
+        "2": {
+          "patients": 623,
+          "pairs_with_interval": 9345,
+          "all_pairs_retained_mean_path": 0.9037,
+          "single_pair_retained_mean_path": 0.9835,
+          "all_pairs_complete_followup": 0.9005,
+          "single_pair_complete_followup": 0.9831,
+          "all_pairs_retained": 0.9005,
+          "single_pair_retained": 0.9831,
+          "z_vs_complete_followup": {
+            "mean": -0.0635,
+            "sd": 1.1573
+          },
+          "median_standard_error": 0.0169,
+          "single_pair_normal_from_reported_se_complete_followup": 0.9831,
+          "share_of_intervals_conservative": 1.0
+        }
+      }
+    },
+    "pooling_ridge_0.1": {
+      "fits": 20,
+      "patients": 800,
+      "status_counts": {
+        "equipoise": 695,
+        "recommend": 105
+      },
+      "false_recommendations_legacy_reference": 12,
+      "all_pairs_covered_by_reference": {
+        "retained_mean_path": {
+          "mean": 0.76,
+          "monte_carlo_se": 0.03326528141123145,
+          "fits": 20
+        },
+        "complete_followup": {
+          "mean": 0.79625,
+          "monte_carlo_se": 0.033798697810480956,
+          "fits": 20
+        },
+        "retained": {
+          "mean": 0.76625,
+          "monte_carlo_se": 0.031532929738524715,
+          "fits": 20
+        }
+      },
+      "by_stage": {
+        "1": {
+          "patients": 177,
+          "pairs_with_interval": 2655,
+          "all_pairs_retained_mean_path": 0.339,
+          "single_pair_retained_mean_path": 0.8324,
+          "all_pairs_complete_followup": 0.4972,
+          "single_pair_complete_followup": 0.9235,
+          "all_pairs_retained": 0.3616,
+          "single_pair_retained": 0.8377,
+          "z_vs_complete_followup": {
+            "mean": 0.1714,
+            "sd": 1.6299
+          },
+          "median_standard_error": 0.0178,
+          "single_pair_normal_from_reported_se_complete_followup": 0.9235,
+          "share_of_intervals_conservative": 0.0
+        },
+        "2": {
+          "patients": 623,
+          "pairs_with_interval": 9345,
+          "all_pairs_retained_mean_path": 0.8796,
+          "single_pair_retained_mean_path": 0.9862,
+          "all_pairs_complete_followup": 0.8812,
+          "single_pair_complete_followup": 0.9869,
+          "all_pairs_retained": 0.8812,
+          "single_pair_retained": 0.9869,
+          "z_vs_complete_followup": {
+            "mean": 0.0801,
+            "sd": 1.0571
+          },
+          "median_standard_error": 0.0197,
+          "single_pair_normal_from_reported_se_complete_followup": 0.9869,
+          "share_of_intervals_conservative": 1.0
+        }
+      }
+    },
+    "pooling_ridge_10": {
+      "fits": 20,
+      "patients": 800,
+      "status_counts": {
+        "equipoise": 653,
+        "recommend": 147
+      },
+      "false_recommendations_legacy_reference": 14,
+      "all_pairs_covered_by_reference": {
+        "retained_mean_path": {
+          "mean": 0.6937499999999999,
+          "monte_carlo_se": 0.025641442093446667,
+          "fits": 20
+        },
+        "complete_followup": {
+          "mean": 0.7412500000000002,
+          "monte_carlo_se": 0.025409475542962724,
+          "fits": 20
+        },
+        "retained": {
+          "mean": 0.69125,
+          "monte_carlo_se": 0.025794927591944974,
+          "fits": 20
+        }
+      },
+      "by_stage": {
+        "1": {
+          "patients": 177,
+          "pairs_with_interval": 2655,
+          "all_pairs_retained_mean_path": 0.1638,
+          "single_pair_retained_mean_path": 0.7379,
+          "all_pairs_complete_followup": 0.3955,
+          "single_pair_complete_followup": 0.8682,
+          "all_pairs_retained": 0.1695,
+          "single_pair_retained": 0.7412,
+          "z_vs_complete_followup": {
+            "mean": 0.2732,
+            "sd": 1.9639
+          },
+          "median_standard_error": 0.0129,
+          "single_pair_normal_from_reported_se_complete_followup": 0.8682,
+          "share_of_intervals_conservative": 0.0
+        },
+        "2": {
+          "patients": 623,
+          "pairs_with_interval": 9345,
+          "all_pairs_retained_mean_path": 0.8443,
+          "single_pair_retained_mean_path": 0.9798,
+          "all_pairs_complete_followup": 0.8395,
+          "single_pair_complete_followup": 0.9804,
+          "all_pairs_retained": 0.8395,
+          "single_pair_retained": 0.9804,
+          "z_vs_complete_followup": {
+            "mean": 0.1174,
+            "sd": 1.2464
+          },
+          "median_standard_error": 0.0181,
+          "single_pair_normal_from_reported_se_complete_followup": 0.9804,
+          "share_of_intervals_conservative": 1.0
+        }
+      }
+    },
+    "pooling_ridge_100": {
+      "fits": 20,
+      "patients": 800,
+      "status_counts": {
+        "equipoise": 595,
+        "recommend": 205
+      },
+      "false_recommendations_legacy_reference": 21,
+      "all_pairs_covered_by_reference": {
+        "retained_mean_path": {
+          "mean": 0.31499999999999995,
+          "monte_carlo_se": 0.04447796615948408,
+          "fits": 20
+        },
+        "complete_followup": {
+          "mean": 0.37249999999999994,
+          "monte_carlo_se": 0.03985582569845045,
+          "fits": 20
+        },
+        "retained": {
+          "mean": 0.3124999999999999,
+          "monte_carlo_se": 0.04313000543033878,
+          "fits": 20
+        }
+      },
+      "by_stage": {
+        "1": {
+          "patients": 177,
+          "pairs_with_interval": 2655,
+          "all_pairs_retained_mean_path": 0.1186,
+          "single_pair_retained_mean_path": 0.6806,
+          "all_pairs_complete_followup": 0.3955,
+          "single_pair_complete_followup": 0.8452,
+          "all_pairs_retained": 0.1243,
+          "single_pair_retained": 0.6802,
+          "z_vs_complete_followup": {
+            "mean": 0.344,
+            "sd": 2.0516
+          },
+          "median_standard_error": 0.012,
+          "single_pair_normal_from_reported_se_complete_followup": 0.8452,
+          "share_of_intervals_conservative": 0.0
+        },
+        "2": {
+          "patients": 623,
+          "pairs_with_interval": 9345,
+          "all_pairs_retained_mean_path": 0.3708,
+          "single_pair_retained_mean_path": 0.8719,
+          "all_pairs_complete_followup": 0.366,
+          "single_pair_complete_followup": 0.8708,
+          "all_pairs_retained": 0.366,
+          "single_pair_retained": 0.8708,
+          "z_vs_complete_followup": {
+            "mean": 0.0803,
+            "sd": 1.9085
+          },
+          "median_standard_error": 0.0191,
+          "single_pair_normal_from_reported_se_complete_followup": 0.8708,
+          "share_of_intervals_conservative": 1.0
+        }
+      }
+    }
+  },
+  "fit_failures": {},
+  "final_stage_clamp_analysis": {
+    "under_1pct": {
+      "pairs": 7682,
+      "single_pair_coverage": 0.9969,
+      "z_mean": 0.1808,
+      "z_sd": 0.9523
+    },
+    "1_to_10pct": {
+      "pairs": 706,
+      "single_pair_coverage": 0.9929,
+      "z_mean": 0.2809,
+      "z_sd": 0.9811
+    },
+    "over_10pct": {
+      "pairs": 957,
+      "single_pair_coverage": 0.9112,
+      "z_mean": -0.7896,
+      "z_sd": 1.489
+    }
+  },
+  "standard_error_ratio_vs_baseline": {
+    "bootstrap": {
+      "1": {
+        "pairs": 2655,
+        "median": 1.1106,
+        "lower_quartile": 1.0353,
+        "upper_quartile": 1.199
+      },
+      "2": {
+        "pairs": 9345,
+        "median": 1.1301,
+        "lower_quartile": 1.0796,
+        "upper_quartile": 1.192
+      }
+    },
+    "true_censoring": {
+      "1": {
+        "pairs": 2655,
+        "median": 0.9958,
+        "lower_quartile": 0.9826,
+        "upper_quartile": 1.0093
+      },
+      "2": {
+        "pairs": 9345,
+        "median": 0.9978,
+        "lower_quartile": 0.9894,
+        "upper_quartile": 1.0066
+      }
+    },
+    "no_dropout_training": {
+      "1": {
+        "pairs": 2655,
+        "median": 0.8716,
+        "lower_quartile": 0.7273,
+        "upper_quartile": 1.0334
+      },
+      "2": {
+        "pairs": 9345,
+        "median": 0.9021,
+        "lower_quartile": 0.792,
+        "upper_quartile": 1.0259
+      }
+    },
+    "pooling_ridge_0.1": {
+      "1": {
+        "pairs": 2655,
+        "median": 1.0925,
+        "lower_quartile": 1.0589,
+        "upper_quartile": 1.1405
+      },
+      "2": {
+        "pairs": 9345,
+        "median": 1.0397,
+        "lower_quartile": 1.0232,
+        "upper_quartile": 1.0647
+      }
+    },
+    "pooling_ridge_10": {
+      "1": {
+        "pairs": 2655,
+        "median": 0.8018,
+        "lower_quartile": 0.7614,
+        "upper_quartile": 0.8414
+      },
+      "2": {
+        "pairs": 9345,
+        "median": 0.9593,
+        "lower_quartile": 0.9223,
+        "upper_quartile": 0.9984
+      }
+    },
+    "pooling_ridge_100": {
+      "1": {
+        "pairs": 2655,
+        "median": 0.7279,
+        "lower_quartile": 0.6595,
+        "upper_quartile": 0.808
+      },
+      "2": {
+        "pairs": 9345,
+        "median": 1.0047,
+        "lower_quartile": 0.9291,
+        "upper_quartile": 1.0909
+      }
+    }
+  }
+}

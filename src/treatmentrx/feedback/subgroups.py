@@ -7,7 +7,7 @@ subgroup. An agent with one pooled rate but a much lower rate in one
 kind of patient and a much higher rate in another is a different clinical object
 from one that reproduces the pooled rate in every stratum.
 
-**Two things drive abstention, and they mean opposite things.**
+Signal, precision and the clinical benefit rule all influence abstention.
 
 * *Signal.* The arms really are close for this patient, so the contrast is small.
   Declining is correct and more of it is not a defect.
@@ -21,8 +21,9 @@ agent working or the agent having less to work with. So every stratum reports th
 true top-two gap (signal) beside the mean contrast standard error (precision),
 plus a counterfactual: the abstention rate that stratum would have if its
 standard errors were the pooled mean, holding each patient's own contrast fixed.
-If equalizing precision collapses the spread between strata, the spread was
-precision. If it does not, the spread was signal.
+The counterfactual scales all interval widths together and preserves the care-goal
+threshold and all comparisons. Its rate difference is a descriptive sensitivity,
+not an identified causal allocation of abstention to signal versus precision.
 
 **What this is not.** It is not a fairness audit in the protected-attribute
 sense, and it must not be reported as one. The synthetic generating process has
@@ -42,7 +43,8 @@ so it is cheap enough to be a CLI command with no excuse needed.
 
 from __future__ import annotations
 
-from dataclasses import dataclass, field
+from dataclasses import dataclass, field, replace
+import math
 
 from treatmentrx.data import DataContractError, DataLayer
 from treatmentrx.domain import RecommendationStatus
@@ -71,6 +73,8 @@ class PatientOutcome:
     half_width: float
     exact: bool
     true_gap: float
+    state: object = field(default=None, repr=False, compare=False)
+    decision: object = field(default=None, repr=False, compare=False)
 
     @property
     def abs_z(self) -> float:
@@ -114,40 +118,45 @@ class Cell:
         return self._mean("abs_z")
 
     def counterfactual_abstain_rate(self, standard_error: float) -> float:
-        """Abstention if every patient here had `standard_error`, gaps unchanged.
+        """Scale the entire interval family until the closest gap has this SE.
 
-        The separation rule is `ContrastTest.robustly_distinguishable`, which for
-        a sandwich interval is `|difference| > half_width * SANDWICH_INFLATION`.
-        Rather than assume the 1.96 behind the half-width, the implied multiplier
-        is read off each patient's own interval and re-applied to the substituted
-        standard error — so this stays exact if the interval method changes.
+        Reuse serving's calibration/support context, all comparisons, candidate
+        set and care-goal lower-bound rule. No refit or causal attribution is
+        claimed. Zero-SE cases retain their observed status.
         """
-        from treatmentrx.estimation.inference import SANDWICH_INFLATION
-
+        from treatmentrx.decision import DecisionLayer
+        if not math.isfinite(standard_error) or standard_error < 0:
+            raise ValueError("Counterfactual SE must be finite and nonnegative")
         if not self.outcomes:
             return 0.0
         abstained = 0
+        rule = DecisionLayer()
         for outcome in self.outcomes:
+            if outcome.state is None or outcome.decision is None:
+                raise ValueError("Full decision evidence is required for precision sensitivity")
             if outcome.standard_error <= 0.0:
                 abstained += int(outcome.abstained)
                 continue
-            multiplier = outcome.half_width / outcome.standard_error
-            half_width = multiplier * standard_error
-            if outcome.exact:
-                separable = abs(outcome.difference) > half_width
-            else:
-                separable = abs(outcome.difference) > half_width * SANDWICH_INFLATION
-            abstained += int(not separable)
+            # Scale every interval by the same factor, preserving relative
+            # precision and asymmetric bounds. This is sensitivity, not a new
+            # calibrated confidence procedure or a causal decomposition.
+            ratio = standard_error / outcome.standard_error
+            contrasts = {arm: replace(
+                test, standard_error=test.standard_error * ratio,
+                lower=test.difference - (test.difference - test.lower) * ratio,
+                upper=test.difference + (test.upper - test.difference) * ratio,
+            ) for arm, test in outcome.decision.candidate_contrasts.items()}
+            _, _, _, status, _ = rule.assess_contrasts(
+                outcome.state, outcome.decision.selected, outcome.decision.uncertainty,
+                contrasts, len(outcome.decision.selected.q_values) - 1,
+            )
+            abstained += int(status is not RecommendationStatus.RECOMMEND)
         return abstained / self.n
 
     def precision_excess(self, pooled_standard_error: float) -> float:
-        """Percentage points of this stratum's abstention that are precision.
+        """Descriptive rate difference under the interval-scaling sensitivity.
 
-        The difference between what it actually abstains and what it would
-        abstain with average precision and its own contrasts. Positive means the
-        stratum is being declined partly because the model knows less about it;
-        negative means its precision is better than average and is *preventing*
-        abstention its contrasts would otherwise earn.
+        The legacy name does not imply an identified causal share of abstention.
         """
         return self.abstain_rate - self.counterfactual_abstain_rate(pooled_standard_error)
 
@@ -254,6 +263,8 @@ def score_patients(
                 half_width=(contrast.upper - contrast.lower) / 2.0,
                 exact=contrast.exact,
                 true_gap=true_gap,
+                state=state,
+                decision=decision,
             )
         )
     return outcomes
@@ -292,12 +303,44 @@ def subgroup_report(
             "and `mean_contrast_se` is precision; `abstain_rate_at_pooled_se` "
             "holds each patient's own contrast and substitutes the pooled "
             "standard error, so the gap between it and `abstain_rate` is the "
-            "part of this stratum's abstention that is precision rather than "
-            "signal. This is a clinical-stratum analysis, not a fairness audit: "
+            "descriptive sensitivity to scaling all interval widths, not a causal "
+            "attribution of abstention. All comparisons and the minimum-benefit "
+            "rule are retained. This is a Layer 3 analysis, not a fairness audit: "
             "the cohort has no demographic attributes to slice on."
         ),
     }
     return report
+
+
+def abstention_model_card():
+    """Measure current fixed-fit strata; do not recycle historical transfer rates."""
+    report = subgroup_report()
+    rates = [cell["abstain_rate"] for axis in report["axes"].values() for cell in axis["strata"]]
+    return {
+        "pooled_rate": report["pooled"]["abstain_rate"],
+        "patients": report["patients_scored"], "seed": DEFAULT_SEED,
+        "scope": "current_fit_synthetic_layer3_diagnostic",
+        "stratum_range": [min(rates), max(rates)],
+        "population_range": None,
+        "training_draw_range": None,
+        "historical_reference": {
+            "scope": "pre_horizon_correction_not_current_validation",
+            "pooled_rate": .875, "population_range": [.79, .96],
+            "stratum_range": [.6463, 1.0], "training_draw_range": [.75, .8875],
+        },
+        "what_it_means": (
+            "The equipoise (abstention) pooled rate and stratum_range are recomputed from this fit. "
+            "population_range and training_draw_range are unavailable without fresh "
+            "site/refit studies; historical_reference is not current validation."
+        ),
+        "why_the_published_figures_differ": (
+            "cli power refits models; cli subgroups and cli audit score different "
+            "samples with one fit. Patient sampling and training variation both matter. "
+            "The current training_draw_range is not inferred from historical post-terminal fixtures."
+        ),
+        "varies_by_population": "Synthetic case mix is not a clinical transportability guarantee.",
+        "not_uniform": "Current strata are measured by cli subgroups; abstention is not a causal fairness or safety certificate.",
+    }
 
 
 def _axis_verdict(cells: list[Cell], pooled_standard_error: float) -> dict[str, object]:

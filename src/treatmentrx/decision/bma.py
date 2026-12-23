@@ -12,11 +12,12 @@ from treatmentrx.estimation.q_learning import (
     STAGE_SPECIFIC_METHOD,
 )
 
-BMA_ENSEMBLE = "BMA Ensemble"
+POLICY_SCORE_ENSEMBLE = "Policy Score Ensemble"
+BMA_ENSEMBLE = POLICY_SCORE_ENSEMBLE  # historical constant retained for imports
 
 
-class BayesianModelAverager:
-    """Soft model averaging over the parallel treatment-regime estimators.
+class PolicyScoreEnsemble:
+    """Heuristic softmax weighting, not Bayesian posterior model probabilities.
 
     Weights are a softmax over each estimator's held-out policy value minus a
     complexity penalty. Because those policy values are measured out of sample
@@ -44,26 +45,16 @@ class BayesianModelAverager:
         results: list[RegimeEstimate],
         features: dict[str, float] | None = None,
     ) -> RegimeEstimate:
-        """Average the estimates, refusing to average different estimands.
+        """Require estimator-owned semantics AND any supplied request identity.
 
-        **What the fingerprint check is and is not.** It is a precondition on a
-        public component: `BayesianModelAverager` can be called with any list of
-        `RegimeEstimate`s, and averaging two that describe different targets
-        produces a number that is neither. It is *not* a live guard on the
-        serving path — `EstimationLayer.estimate` stamps every result with the
-        same `state.estimand_contract.fingerprint`, from one source, so within a
-        pipeline call the fingerprints are identical by construction and this can
-        never fire. Saying so is the point: a check that cannot close is worse
-        when it is mistaken for the thing keeping the ensemble honest.
-
-        What actually keeps the ensemble honest is `EstimationLayer.estimators`
-        matching `training.SERVING_ENSEMBLE`, which `tests/test_layers.py`
-        asserts. That is the guard invariant 18 rests on. This one catches a
-        hand-assembled list, which is a real way to misuse the class and a
-        different failure.
+        A common request fingerprint cannot override incompatible outcomes,
+        horizons, information, actions, continuation, scales or populations.
+        Declarations require implementation/reference tests; they are not proof
+        of calibration. Weighted member bands below are display summaries, not
+        confidence intervals for the selected ensemble; pair inference is separate.
         """
         if not results:
-            raise ValueError("BMA requires at least one method result")
+            raise ValueError("PolicyScoreEnsemble requires at least one method result")
         fingerprints = {
             result.estimand_fingerprint
             for result in results
@@ -75,6 +66,19 @@ class BayesianModelAverager:
                 "model averaging requires one explicit, identical estimand "
                 "fingerprint on every estimator"
             )
+
+        target = results[0].score_target
+        if target is None:
+            raise ValueError("Every estimator must declare its own score target")
+        names = [result.estimator for result in results]
+        if len(set(names)) != len(names):
+            raise ValueError("Duplicate estimator names would corrupt ensemble weights")
+        for result in results:
+            target.assert_compatible(result.score_target)
+            if set(result.q_values) != set(target.feasible_actions):
+                raise ValueError("Score action keys must equal the declared feasible actions")
+            if any(not math.isfinite(v) for v in result.q_values.values()) or not math.isfinite(result.policy_value):
+                raise ValueError("Finite scores and policy weights required")
 
         weights = self._weights(results)
         treatment_arms = sorted({arm for result in results for arm in result.q_values})
@@ -98,9 +102,10 @@ class BayesianModelAverager:
         # margin of **0.003** on the deployed fit (0.4985 / 0.5015) while the two
         # blips differ by up to **0.041** for the same patient.
         #
-        # `coefficient_summary` now publishes both on the per-remaining-visit
-        # scale, so the average is well defined, and it is the *right* quantity
-        # rather than merely an available one: `DecisionLayer._pair_contrast`
+        # Historical scale normalization alone did not align the estimands.
+        # The estimator-owned target guard above now excludes intermediate
+        # mixing; only compatible coefficients reach this block.
+        # `DecisionLayer._pair_contrast`
         # builds the gap the card prints as exactly this weighted mean of the
         # members' contrasts, so the decomposition beside it reconstructs it to
         # the 4dp coefficient rounding (0.00018 measured, against 0.0559 when a
@@ -124,6 +129,7 @@ class BayesianModelAverager:
             {f"bma_weight:{name}": round(weight, 4) for name, weight in weights.items()}
         )
         coefficients["model_disagreement_variance"] = round(model_variance, 6)
+        coefficients["policy_value_is_component_score_not_ensemble_value"] = 1.0
         coefficients["attribution_source"] = BMA_ENSEMBLE
 
         return RegimeEstimate(
@@ -138,6 +144,7 @@ class BayesianModelAverager:
                 coefficients, recommended, features, dominant
             ),
             estimand_fingerprint=next(iter(fingerprints), ""),
+            score_target=target,
         )
 
     @staticmethod
@@ -260,3 +267,7 @@ class BayesianModelAverager:
         exp_scores = {name: math.exp(score - max_score) for name, score in scores.items()}
         total = sum(exp_scores.values())
         return {name: value / total for name, value in exp_scores.items()}
+
+
+# Import compatibility only; both names enforce identical scientific guards.
+BayesianModelAverager = PolicyScoreEnsemble

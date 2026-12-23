@@ -88,9 +88,9 @@ class EndpointTests(unittest.TestCase):
 
     def test_an_open_stage_has_no_measured_outcome(self):
         """Scoring the stage the patient is standing at would read the future."""
-        from treatmentrx.data.endpoints import EULARResponseEndpoint
+        from treatmentrx.data.endpoints import EULARResponseEndpoint, ResponseTextEndpoint
 
-        state = DataLayer(endpoint=EULARResponseEndpoint()).build_patient_state(
+        state = DataLayer(endpoint=EULARResponseEndpoint(fallback=ResponseTextEndpoint())).build_patient_state(
             sample_ra_bundle()
         )
         self.assertIsNone(state.stages[-1].end_day)
@@ -139,13 +139,19 @@ class EndpointTests(unittest.TestCase):
 
     def test_the_measured_endpoint_falls_back_rather_than_inventing(self):
         """A stage with no DAS28 inside it is not scoreable from measurements."""
-        from treatmentrx.data.endpoints import EULARResponseEndpoint, ResponseTextEndpoint
+        from treatmentrx.data.endpoints import EULARResponseEndpoint, MissingEndpointError, ResponseTextEndpoint
 
-        endpoint = EULARResponseEndpoint()
+        endpoint = EULARResponseEndpoint(fallback=ResponseTextEndpoint())
         self.assertEqual(
             endpoint.score("good response", [], start_day=0, end_day=90),
             ResponseTextEndpoint().score("good response", [], 0, 90),
         )
+        self.assertEqual(
+            endpoint.score_with_source("good response", [], 0, 90)[1],
+            "fallback:response_text",
+        )
+        with self.assertRaises(MissingEndpointError):
+            EULARResponseEndpoint().score("good response", [], 0, 90)
 
     def test_the_default_is_the_text_endpoint(self):
         """Documented, because it is the surprising choice.
@@ -241,12 +247,12 @@ class DataContractGateTests(unittest.TestCase):
 
     def test_no_treatment_history_raises_a_typed_error(self):
         with self.assertRaises(DataContractError) as caught:
-            TreatmentRxOrchestrator().run(_without("MedicationRequest"))
+            TreatmentRxOrchestrator.legacy_ra().run(_without("MedicationRequest"))
         self.assertIn("treatment-line event", str(caught.exception))
 
     def test_non_ra_record_raises_a_typed_error(self):
         with self.assertRaises(UnsupportedDiseaseError) as caught:
-            TreatmentRxOrchestrator().run(_without("Condition"))
+            TreatmentRxOrchestrator.legacy_ra().run(_without("Condition"))
         self.assertIn("supported", str(caught.exception).lower())
 
     def test_the_error_carries_the_report(self):
@@ -261,16 +267,16 @@ class PlausibilityTests(unittest.TestCase):
 
     def test_a_negative_disease_activity_score_is_rejected(self):
         with self.assertRaises(DataContractError) as caught:
-            TreatmentRxOrchestrator().run(_bundle(_observation("DAS28", -5)))
+            TreatmentRxOrchestrator.legacy_ra().run(_bundle(_observation("DAS28", -5)))
         self.assertIn("physiologically possible", str(caught.exception))
 
     def test_an_impossible_high_score_is_rejected(self):
         with self.assertRaises(DataContractError):
-            TreatmentRxOrchestrator().run(_bundle(_observation("DAS28", 12)))
+            TreatmentRxOrchestrator.legacy_ra().run(_bundle(_observation("DAS28", 12)))
 
     def test_an_extreme_but_possible_value_is_still_served(self):
         """Range checks must not swallow genuinely sick patients."""
-        recommendation = TreatmentRxOrchestrator().run(_bundle(_observation("CRP", 300)))
+        recommendation = TreatmentRxOrchestrator.legacy_ra().run(_bundle(_observation("CRP", 300)))
         self.assertIn(recommendation.status, set(RecommendationStatus))
 
     def test_a_non_numeric_value_is_flagged_rather_than_silently_defaulted(self):
@@ -294,7 +300,7 @@ class HepaticSafetyTests(unittest.TestCase):
     """Hepatotoxic agents were guarded on pregnancy and kidneys but not liver."""
 
     def test_a_failing_liver_removes_the_hepatotoxic_arms(self):
-        recommendation = TreatmentRxOrchestrator().run(_bundle(_observation("ALT", 400)))
+        recommendation = TreatmentRxOrchestrator.legacy_ra().run(_bundle(_observation("ALT", 400)))
         removed = recommendation.audit_event["removed_arms"]
         self.assertIn("methotrexate-optimization", removed)
         self.assertIn("JAK-inhibitor", removed)
@@ -309,7 +315,7 @@ class HepaticSafetyTests(unittest.TestCase):
         self.assertIn(None, surviving, "the monotherapy option should survive")
 
     def test_a_healthy_liver_keeps_them(self):
-        recommendation = TreatmentRxOrchestrator().run(sample_ra_bundle())
+        recommendation = TreatmentRxOrchestrator.legacy_ra().run(sample_ra_bundle())
         self.assertEqual(recommendation.audit_event["removed_arms"], {})
         self.assertLess(ALT_CEILING, 400)
 
@@ -331,7 +337,7 @@ class CandidateBreadthTests(unittest.TestCase):
             )
 
     def test_pregnancy_no_longer_blocks_a_patient_with_options(self):
-        recommendation = TreatmentRxOrchestrator().run(_bundle(_observation("pregnant", True)))
+        recommendation = TreatmentRxOrchestrator.legacy_ra().run(_bundle(_observation("pregnant", True)))
         self.assertNotEqual(recommendation.status, RecommendationStatus.BLOCKED)
         removed = recommendation.audit_event["removed_arms"]
         self.assertIn("methotrexate-optimization", removed)
@@ -342,7 +348,7 @@ class CandidateBreadthTests(unittest.TestCase):
 class AllergyMatchingTests(unittest.TestCase):
     def test_a_class_level_allergy_removes_the_arm(self):
         """Composites are named by molecule; allergies are often named by class."""
-        recommendation = TreatmentRxOrchestrator().run(_bundle(_allergy("TNF-inhibitor")))
+        recommendation = TreatmentRxOrchestrator.legacy_ra().run(_bundle(_allergy("TNF-inhibitor")))
         self.assertIn("TNF-inhibitor", recommendation.audit_event["removed_arms"])
 
     def test_a_drug_level_allergy_removes_the_molecule_not_the_arm(self):
@@ -359,7 +365,7 @@ class AllergyMatchingTests(unittest.TestCase):
         from treatmentrx.feedback.audit import _feasible_actions
 
         bundle = _bundle(_allergy("tocilizumab"))
-        recommendation = TreatmentRxOrchestrator().run(bundle)
+        recommendation = TreatmentRxOrchestrator.legacy_ra().run(bundle)
         self.assertNotIn("IL-6 inhibitor", recommendation.audit_event["removed_arms"])
         surviving = _feasible_actions(bundle)
         self.assertFalse(
@@ -374,11 +380,11 @@ class AllergyMatchingTests(unittest.TestCase):
     def test_a_drug_level_allergy_still_removes_a_molecule_named_arm(self):
         """`rituximab` is named after its only molecule, so removing the drug is
         removing the arm. Not an exception to the rule above — the same rule."""
-        recommendation = TreatmentRxOrchestrator().run(_bundle(_allergy("rituximab")))
+        recommendation = TreatmentRxOrchestrator.legacy_ra().run(_bundle(_allergy("rituximab")))
         self.assertIn("rituximab", recommendation.audit_event["removed_arms"])
 
     def test_an_allergy_to_every_arm_blocks(self):
-        recommendation = TreatmentRxOrchestrator().run(
+        recommendation = TreatmentRxOrchestrator.legacy_ra().run(
             _bundle(*[_allergy(arm) for arm in ARM_CANDIDATES])
         )
         self.assertEqual(recommendation.status, RecommendationStatus.BLOCKED)
@@ -393,7 +399,7 @@ class AllergyMatchingTests(unittest.TestCase):
         """
         for blank in ("", "   "):
             with self.subTest(allergy=repr(blank)):
-                recommendation = TreatmentRxOrchestrator().run(_bundle(_allergy(blank)))
+                recommendation = TreatmentRxOrchestrator.legacy_ra().run(_bundle(_allergy(blank)))
                 self.assertNotEqual(recommendation.status, RecommendationStatus.BLOCKED)
                 self.assertNotIn(
                     "allergy_contraindication",
@@ -440,7 +446,7 @@ class ModelAndPatientLevelSeparationTests(unittest.TestCase):
         """End to end: what the audit calls a held-out score must be one."""
         from treatmentrx.estimation import training
 
-        recommendation = TreatmentRxOrchestrator().run(sample_ra_bundle())
+        recommendation = TreatmentRxOrchestrator.legacy_ra().run(sample_ra_bundle())
         reported = recommendation.audit_event["ope"]["model_policy_value"]
         weights = recommendation.audit_event["model_weights"]
         expected = sum(
@@ -465,7 +471,7 @@ class ConfidenceBandTests(unittest.TestCase):
     def test_the_band_does_not_run_into_the_ceiling(self):
         """It used to: 0.5 * belief.uncertainty pushed the top end to exactly 1.0,
         where the number carries no information at all."""
-        recommendation = TreatmentRxOrchestrator().run(sample_ra_bundle())
+        recommendation = TreatmentRxOrchestrator.legacy_ra().run(sample_ra_bundle())
         low, high = recommendation.audit_event["confidence_band"]
         self.assertLess(high, 1.0)
         self.assertGreater(low, 0.0)
@@ -473,7 +479,7 @@ class ConfidenceBandTests(unittest.TestCase):
 
     def test_belief_uncertainty_is_still_reported_somewhere(self):
         """Dropping it from the band must not drop it from the output."""
-        recommendation = TreatmentRxOrchestrator().run(sample_ra_bundle())
+        recommendation = TreatmentRxOrchestrator.legacy_ra().run(sample_ra_bundle())
         flags = recommendation.audit_event["uncertainty"]["flags"]
         self.assertIn("uncertain_disease_activity_belief", flags)
 
@@ -482,21 +488,21 @@ class OutOfSupportTests(unittest.TestCase):
     """A measured zero is a clinical fact, not a missing value."""
 
     def test_an_anuric_patient_is_flagged_as_out_of_support(self):
-        recommendation = TreatmentRxOrchestrator().run(_bundle(_observation("eGFR", 0)))
+        recommendation = TreatmentRxOrchestrator.legacy_ra().run(_bundle(_observation("eGFR", 0)))
         self.assertIn(
             "outside_training_support",
             {flag.code for flag in recommendation.safety_flags},
         )
 
     def test_a_severe_but_nonzero_egfr_is_flagged_too(self):
-        recommendation = TreatmentRxOrchestrator().run(_bundle(_observation("eGFR", 12)))
+        recommendation = TreatmentRxOrchestrator.legacy_ra().run(_bundle(_observation("eGFR", 12)))
         self.assertIn(
             "outside_training_support",
             {flag.code for flag in recommendation.safety_flags},
         )
 
     def test_a_healthy_patient_is_not_flagged(self):
-        recommendation = TreatmentRxOrchestrator().run(sample_ra_bundle())
+        recommendation = TreatmentRxOrchestrator.legacy_ra().run(sample_ra_bundle())
         self.assertNotIn(
             "outside_training_support",
             {flag.code for flag in recommendation.safety_flags},
@@ -513,25 +519,25 @@ class EstimandDimensionTests(unittest.TestCase):
         current patient's adherence fraction — a population number scaled by an
         individual one, which is neither quantity.
         """
-        first = TreatmentRxOrchestrator().run(sample_ra_bundle())
-        second = TreatmentRxOrchestrator().run(_bundle(_observation("CRP", 55)))
+        first = TreatmentRxOrchestrator.legacy_ra().run(sample_ra_bundle())
+        second = TreatmentRxOrchestrator.legacy_ra().run(_bundle(_observation("CRP", 55)))
         self.assertEqual(
             {e.estimand: e.policy_value for e in first.estimands},
             {e.estimand: e.policy_value for e in second.estimands},
         )
 
     def test_the_three_estimands_are_genuinely_different(self):
-        values = {e.estimand: e.policy_value for e in TreatmentRxOrchestrator().run(sample_ra_bundle()).estimands}
-        self.assertEqual(set(values), {"ITT", "per_protocol", "as_treated"})
-        self.assertNotEqual(values["ITT"], values["as_treated"])
-        self.assertGreater(values["ITT"], values["as_treated"])
+        values = {e.estimand: e.policy_value for e in TreatmentRxOrchestrator.legacy_ra().run(sample_ra_bundle()).estimands}
+        self.assertEqual(set(values), {"per_decision_policy_hajek", "no_arm_change_subset_hajek", "observed_outcome_mean"})
+        self.assertNotEqual(values["per_decision_policy_hajek"], values["observed_outcome_mean"])
+        self.assertGreater(values["per_decision_policy_hajek"], values["observed_outcome_mean"])
 
     def test_each_estimand_reports_its_own_effective_sample(self):
-        for result in TreatmentRxOrchestrator().run(sample_ra_bundle()).estimands:
+        for result in TreatmentRxOrchestrator.legacy_ra().run(sample_ra_bundle()).estimands:
             self.assertGreater(result.n_effective, 0.0, msg=result.estimand)
 
     def test_ope_reports_patient_level_values_without_blending(self):
-        ope = TreatmentRxOrchestrator().run(sample_ra_bundle()).audit_event["ope"]
+        ope = TreatmentRxOrchestrator.legacy_ra().run(sample_ra_bundle()).audit_event["ope"]
         self.assertNotEqual(ope["observed_mean_outcome"], ope["model_policy_value"])
         self.assertIn("must not be combined", ope["note"])
 
@@ -542,7 +548,7 @@ class EstimandDimensionTests(unittest.TestCase):
         was one hand-set constant — and it moved the reported value by up to
         0.112. There is no population estimand for a single trajectory, so
         fitting the constant would not have fixed it."""
-        ope = TreatmentRxOrchestrator().run(sample_ra_bundle()).audit_event["ope"]
+        ope = TreatmentRxOrchestrator.legacy_ra().run(sample_ra_bundle()).audit_event["ope"]
         self.assertNotIn("iptw_policy_value", ope)
         self.assertNotIn("naive_policy_value", ope)
         self.assertIn("observed_mean_outcome", ope)
@@ -594,14 +600,14 @@ class UncertaintyTests(unittest.TestCase):
 
     def test_epistemic_uncertainty_is_the_decision_standard_error(self):
         """Not `1/sqrt(visits this patient has had)`, which measures something else."""
-        recommendation = TreatmentRxOrchestrator().run(sample_ra_bundle())
+        recommendation = TreatmentRxOrchestrator.legacy_ra().run(sample_ra_bundle())
         audit = recommendation.audit_event
         self.assertAlmostEqual(
             audit["uncertainty"]["epistemic"], audit["contrast"]["standard_error"], places=6
         )
 
     def test_a_short_history_is_reported_separately(self):
-        recommendation = TreatmentRxOrchestrator().run(sample_ra_bundle())
+        recommendation = TreatmentRxOrchestrator.legacy_ra().run(sample_ra_bundle())
         flags = recommendation.audit_event["uncertainty"]["flags"]
         self.assertNotIn("limited_history", flags, "the demo patient has three stages")
 
@@ -620,7 +626,7 @@ class EValueTests(unittest.TestCase):
         from treatmentrx.orchestrator import TreatmentRxOrchestrator
         from treatmentrx.demo_data import sample_ra_bundle
 
-        cls.recommendation = TreatmentRxOrchestrator().run(sample_ra_bundle())
+        cls.recommendation = TreatmentRxOrchestrator.legacy_ra().run(sample_ra_bundle())
         cls.sensitivity = cls.recommendation.explanation.sensitivity
 
     def test_a_zero_effect_needs_no_confounding(self):
@@ -655,7 +661,7 @@ class EValueTests(unittest.TestCase):
         from treatmentrx.orchestrator import TreatmentRxOrchestrator
         from treatmentrx.simulation.fhir_export import simulated_bundles
 
-        orchestrator = TreatmentRxOrchestrator()
+        orchestrator = TreatmentRxOrchestrator.legacy_ra()
         checked = 0
         for bundle in simulated_bundles(25, seed=991):
             try:

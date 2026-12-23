@@ -32,7 +32,7 @@ class ServiceRouteTests(unittest.TestCase):
 
     @classmethod
     def setUpClass(cls):
-        cls.server = build_server(port=0)
+        cls.server = build_server(port=0, legacy_ra=True)
         cls.base = f"http://127.0.0.1:{cls.server.server_address[1]}"
         cls.thread = threading.Thread(target=cls.server.serve_forever, daemon=True)
         cls.thread.start()
@@ -120,13 +120,15 @@ class ServiceRouteTests(unittest.TestCase):
                     "horizon_days": 365,
                     "reference_treatment": "control",
                     "independence_strategy": "external_frozen",
-                    "externally_validated": True,
+                    "externally_validated": False,
                 },
             },
         )
         self.assertEqual(status, 200)
         self.assertEqual(payload["operating_mode"], "randomized_trial")
         self.assertFalse(payload["can_recommend_individual_treatment"])
+        self.assertFalse(payload["biomarker_promotion_eligible"])
+        self.assertFalse(payload["external_validation_verified"])
         self.assertIn("prognostic_adjusted", payload)
 
     def test_invalid_trial_request_is_422_not_a_patient_error(self):
@@ -233,7 +235,7 @@ class ModelCardTests(unittest.TestCase):
 
     @classmethod
     def setUpClass(cls):
-        cls.card = RecommendationService().model_card()
+        cls.card = RecommendationService(legacy_ra=True).model_card()
 
     def test_it_says_the_cohort_is_synthetic(self):
         self.assertIn("synthetic", self.card["training"]["cohort"])
@@ -336,7 +338,7 @@ class ServiceSafetyTests(unittest.TestCase):
         caller passing `?patient=...` would have written it to the log of a
         service whose entire point is that identifiers stop at Layer 1.
         """
-        server = build_server(port=0, warm=False)
+        server = build_server(port=0, warm=False, legacy_ra=True)
         base = f"http://127.0.0.1:{server.server_address[1]}"
         thread = threading.Thread(target=server.serve_forever, daemon=True)
         thread.start()
@@ -360,7 +362,7 @@ class ServiceSafetyTests(unittest.TestCase):
         self.assertLessEqual(MAX_BODY_BYTES, 8 * 1024 * 1024)
 
     def test_an_oversized_body_is_refused_before_it_is_read(self):
-        server = build_server(port=0, warm=False)
+        server = build_server(port=0, warm=False, legacy_ra=True)
         base = f"http://127.0.0.1:{server.server_address[1]}"
         thread = threading.Thread(target=server.serve_forever, daemon=True)
         thread.start()
@@ -386,8 +388,8 @@ class ServiceSafetyTests(unittest.TestCase):
         """
         from treatmentrx.orchestrator import TreatmentRxOrchestrator
 
-        direct = TreatmentRxOrchestrator().run(sample_ra_bundle())
-        served = RecommendationService().recommend(sample_ra_bundle())
+        direct = TreatmentRxOrchestrator.legacy_ra().run(sample_ra_bundle())
+        served = RecommendationService(legacy_ra=True).recommend(sample_ra_bundle())
         self.assertEqual(served["recommended_arm"], direct.recommended_arm)
         self.assertEqual(served["status"], direct.status.value)
         self.assertEqual(served["q_values"], direct.q_values)
@@ -412,7 +414,7 @@ class ModelCardStaysCurrentTests(unittest.TestCase):
     def setUpClass(cls):
         from treatmentrx.feedback.subgroups import subgroup_report
 
-        cls.card = RecommendationService().model_card()
+        cls.card = RecommendationService(legacy_ra=True).model_card()
         cls.report = subgroup_report()
 
     @staticmethod
@@ -445,7 +447,7 @@ class ModelCardStaysCurrentTests(unittest.TestCase):
         not come away with a point estimate."""
         abstention = self.card["known_limitations"]["abstention"]
         pooled = abstention["pooled_rate"]
-        for key in ("population_range", "stratum_range", "training_draw_range"):
+        for key in ("stratum_range",):
             with self.subTest(key=key):
                 low, high = abstention[key]
                 self.assertLess(low, pooled)
@@ -462,8 +464,12 @@ class ModelCardStaysCurrentTests(unittest.TestCase):
         describing the wrong quantity. Invariant 78.
         """
         abstention = self.card["known_limitations"]["abstention"]
-        low, high = abstention["training_draw_range"]
-        patient_sampling = (0.66 * 0.34 / 240) ** 0.5
+        self.assertIsNone(abstention["training_draw_range"])
+        self.assertIsNone(abstention["population_range"])
+        self.assertIn("not_current", abstention["historical_reference"]["scope"])
+        low, high = abstention["historical_reference"]["training_draw_range"]
+        pooled = abstention["historical_reference"]["pooled_rate"]
+        patient_sampling = (pooled * (1.0 - pooled) / 240) ** 0.5
         self.assertGreater(
             high - low,
             3.0 * patient_sampling,
@@ -502,7 +508,7 @@ class LadderInstrumentationTests(unittest.TestCase):
 
     @classmethod
     def setUpClass(cls):
-        cls.card = RecommendationService().model_card()
+        cls.card = RecommendationService(legacy_ra=True).model_card()
         cls.coverage = cls.card["validation"]["instrumentation"]
 
     def test_only_the_first_rung_is_instrumented(self):

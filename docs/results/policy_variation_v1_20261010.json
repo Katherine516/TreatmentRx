@@ -1,0 +1,300 @@
+{
+  "clinical_release": false,
+  "confirmatory": false,
+  "policies": {
+    "0": {
+      "description": {
+        "distinct_stage2_arms": 4,
+        "median_stage2_q_gap": 0.04607281984301259,
+        "share_stage2_q_gap_below_0_02": 0.23333333333333334,
+        "stage2_agreement_with_step1_policy": 0.9666666666666667
+      },
+      "integrated_complete": {
+        "contrast_rmse": 0.009197649011797175,
+        "dataset_mcse": 0.01215759094326913,
+        "datasets_completed": 20,
+        "family_coverage_t": 0.9616666666666667,
+        "max_reference_monte_carlo_se": 0.00017264345624227976
+      },
+      "integrated_retained_full": {
+        "contrast_rmse": 0.017770352816920493,
+        "dataset_mcse": 0.011722922015640777,
+        "datasets_completed": 20,
+        "family_coverage_t": 0.9833333333333332,
+        "max_reference_monte_carlo_se": 0.00020737260926869322
+      }
+    },
+    "1": {
+      "description": {
+        "distinct_stage2_arms": 3,
+        "median_stage2_q_gap": 0.0490080549572825,
+        "share_stage2_q_gap_below_0_02": 0.2,
+        "stage2_agreement_with_step1_policy": 0.8
+      },
+      "integrated_complete": {
+        "contrast_rmse": 0.008795982037441735,
+        "dataset_mcse": 0.015270466086630229,
+        "datasets_completed": 20,
+        "family_coverage_t": 0.9583333333333334,
+        "max_reference_monte_carlo_se": 0.0001738484322911851
+      },
+      "integrated_retained_full": {
+        "contrast_rmse": 0.019181526379562972,
+        "dataset_mcse": 0.017146598728413058,
+        "datasets_completed": 20,
+        "family_coverage_t": 0.945,
+        "max_reference_monte_carlo_se": 0.0002067888133830807
+      }
+    },
+    "2": {
+      "description": {
+        "distinct_stage2_arms": 3,
+        "median_stage2_q_gap": 0.03338463489216187,
+        "share_stage2_q_gap_below_0_02": 0.36666666666666664,
+        "stage2_agreement_with_step1_policy": 0.9
+      },
+      "integrated_complete": {
+        "contrast_rmse": 0.009488564485901737,
+        "dataset_mcse": 0.019834844406538182,
+        "datasets_completed": 20,
+        "family_coverage_t": 0.9549999999999998,
+        "max_reference_monte_carlo_se": 0.00017390729160702097
+      },
+      "integrated_retained_full": {
+        "contrast_rmse": 0.01817867703637803,
+        "dataset_mcse": 0.019114153844546254,
+        "datasets_completed": 20,
+        "family_coverage_t": 0.9516666666666665,
+        "max_reference_monte_carlo_se": 0.0002074672167309668
+      }
+    },
+    "3": {
+      "description": {
+        "distinct_stage2_arms": 4,
+        "median_stage2_q_gap": 0.043814815719227185,
+        "share_stage2_q_gap_below_0_02": 0.3333333333333333,
+        "stage2_agreement_with_step1_policy": 0.7
+      },
+      "integrated_complete": {
+        "contrast_rmse": 0.009189421593599752,
+        "dataset_mcse": 0.0166491135636748,
+        "datasets_completed": 20,
+        "family_coverage_t": 0.9533333333333334,
+        "max_reference_monte_carlo_se": 0.00017197175687052284
+      },
+      "integrated_retained_full": {
+        "contrast_rmse": 0.017496187960080407,
+        "dataset_mcse": 0.020869267255691416,
+        "datasets_completed": 20,
+        "family_coverage_t": 0.9650000000000001,
+        "max_reference_monte_carlo_se": 0.00020806907447019164
+      }
+    },
+    "4": {
+      "description": {
+        "distinct_stage2_arms": 4,
+        "median_stage2_q_gap": 0.046343090415516874,
+        "share_stage2_q_gap_below_0_02": 0.3333333333333333,
+        "stage2_agreement_with_step1_policy": 0.9
+      },
+      "integrated_complete": {
+        "contrast_rmse": 0.009066426151674396,
+        "dataset_mcse": 0.015179240979875972,
+        "datasets_completed": 20,
+        "family_coverage_t": 0.9533333333333335,
+        "max_reference_monte_carlo_se": 0.00017438032467780962
+      },
+      "integrated_retained_full": {
+        "contrast_rmse": 0.01763950789294412,
+        "dataset_mcse": 0.012067064062468519,
+        "datasets_completed": 20,
+        "family_coverage_t": 0.97,
+        "max_reference_monte_carlo_se": 0.00020556474340958456
+      }
+    },
+    "5": {
+      "description": {
+        "distinct_stage2_arms": 4,
+        "median_stage2_q_gap": 0.050260857001129144,
+        "share_stage2_q_gap_below_0_02": 0.23333333333333334,
+        "stage2_agreement_with_step1_policy": 0.8
+      },
+      "integrated_complete": {
+        "contrast_rmse": 0.008847199898026686,
+        "dataset_mcse": 0.016307534225462158,
+        "datasets_completed": 20,
+        "family_coverage_t": 0.9650000000000001,
+        "max_reference_monte_carlo_se": 0.00017299653175122364
+      },
+      "integrated_retained_full": {
+        "contrast_rmse": 0.01970525974600912,
+        "dataset_mcse": 0.032648670302396994,
+        "datasets_completed": 20,
+        "family_coverage_t": 0.9383333333333331,
+        "max_reference_monte_carlo_se": 0.00020452056527765742
+      }
+    },
+    "6": {
+      "description": {
+        "distinct_stage2_arms": 4,
+        "median_stage2_q_gap": 0.04722791407891175,
+        "share_stage2_q_gap_below_0_02": 0.16666666666666666,
+        "stage2_agreement_with_step1_policy": 0.8333333333333334
+      },
+      "integrated_complete": {
+        "contrast_rmse": 0.008731232112608607,
+        "dataset_mcse": 0.013442535266309135,
+        "datasets_completed": 20,
+        "family_coverage_t": 0.97,
+        "max_reference_monte_carlo_se": 0.0001725095377596104
+      },
+      "integrated_retained_full": {
+        "contrast_rmse": 0.019451800674129556,
+        "dataset_mcse": 0.01348596844980885,
+        "datasets_completed": 20,
+        "family_coverage_t": 0.9566666666666667,
+        "max_reference_monte_carlo_se": 0.00020759322087279561
+      }
+    },
+    "7": {
+      "description": {
+        "distinct_stage2_arms": 3,
+        "median_stage2_q_gap": 0.04323728931888832,
+        "share_stage2_q_gap_below_0_02": 0.23333333333333334,
+        "stage2_agreement_with_step1_policy": 0.9
+      },
+      "integrated_complete": {
+        "contrast_rmse": 0.009715105136833648,
+        "dataset_mcse": 0.017815657743084124,
+        "datasets_completed": 20,
+        "family_coverage_t": 0.9549999999999998,
+        "max_reference_monte_carlo_se": 0.00017266897067860882
+      },
+      "integrated_retained_full": {
+        "contrast_rmse": 0.019218967427843667,
+        "dataset_mcse": 0.005339360629309895,
+        "datasets_completed": 20,
+        "family_coverage_t": 0.9916666666666666,
+        "max_reference_monte_carlo_se": 0.0002095713428429383
+      }
+    },
+    "8": {
+      "description": {
+        "distinct_stage2_arms": 4,
+        "median_stage2_q_gap": 0.04057277003522211,
+        "share_stage2_q_gap_below_0_02": 0.3,
+        "stage2_agreement_with_step1_policy": 0.9666666666666667
+      },
+      "integrated_complete": {
+        "contrast_rmse": 0.008968568331476093,
+        "dataset_mcse": 0.015597270716416044,
+        "datasets_completed": 20,
+        "family_coverage_t": 0.96,
+        "max_reference_monte_carlo_se": 0.00017405335659845614
+      },
+      "integrated_retained_full": {
+        "contrast_rmse": 0.01850805889865328,
+        "dataset_mcse": 0.03203388191654697,
+        "datasets_completed": 20,
+        "family_coverage_t": 0.9483333333333335,
+        "max_reference_monte_carlo_se": 0.000207666300456719
+      }
+    },
+    "9": {
+      "description": {
+        "distinct_stage2_arms": 4,
+        "median_stage2_q_gap": 0.046672454307075395,
+        "share_stage2_q_gap_below_0_02": 0.23333333333333334,
+        "stage2_agreement_with_step1_policy": 0.9
+      },
+      "integrated_complete": {
+        "contrast_rmse": 0.009465163063715252,
+        "dataset_mcse": 0.013000224919331829,
+        "datasets_completed": 20,
+        "family_coverage_t": 0.9633333333333335,
+        "max_reference_monte_carlo_se": 0.00017427027862535166
+      },
+      "integrated_retained_full": {
+        "contrast_rmse": 0.0187260239924799,
+        "dataset_mcse": 0.016662280124501813,
+        "datasets_completed": 20,
+        "family_coverage_t": 0.9483333333333333,
+        "max_reference_monte_carlo_se": 0.0002078303005121128
+      }
+    }
+  },
+  "predictions": {
+    "V1": true,
+    "V2": true,
+    "V3": true
+  },
+  "protocol": {
+    "alpha_per_pair": 0.0033333333333333335,
+    "block": 204990091,
+    "bootstrap_replicates": 40,
+    "clinical_release": false,
+    "cohort_size": 800,
+    "confirmatory": false,
+    "datasets": 20,
+    "integration_nodes": 64,
+    "methods": [
+      "integrated_complete",
+      "integrated_retained_full"
+    ],
+    "normal_critical": 2.9351994688666982,
+    "observation_window_id": "synthetic_ra_next_decision_variable_intervals_v1",
+    "panel": {
+      "patients": 30,
+      "seed": 204510092,
+      "source": "stage_inference_v1"
+    },
+    "policies": 10,
+    "policy_ids": [
+      "q_snapshot:ca2f7d2c0089f3432bd8514cd5efdd2f520ea9d0c20588ae85ecd6b9976f80be",
+      "q_snapshot:1547cad2128982516669edd536197ef861c9e95e0b499a93400bcd563e00142d",
+      "q_snapshot:f16f5a46404de3c62e467e9185acb288e5a267300f22c35950667449a0799b8d",
+      "q_snapshot:836d052339d0681d952f67cf774ee106021a5a1cd28a08b098ac1f76b6043780",
+      "q_snapshot:7bd4451136a9cccfcf1122ce339228d84c2873aea0350029a5feb0d512996c47",
+      "q_snapshot:7ff74c662190995d2a318ed7b7a766ef142f588fc69c77cdeae6d1ad4c100747",
+      "q_snapshot:231b7d1cd77b09a3d63b3a36fa0c4200d28a29c87d7940c157e88c8574de5cac",
+      "q_snapshot:9a2b905baa1f744b6525fde1d20e85f215d315a3973200ffe95890bb8804fb99",
+      "q_snapshot:e002ea28781dcc894e4c8561692b84db672c507495948c3ab7cca528d26cb623",
+      "q_snapshot:c465094b1731eba3ff9b0d3f81efb8680006ff7ecb586e91403a6006c1596938"
+    ],
+    "predictions": {
+      "V1_pooled_family_coverage_at_least_each_target": 0.94,
+      "V2_every_policy_family_coverage_at_least": 0.88,
+      "V3_between_policy_sd_at_most_each_target": 0.02
+    },
+    "reference_draws": 16000,
+    "reference_error_budget": 0.002,
+    "reference_halfwidth_multiplier": 3.5,
+    "retention_probability_floor": 0.05,
+    "retention_stage_response_penalty": 0.1,
+    "scope": "stage_one_coverage_across_learned_policies_no_selection",
+    "stage": 1,
+    "step1_policy_id": "q_snapshot:8c57327a69a50b1b8ff4ee2ec50761e846be7121e08cbbff731220a6039f25b9",
+    "t_critical": 3.126868707352969,
+    "version": "policy-variation-v1",
+    "world": "retention_worlds_baseline"
+  },
+  "targets": {
+    "integrated_complete": {
+      "between_policy_sd": 0.0,
+      "policy_coverage_max": 0.97,
+      "policy_coverage_min": 0.9533333333333334,
+      "pooled_dataset_mcse": 0.0048591409423821156,
+      "pooled_family_coverage_t": 0.9595000000000001,
+      "reference_budget_met_all_policies": true
+    },
+    "integrated_retained_full": {
+      "between_policy_sd": 0.0,
+      "policy_coverage_max": 0.9916666666666666,
+      "policy_coverage_min": 0.9383333333333331,
+      "pooled_dataset_mcse": 0.006257535936951017,
+      "pooled_family_coverage_t": 0.9598333333333341,
+      "reference_budget_met_all_policies": true
+    }
+  },
+  "worker_failures": []
+}

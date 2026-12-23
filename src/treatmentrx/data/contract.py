@@ -80,7 +80,10 @@ class RADataContract:
             if not is_concomitant(medication.name)
         ]
 
-        if "rheumatoid" not in patient.disease.lower():
+        from treatmentrx.diseases import rheumatoid_arthritis_definition
+        eligible = ([record.display for record in patient.condition_records if record.routing_eligible]
+                    if patient.condition_records else patient.conditions or [patient.disease])
+        if not any(rheumatoid_arthritis_definition().matches(name) for name in eligible):
             issues.append(
                 DataContractIssue(
                     field="disease",
@@ -155,12 +158,90 @@ class RADataContract:
                 )
             )
 
+        # Three ways a medication list corrupts the stage history, all of which
+        # `StageHistoryBuilder` reconstructed from silently. Invariant 13's rule:
+        # an impossible value is an error, because modelling it moves the
+        # recommendation with nothing to show for it. Measured before being
+        # written — of six malformed records, five were accepted.
+        negative = [
+            medication for medication in patient.medications
+            if medication.stop_day is not None
+            and medication.stop_day < medication.start_day
+        ]
+        if negative:
+            issues.append(
+                DataContractIssue(
+                    field="medications.stop_day",
+                    severity="error",
+                    message=(
+                        "A treatment event ends before it starts "
+                        f"({negative[0].name}: {negative[0].start_day} to "
+                        f"{negative[0].stop_day}); the stage it defines has no duration."
+                    ),
+                )
+            )
+
+        # A duplicated FHIR resource is the one that reaches a number. It adds
+        # a *stage*, so `stage_index` moves, and with it the remaining horizon
+        # that `q_values` divides by (invariant 9) and the stage block the blip
+        # is read from. Measured: duplicating one entry took the demo patient
+        # from three stages to four with no diagnostic anywhere.
+        seen: set[tuple[str, int]] = set()
+        for medication in patient.medications:
+            key = (medication.name, medication.start_day)
+            if key in seen:
+                issues.append(
+                    DataContractIssue(
+                        field="medications",
+                        severity="error",
+                        message=(
+                            f"Duplicate treatment event ({medication.name} on day "
+                            f"{medication.start_day}); it would be reconstructed as a "
+                            "second decision point and shift the remaining horizon."
+                        ),
+                    )
+                )
+                break
+            seen.add(key)
+
+        # Overlap is a *warning*, not an error, and the difference is clinical
+        # rather than technical: concomitant and combination therapy overlap
+        # legitimately, and `is_concomitant` already excludes the clearest
+        # cases from the line events above. What the estimators cannot
+        # represent is two *line* treatments running at once, because the
+        # sequential regime assumes one arm per stage. So it is reported and
+        # served rather than refused; widening this to an error is a decision
+        # about real extracts, not about this fixture.
+        overlaps = [
+            (first.name, second.name)
+            for first, second in zip(line_events, line_events[1:])
+            if first.stop_day is not None and first.stop_day > second.start_day
+        ]
+        if overlaps:
+            issues.append(
+                DataContractIssue(
+                    field="medications.stop_day",
+                    severity="warning",
+                    message=(
+                        f"{len(overlaps)} treatment line(s) overlap the next "
+                        f"(first: {overlaps[0][0]} into {overlaps[0][1]}); the "
+                        "sequential regime assumes one arm per stage."
+                    ),
+                )
+            )
+
         # Units first: a range check on a value in the wrong unit is a range
         # check on the wrong number, and the conversion has already happened by
         # the time the record reaches here.
         issues.extend(self._unit_issues(patient))
         issues.extend(self._implausible_values(patient))
         issues.extend(self._unusable_values(patient))
+        for record in patient.condition_records:
+            if record.verification_status is None:
+                issues.append(DataContractIssue(
+                    field="conditions.verification_status", severity="warning",
+                    message="Diagnosis verification status missing; accepted only under legacy research-input compatibility.",
+                ))
 
         families = self._available_families(patient)
         missing = [family for family in self.config.required_variable_families if family not in families]
@@ -263,22 +344,27 @@ class RADataContract:
         return [
             DataContractIssue(
                 field=f"observations.{self._normalise(observation.code)}",
-                severity="warning",
+                severity="error" if observation.value is None or isinstance(observation.value, bool) else "warning",
                 message=(
                     f"{self._normalise(observation.code)} is recorded as a non-numeric value "
-                    f"({observation.value!r}); estimators will fall back to a default."
+                    f"({observation.value!r}); " + (
+                        "missing or boolean numeric observations are refused."
+                        if observation.value is None or isinstance(observation.value, bool)
+                        else "estimators will fall back to a default."
+                    )
                 ),
             )
             for observation in patient.observations
             if self._normalise(observation.code) in PLAUSIBLE_RANGES
-            and not isinstance(observation.value, (int, float))
+            and (not isinstance(observation.value, (int, float)) or isinstance(observation.value, bool))
         ]
 
     def _normalise(self, code: str) -> str:
         return code.lower().replace("-", "_").replace(" ", "_")
 
     def _available_families(self, patient: PatientRecord) -> set[str]:
-        codes = {observation.code.lower().replace("-", "_").replace(" ", "_") for observation in patient.observations}
+        codes = {self._normalise(observation.code) for observation in patient.observations
+                 if observation.value is not None}
         families: set[str] = set()
         if codes & self.disease_activity_codes:
             families.add("disease_activity")

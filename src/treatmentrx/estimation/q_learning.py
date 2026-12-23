@@ -135,6 +135,11 @@ class QLearningModel:
         compute_covariance: bool = True,
         treat_censored_as_terminal: bool = False,
         pooling_ridge: float | None = None,
+        feature_design=None,
+        reference_arm: str = REFERENCE_ARM,
+        feasible_actions=None,
+        continuation_policy=None,
+        continuation_id: str | None = None,
     ) -> None:
         if not cohort:
             raise ValueError("Cannot fit a Q-learning model on an empty cohort")
@@ -152,11 +157,27 @@ class QLearningModel:
         # `tests/test_censoring.py`. It reproduces a defect, not an option.
         self.treat_censored_as_terminal = treat_censored_as_terminal
         self.arms = arms
-        self.blip_arms = tuple(arm for arm in arms if arm != REFERENCE_ARM)
+        if reference_arm not in arms or len(set(arms)) != len(arms):
+            raise ValueError("Reference must belong to a unique action menu")
+        self.reference_arm = reference_arm
+        self.feature_design = feature_design
+        self.feasible_actions = feasible_actions
+        if (continuation_policy is None) != (continuation_id is None):
+            raise ValueError("Fixed continuation requires both a callable and a versioned identity")
+        if continuation_policy is not None and (not callable(continuation_policy) or
+                not isinstance(continuation_id, str) or not continuation_id.strip()):
+            raise ValueError("Invalid fixed continuation policy")
+        self.continuation_policy = continuation_policy
+        self.continuation_id = continuation_id
+        self._free_names = feature_design.free_names if feature_design else TREATMENT_FREE_BASIS
+        self._blip_names = feature_design.blip_names if feature_design else BLIP_BASIS
+        self._free_basis = feature_design.free if feature_design else treatment_free_basis
+        self._blip_basis = feature_design.blip if feature_design else blip_basis
+        self.blip_arms = tuple(arm for arm in arms if arm != reference_arm)
         self.n_stages = max(len(trajectory.stages) for trajectory in cohort)
         self.n_train = len(cohort)
-        self._n_free = len(TREATMENT_FREE_BASIS)
-        self._n_blip = len(BLIP_BASIS)
+        self._n_free = len(self._free_names)
+        self._n_blip = len(self._blip_names)
         self._blip_offset = self.n_stages * self._n_free
         self._blip_span = self._n_blip * len(self.blip_arms)
         if self.pooling_ridge is not None:
@@ -196,7 +217,7 @@ class QLearningModel:
         ensemble ended up averaging estimators of different parameters. They are
         one axis, and the interior of that axis is where the answer sits.
         """
-        if arm == REFERENCE_ARM or arm not in self.blip_arms:
+        if arm == self.reference_arm or arm not in self.blip_arms:
             return []
         offset = self.blip_arms.index(arm) * self._n_blip
         if not self.share_blip:
@@ -219,10 +240,10 @@ class QLearningModel:
         offset = stage_index * self._n_free
         row = [
             (offset + i, value)
-            for i, value in enumerate(treatment_free_basis(features))
+            for i, value in enumerate(self._free_basis(features))
             if value != 0.0
         ]
-        row.extend(self._blip_pairs(stage_index, arm, blip_basis(features)))
+        row.extend(self._blip_pairs(stage_index, arm, self._blip_basis(features)))
         return row
 
     def _penalties(self) -> list[float]:
@@ -334,22 +355,26 @@ class QLearningModel:
             )
 
     def _future_terms(self, features: dict[str, float], stage_index: int):
-        """Column/value pairs for `max_a Q(features, a)` at a fixed stage.
+        """Column/value pairs for greedy or frozen-policy continuation.
 
         Returns the treatment-free pairs once, plus one list of blip pairs per
-        arm — everything the optimal-value calculation needs that does not
-        depend on the current coefficients.
+        arm (only the chosen arm for a frozen policy). Everything here is
+        independent of the current regression coefficients.
         """
         offset = stage_index * self._n_free
         free = [
             (offset + i, value)
-            for i, value in enumerate(treatment_free_basis(features))
+            for i, value in enumerate(self._free_basis(features))
             if value != 0.0
         ]
-        basis = blip_basis(features)
-        per_arm = [
-            tuple(self._blip_pairs(stage_index, arm, basis)) for arm in self.arms
-        ]
+        basis = self._blip_basis(features)
+        menu = self._menu(features, stage_index)
+        if self.continuation_policy is not None:
+            chosen = self.continuation_policy(dict(features), stage_index)
+            if chosen not in menu:
+                raise ValueError("Fixed continuation chose an infeasible action")
+            menu = (chosen,)
+        per_arm = [tuple(self._blip_pairs(stage_index, arm, basis)) for arm in menu]
         return free, per_arm
 
     def _optimal_value_from(self, terms, beta: list[float]) -> float:
@@ -409,7 +434,7 @@ class QLearningModel:
 
     def treatment_free(self, features: dict[str, float], stage_index: int) -> float:
         offset = self._clamp_stage(stage_index) * self._n_free
-        basis = treatment_free_basis(features)
+        basis = self._free_basis(features)
         return sum(self._beta[offset + i] * value for i, value in enumerate(basis))
 
     def blip(self, arm: str, features: dict[str, float], stage_index: int) -> float:
@@ -420,14 +445,14 @@ class QLearningModel:
         deviation from it.
         """
         index = self._clamp_stage(stage_index)
-        basis = blip_basis(features)
+        basis = self._blip_basis(features)
         return sum(
             self._beta[column] * value
             for column, value in self._blip_pairs(index, arm, basis)
         )
 
     def raw_q(self, features: dict[str, float], arm: str, stage_index: int) -> float:
-        """Value-to-go: this stage's outcome plus the optimal remaining horizon.
+        """Value-to-go under the fitted greedy or explicitly frozen continuation.
 
         This is the quantity the policy maximises. It is *not* on the
         single-stage outcome scale — see `q_values` and `predict_outcome`.
@@ -457,11 +482,10 @@ class QLearningModel:
 
         Dividing the value-to-go by the number of remaining stages is a positive
         constant, so it leaves the ranking (and therefore the recommendation)
-        untouched, while putting every estimator's numbers on one interpretable
-        scale. Without this, model averaging would mix a two-visit value-to-go
-        from Q-learning with a single-visit outcome from dWOLS.
+        untouched. This display rescaling does NOT make sequential and immediate
+        outcomes compatible for model averaging; ScoreTarget checks are required.
         """
-        arms = menu or self.arms
+        arms = self._menu(features, stage_index, menu)
         horizon = self.remaining_stages(stage_index)
         return {
             arm: round(clamp(self.raw_q(features, arm, stage_index) / horizon, Q_FLOOR, Q_CEILING), 3)
@@ -469,8 +493,19 @@ class QLearningModel:
         }
 
     def recommend(self, features: dict[str, float], stage_index: int, menu: tuple[str, ...] | None = None) -> str:
-        arms = menu or self.arms
+        arms = self._menu(features, stage_index, menu)
         return max(arms, key=lambda arm: self.raw_q(features, arm, stage_index))
+
+    def _menu(self, features, stage_index, menu=None):
+        arms = self.arms if menu is None else menu
+        if self.feasible_actions is not None:
+            feasible = self.feasible_actions(features, stage_index)
+            arms = tuple(arm for arm in arms if arm in feasible)
+        if not arms:
+            raise ValueError("No feasible actions at this decision point")
+        if any(arm not in self.arms for arm in arms):
+            raise ValueError("Unknown action in decision menu")
+        return arms
 
     def greedy_policy(self):
         """A `policy(features, stage_index) -> arm` callable for policy evaluation."""
@@ -562,6 +597,11 @@ class QLearningModel:
             use_visit_intensity=self.use_visit_intensity,
             compute_covariance=False,
             pooling_ridge=self.pooling_ridge,
+            feature_design=self.feature_design,
+            reference_arm=self.reference_arm,
+            feasible_actions=self.feasible_actions,
+            continuation_policy=self.continuation_policy,
+            continuation_id=self.continuation_id,
         )
         if replica.n_features != self.n_features:
             # A resample that lost a whole stage cannot be aligned with the fit.
@@ -663,7 +703,7 @@ class QLearningModel:
         self, arm: str, comparator: str, features: dict[str, float], index: int
     ) -> list[float]:
         loading = [0.0] * self.n_features
-        basis = blip_basis(features)
+        basis = self._blip_basis(features)
         for sign, candidate in ((1.0, arm), (-1.0, comparator)):
             for column, value in self._blip_pairs(index, candidate, basis):
                 loading[column] += sign * value
@@ -677,7 +717,7 @@ class QLearningModel:
             return 0.0
         loading = [0.0] * self.n_features
         for start in starts:
-            for offset, value in enumerate(blip_basis(features)):
+            for offset, value in enumerate(self._blip_basis(features)):
                 loading[start + offset] += value
         variance = max(linalg.quadratic_form(loading, self._covariance), 0.0)
         return math.sqrt(variance) / self.remaining_stages(index)
@@ -687,10 +727,10 @@ class QLearningModel:
         already summed — one number per basis term, whatever the parameterisation."""
         starts = self._blip_starts(self._clamp_stage(stage_index), arm)
         if not starts:
-            return {name: 0.0 for name in BLIP_BASIS}
+            return {name: 0.0 for name in self._blip_names}
         return {
             name: sum(self._beta[start + offset] for start in starts)
-            for offset, name in enumerate(BLIP_BASIS)
+            for offset, name in enumerate(self._blip_names)
         }
 
     def coefficient_summary(self, arm: str, stage_index: int = 0) -> dict[str, float]:
@@ -733,10 +773,10 @@ class QLearningModel:
         horizon = self.remaining_stages(stage_index)
         summary = {
             f"beta:{name}": round(self._beta[offset + i], 4)
-            for i, name in enumerate(TREATMENT_FREE_BASIS)
+            for i, name in enumerate(self._free_names)
         }
         for candidate in self.arms:
-            if candidate == REFERENCE_ARM:
+            if candidate == self.reference_arm:
                 continue
             summary.update(
                 {
@@ -747,7 +787,7 @@ class QLearningModel:
         return summary
 
     def _optimal_value(self, features: dict[str, float], stage_index: int) -> float:
-        return max(self.raw_q(features, arm, stage_index) for arm in self.arms)
+        return max(self.raw_q(features, arm, stage_index) for arm in self._menu(features, stage_index))
 
     def _clamp_stage(self, stage_index: int) -> int:
         return max(0, min(stage_index, self.n_stages - 1))

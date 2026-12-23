@@ -1,13 +1,486 @@
 # TreatmentRx
 
+## Research review · 15 December 2026
+
+[Study E5q](breast_patient_agent/docs/STUDY_E5Q_RESULTS_20261215.md)
+traced early gains and later displacement on 1,440 archived synthetic
+policy paths. The [recovery and month-6 analysis](breast_patient_agent/docs/STUDY_E5Q_EARLY_RESULTS_20261215.md)
+compares who lost later access and how changing the training data affected
+priority. Keep the original allocation for research and hold fresh cohorts.
+
+[Study E5p](breast_patient_agent/docs/STUDY_E5P_DEVELOPMENT_RESULTS_20261215.md)
+tested month-6 priority and four transfers of 100 reassessment slots.
+Removing early slots increased simulated progression by month 12 in both
+recovery groups. No schedule met the net target in both services.
+
+[Study E5o](breast_patient_agent/docs/STUDY_E5O_DEVELOPMENT_RESULTS_20261214.md)
+halved month-18 forecast error on fixed protected assignments. The larger
+training fit and wider search together improved simulated outcomes, but
+neither service reached the 0.001 net target. This motivated E5p.
+
+The [Study E5n solver evaluation](breast_patient_agent/docs/STUDY_E5N_DEVELOPMENT_RESULTS_20261213.md)
+found feasible protected schedules at all three visits on 40 archived
+synthetic cohorts. Neither rule reached the required 24-month net gain in
+both services, so the 20 new cohorts remain unused. E5o investigated the
+forecast and search questions raised by this result.
+
+The [Study E5m function-based access experiment](breast_patient_agent/docs/STUDY_E5M_DEVELOPMENT_RESULTS_20261213.md)
+reduced simulated progression in both recovery groups versus oldest first.
+It missed the net benefit threshold and lost benefit compared with E5h.
+These findings motivated E5n's search under the same protections.
+
+The [Study E5l reassessment experiment](breast_patient_agent/docs/STUDY_E5L_DEVELOPMENT_RESULTS_20261213.md)
+found that scheduling at all three visits contributed to the slow-recovery
+access gap. In 20 fresh synthetic cohorts, switching month 6 to oldest first
+improved reach but increased overall progression relative to E5h. Slow-group
+progression remained above oldest first in both services. Keep confirmation
+on hold and test whether observable function can guide access protections.
+
+The [Study E5k repeated-trajectory experiment](breast_patient_agent/docs/STUDY_E5K_DEVELOPMENT_RESULTS_20261213.md)
+found that repeating 20 futures per cohort narrowed the E5i–E5j discrepancy.
+Both month-6 changes reduced average simulated progression relative to E5h.
+An exploratory analysis found lower reach and more advanced outcomes among
+agents with a hidden slow-recovery trait under E5h and E5j versus oldest first.
+Investigate this difference before changing the allocator or confirming a policy.
+
+The [Study E5j midpoint experiment](breast_patient_agent/docs/STUDY_E5J_DEVELOPMENT_RESULTS_20261213.md)
+passed its month-6 feasibility replay. Across 20 fresh synthetic cohorts, the
+midpoint showed no clear progression benefit over E5h and reduced mean function
+and net benefit. Keep confirmation on hold and test forecast reliability using
+repeated downstream simulations of the same queues.
+
+The [Study E5i factorial experiment](breast_patient_agent/docs/STUDY_E5I_DEVELOPMENT_RESULTS_20261213.md)
+showed the largest progression reduction at month 6. Switching only that visit
+from E5h to E5d yielded 61 fewer advanced outcomes and 117 more sustained
+declines in 200,000 simulated patients. No schedule passed every criterion.
+Keep oldest reports first and test partial month-6 protection in replay.
+
+The [Study E5h report](breast_patient_agent/docs/STUDY_E5H_DEVELOPMENT_RESULTS_20261213.md)
+shows 94 fewer sustained declines than full E5f in 200,000 paired simulated
+histories. The protected policy cleared the base net benefit threshold but
+missed progression requirements. Keep oldest reports first as the research
+reference and isolate when E5d gains its progression advantage.
+
+The [Study E5g timing experiment](breast_patient_agent/docs/STUDY_E5G_DEVELOPMENT_RESULTS_20261212.md)
+found that switching to E5f at month 12 increased sustained functional decline
+by 3.95 per 10,000 simulated patients on average. The month-6 effect was
+uncertain. Joint protection missed the full decision rule. Keep oldest reports
+first as the reference and test a more focused month-12 policy.
+
+The [Study E5f results](breast_patient_agent/docs/STUDY_E5F_DEVELOPMENT_RESULTS_20261212.md)
+show that broader search resolved 198 of 207 early E5e fallbacks on archived
+queues. On new simulated patients, E5f cleared the net benefit threshold but
+missed the progression and sustained-decline requirements. Keep oldest reports
+first as the research reference and test whether E5d's disease control and
+E5e's protection against functional decline can be preserved together.
+
+The [Study E5e comparison](breast_patient_agent/docs/STUDY_E5E_DEVELOPMENT_RESULTS_20261212.md)
+found fewer sustained functional declines than E5c and E5d in all 20 paired
+synthetic cohorts. Advanced disease was more frequent than under either policy.
+Retain oldest reports first as the research reference and investigate allocation
+constraints at the first two return visits.
+
+The [Study E5d development comparison](breast_patient_agent/docs/STUDY_E5D_DEVELOPMENT_RESULTS_20261212.md)
+preserved reassessment access across age, comorbidity and fitness groups. E5d reached
+more simulated patients than E5c at the same workload, with lower average net benefit.
+Progression and sustained functional decline remain unresolved. Keep oldest reports
+first as the research reference.
+
+The [E5b decision memo](breast_patient_agent/docs/STUDY_E5B_DECISIONS_20261212.md)
+and [E5c development results](breast_patient_agent/docs/STUDY_E5C_DEVELOPMENT_RESULTS_20261212.md)
+cover the function requirement, single-site workflow and minimum worthwhile gain.
+The new policy improved mean simulated function and net benefit but missed the
+progression criterion. Keep oldest reports first as the research reference.
+
+The [Study E5b comparison](breast_patient_agent/docs/STUDY_E5B_DEVELOPMENT_RESULTS_20261212.md)
+found less simulated advanced disease under a progression constraint than under
+oldest reports first. Only the half-request budget also showed a clear net gain.
+Mean function fell slightly at both budgets. The [workflow audit](breast_patient_agent/docs/E5B_WORKFLOW_DATA_20261212.md)
+identifies the oncology timestamps needed before confirmation.
+
+The [Study E5 development study](breast_patient_agent/docs/STUDY_E5_DEVELOPMENT_RESULTS_20261212.md)
+compares reassessment strategies at matched workloads. Prioritizing estimated benefit
+outperformed random allocation at one request per patient. Prioritizing the oldest
+reports produced less simulated advanced disease than the benefit-based strategy.
+
+The [Study E4 development results](breast_patient_agent/docs/STUDY_E4_DEVELOPMENT_RESULTS_20261212.md)
+show why improved disease-state prediction did not ensure better treatment choices.
+The guarded policy missed its progression limit. Timely information was the strongest
+comparator under the synthetic delay assumptions.
+
+The [exploratory follow-up](breast_patient_agent/docs/FOLLOWUP_RESULTS_20261212.md)
+compares advice timing at matched workloads, tests six observation and tolerance scenarios,
+and separates action learning from simulated patient choice.
+
+The [100-cohort Study E1 confirmation](breast_patient_agent/docs/STUDY_E1_CONFIRMATION_RESULTS_20261212.md)
+found a benefit from timing learned advice in S1. Evidence for learned action selection was inconclusive.
+The simple rule offered at every two-option visit remained the highest-scoring practical comparator.
+
+The [project review](docs/TREATMENTRX_PROJECT_REVIEW_20261212.md) summarizes the December results and limitations.
+The [Study E1 development pilot](breast_patient_agent/docs/STUDY_E1_DEVELOPMENT_PILOT_20261212.md)
+separates treatment selection from recommendation timing across 20 simulated training cohorts.
+The [data audit](breast_patient_agent/docs/REAL_DATA_SOURCES_20261212.md) identifies which breast cancer records could inform later simulations.
+
+## Earlier research checkpoint (2026-10-25)
+
+The learned Stack-11 study is complete: 1,680 datasets, four of eight hypotheses
+passed, original statistical gate failed, and two unresolved numerical flags.
+See [results and status-reporting correction](docs/TERMINAL_STACK_LEARNING_RESULTS_20261023.md).
+The [sharing-target clarification](docs/SHARING_TARGET_CLARIFICATION_20261023.md)
+distinguishes shared immediate effects from shared continuation-value contrasts.
+A separate [matched-policy diagnostic](docs/TERMINAL_STACK_DIAGNOSTIC_PROTOCOL_20261023.md)
+measures validation-score error and full-refit shifts without changing the learner
+library, selection rule, serving behavior or completed studies.
+Its [eight-cohort results](docs/TERMINAL_STACK_DIAGNOSTIC_RESULTS_20261023.md)
+suggest score error is the larger issue, but retain an inconclusive status because
+two cohorts miss the prespecified evaluation-precision budget.
+
+A new [precision and fixed-policy score-audit protocol](docs/TERMINAL_SCORE_AUDIT_PROTOCOL_20261023.md)
+keeps those studies frozen: 32,000 assessment particles, independently audited
+scores, retained policy/FQE checkpoints, and a conditional fixed-bank noise
+experiment. It changes no learner or serving rule.
+The [completed results](docs/TERMINAL_SCORE_AUDIT_RESULTS_20261023.md) pass all
+eight assessment budgets (maximum paired MCSE 0.000989). After a documented
+process interruption, the unfinished audit was recovered separately using the
+same frozen fits and seeds. Independent score error is smaller in all four
+worlds; a smaller candidate bank reduces optimism but also loses test value in
+three worlds. Next: matched-role scoring and one regularized FQE comparison,
+not another policy-library expansion. All 14576 files pinned before recovery
+remain unchanged. This is a qualified development diagnostic, not superiority
+or clinical validation.
+
+## Active application focus: breast cancer (research preparation)
+
+The [longitudinal breast-data search](docs/BREAST_LONGITUDINAL_DATA_CATALOG_20261020.md)
+identifies GENIE BPC, MSK-CHORD, specific trial products and other resources with
+links/access limitations. The [released-field audit](docs/BREAST_SOURCE_FIELD_AUDIT_20261020.md)
+maps GENIE and MSK-CHORD fields to eligibility, treatment, outcome and timing requirements.
+The 18 retired brain/CNS acquisition files and their cleanup archive were
+permanently deleted at the user's request; their checksum receipt remains.
+Future downloads default to breast only.
+
+The [breast-focused implementation protocol](docs/BREAST_FOCUS_PROTOCOL_20261020.md)
+and [source feasibility matrix](docs/BREAST_DATA_FEASIBILITY_20261020.md) narrow new
+application work to one breast-cancer decision. The clinical population, actions,
+endpoint and cohort access still require review. A research-only decision-record
+audit and a fictional one-decision policy fixture are implemented; neither is a
+trained breast-cancer model. RA serving and all prior evaluations remain intact.
+The generic terminal research track below remains a methods benchmark.
+
+The [breast-focus engineering screen](docs/BREAST_FOCUS_IMPLEMENTATION_RESULTS_20261020.md)
+completed 80 fictional datasets without failures. Voting matched selected-single
+in 78/80; one weak-support refit lost value. This establishes neither ensemble
+superiority nor breast-cancer efficacy. Clinical fitting remains blocked on the
+reviewed question, suitable data and governance.
+
+## Current primary research track: terminal-outcome policy ensembles
+
+The [2026-10-17 protocol](docs/TERMINAL_ENSEMBLE_PROTOCOL_20261017.md) studies
+four treatment decisions at months 0/6/12/18 to maximize a continuous benefit
+biomarker at month 24, initially without missingness or death. Seven Q learners
+(shared, unshared, partially pooled, nonlinear and random forest) feed a weighted
+vote learned from patient-level out-of-fold sequential policy value. Its exact
+optimal-value reference is separate from training; independent rollout compares
+the fitted ensemble with each learner, selecting one learner, equal voting and
+fixed strategies. It is a research policy, not the clinical serving path.
+The [completed pilot](docs/TERMINAL_ENSEMBLE_PILOT_RESULTS_20261017.md) finishes
+120 datasets without failed fits but does not demonstrate an advantage over
+selecting one learner. The frozen independent evaluation completed 240 datasets
+without failures and met its numerical/precision checks, but did not establish
+ensemble superiority over selecting one learner. Its [results](docs/TERMINAL_ENSEMBLE_INDEPENDENT_RESULTS_20261017.md)
+retain all six scenarios; the
+[implementation record](docs/TERMINAL_ENSEMBLE_IMPLEMENTATION_20261017.md) links
+its live status and verification evidence.
+
+The separate [ensemble revision protocol](docs/TERMINAL_ENSEMBLE_REVISION_PROTOCOL_20261017.md)
+preserves that frozen evaluation. It adds simulation-only headroom diagnostics,
+repeat-cross-fitted stability regularization, and honest backward vote/contrast
+learning under common continuation policies. These are research comparisons,
+not serving changes or established improvements. Each revision study records its
+own source snapshot, patient-level audits and disjoint seeds.
+The [revision evaluation](docs/TERMINAL_ENSEMBLE_REVISION_RESULTS_20261017.md)
+reports all 224 revision datasets completed without failures, including the
+160-dataset independent screen. All 1,375 regression tests passed. Regularized
+global voting does not establish superiority over selecting one learner.
+Backward contrast gains +0.0932 benefit units (MCSE 0.0131) in the stage-specialist
+world, with losses in the other seven worlds. This motivated a controlled study
+of continuation regression and sample allocation, followed by selection among
+complete global and stage-adaptive policies.
+
+Those priorities are implemented in the separate
+[mechanism and nested-selection study](docs/TERMINAL_MECHANISM_IMPLEMENTATION_20261018.md).
+It adds matched-core controls, a richer continuation nuisance, rotated honest
+splits and outer validation of entire candidate procedures. Its
+[completed results](docs/TERMINAL_MECHANISM_RESULTS_20261018.md) cover 32 mechanism,
+16 development and 80 independent datasets, with zero recorded fit failures;
+all 1,393 regression tests passed. A reference-only precision repair preserved
+all learned-policy values. Rotation gains +0.1092 (MCSE 0.0198) over selected-single
+in stage specialists, while the primary selector gains +0.0502 (0.0232) and does
+not establish consistent superiority. Selection stability, not more nonlinear
+terms alone, is the next priority. Existing studies and serving remain unchanged.
+
+The [selection-stability follow-up](docs/TERMINAL_SELECTION_RESULTS_20261018.md)
+now separates validation-score error from full-cohort refitting using exact
+retained fold policies and an independent score audit. Its 16-cohort diagnostic
+and separately frozen 24-cohort independent comparison completed on 2026-10-19
+without failures. Consensus reduces harmful policy switches from 4/24 to 2/24;
+stage-specialist mean gain is +0.0849 versus -0.0447 for the matched original
+selector. The two-SE rule avoids observed losses but rejects a useful gain.
+Three cohorts per world do not establish superiority; large backward-refit
+shifts remain a priority. All 1,408 regression tests passed.
+The prior 162 source/protocol files and 1,090 pinned artifacts remain unchanged;
+the two new modules are research-only additions, not serving changes.
+
+The [backward-stability and score-precision screen](docs/TERMINAL_STABILITY_PRECISION_RESULTS_20261019.md)
+adds independently seeded three-fit backward aggregation and regularized
+fixed-policy continuation scoring. All 8 diagnostic and 16 independent cohorts
+completed with passing checks. In the independent screen, observed seed/size
+absolute value changes fall 38.5%/64.1%, but negative refit-change magnitude
+barely improves. Richer scoring reduces aggregate contrast RMSE 25.4%, yet all
+scorers make the same selections (3/16 switches, all negative gains). The
+aggregate's mean gain over selected-single is -0.00055: superiority is not
+established. All 1,424 tests pass and all 2,176 pinned historical artifacts are
+unchanged. Next: full-patient honest scoring and persistent-role refit controls;
+no default or serving promotion.
+
+The [repeated-crossfit and persistent-role follow-up](docs/TERMINAL_CROSSFIT_ROLES_RESULTS_20261019.md)
+integrates those candidates into two honest three-fold scoring repeats over all
+1,000 patients, with a matched patient-ID-based internal-role ablation. It keeps
+validation-score error separate from full-refit changes and measures signed
+value losses and common-history action flips. All 16 fresh cohorts pass numerical
+and audit checks, but the primary selector retains selected-single in all 16.
+Scoring precision improves; persistent roles do not improve adverse value-change
+magnitude. No superiority or default promotion follows. A post-screen guard
+refuses confirmation sizing from the zero-gain pilot; all 1,442 current regression
+tests pass. Six completed study stores (2,884 files) remain unchanged.
+
+The [stage-score and outer-fold diagnosis](docs/TERMINAL_STAGE_FOLD_RESULTS_20261020.md)
+implements the next priorities with exact score decomposition, own-policy
+conditional controls and a fresh paired three-versus-five-fold screen. All four
+development cohorts pass whole-policy numerical/audit checks, but five folds
+are not uniformly better; mean selected gains are +0.02259 / -0.00296 in this
+small two-world screen. Earlier conditional controls still have precision
+warnings. All 1,461 tests pass and 3,229 historical files remain unchanged.
+No defaults or serving behavior change. Profiling and confirmation-planning
+requirements are recorded in the report; stronger conclusions need more precise
+diagnostics and a separately frozen broader pilot.
+
+The core still has no required third-party dependencies. This opt-in experiment
+uses the pinned `terminal-research` extra:
+
+```bash
+python3 -m pip install -e '.[terminal-research]'
+OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 PYTHONPATH=src python3 -m treatmentrx.feedback.terminal_study --help
+```
+
+Use an isolated environment for installation. Run long studies from their frozen
+source snapshot. Do not repeat completed runs to recover saved results. A pilot
+is development evidence, not confirmation. The [real-data checklist](docs/TERMINAL_REAL_DATA_FEASIBILITY.md)
+lists the separate data and scientific reviews still required.
+
+Historical RA and other research results below retain their original targets;
+they do not establish terminal-ensemble superiority or clinical validity.
+
+## Estimand containment and exact-reference laboratory
+
+The current RA path excludes immediate dWOLS from intermediate sequential Q
+scores and intervals. Estimator-owned score targets now guard outcome, horizon,
+information, actions and continuation; matching request metadata is insufficient.
+`PolicyScoreEnsemble` uses heuristic weights, not Bayesian model probabilities.
+The [exact-target protocol](docs/EXACT_TARGET_VALIDATION_PROTOCOL.md) adds a
+two-stage rational reference, compatible observed-data baselines, locked
+independent evaluation, failed-fit accounting and explicit fallback value.
+It does not validate the legacy RA/survival references or open a clinical gate.
+See the [real-data feasibility protocol](docs/REAL_DATA_FEASIBILITY_PROTOCOL.md)
+for required human reviews before clinical expansion.
+The [completed revision evaluation](docs/ESTIMAND_REVISION_EVALUATION_20261007.md)
+reports 1,055 passing tests, 300 independent finite-world datasets and a fresh
+800-patient RA diagnostic. Exact-world results do not validate the legacy RA
+service; its intermediate-stage reference containment remains inadequate.
+
+## Historical RA diagnostic priority (2026-10-08)
+
+The new [conditional integration study and six-layer state report](docs/AGENT_LAYER_STATE_CONDITIONAL_INTEGRATION_20261008.md)
+evaluates learned reward and successor distributions under the same frozen policy.
+Stage-1 contrast RMSE fell 63.7% (complete follow-up) and 66.2% (retained benefit),
+but operational family coverage was 85.5% and 82.5%. Sparse history cells and
+shared terminal-fit convergence failures remain explicit inference blockers.
+See the [prospective protocol](docs/CONDITIONAL_INTEGRATION_PROTOCOL_20261008.md).
+
+```bash
+PYTHONPATH=src python3 -m treatmentrx.feedback.integrated_continuation_study --output-dir artifacts/conditional-integration-new-run
+```
+
+Completed results are already saved; a new run is development and is not a
+replacement for the archived source snapshot or reserved confirmation study.
+
+The [matched-continuation protocol](docs/MATCHED_CONTINUATION_PROTOCOL_20261008.md)
+evaluates conditional treatment contrasts under a Q policy learned on a separate
+cohort and frozen by fingerprint. It compares linear and bounded terminal
+regressions, repeats the full backward fit in patient bootstraps, records every
+failed attempt and retains resumable raw results. Both dropout targets remain
+visible. Run:
+
+```bash
+PYTHONPATH=src python3 -m treatmentrx.feedback.matched_continuation_study --output-dir artifacts/matched-continuation-v1
+```
+
+The completed [results and layer evaluation](docs/MATCHED_CONTINUATION_RESULTS_20261008.md)
+show better bounded terminal estimates but unresolved earlier-stage coverage;
+confirmation remains on hold.
+
+The [priority bridge protocol](docs/PRIORITY_BRIDGE_PROTOCOL_20261007.md)
+adds an explicit frozen-continuation mode to the actual Q engine, a finite-world
+Q/dWOLS bridge, paired one-SE selection, optional switching-boundary continuation
+terms, and new support/missingness stress screens. These options are research
+experiments, not promoted serving defaults. The executable precision planner
+separates small screens from a powered independent confirmation study.
+The [completed priority evaluation](docs/PRIORITY_IMPLEMENTATION_RESULTS_20261008.md)
+reports 1,084 passing tests, the actual-model bridge, and the independent
+support/precision screen. One-SE selection reduced abstention costs in supported
+worlds but did not repair informative-loss undercoverage; boundary augmentation
+showed only tiny first-stage changes. Neither was promoted to a serving default.
+
+The corrected full-pipeline development assessment found 74% all-pair coverage,
+not validated 95% inference. The [stage-specific target diagnostic](docs/TARGET_ALIGNMENT_DIAGNOSTIC.md)
+compares individual members, fixed/learned weights, and a conditional frozen
+continuation control without changing clinical gates. Historical fixed-probe
+figures below are not full-pipeline coverage claims. See the
+[baseline manifest](docs/PRIORITY_BASELINE_20261003.json) and
+[oncology review decision sheet](docs/ONCOLOGY_REVIEW_DECISION_SHEET.md).
+The [completed diagnostic results](docs/TARGET_ALIGNMENT_RESULTS.md) show nearly
+identical equal/learned-weight decisions and persistent nonterminal reference
+bias at both cohort sizes.
+
+The user has now selected total patient benefit as the direction for a separate
+synthetic research profile. The [patient benefit protocol](docs/PATIENT_BENEFIT_PROTOCOL.md)
+implements a three-stage target, separate clinical and observation processes,
+frozen feasible continuation, aligned outcome models, observed-data contrast
+selection, and stochastic reference evaluation. This is not clinical approval
+or a replacement for the RA service. Clinical release remains disabled.
+The [completed development results](docs/PATIENT_BENEFIT_RESULTS.md) retain
+observational support failures and show persistent first-stage error. Target
+alignment is implemented; calibrated treatment-effect inference is not claimed.
+
+The [assignment and continuation revision](docs/BENEFIT_STABILITY_PROTOCOL.md)
+adds observed-label development selection of assignment features and ridge,
+an independent calibration audit, and cross-fitted augmentation of missing
+continuation values. Run
+`PYTHONPATH=src python3 -m treatmentrx.feedback.benefit_stability` for the paired
+three-method development screen. Neither this experiment nor its bootstrap
+intervals authorize clinical recommendations.
+The [paired revision results](docs/BENEFIT_STABILITY_RESULTS.md) show lower
+first-stage error with augmentation, but observational assignment/bootstrap
+stability remains unresolved. A favorable independent probability audit is
+not a certificate of support for later refits.
+
+## Dose-aware research profile
+
+The opt-in dose workflow now includes 16 algorithm/feature specifications,
+exact dose actions, safety-constrained learning, patient-grouped policy selection,
+locked-test evaluation and an executable HTML case study. It is synthetic only;
+the existing class-level RA service is not silently replaced. See
+[implementation and remaining validation gates](docs/DOSE_AWARE_WORKFLOW.md).
+
+The next milestone adds a separately split, frozen-continuation uncertainty
+study with seven synthetic stress scenarios, simultaneous dose contrasts, and
+explicit coverage, error and abstention measurements. See the
+[study design](docs/UNCERTAINTY_VALIDATION.md) and
+[measured results](docs/UNCERTAINTY_VALIDATION_RESULTS.md). Its experimental inference does
+not unlock the dose-serving review gate or authorize clinical use.
+
+The [v2 inference revision](docs/UNCERTAINTY_REVISION_V2.md) compares fixed
+linear, nonlinear and measured-modifier inference bases on fresh paired
+datasets and quantifies dose-specific counts and local overlap across a
+sample-size/prescribing-frequency grid. This remains synthetic research.
+The [completed v2 results](docs/UNCERTAINTY_REVISION_V2_RESULTS.md) show improved
+modifier handling but remaining undercoverage and dose-level support limits.
+
+The [v3 validation protocol](docs/UNCERTAINTY_V3.md) adds development-only
+selection between lean and expanded modifier models, a stress-scenario
+sample-size study, an overlap-screen audit, and a larger locked assessment.
+The [completed v3 results](docs/UNCERTAINTY_V3_RESULTS.md) show that the
+prespecified research criteria fail, principally from first-stage contrast
+bias and weak dose support; clinical authorization remains disabled.
+
+The [continuation-value redesign](docs/SEQUENTIAL_VALUE_REDESIGN.md) adds
+cross-fitted corrected continuation targets and first-stage spline/modifier
+models, selected by held-out sequential-value loss. Policy learning, model
+selection, inference and final evaluation use separate patient partitions.
+Run `PYTHONPATH=src python3 -m treatmentrx.feedback.sequential_revision`
+for its paired development diagnostic; it does not establish clinical readiness.
+The [development results](docs/SEQUENTIAL_VALUE_RESULTS.md) report a small
+modifier-error improvement, no consistent overall accuracy gain, and substantial
+nuisance-fit/overlap failures at smaller sample sizes.
+
+The [stabilization revision](docs/SEQUENTIAL_STABILITY.md) adds a 14-term
+modifier-interaction candidate and partial pooling of terminal dose regressions.
+`PYTHONPATH=src python3 -m treatmentrx.feedback.sequential_stability` compares
+these changes with the previous procedure on fresh paired synthetic datasets.
+The [completed ablation](docs/SEQUENTIAL_STABILITY_RESULTS.md) found no increase
+in usable inference; propensity estimation and conditional first-stage coverage
+remain development priorities.
+
+The [assignment/profile revision](docs/ASSIGNMENT_PROFILE_CHECKS.md) selects
+assignment regularization and probability scaling on development labels, then
+checks local first-stage contrasts using a separate audit partition. Lack of
+precision or support forces review; passing is not proof of pointwise coverage.
+Run `PYTHONPATH=src python3 -m treatmentrx.feedback.assignment_profiles`
+for a fresh paired development comparison. No clinical gate is changed.
+The [completed results](docs/ASSIGNMENT_PROFILE_RESULTS.md) show better selection
+availability in two small cells, unchanged family coverage, and insufficient
+local audit support for every first-stage profile.
+
+The [dose-contrast selection and error-decomposition revision](docs/CONTRAST_SELECTION.md)
+adds an opt-in `selected_contrast` research selector and simulator-only
+transition/terminal/residual error accounting. Run
+`PYTHONPATH=src python3 -m treatmentrx.feedback.contrast_revision` for the
+fresh paired comparison; independent audits and clinical gates are preserved.
+The [completed contrast-selection results](docs/CONTRAST_SELECTION_RESULTS.md)
+show identical selections in this fresh small study; the error decomposition
+points to residual-function estimation as the next development priority.
+
+The [prospective audit-sizing and switching-boundary revision](docs/AUDIT_SIZING_AND_BOUNDARIES.md)
+adds explicit correct/biased simulation controls for independent audit size,
+followed by a learned-transition continuation candidate. Run
+`PYTHONPATH=src python3 -m treatmentrx.feedback.profile_audit_sizing` first, then
+`PYTHONPATH=src python3 -m treatmentrx.feedback.switching_revision`.
+The second command requires a completed sizing report; audit outcomes never
+select its outcome models, and clinical authorization remains disabled.
+The [completed sizing and boundary results](docs/AUDIT_SIZING_AND_BOUNDARY_RESULTS.md)
+selected 61,440 as the smallest tested control-qualified additional audit size
+in two synthetic scenarios. The augmented library substantially improved
+modifier-scenario contrasts, while selection alignment, local bias and rare-dose
+support remain unresolved; this is not a real-cohort sample-size prescription.
+
+```bash
+PYTHONPATH=src python3 -m treatmentrx.cli regimens --output artifacts/dose_case_study.html
+```
+
 A research-stage clinical decision-support agent for **sequential** treatment
 decisions in rheumatoid arthritis. It estimates the value of each next-step
 therapy from a patient's longitudinal history, reports how confident it is,
 enforces safety in code, and explains itself from the model rather than around
 it.
 
+The [latest six-layer review](docs/CLAUDE_CHANGE_REVIEW.md) covers safety-lab
+provenance, the current lower-bound decision rule, subgroup abstention, and the
+[draft email to the biostatistics professor](docs/PROFESSOR_EMAIL.md).
+
 **Research scaffolding, not a medical device.** Nothing here is clinically
 validated, and the synthetic cohort is a test fixture, not evidence.
+
+The current research decision rule first checks composite-action feasibility,
+then requires the smallest simultaneous lower confidence bound against every
+feasible alternative to exceed the care-goal minimum-benefit threshold. It does
+not silently replace an infeasible top-scored arm. Missing contrasts, failed
+outcome calibration, and the current out-of-support screen route to review;
+hard safety failures block. On the baseline simulated site this stricter rule
+abstains for 90% of cases (108/120 in `cli audit`, after correcting synthetic
+requests to use observed decision points within the fitted horizon). The thresholds and the
+support screen are not clinically validated. Historical experiments below
+describe the decision rule in force when each was measured; rerun their CLI
+commands before treating any older rate as current.
 
 ```bash
 PYTHONPATH=src python3 -m treatmentrx.cli demo
@@ -41,15 +514,18 @@ PYTHONPATH=src python3 -m treatmentrx.cli transfer
 PYTHONPATH=src python3 -m treatmentrx.cli serve
 ```
 
-The service exposes `GET /capabilities`. It currently lists only
-`rheumatoid_arthritis`; an unregistered diagnosis receives a typed 422 response
-and is never scored by the RA model as a fallback.
+The service exposes `GET /capabilities`. By default it lists only
+`breast_cancer`, registered closed: a breast record receives a typed 422
+response listing the gates still open, and any other diagnosis, RA included, is
+unsupported. Nothing is scored by another disease's model as a fallback.
+`serve --legacy-ra` serves the legacy RA reference workflow instead.
 
 It also exposes `GET /biomarkers`, `POST /trial/precision`, and
 `POST /trial/power`. These are deliberately separate from `/recommend`:
-randomized-trial precision adjustment estimates a marginal trial effect and can
-never publish an individualized treatment recommendation. No frozen biomarker
-artifact is registered by default.
+the precision route estimates a complete-case randomized contrast, not a
+verified ITT effect, and cannot publish an individualized recommendation. No
+frozen biomarker artifact is registered by default; callers cannot certify one
+by setting a request flag.
 
 ```bash
 PYTHONPATH=src python3 -m unittest discover -s tests
@@ -59,7 +535,9 @@ PYTHONPATH=src python3 -m unittest discover -s tests
 from treatmentrx import TreatmentRxOrchestrator
 from treatmentrx.demo_data import sample_ra_bundle
 
-recommendation = TreatmentRxOrchestrator().run(sample_ra_bundle())
+# The default agent targets breast cancer only and refuses this RA record;
+# the legacy reference workflow scores it.
+recommendation = TreatmentRxOrchestrator.legacy_ra().run(sample_ra_bundle())
 ```
 
 Pure Python 3.9, zero third-party dependencies.
@@ -69,10 +547,20 @@ the adapter reads, the observation codes with their units and plausible ranges,
 which six of them actually reach the estimators, what gets a record rejected, and
 the separate and much larger contract a *training* cohort has to satisfy.
 
+**What must happen before clinical use:**
+[`docs/VALIDATION_PROTOCOL.md`](docs/VALIDATION_PROTOCOL.md) records the draft
+estimand, real-data, independent-test, shadow-study, and biomarker gates. It is
+not a signed protocol or evidence of clinical readiness.
+
 Three things a deployment supplies rather than inherits, each a seam with a
 measured default: the **endpoint** (what a stage's outcome is), the **units**
 (checked and converted, not assumed), and the **propensity** (fitted from the
 data, never read off a generator).
+
+Selecting a measured EULAR endpoint does **not** make the synthetic serving
+model valid for that outcome. The current estimators reject measured or
+fallback-derived history outcomes; a clinically meaningful endpoint requires a
+new fit and external validation on matching real data.
 
 ## Architecture
 
@@ -99,12 +587,14 @@ FHIR bundle
 | **3 Decision** | Bayesian model averaging, four-type uncertainty, held-out calibration, competing-risk and belief adjustment, goal-conditioned thresholds, blip explainability, contrast testing | `decision/`, `estimation/inference.py` |
 | **4 Safety** | Composite-action feasible set, hard clinical rules, delayed-toxicity detection | `safety/` |
 | **5 Agent** | PHI-minimised context, episodic memory + guideline RAG, three explanation agents | `agent/` |
-| **6 Feedback** | ITT/per-protocol/as-treated estimands, switching-aware OPE, validation ladder, override governance | `feedback/` |
+| **6 Feedback** | Policy-matching Hajek and descriptive holdout summaries, switching-aware OPE, validation ladder, override governance | `feedback/` |
 
 The six-layer sequence is reusable across diseases, but its clinical contents are
 not. `diseases.py` binds one disease to its contract, treatment vocabulary,
-endpoint, DAG, model family, safety policy and knowledge base. Only RA is
-registered in this build.
+endpoint, DAG, model family, safety policy and knowledge base. Breast cancer is
+the only target and is registered closed; it cannot score until its protocol,
+data and safety gates are met and a workflow exists. RA is kept as the legacy
+reference implementation (`DiseaseRegistry.legacy_ra()`).
 
 ## Scientific modes and biomarkers
 
@@ -210,10 +700,9 @@ does not treat that post-selection top-two interval as an ordinary pointwise
 unordered arm pairs; the same simultaneous threshold governs both the action
 decision and candidate-set exclusions.
 
-Equipoise now needs two independent conditions to fail. The care goal sets how
-large a difference is worth acting on; the interval decides whether the data can
-resolve a difference that size at all. A gap that clears the clinical bar but
-sits inside its own confidence interval is equipoise, not a recommendation.
+The care goal sets the minimum difference worth acting on. A recommendation
+requires every eligible comparator's simultaneous **lower** interval bound to
+exceed that threshold. A point-estimated gap above the bar is not sufficient.
 
 ### Where the sandwich is not enough
 
@@ -599,27 +1088,35 @@ PYTHONPATH=src python3 -m treatmentrx.cli power
 ```
 
 The obvious next question — is abstaining on most patients a property of the
-method or of the cohort? — has an answer. The same 240 patients, the ensemble
-refit at each training size:
+method or of the cohort? — has an answer. The same 240 reference patients are
+scored after four independent ensemble refits at each training size; rates below
+are means across those fits:
 
 | train n | abstains | mean contrast SE | mean \|contrast\| | mean z |
 | --- | --- | --- | --- | --- |
-| 98 | 79% | 0.0260 | 0.045 | 1.73 |
-| 196 | 85% | 0.0200 | 0.037 | 1.86 |
-| **280 (deployed)** | **66%** | 0.0174 | 0.039 | 2.27 |
-| 560 | 40% | 0.0124 | 0.044 | 3.53 |
-| 1120 | 33% | 0.0092 | 0.044 | 4.84 |
+| 98 | 94% | 0.0249 | 0.044 | 1.77 |
+| 196 | 86% | 0.0198 | 0.045 | 2.25 |
+| **280 (deployed size)** | **84%** | 0.0171 | 0.042 | 2.46 |
+| 560 | 70% | 0.0127 | 0.042 | 3.34 |
+| 1120 | 61% | 0.0092 | 0.042 | 4.62 |
 
 The contrast itself is flat across the sweep — the effect is not changing, the
-precision is. The standard error shrinks at **n^-0.43** against the n^-0.50 a
-correctly specified estimator earns. With simultaneous all-pairs inference, the
-current extrapolated estimate is about **1,430 training trajectories** to bring
-abstention to 30%.
+precision is. The standard error shrinks at n^-0.41, and *that* did not move
+when the decision rule did, which is how you can tell the exponent describes
+the estimator and the rate describes the rule.
 
-The n=196 row sitting *above* n=98 is not a reversal of the trend — it is the
-same Monte Carlo noise the rest of the curve is fit through, on one draw per
-cohort size, and the shrinkage exponent is estimated from the standard errors
-rather than from the abstention rates for exactly that reason.
+With simultaneous all-pairs inference and the lower-bound minimum-benefit rule,
+the extrapolated estimate is about **9,945 training trajectories** to bring
+abstention to 30% — against roughly 1,641 under the earlier point-gap rule. The
+six-fold jump prices the rule change, not the method, and the figure is
+extrapolated nine times past the largest size measured, so read it as an order
+of magnitude. This is a synthetic planning exercise, not a real-study
+sample-size calculation.
+
+The mean is monotone, but individual draws vary: at train n=280 the four
+abstention rates span roughly 75% to 89%. Scoring more reference patients does
+not remove this fit-to-fit variation, because every patient at a given size
+shares one fitted ensemble.
 
 This study is also what caught a defect that had been invisible: `dwols.py` kept
 its own module-level model cache, so `training.reset()` refit the Q-learning half
@@ -640,22 +1137,35 @@ changes.
 PYTHONPATH=src python3 -m treatmentrx.cli subgroups
 ```
 
-A pooled rate cannot see a subgroup, and this one hides a **58-point spread**.
-Two things drive abstention and they mean opposite things: the arms are genuinely
-close (*signal* — declining is correct), or the standard error is large
-(*precision* — declining is a statement about the training data). Stratifying on
-the non-intercept terms of `BLIP_BASIS`, the covariates the true effect actually
-varies over, separates them:
+A pooled rate cannot see a subgroup, and this one hides a **35-point spread**
+around a pooled 87.9%. Two things drive abstention and they mean opposite
+things: the arms are genuinely close (*signal* — declining is correct), or the
+standard error is large (*precision* — declining is a statement about the
+training data). Stratifying on the non-intercept terms of `BLIP_BASIS`, the
+covariates the true effect actually varies over, separates them:
 
 | stratum | n | abstains | true gap | contrast SE | at pooled SE |
 | --- | --- | --- | --- | --- | --- |
-| anti-CCP negative | 90 | **97%** | 0.034 | 0.0179 | 97% |
-| anti-CCP positive | 150 | 53% | 0.051 | 0.0169 | 74% |
-| TNF naive | 158 | 76% | 0.038 | 0.0166 | 98% |
-| prior TNF exposure | 82 | 57% | 0.056 | 0.0186 | 52% |
-| das28 < 3.85 | 80 | 74% | 0.045 | 0.0167 | 78% |
-| das28 3.85–5.89 | 80 | **39%** | 0.056 | 0.0155 | 78% |
-| das28 ≥ 5.89 | 80 | **96%** | 0.032 | 0.0195 | 93% |
+| anti-CCP negative | 90 | **100%** | 0.034 | 0.0179 | 97% |
+| anti-CCP positive | 150 | 81% | 0.051 | 0.0169 | 74% |
+| TNF naive | 158 | **100%** | 0.038 | 0.0166 | 98% |
+| prior TNF exposure | 82 | **65%** | 0.056 | 0.0185 | 52% |
+| das28 < 3.85 | 80 | 84% | 0.045 | 0.0168 | 78% |
+| das28 3.85–5.89 | 80 | 80% | 0.056 | 0.0155 | 78% |
+| das28 ≥ 5.89 | 80 | **100%** | 0.032 | 0.0195 | 92% |
+
+**Three strata are at exactly 100%, and one of them is two-thirds of the
+cohort.** TNF-naive patients (158 of 240) now receive no recommendation under
+any circumstances, and `abstain_rate_at_pooled_se` of 98% says that is where
+the bar sits rather than a precision artefact more data quickly fixes. That is
+a consequence of the minimum-benefit rule applying the care-goal threshold to
+the *simultaneous lower bound*: the effective point-gap bar is ~0.071 against a
+mean true gap of 0.044. That bar is 0.0200 threshold + 0.0338 ordinary 95%
+half-width + 0.0168 Bonferroni, so the multiplicity correction is its smallest
+term and removing it would move recommendations only from 14/120 to 21/120. The
+three strata overlap heavily — their union is 207 of 240 patients. It is a
+design decision, not a defect, and it is the first open question in
+`docs/OPEN_CLINICAL_DECISIONS.md`.
 
 The last column holds each patient's own contrast and substitutes the pooled
 standard error, so the gap between it and the abstention rate is the part that is
@@ -889,8 +1399,9 @@ to choose within, and both halves of that show up here.
 ### What the agent says when it will not recommend
 
 The most consequential measured fact about this agent is that it declines to name
-one arm for **most** patients it sees — 66% at the training population, 54–89%
-across the sites above, 97% for seronegative patients. That abstention is earned
+one arm for **most** patients it sees — 67% at the baseline simulated transfer
+site, 54–89% across sites, 97.8% for seronegative patients in `cli subgroups`.
+That abstention is earned
 (`cli subgroups` checks it stratum by stratum). But until recently it produced a
 status and a paragraph, and the clinician, who still has to prescribe something,
 got nothing to prescribe with.
@@ -940,10 +1451,10 @@ the true best arm about 91% of the time. Comparing the two directly was the erro
 in an earlier version of this paragraph, which also leaned on the interval
 running 1.27× the actual spread; it runs 1.04 now.
 
-**This is not a way to recommend more often.** The action bar is untouched, the
-status is unchanged, and a test pins the abstention rate so a later change cannot
-quietly collapse the set toward a single arm and call it an improvement. An arm
-inside the set has not been recommended.
+**This is not a way to recommend more often.** The action bar is untouched, but
+the current decision rule requires a singleton candidate set before it says
+`RECOMMEND`. A multi-arm set is an abstention, and no arm inside it has been
+recommended.
 
 It also caught a contradiction on the card. `WHY_NOT_REASONS` is hard-coded
 clinical prose hung on a model-derived gap, and it was printed for the top two
@@ -1071,8 +1582,8 @@ loopback and warns if told not to — an unauthenticated decision-support endpoi
 on `0.0.0.0` is a different class of mistake from a wrong standard error.
 
 `GET /model` is the route that matters. A consumer holding one `equipoise`
-response cannot see that the agent abstains on ~66% of patients by
-design, so the card says it, alongside the measured interval coverage, the four
+response cannot see that the agent abstains on ~90% of patients in the current
+240-patient subgroup diagnostic, so the card says it, alongside interval-coverage limitations, the four
 confounders nothing adjusts for, that six covariates reach the estimators at all,
 that there is no held-back final test partition, and that the selection between
 the two serving estimators is a tie-break rather than a measurement
@@ -1086,6 +1597,8 @@ of `ValidationLadder`, not asserted by the card:
   "blockers": [
     "the regime's own value is not identified: sequential OPE effective sample
      size 15 is below 30; 3 trajectories follow the regime to the end",
+    "no independent final test: the current evaluation split also informed
+     model selection and calibration",
     "no live data: the held-out estimate comes from the same generating process
      the model was fit on, so it cannot establish stability on live data"
   ]
@@ -1098,9 +1611,8 @@ threshold — while what advances a rung is a three-stage regime whose own value
 estimated at an effective sample of 14.6. So the only thing holding SILENT shut
 was `live_data`, which is structural: flip it, as a first real cohort would, and
 the gate would have opened on a regime whose value is not identified. Both
-effective samples are now reported and both are gated, and a test strips
-`live_data` to check the statistical criteria can still close the gate on their
-own.
+effective samples and the independent-final-test requirement are now gated; a
+test strips `live_data` to check the other criteria can still close the gate.
 
 **There is no held-back final test.** `training.evaluation_partition()` builds
 the partition this build actually has and the card reports it: 280 training
@@ -1234,20 +1746,16 @@ not lowering a bar.
 Found the way the blocked card was — rendering all four statuses side by side
 rather than reading the code.
 
-Status is decided on the top-two contrast alone, so a *lower-scoring* arm with a
-wider interval can survive the candidate set's exclusion test while the runner-up
-fails it. **6 of 120 patients** were recommended with a two-arm set, and their
-cards read *"recommend methotrexate-optimization"* in the headline and, four
-paragraphs down, *"Cannot separate: methotrexate-optimization, rituximab … **This
-is not a recommendation**"*.
+Historically, status was decided on the nearest contrast alone, so a
+*lower-scoring* arm with a wider interval could survive the candidate set's
+exclusion test while the nearest comparator failed it. **6 of 120 patients**
+were then recommended with a two-arm set, creating contradictory cards. The
+current rule instead declines whenever more than one arm remains.
 
-The information is right and only the framing was wrong, which the oracle
-settles: on all four of the clearest cases the leader and the surviving arm have
-a **true value of 1.0000 each** — genuinely tied at the optimum — while the
-comparator the separation line names is worth 0.96–0.99. So the block is
-re-worded per status as `Not excluded:` rather than suppressed; hiding it would
-make the card more confident than the evidence. The rate does not move: 41
-commit / 79 decline, every `cli audit` decision metric unchanged.
+The historical simulation showed that the two surviving arms could be tied at
+the optimum. The previous rendering labelled the second arm `Not excluded:`;
+the current rule instead abstains whenever that second arm remains. The
+candidate set is still displayed for declined cases.
 
 ### The arm the recommendation was justified against
 
@@ -1280,10 +1788,10 @@ optimum** — both arms worth 1.0000 — so abstaining costs no regret and the s
 handed back holds two optimal arms. The ranking does not move a digit, so this is
 recommending less often about larger gaps, not ranking differently.
 
-It does *not* make a recommendation mean "separated from every arm": the smallest
-difference is not the smallest z, and 3 of 71 recommendations still carry an arm
-that is further away but less precisely estimated. That is what `Not excluded:`
-reports.
+The contrast alone does *not* make a recommendation mean "separated from every
+arm": the smallest difference is not the smallest z. The current singleton
+candidate-set gate supplies the missing all-arm check. The rates above are
+historical measurements from before that gate, not current audit results.
 
 ### A number attributed to "the model", under a line naming two
 

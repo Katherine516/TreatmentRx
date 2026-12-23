@@ -77,7 +77,7 @@ class MethodSensitivityTests(unittest.TestCase):
 
     def test_the_demo_patient_still_separates(self):
         """The escalation must not swallow a genuinely clear decision."""
-        recommendation = TreatmentRxOrchestrator().run(sample_ra_bundle())
+        recommendation = TreatmentRxOrchestrator.legacy_ra().run(sample_ra_bundle())
         self.assertEqual(recommendation.status, RecommendationStatus.RECOMMEND)
         self.assertTrue(recommendation.audit_event["contrast"]["robustly_distinguishable"])
 
@@ -324,7 +324,7 @@ class ModelAveragedContrastTests(unittest.TestCase):
 
     @classmethod
     def setUpClass(cls):
-        cls.audit = TreatmentRxOrchestrator().run(sample_ra_bundle()).audit_event
+        cls.audit = TreatmentRxOrchestrator.legacy_ra().run(sample_ra_bundle()).audit_event
 
     def test_the_interval_is_centred_on_the_decision_gap(self):
         self.assertAlmostEqual(
@@ -789,7 +789,7 @@ class JointBootstrapTests(unittest.TestCase):
     def test_the_measured_interval_is_narrower_than_the_bound(self):
         """The whole point: the bound assumes perfect correlation and the truth
         is high but not perfect, so measuring it recovers real width."""
-        orchestrator = TreatmentRxOrchestrator()
+        orchestrator = TreatmentRxOrchestrator.legacy_ra()
         bound = orchestrator.run(sample_ra_bundle()).audit_event["contrast"]
         self.training.enable_joint_inference(replicates=40)
         measured = orchestrator.run(sample_ra_bundle()).audit_event["contrast"]
@@ -801,7 +801,7 @@ class JointBootstrapTests(unittest.TestCase):
     def test_it_is_opt_in_and_the_fallback_is_the_bound(self):
         """An interval that silently degrades is worse than one visibly wide."""
         self.assertIsNone(self.training.joint_inference())
-        contrast = TreatmentRxOrchestrator().run(sample_ra_bundle()).audit_event["contrast"]
+        contrast = TreatmentRxOrchestrator.legacy_ra().run(sample_ra_bundle()).audit_event["contrast"]
         self.assertIn("weighted sum", contrast["caveat"])
 
     def test_the_mode_can_be_turned_off_without_discarding_the_fits(self):
@@ -908,7 +908,7 @@ class AutomaticSpecificationCheckTests(unittest.TestCase):
         from treatmentrx.orchestrator import TreatmentRxOrchestrator
 
         self._force_flag()
-        recommendation = TreatmentRxOrchestrator().run(sample_ra_bundle())
+        recommendation = TreatmentRxOrchestrator.legacy_ra().run(sample_ra_bundle())
         flags = recommendation.audit_event["uncertainty"]["flags"]
         self.assertTrue(any(flag.startswith("blip_basis_may_omit:") for flag in flags))
 
@@ -918,7 +918,7 @@ class AutomaticSpecificationCheckTests(unittest.TestCase):
         from treatmentrx.orchestrator import TreatmentRxOrchestrator
 
         self._force_flag()
-        card = TreatmentRxOrchestrator().run(sample_ra_bundle()).clinician_card
+        card = TreatmentRxOrchestrator.legacy_ra().run(sample_ra_bundle()).clinician_card
         self.assertIn("CAVEAT", card)
         self.assertIn("missing an effect modifier", card)
 
@@ -926,7 +926,7 @@ class AutomaticSpecificationCheckTests(unittest.TestCase):
         from treatmentrx.demo_data import sample_ra_bundle
         from treatmentrx.orchestrator import TreatmentRxOrchestrator
 
-        card = TreatmentRxOrchestrator().run(sample_ra_bundle()).clinician_card
+        card = TreatmentRxOrchestrator.legacy_ra().run(sample_ra_bundle()).clinician_card
         self.assertNotIn("CAVEAT", card)
 
     def test_a_flag_does_not_silently_change_the_decision(self):
@@ -940,8 +940,8 @@ class AutomaticSpecificationCheckTests(unittest.TestCase):
         from treatmentrx.orchestrator import TreatmentRxOrchestrator
 
         self.assertFalse(self.training.BLOCK_ON_FLAGGED_BASIS)
-        clean = TreatmentRxOrchestrator().run(sample_ra_bundle())
+        clean = TreatmentRxOrchestrator.legacy_ra().run(sample_ra_bundle())
         self._force_flag()
-        flagged = TreatmentRxOrchestrator().run(sample_ra_bundle())
+        flagged = TreatmentRxOrchestrator.legacy_ra().run(sample_ra_bundle())
         self.assertEqual(clean.recommended_arm, flagged.recommended_arm)
         self.assertEqual(clean.status, flagged.status)

@@ -1,0 +1,34 @@
+Subject: TreatmentRx research plan and a potential methods paper
+
+Dear Professor [Last Name],
+
+Building on your suggestions about a broader model library, explicit dose-level
+actions, and a concrete patient example, I have consolidated the TreatmentRx
+architecture and research plan in the attached document.
+
+My idea is to develop an auditable framework for dynamic treatment regimes that
+combines regimen-dose policy learning, continuation-value estimation,
+uncertainty-based abstention, and code-enforced safety checks. I also propose a
+patient-population simulation component: use suitable demographic evidence to
+inform cohort composition while keeping hypothetical treatment effects explicit
+and counterfactual truth available for evaluation. RA would remain the initial
+focus, with breast cancer and glioblastoma as later, separately defined settings.
+Patient communication profiles would affect presentation only; external persona
+tools would test communication rather than generate clinical evidence.
+
+I would like to develop this project into a methodological or simulation-study
+paper. One possible focus is whether selecting models against sequential
+treatment value, together with improved continuation estimation, improves policy
+value, contrast coverage, and recommendation reliability under weak overlap,
+delayed toxicity, and missing follow-up.
+
+The current work is synthetic and not clinically validated; assignment-tail
+stability and first-stage inference remain open problems. Could you advise on
+the most focused and defensible paper contribution, the primary estimand and
+comparators, and the validation needed to make the study publishable?
+
+Thank you for your guidance. I would appreciate the opportunity to discuss this
+direction with you.
+
+Best regards,
+[Your Name]

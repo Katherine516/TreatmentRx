@@ -60,7 +60,7 @@ class CoverageStudyTests(unittest.TestCase):
         self.assertLess(self.result.se_to_sd_ratio, 0.95)
         self.assertGreater(self.result.se_to_sd_ratio, 0.5)
         self.assertLess(self.result.coverage, coverage.NOMINAL)
-        self.assertIn("too narrow", coverage.verdict([self.result]))
+        self.assertIn("bias and width require separate diagnosis", coverage.verdict([self.result]))
 
     def test_the_default_penalty_keeps_bias_small(self):
         """Which is why the default is 0.25 rather than 1.0."""
@@ -1182,3 +1182,103 @@ class AuditHarnessTests(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+class DecisionSurfaceTests(unittest.TestCase):
+    """The sweep that turns "is the bar right?" into a table (invariant 84).
+
+    Small grids here — the point is that the study measures what it says, not
+    to reproduce its published cells, which take a few minutes.
+    """
+
+    def test_it_runs_the_real_decision_layer_in_every_cell(self):
+        """Reimplementing the rule would make this a second decision path, which
+        is the failure `service.py` opens with. So a cell at the deployed
+        settings must reproduce the deployed rate rather than approximate it."""
+        from treatmentrx.estimation.goal_conditioned import GOAL_ACTION_THRESHOLD
+        from treatmentrx.domain import CareGoal
+        from treatmentrx.feedback.decision_surface import decision_surface
+
+        deployed = GOAL_ACTION_THRESHOLD[CareGoal.INDUCTION]
+        report = decision_surface(
+            thresholds=(deployed,), families=(15,), patients=40
+        )
+        cell = report["deployed_cell"]
+        self.assertIsNotNone(cell, "the deployed cell must be identifiable")
+        self.assertTrue(cell["deployed"])
+        self.assertLess(cell["recommend_rate"], 0.3)
+
+    def test_the_patch_restores_what_it_changed(self):
+        """A module-global sweep that leaks leaves everything after it scoring
+        against settings nobody chose — invariant 78's scar, one lever over."""
+        from treatmentrx.decision import DecisionLayer
+        from treatmentrx.estimation.goal_conditioned import GOAL_ACTION_THRESHOLD
+        from treatmentrx.feedback.decision_surface import decision_surface
+
+        before = dict(GOAL_ACTION_THRESHOLD)
+        alpha_before = DecisionLayer._simultaneous_alpha
+        decision_surface(thresholds=(0.0, 0.06), families=(1,), patients=8)
+        self.assertEqual(dict(GOAL_ACTION_THRESHOLD), before)
+        self.assertIs(DecisionLayer._simultaneous_alpha, alpha_before)
+
+    def test_a_looser_rule_recommends_more(self):
+        """The surface has to respond to its own levers, or it is measuring
+        nothing. Direction only — the magnitudes are the study's output."""
+        from treatmentrx.feedback.decision_surface import decision_surface
+
+        report = decision_surface(
+            thresholds=(0.0, 0.06), families=(1,), patients=40
+        )
+        loose, tight = report["cells"][0], report["cells"][1]
+        self.assertGreater(loose["recommend_rate"], tight["recommend_rate"])
+
+
+class StageReconstructionMetricTests(unittest.TestCase):
+    """The Layer 1 metric that scores the gate rather than the fixture.
+
+    Invariant 64's shape: recall and precision separate, because a gate that
+    refused every record would post perfect recall.
+    """
+
+    def test_it_scores_both_directions(self):
+        from treatmentrx.feedback.audit import _stage_reconstruction_gate
+
+        metric = _stage_reconstruction_gate()
+        self.assertEqual(metric["refusal_recall"], 1.0)
+        self.assertEqual(metric["refusal_precision"], 1.0)
+        self.assertFalse(metric["accepted_but_corrupt"])
+        self.assertFalse(metric["refused_but_legitimate"])
+        # Both denominators are real, which is what makes the pair meaningful.
+        self.assertGreater(metric["corrupt_records"], 0)
+        self.assertGreater(metric["legitimate_records"], 0)
+
+    def test_it_would_catch_the_gate_being_removed(self):
+        """The finding is not that the metric reads 1.0 — it is that nothing
+        else in Layer 1 could see the defect. Strip the checks and recall must
+        collapse while every other Layer 1 number is unmoved."""
+        from treatmentrx.data import contract as contract_module
+        from treatmentrx.feedback.audit import _stage_reconstruction_gate
+
+        original = contract_module.RADataContract.validate
+
+        def without_the_new_checks(self, patient):
+            report = original(self, patient)
+            kept = [
+                issue for issue in report.issues
+                if "ends before it starts" not in issue.message
+                and "Duplicate treatment event" not in issue.message
+            ]
+            # `passed` is a property derived from `issues`, so dropping the
+            # issues is enough — there is nothing else to set.
+            return type(report)(**(report.__dict__ | {"issues": kept}))
+
+        try:
+            contract_module.RADataContract.validate = without_the_new_checks
+            stripped = _stage_reconstruction_gate()
+        finally:
+            contract_module.RADataContract.validate = original
+
+        self.assertEqual(stripped["refusal_recall"], 0.0)
+        self.assertEqual(stripped["refusal_precision"], 1.0)
+        # And it names what slipped through, rather than just scoring zero.
+        self.assertIn("duplicated medication resource", stripped["accepted_but_corrupt"])

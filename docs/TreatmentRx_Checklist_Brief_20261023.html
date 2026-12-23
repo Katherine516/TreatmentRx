@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TreatmentRx status checklist</title>
+</head>
+<!-- Email-safe: inline styles only, system fonts, no scripts. Open in a browser, select all, copy and paste into the email body. -->
+<body style="margin:0; padding:24px 16px; background:#ffffff; color:#1b2326; font-family:Arial, Helvetica, sans-serif; font-size:14px; line-height:1.5;">
+<div style="max-width:640px;">
+
+<p style="margin:0; font-size:18px; font-weight:bold;">TreatmentRx status checklist</p>
+<p style="margin:2px 0 18px; color:#586469; font-size:12px;">23 Oct 2026 &middot; synthetic simulation only; nothing is clinically validated</p>
+
+<p style="margin:0 0 6px; font-weight:bold; color:#1f6a73;">Decisions needed from you</p>
+<ol style="margin:0 0 18px; padding-left:22px;">
+  <li style="margin-bottom:4px;"><b>Ensemble gate:</b> compare against (a) each world's best fixed learner, with a valid prespecified comparator and testing strategy, (b) any single learner fixed in advance, across all worlds, or (c) picking one learner by cross-validation (proposed)? And is 0.01 the right margin?</li>
+  <li style="margin-bottom:4px;"><b>Headline:</b> ensemble stacking, stage sharing, or both as two papers?</li>
+  <li style="margin-bottom:4px;"><b>Stage sharing:</b> launch the frozen confirmation (4,540 datasets, about 30 minutes), after reviewing the note on what it actually shares?</li>
+  <li style="margin-bottom:4px;"><b>Breast:</b> which clinical question (candidate: one line transition in HR+/HER2&minus; metastatic disease) and which data source (GENIE BPC, MSK-CHORD, CALGB 40502 or a collaborator)?</li>
+  <li><b>Breast simulator:</b> park the mechanistic draft, given your advice to keep the simulation simple?</li>
+</ol>
+
+<p style="margin:0 0 6px; font-weight:bold; color:#2b7a4b;">Done</p>
+<ul style="margin:0 0 18px; padding-left:0; list-style:none;">
+  <li style="margin-bottom:4px;">&#9745; <b>Headroom screen</b> (160 datasets): with ideal weights, stacking eleven learners' treatment-effect estimates had headroom of 0.022&ndash;0.060 in 4 of 8 worlds; voting the original seven had little, voting all eleven qualified in 3.</li>
+  <li style="margin-bottom:4px;">&#9745; <b>Learned-weight stacking</b> (1,680 datasets): gate as prespecified failed, 4 of 8. Superior to the learner with the best observed mean in the 4 worlds where combining has room (+0.004 to +0.029); 0.009&ndash;0.016 short in the other 4, where non-inferiority was not established. A claim against every learner needs a review of how that comparator was chosen. Two records also missed the 3-SE reference check; those flags still need a documented disposition.</li>
+  <li style="margin-bottom:4px;">&#9745; <b>Matched-policy diagnostic</b> (8 fresh cohorts): cross-validated score error, more than refitting, appears to drive the gap; formally inconclusive, because 2 cohorts missed the precision budget.</li>
+  <li style="margin-bottom:4px;">&#9745; <b>Stage sharing:</b> pilot and mechanism probe done; confirmation frozen, not launched.</li>
+  <li style="margin-bottom:4px;">&#9745; <b>Breast as the only target:</b> registered closed until its gates are resolved; RA kept only as a legacy reference.</li>
+  <li>&#9745; <b>Breast data groundwork:</b> catalog of 24 longitudinal resources and a field audit of GENIE BPC and MSK-CHORD.</li>
+</ul>
+
+<p style="margin:0 0 6px; font-weight:bold; color:#a8363a;">Open</p>
+<ul style="margin:0; padding-left:0; list-style:none;">
+  <li style="margin-bottom:4px;">&#9744; Agree the gate, then run a fresh prespecified study with new seeds; first improve evaluation precision and diagnose score error before changing the learners.</li>
+  <li style="margin-bottom:4px;">&#9744; Breast: 12 clinical choices, 3 reviewer records and a data access request, none started.</li>
+  <li>&#9744; Breast safety library and regimen vocabulary, which need an oncologist's review.</li>
+</ul>
+
+</div>
+</body>
+</html>

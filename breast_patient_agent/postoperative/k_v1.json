@@ -1,0 +1,27 @@
+{
+  "version":"K-postoperative-1",
+  "status":"research_only_pending_review",
+  "clinical_use":false,
+  "decision":"historical postoperative randomized assignment after residual invasive HER2-positive early breast cancer",
+  "time_origin":"randomization",
+  "population_of_interest":"HR_negative",
+  "endpoint":"invasive_disease_free_survival",
+  "fit_month":36,
+  "sources":{
+    "fit":"https://www.medsafe.govt.nz/profs/datasheet/k/kadcylainj.pdf#page=22",
+    "location":"Kadcyla20260715, Figure 4, baseline hormone receptor subgroups",
+    "pdf_sha256":"307cc0bf194d14d30b91dbc9e1be91aa82fe2bbbe11e8041dffd437977afc28d",
+    "overall36":"https://pubmed.ncbi.nlm.nih.gov/30516102/",
+    "overall84":"https://pubmed.ncbi.nlm.nih.gov/39813643/"
+  },
+  "reported_subgroup_km":{
+    "trastuzumab":{"HR_negative":{"n":203,"s36":0.666},"HR_positive":{"n":540,"s36":0.807}},
+    "T-DM1":{"HR_negative":{"n":209,"s36":0.821},"HR_positive":{"n":534,"s36":0.907}}
+  },
+  "reported_all_hr_comparison_only":{
+    "trastuzumab":{"36":0.770,"84":0.671},
+    "T-DM1":{"36":0.883,"84":0.808}
+  },
+  "assumed":{"weibull_shapes":[0.7,1.0,1.4],"seed":15122026,"simulated_per_cell":250000,"months":[6,12,24,36,84]},
+  "reviews":{"oncology":null,"methods":null,"patient_representative":null}
+}

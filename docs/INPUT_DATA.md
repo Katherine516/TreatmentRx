@@ -1,5 +1,15 @@
 # What data TreatmentRx needs
 
+The new opt-in [dose-aware research profile](DOSE_AWARE_WORKFLOW.md) is separate
+from the class-level RA workflow described below. The FHIR adapter now also
+preserves one exact fixed `dosageInstruction` (dose quantity, route and timing),
+including its source and unresolved-dose reason, on treatment and stage records.
+Dispensed/administered exposure records are retained separately on the patient.
+They do not automatically become observed adherence or a clinical training
+cohort. Complex, missing and free-text doses are not filled with default values.
+The fictional-dose study uses generated longitudinal data only; its model feature
+schema and action IDs must not be confused with those of the existing RA API.
+
 Two different questions, and they have very different answers:
 
 * **[Inference](#1-inference-one-patient)** — what one patient's record must
@@ -22,22 +32,31 @@ A FHIR R4-style `Bundle` dictionary, passed to
 `TreatmentRxOrchestrator.run(bundle)`. `data/fhir.py` reads a deliberate subset
 and ignores everything else, so extra resources are harmless.
 
-**Time is integer days from that patient's baseline, never a date.** The adapter
-reads `effectiveDay`, `authoredOnDay`, `startDay`, `stopDay`, `day`, and
-`period.startDay`. This is a prototype simplification: a real adapter has to
-convert real timestamps to a per-patient day offset before this layer sees them,
-and that conversion is where timezone and partial-date bugs will live.
-`Patient.birthDate` is the one real date read, and nothing numeric uses it.
+Time remains integer days internally. Observations require explicit
+`effectiveDay`/`day`, or a full timezone-aware `effectiveDateTime`,
+`effectiveInstant`, or bounded `effectivePeriod`. Standard observation times
+require a bundle-level `baselineDateTime` and `issued` or an explicit
+`availableDay`. Missing dates never become day 0. Measurement offsets are
+floored; availability offsets are rounded upward to the next day boundary,
+because decisions are represented at the beginning of a day. This conservative
+convention may withhold same-day results; finer time resolution needs a new
+adapter. Partial dates, naive timestamps and contradictory dates are rejected.
+
+The custom integer-day research format assumes same-day availability unless
+`availableDay` is supplied. Medication and encounter dates still use the custom
+day fields; this is not a general FHIR importer. Observation timing follows the
+distinction between effective time and result availability in the
+[FHIR R4 Observation specification](https://hl7.org/fhir/R4/observation.html).
 
 ### 1.2 Resources read
 
 | Resource | Cardinality | Fields read |
 | --- | --- | --- |
 | `Patient` | exactly 1, required | `id`, `gender`, `birthDate` |
-| `Condition` | ≥ 1, required | `code.text` or `code.coding[0].display` |
+| `Condition` | ≥ 1, required | display, coding system/code, verificationStatus, clinicalStatus, recordedDate |
 | `MedicationRequest` / `MedicationStatement` | ≥ 1, required | `medicationCodeableConcept.text`, `authoredOnDay`\|`startDay`, `dose`, `stopDay`, `response`, `discontinuationReason` |
 | `MedicationDispense` / `MedicationAdministration` | 0+ | `medicationCodeableConcept.text`, `whenHandedOverDay`\|`effectiveDay`\|`day`, `daysSupply` |
-| `Observation` | 0+ | `code.text`, one of `valueQuantity.value` / `valueString` / `valueBoolean`, `valueQuantity.unit`, `effectiveDay`\|`day` |
+| `Observation` | 0+ | code, valueQuantity/valueString/valueBoolean/valueInteger, unit, dataAbsentReason, status, measurement and availability times |
 | `Encounter` | 0+ (≥ 2 to avoid a warning) | `period.startDay` \| `day` |
 | `AllergyIntolerance` | 0+ | `code.text` |
 
@@ -47,6 +66,15 @@ and that conversion is where timezone and partial-date bugs will live.
 The adapter enforces exactly one `Patient`. If a supported resource carries a
 `subject` or `patient` reference, that reference must identify the same Patient;
 a mixed-patient Bundle is rejected rather than merged.
+
+Routing uses an exact normalized diagnosis allowlist, not substring NLP.
+Explicitly refuted, entered-in-error, provisional, differential, unconfirmed or
+unknown verification statuses cannot route a workflow. All Condition metadata
+is retained, including excluded assertions. A missing verification status is
+accepted with a warning only for legacy research compatibility; it is not
+clinical confirmation. Inactive status alone is not a diagnosis negation.
+Code-system mappings and mixed-disease request intent still require a future
+clinical adapter. See [FHIR R4 Condition](https://hl7.org/fhir/R4/condition.html).
 
 ### 1.3 Line events versus concomitant medications
 
@@ -108,6 +136,20 @@ record, and quietly modelling it moves the recommendation with nothing to show.
 **A measured zero is a value, not a missing one.** An eGFR of 0 is the most
 extreme patient the range admits and is handled as such throughout.
 
+Missing/null values and `dataAbsentReason` remain missing. A ranged numeric
+observation with a missing or boolean value fails the data contract. A value
+cannot coexist with `dataAbsentReason`. Explicit preliminary, registered,
+cancelled or entered-in-error observations are not usable numeric results.
+Nonfinite numeric values fail the plausible-range check. No missing ALT is
+converted to a normal-looking zero.
+
+**ALT and eGFR values must be available in the latest stage to show feasible treatment options.**
+If either is missing, non-numeric, or non-finite in that stage, the
+safety layer blocks the recommendation and reports the missing lab. Historical
+values already carried into the latest stage can still pass: this prototype
+does **not** enforce a maximum lab age. A clinically approved freshness window
+is still required before real-world use.
+
 ### 1.6 What actually reaches the model
 
 Of everything ingested, the fitted estimators condition on exactly six numbers,
@@ -158,7 +200,9 @@ claim.
 
 | Severity | Condition | Effect |
 | --- | --- | --- |
-| **error** | `Condition` does not contain "rheumatoid" | `DataContractError` |
+| **error** | no eligible exact RA diagnosis label | unsupported workflow or `DataContractError` |
+| **error** | unknown observation time or unresolved standard timestamp | rejected before the data contract |
+| **error** | missing/null/boolean ranged numeric observation | `DataContractError` |
 | **error** | zero medication events | `DataContractError` |
 | **error** | no completed treatment line followed by an explicit open current-decision event | `DataContractError` |
 | **error** | multiple Patient resources or a resource referencing another patient | rejected before the data contract |
@@ -169,20 +213,23 @@ claim.
 | warning | a required variable family absent | recorded in the contract report |
 | warning | a ranged field recorded as a non-numeric string | estimators use a default, and you are told |
 | warning | no medication maps to a configured arm | recorded in the contract report |
+| safety block | ALT or eGFR absent/invalid in latest stage | no feasible action or treatment recommendation is published |
 
 ### 1.9 Minimum viable record
 
 ```text
 1 Patient           id
-1 Condition         text containing "rheumatoid"
+1 Condition         eligible exact RA label and diagnosis verification metadata
 2 MedicationRequest the prior line, plus the open decision point
 2 Encounter         to avoid the visit-intensity warning
 1 Observation       das28 at or before the decision day
+1 Observation       ALT at or before the decision day
+1 Observation       eGFR at or before the decision day
 ```
 
-Everything else improves the estimate or the safety check. With only that, every
-other covariate takes its default and the recommendation is close to a
-population average.
+The safety layer blocks if either lab is absent from the current stage. Other
+missing covariates may still use documented model defaults; such a record is
+not thereby clinically validated.
 
 ---
 
@@ -269,14 +316,20 @@ above now.
    outcome (mean absolute difference 0.43) than the text mapping does (0.19).
    The scales are different by construction, and reconciling them would mean
    re-tuning the simulation to flatter an endpoint. **On real data, set
-   `EULARResponseEndpoint` or your own.**
+   `EULARResponseEndpoint` or your own.** Missing pre/post DAS28 now raises by
+   default. Any text fallback must be requested explicitly and is marked
+   `fallback:response_text` in each stage's `outcome_source`; open stages are
+   marked `pending`. The current serving estimators reject measured and
+   fallback-derived history endpoints: a real measured-outcome pathway needs a
+   separately trained and validated model, not merely a new scoring function.
 
 2. **Supply the dispensing records.** `MedicationDispense` and
    `MedicationAdministration` are now read (`whenHandedOverDay` / `effectiveDay`,
    `daysSupply`), and they are what make `realized` differ from `assigned` and
    adherence a measured proportion of days covered rather than a default of 1.0.
-   Without them the ITT / per-protocol / as-treated split has no input and
-   adherence is an assumption. A cross-arm substitution is flagged as a switch; a
+   Without them adherence is an assumption. Their presence alone does not
+   identify ITT, per-protocol or as-treated effects. Current holdout outputs are
+   policy-matching Hajek and descriptive summaries. A cross-arm substitution is flagged as a switch; a
    within-class one (etanercept against an adalimumab order) is not, because the
    arm is what the model reasons about.
 3. **Four confounders are unadjusted.** `data/dag.py` derives the adjustment
@@ -324,9 +377,12 @@ Two independent prices, both extrapolations beyond what has been measured:
 
 * **~1,258 trajectories** to keep today's evaluation precision *and* add a final
   test whose regime value is identified (`cli power`, `final_test_feasibility`).
-* **~1,641 trajectories, with draws spanning 1,273 to 2,164**, to bring
+* **~9,945 trajectories, with draws spanning 5,197 to 18,445**, to bring
   abstention to 30% (`cli power`; the range is what redrawing the training
-  cohort does, see invariant 78).
+  cohort does, see invariant 78). This figure is extrapolated nine times beyond
+  the largest size measured and moved six-fold when the minimum-benefit rule
+  changed from a point gap to a simultaneous lower bound — read it as an order
+  of magnitude, and re-run the command rather than quoting it.
 
 They agree on the order of magnitude, which is the useful part: a first cohort
 of a few hundred patients does not clear the statistical gate, however clean it
@@ -334,7 +390,7 @@ is.
 
 ### 4.3 What the SILENT gate actually reads
 
-Six keys, and each can close the gate alone:
+Seven keys, and each can close the gate alone:
 
 | key | comes from |
 | --- | --- |
@@ -343,6 +399,7 @@ Six keys, and each can close the gate alone:
 | `ope_improvement_lower` | the held-out split |
 | `calibration_passed` | the held-out split |
 | `blip_basis_unflagged` | the specification test, run on every fit |
+| `independent_final_test` | a locked patient-disjoint set untouched by selection and calibration; absent in this build |
 | `live_data` | **a fact about provenance, not a measurement** |
 
 ### 4.4 What shadow mode needs, and what a simulation cannot give
@@ -373,5 +430,51 @@ satisfy the backdoor criterion until these are both *ingested* and *placed in a
 basis* — ingesting them alone changes nothing. Demographics are also what a
 fairness assessment would slice on, and nothing in this package computes one.
 
-Dispensing records (§3.2) are the other structural gap: without them adherence
-is an assumption and the ITT / per-protocol / as-treated split has no input.
+Dispensing records (§3.2) are another structural gap: without them adherence
+is an assumption; causal adherence estimands require a separate protocol.
+
+### 4.6 Every observation needs a date, and the simulator hides why
+
+Carry-forward here is unbounded and deliberately so — a serostatus drawn once
+and never repeated should be carried, not dropped. What that makes load-bearing
+is the **measurement date**, which Layer 1 discarded until `feature_days` was
+added: an ALT drawn 9,000 days before the decision satisfied the feasible set's
+presence check and produced a clean recommendation with no flag (invariant 81).
+
+Every simulated observation is written fresh at each visit, so on this cohort
+every covariate reaching the latest stage is **0 days old** — min, median and
+max over 60 patients. A real extract is not like that, so the requirement is
+easy to overlook precisely because the fixture never exercises it:
+
+* every `Observation` must carry an `effectiveDateTime` / `effectiveDay`. An
+  observation with no date is not treated as current — `_stale_safety_labs`
+  raises on unknown age exactly as it does on excessive age, because "we do not
+  know when this was drawn" and "this was drawn too long ago" are different
+  facts with different repairs, and neither may read as satisfied.
+* `SAFETY_LAB_MAX_AGE_DAYS` (90) is an **illustrative placeholder**, not a
+  measured constant. It cannot be derived from this cohort, since no bound in
+  any plausible range fires on it. It needs a clinician's answer, and
+  `BLOCK_ON_STALE_SAFETY_LAB` stays False until it has one.
+
+See `docs/OPEN_CLINICAL_DECISIONS.md` §2.
+
+### 4.7 The medication list has to reconstruct into stages
+
+Layer 1 rebuilds the treatment history from dates and drug names, and
+`stage_index` is what decides the remaining horizon `q_values` divides by
+(invariant 9). Three ways a real extract corrupts that, two of which used to
+be accepted silently (invariant 85):
+
+* a **stop day before its start day** is refused. An impossible duration is
+  invariant 13's case, like a DAS28 of -5.
+* a **duplicated resource** is refused. Repeating one `MedicationRequest`
+  reconstructed as an extra decision point, which moved the horizon and the
+  stage block the blip was read from, with no diagnostic anywhere.
+* **overlapping treatment lines** are *warned*, not refused. Combination and
+  concomitant therapy overlap legitimately; only two *line* treatments running
+  at once trouble a one-arm-per-stage regime. Whether a real extract should be
+  refused for it is a clinical question, not a technical one.
+
+Order does not matter — the adapter sorts — and a completed line with no stop
+day is legitimate, since the builder derives the end from the next start. Both
+are scored as controls so the refusal figures mean something.

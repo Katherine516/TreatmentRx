@@ -1,0 +1,51 @@
+{
+  "snapshot": "2026-11-13",
+  "created_at_utc": "2026-11-14T04:07:58.960431+00:00",
+  "policy": "Public endpoints only; raw bytes are git-ignored; derived aggregate tables are tracked.",
+  "sources": {
+    "metabric_patient": {
+      "requested_url": "https://media.githubusercontent.com/media/cBioPortal/datahub/master/public/brca_metabric/data_clinical_patient.txt",
+      "effective_url": "https://media.githubusercontent.com/media/cBioPortal/datahub/master/public/brca_metabric/data_clinical_patient.txt",
+      "http_status": 200,
+      "content_type": "text/plain",
+      "retrieved_at_utc": "2026-11-14T04:07:49.335771+00:00",
+      "bytes": 408387,
+      "sha256": "2a6bbadc6e4b2b07c0505559d438da959fc5c9aba55c7194abc394e2d6454995",
+      "path": "raw/cbioportal/brca_metabric/data_clinical_patient.txt",
+      "purpose": "METABRIC patient-level clinical data (cBioPortal datahub): age, treatment received, relapse and survival"
+    },
+    "metabric_sample": {
+      "requested_url": "https://media.githubusercontent.com/media/cBioPortal/datahub/master/public/brca_metabric/data_clinical_sample.txt",
+      "effective_url": "https://media.githubusercontent.com/media/cBioPortal/datahub/master/public/brca_metabric/data_clinical_sample.txt",
+      "http_status": 200,
+      "content_type": "text/plain",
+      "retrieved_at_utc": "2026-11-14T04:07:52.755890+00:00",
+      "bytes": 299020,
+      "sha256": "9a2291e065e2a0a5337b4eaeb09836e70b1bc3e1ed17714a013b53515697e6dc",
+      "path": "raw/cbioportal/brca_metabric/data_clinical_sample.txt",
+      "purpose": "METABRIC sample-level data: ER, PR and HER2 status, grade, tumor size and stage"
+    },
+    "katherine_registry": {
+      "requested_url": "https://clinicaltrials.gov/api/v2/studies/NCT01772472",
+      "effective_url": "https://clinicaltrials.gov/api/v2/studies/NCT01772472",
+      "http_status": 200,
+      "content_type": "application/json",
+      "retrieved_at_utc": "2026-11-14T04:07:56.022903+00:00",
+      "bytes": 216423,
+      "sha256": "682cc5f3b763021cb27e76f163aeab2e529ae8229d47f3bca4d421a93b188445",
+      "path": "raw/clinicaltrials/NCT01772472.json",
+      "purpose": "KATHERINE posted results: participant flow, outcomes and adverse events by arm (setting K)"
+    },
+    "ea1131_registry": {
+      "requested_url": "https://clinicaltrials.gov/api/v2/studies/NCT02445391",
+      "effective_url": "https://clinicaltrials.gov/api/v2/studies/NCT02445391",
+      "http_status": 200,
+      "content_type": "application/json",
+      "retrieved_at_utc": "2026-11-14T04:07:58.958768+00:00",
+      "bytes": 239254,
+      "sha256": "c5df3b3911d4cead17428564acf3a0579ce8b3a908775e25a7f66c151954dc5b",
+      "path": "raw/clinicaltrials/NCT02445391.json",
+      "purpose": "EA1131 posted results: a US capecitabine arm in residual triple-negative disease (setting C transportability)"
+    }
+  }
+}

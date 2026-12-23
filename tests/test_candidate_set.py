@@ -93,7 +93,7 @@ class CardConsistencyTests(unittest.TestCase):
     def setUpClass(cls):
         from treatmentrx.feedback.audit import _with_pregnancy
 
-        orchestrator = TreatmentRxOrchestrator()
+        orchestrator = TreatmentRxOrchestrator.legacy_ra()
         cls.recommendations = []
         # The same patients with a contraindication injected, because a removed
         # arm is the only way to exercise the safety half of these rules.
@@ -176,30 +176,19 @@ class CardConsistencyTests(unittest.TestCase):
                 ):
                     self.assertNotIn(declining, card)
 
-    def test_the_unexcluded_arms_still_reach_a_recommendation_card(self):
-        """Suppressing the block would have been the wrong fix.
-
-        The information is right and only the framing was wrong, so the arms the
-        data cannot rule out must still be named beside a recommendation —
-        hiding them makes the card more confident than the evidence.
-        """
+    def test_recommend_requires_a_singleton_candidate_set(self):
+        """A named winner must exclude every alternative, not just the closest."""
         shown = 0
         for recommendation in self.recommendations:
             if recommendation.status is not RecommendationStatus.RECOMMEND:
                 continue
-            others = [
-                arm for arm in recommendation.audit_event["candidate_arms"]
-                if arm != recommendation.recommended_arm
-            ]
-            if not others:
-                continue
             shown += 1
-            card = recommendation.clinician_card
             with self.subTest(patient=recommendation.patient_hash):
-                self.assertIn("Not excluded:", card)
-                for arm in others:
-                    self.assertIn(arm, card.split("Not excluded:", 1)[1])
-        self.assertTrue(shown, "no recommended patient had an unexcluded alternative")
+                self.assertEqual(
+                    recommendation.audit_event["candidate_arms"],
+                    [recommendation.recommended_arm],
+                )
+        self.assertTrue(shown, "expected a separated patient in the fixture")
 
     def test_a_declined_patient_is_given_something_to_act_on(self):
         declined = [
@@ -208,7 +197,10 @@ class CardConsistencyTests(unittest.TestCase):
         self.assertTrue(declined)
         for recommendation in declined:
             with self.subTest(patient=recommendation.patient_hash):
-                self.assertIn("Cannot separate:", recommendation.clinician_card)
+                self.assertTrue(
+                    "Cannot separate:" in recommendation.clinician_card
+                    or "Minimum benefit not established:" in recommendation.clinician_card
+                )
                 self.assertIn("not a recommendation", recommendation.clinician_card)
 
     def test_the_audit_event_carries_the_set_and_its_intervals(self):

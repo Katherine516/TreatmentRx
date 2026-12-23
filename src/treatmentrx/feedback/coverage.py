@@ -1,5 +1,11 @@
 """Do the confidence intervals actually cover?
 
+Historical benchmark scope: the figures below concern fixed profiles and
+selected contrasts, not full-pipeline all-pair coverage. Nonterminal references
+use certainty-equivalent mean transitions and retention-weighted continuation;
+they are not exact stochastic optimal values. See feedback.target_alignment for
+separate immediate, retained, and complete-followup reference diagnostics.
+
 Everything else this system reports about uncertainty — the standard errors, the
 equipoise rule, the bootstrap — rests on one unverified claim: that a nominal 95%
 interval contains the true contrast 95% of the time. Nothing so far tests it. A
@@ -197,7 +203,11 @@ def reported_scale_contrast(
     stage_index: int,
     n_stages: int,
 ) -> float:
-    """The true contrast on the scale the decision layer actually reports it.
+    """Legacy mean-path reference contrast on the reported decision scale.
+
+    This is a certainty-equivalent, retention-weighted sensitivity reference,
+    not an exact stochastic optimal contrast. The historical numerical examples
+    below do not establish full-pipeline coverage or target compatibility.
 
     `QLearningModel.sandwich_contrast` divides the value-to-go contrast by the
     number of remaining stages, so that its numbers sit on the same
@@ -252,6 +262,12 @@ class CoverageResult:
     contrast: str = ""
     # Per-patient results, when this row pools a grid sweep.
     per_patient: tuple[CoverageResult, ...] = field(default=())
+    replicate_coverage: tuple[float, ...] = ()
+    replicate_family_coverage: tuple[bool, ...] = ()
+
+    @property
+    def independent_replications(self) -> int:
+        return len(self.replicate_coverage) if self.replicate_coverage else self.replications
 
     @property
     def coverage(self) -> float:
@@ -260,6 +276,12 @@ class CoverageResult:
     @property
     def monte_carlo_error(self) -> float:
         """SE of the coverage estimate itself, so it is not over-read."""
+        if self.replicate_coverage:
+            n = len(self.replicate_coverage)
+            if n < 2:
+                return 0.0  # serialization reports unavailable instead
+            mean = sum(self.replicate_coverage) / n
+            return math.sqrt(sum((x - mean) ** 2 for x in self.replicate_coverage) / (n * (n - 1)))
         p = self.coverage
         return math.sqrt(p * (1.0 - p) / self.replications) if self.replications else 0.0
 
@@ -312,10 +334,13 @@ class CoverageResult:
     def as_dict(self) -> dict[str, object]:
         payload: dict[str, object] = {
             "method": self.method,
-            "replications": self.replications,
+            "replications": self.independent_replications,
+            "probe_evaluations": self.replications,
+            "coverage_scope": "fixed_probe_pointwise_not_serving_pipeline",
+            "mc_unit": "independently_generated_training_dataset",
             "nominal": NOMINAL,
             "coverage": round(self.coverage, 4),
-            "monte_carlo_error": round(self.monte_carlo_error, 4),
+            "monte_carlo_error": round(self.monte_carlo_error, 4) if self.independent_replications >= 2 else None,
             "mean_interval_width": round(self.mean_width, 4),
             "bias": round(self.bias, 4),
             "truth": round(self.truth, 4),
@@ -339,6 +364,9 @@ class CoverageResult:
             payload["worst_patient_se_to_sd_ratio"] = round(
                 min(result.se_to_sd_ratio for result in self.per_patient), 3
             )
+        if self.replicate_family_coverage:
+            payload["all_fixed_probes_covered_rate"] = sum(self.replicate_family_coverage) / len(self.replicate_family_coverage)
+            payload["family_scope"] = "fixed_probe_pairs_only_not_all_treatment_pairs"
         return payload
 
 
@@ -371,16 +399,19 @@ class _Tally:
         self.widths: list[float] = []
         self.estimates: list[float] = []
         self.errors: list[float] = []
+        self.coverage_events: list[bool] = []
 
     def record(self, contrast) -> None:
-        if contrast.lower <= self.truth <= contrast.upper:
+        covered = contrast.lower <= self.truth <= contrast.upper
+        self.coverage_events.append(covered)
+        if covered:
             self.covered += 1
         self.widths.append(contrast.upper - contrast.lower)
         self.estimates.append(contrast.difference)
         self.errors.append(contrast.standard_error)
 
     def result(self, method: str) -> CoverageResult:
-        return _result(
+        return replace(_result(
             method,
             len(self.estimates),
             self.covered,
@@ -390,7 +421,7 @@ class _Tally:
             self.truth,
             patient=self.patient,
             contrast=f"{self.arm} vs {self.comparator}",
-        )
+        ), replicate_coverage=tuple(float(x) for x in self.coverage_events))
 
 
 def sandwich_coverage(
@@ -430,6 +461,11 @@ def _pool(method: str, tallies: list[_Tally]) -> CoverageResult:
     ratios, so a patient whose contrast happens to be small cannot dominate it.
     Coverage pools as a plain count, which is what it is.
     """
+    if not tallies or not tallies[0].coverage_events:
+        raise ValueError("Coverage pooling requires nonempty aligned training replicates")
+    n_fits = len(tallies[0].coverage_events)
+    if any(len(tally.coverage_events) != n_fits for tally in tallies):
+        raise ValueError("Coverage probes must have aligned independent training replicates")
     per_patient = tuple(tally.result(method) for tally in tallies)
     covered = sum(tally.covered for tally in tallies)
     replications = sum(len(tally.estimates) for tally in tallies)
@@ -470,6 +506,10 @@ def _pool(method: str, tallies: list[_Tally]) -> CoverageResult:
         within_patient_sd=within_sd,
         patient=f"pooled over {len(tallies)} patients",
         per_patient=per_patient,
+        replicate_coverage=tuple(sum(t.coverage_events[r] for t in tallies) / len(tallies)
+                                 for r in range(n_fits)),
+        replicate_family_coverage=tuple(all(t.coverage_events[r] for t in tallies)
+                                        for r in range(n_fits)),
     )
 
 
@@ -1201,6 +1241,8 @@ def verdict(results: list[CoverageResult]) -> str:
 
 
 def _one_verdict(result: CoverageResult) -> list[str]:
+    if result.independent_replications < 2:
+        return [f"{result.method}: too few independent fits to estimate Monte Carlo error."]
     low = result.coverage < NOMINAL - 2 * result.monte_carlo_error
     high = result.coverage > NOMINAL + 2 * result.monte_carlo_error
     narrow = result.se_to_sd_ratio and result.se_to_sd_ratio < 0.95
@@ -1208,18 +1250,18 @@ def _one_verdict(result: CoverageResult) -> list[str]:
         return [
             f"{result.method}: {result.coverage:.0%} against a nominal {NOMINAL:.0%}; "
             f"reported SE is {result.se_to_sd_ratio:.2f}x the actual spread — "
-            f"intervals are too narrow"
+            f"coverage or SE/spread is low; bias and width require separate diagnosis"
             + (f", plus a bias of {result.bias:+.3f}" if abs(result.bias) > 0.01 else "")
             + "."
         ]
     if high:
         return [
             f"{result.method}: {result.coverage:.0%} against a nominal {NOMINAL:.0%} — "
-            "conservative; intervals are wider than they need to be."
+            "coverage is high in this experiment; this alone does not justify narrowing intervals."
         ]
     return [
         f"{result.method}: {result.coverage:.0%}, within Monte Carlo error of the "
-        f"nominal {NOMINAL:.0%}."
+        f"nominal {NOMINAL:.0%}; a descriptive comparison, not proof of calibration."
     ]
 
 

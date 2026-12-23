@@ -1,0 +1,335 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TreatmentRx Project Status</title>
+<style>
+:root{
+  --bg:#f7f7f5; --surface:#ffffff; --text:#1d1d1b; --muted:#5f5f5a; --line:#e2e1dc;
+  --accent:#2f5d8a; --accent-soft:#e6eef6;
+  --ok:#2e7d4f; --ok-soft:#e5f2ea; --warn:#9a6a10; --warn-soft:#f8efd9;
+  --bad:#a63d32; --bad-soft:#f6e3e0; --hold:#6b5a8e; --hold-soft:#ece8f3;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --bg:#161615; --surface:#1f1f1d; --text:#ecebe6; --muted:#a3a29b; --line:#34332f;
+    --accent:#8db6df; --accent-soft:#22303d;
+    --ok:#7cc79a; --ok-soft:#1d2e24; --warn:#e0b45e; --warn-soft:#33291a;
+    --bad:#e98a7f; --bad-soft:#3a2321; --hold:#b8a6dc; --hold-soft:#2b2636;
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#161615; --surface:#1f1f1d; --text:#ecebe6; --muted:#a3a29b; --line:#34332f;
+  --accent:#8db6df; --accent-soft:#22303d;
+  --ok:#7cc79a; --ok-soft:#1d2e24; --warn:#e0b45e; --warn-soft:#33291a;
+  --bad:#e98a7f; --bad-soft:#3a2321; --hold:#b8a6dc; --hold-soft:#2b2636;
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--text);
+  font:15px/1.55 -apple-system,BlinkMacSystemFont,"Segoe UI",Helvetica,Arial,sans-serif}
+main{max-width:980px;margin:0 auto;padding:32px 16px 64px}
+h1{font-size:26px;margin:0 0 4px;letter-spacing:-.01em}
+h2{font-size:18px;margin:40px 0 12px;padding-bottom:6px;border-bottom:1px solid var(--line)}
+h3{font-size:15px;margin:20px 0 8px}
+p{margin:6px 0}
+.sub{color:var(--muted);margin:0 0 18px}
+.note{color:var(--muted);font-size:13px}
+.banner{background:var(--warn-soft);color:var(--text);border-left:3px solid var(--warn);
+  padding:10px 14px;border-radius:6px;font-size:14px}
+.grid{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(210px,1fr))}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:8px;padding:12px 14px}
+.card .k{font-size:12px;color:var(--muted);text-transform:uppercase;letter-spacing:.04em}
+.card .v{font-size:17px;font-weight:600;margin-top:2px}
+.card p{font-size:13.5px;color:var(--muted)}
+.tag{display:inline-block;font-size:12px;font-weight:600;padding:1px 8px;border-radius:10px;white-space:nowrap}
+.ok{background:var(--ok-soft);color:var(--ok)} .warn{background:var(--warn-soft);color:var(--warn)}
+.bad{background:var(--bad-soft);color:var(--bad)} .hold{background:var(--hold-soft);color:var(--hold)}
+.info{background:var(--accent-soft);color:var(--accent)}
+.tbl{overflow-x:auto;background:var(--surface);border:1px solid var(--line);border-radius:8px}
+table{border-collapse:collapse;width:100%;font-size:13.5px}
+th,td{text-align:left;vertical-align:top;padding:8px 10px;border-bottom:1px solid var(--line)}
+th{font-size:12px;color:var(--muted);font-weight:600;text-transform:uppercase;letter-spacing:.03em;background:var(--bg)}
+tr:last-child td{border-bottom:none}
+td.n{white-space:nowrap}
+code{font:12.5px ui-monospace,SFMono-Regular,Menlo,monospace;background:var(--accent-soft);padding:1px 4px;border-radius:4px}
+.flow{display:flex;flex-wrap:wrap;gap:6px;align-items:stretch;margin:8px 0}
+.step{flex:1 1 120px;background:var(--surface);border:1px solid var(--line);border-top:3px solid var(--accent);
+  border-radius:6px;padding:8px 10px;font-size:13px}
+.step b{display:block;font-size:13px}
+.step span{color:var(--muted)}
+.two{display:grid;gap:16px;grid-template-columns:repeat(auto-fit,minmax(300px,1fr))}
+ol,ul{margin:6px 0;padding-left:22px} li{margin:4px 0}
+.plan li{margin:8px 0}
+.toc{display:flex;flex-wrap:wrap;gap:6px 14px;font-size:13.5px;margin:12px 0 0}
+.toc a{color:var(--accent);text-decoration:none}
+
+main{max-width:1080px}h1{font-size:clamp(30px,4vw,48px);letter-spacing:-.045em;line-height:1.12;margin-bottom:12px}
+h2{font-size:clamp(20px,3vw,28px);line-height:1.2;letter-spacing:-.025em;padding-bottom:10px}
+h3{font-size:17px}a{color:var(--accent)}a:focus-visible,summary:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+figure{margin:14px 0;padding:18px;background:var(--surface);border:1px solid var(--line);border-radius:10px}
+figcaption{font-size:18px;font-weight:650;line-height:1.3;margin-bottom:5px}
+.plotrow{display:grid;grid-template-columns:minmax(7em,1fr) 2fr 6ch;align-items:center;gap:10px;margin:.65em 0;font-size:14px}
+.track{height:11px;border-radius:2px;background:var(--accent-soft);overflow:hidden}.bar{height:100%;width:var(--w);background:var(--accent)}
+.num{font-variant-numeric:tabular-nums;text-align:right}.axis{font-size:12px;color:var(--muted)}
+.flow{align-items:stretch;gap:9px}.flow details{position:relative;flex:1 1 125px;min-width:0}.flow summary{height:100%;cursor:pointer;list-style:none}
+.flow summary::-webkit-details-marker{display:none}.flow summary:after{content:"＋";display:block;color:var(--accent);font-weight:bold;margin-top:6px}
+.flow details[open] summary:after{content:"−"}.flow details[open]{z-index:2}.bubble{position:absolute;top:100%;left:0;min-width:210px;max-width:260px;background:var(--surface);color:var(--text);box-shadow:0 6px 20px #0002;border:1px solid var(--accent);border-radius:6px;padding:12px;font-size:14px}
+.flow details:last-child .bubble{left:auto;right:0}.flow summary:hover{background:var(--accent-soft)}
+@media(max-width:700px){.two{grid-template-columns:1fr}.flow{display:grid;grid-template-columns:1fr 1fr}.flow summary{height:auto}.bubble{position:static;min-width:0;max-width:none}.plotrow{grid-template-columns:8em 1fr 6ch}.grid{grid-template-columns:repeat(auto-fit,minmax(155px,1fr))}}
+@media print{.flow{display:block}.flow details,.bubble{display:block;position:static;max-width:none;box-shadow:none}.flow details::details-content{display:block;content-visibility:visible}.toc{display:none}figure,tr{break-inside:avoid}}
+
+section[aria-labelledby="recommendations"]{margin:20px 0 32px;padding:clamp(16px,3vw,32px);background:var(--surface);border:1px solid var(--line);border-top:6px solid var(--accent);border-radius:10px}
+#recommendations{font-size:clamp(26px,4vw,38px);margin:0 0 10px;color:var(--accent);border:0}
+.rec-index{display:flex;flex-wrap:wrap;gap:6px 20px;list-style-position:inside;padding:0;margin:0 0 16px;color:var(--accent)}
+.rec-index li{margin:0}.rec-index a{font-weight:600}
+.toc{align-items:center}.toc .rec-link{font-weight:700;background:var(--accent);color:var(--surface);padding:6px 12px;border-radius:5px}
+section[aria-labelledby="recommendations"] h3{border-top:1px solid var(--line);padding-top:14px;scroll-margin-top:12px}
+</style>
+</head>
+<body>
+<main>
+
+<h1>TreatmentRx: project status</h1>
+<p class="sub">Status as of 2026-11-18. Branch <code>review/next-steps-20261008</code>, last commit <code>f42a7ae</code>. Covers the main TreatmentRx package and the <code>breast_patient_agent</code> sub-project.</p>
+<p class="banner"><b>This is research scaffolding, not a medical device.</b> Every world is fictional, and no output is clinical evidence. Breast cancer is the only target and its workflow is registered closed. RA is a legacy reference only.</p>
+<nav class="toc">
+  <a class="rec-link" href="#recommendations">Research recommendations ↓</a>
+  <a href="#glance">At a glance</a><a href="#arch">TreatmentRx architecture</a><a href="#pa">Patient-agent sub-project</a>
+  <a href="#loop">Agent loop</a><a href="#results">Results by track</a><a href="#pathology">Pathology image pilot</a><a href="#blocked">Open decisions</a><a href="#plan">Plan</a><a href="#limits">Limits</a>
+</nav>
+
+<section aria-labelledby="recommendations">
+<h2 id="recommendations">Research recommendations</h2>
+<ol class="rec-index" aria-label="Five research recommendations"><li><a href="#rec-comparator">Choose the comparator</a></li><li><a href="#rec-benefit">Locate lost benefit</a></li><li><a href="#rec-persona">Measure persona value</a></li><li><a href="#rec-abstention">Test confident errors</a></li><li><a href="#rec-slides">Validate pathology review</a></li></ol>
+<p><strong>When does TreatmentRx have enough evidence to change usual care, and when should it abstain?</strong> This proposed research question connects patient differences, policy learning, uncertainty and clinician behavior. In S1 the ensemble beat the best single learner in only 3 of 20 training cohorts at each sample size. Yet the assisted system improved average synthetic B24 over usual care by 0.0074 at N = 1,000 and 0.0209 at N = 4,000. The clinician’s fallback and the agent’s ability to abstain are part of that second comparison. <a href="../breast_patient_agent/docs/BREAST_PATIENT_AGENT_INTERACTION_ARCHITECTURE_20261114.md">Loop replication, section 7</a>.</p>
+
+<h3 id="rec-comparator">1. Agree on the comparator before the next run</h3>
+<p>Use a single learner chosen by cross-validation on the same training data as the proposed primary comparator for the ensemble. This represents a choice a researcher could actually make. Also report the simple rule and the best single learner identified in hindsight. Evaluate the full assisted system separately against usual care.</p>
+<p>Ask the professor to decide which comparison supports the primary claim, which worlds require superiority, and what average loss is tolerable elsewhere. The proposed margin of 0.01 needs a rationale in synthetic benefit units. Record those decisions before testing on fresh seeds because the proposed comparator was discussed after seeing the earlier results. <a href="PROFESSOR_EMAIL_DECISIONS_20261113.md">Professor decision draft</a> · <a href="https://pubmed.ncbi.nlm.nih.gov/30652356/">Morris et al., ADEMP framework for simulation studies</a>.</p>
+
+<h3 id="rec-benefit">2. Locate the lost benefit before expanding the learner library</h3>
+<p>In W1 the fixed protocol scored 0.490, the simple adaptive rule scored 0.531, and the best policy using the available observations scored 0.535. Even perfect learning could gain only about 0.004 over the simple rule in this world. A larger algorithm comparison has limited scope to improve that outcome.</p>
+<p>Plot five policy values for each world on its own outcome scale: fixed protocol, simple rule, learned policy, best policy using visible information, and an oracle with access to hidden traits. The gap from learned to observable best measures room for better learning. The gap from observable best to oracle measures the potential value of additional information. Finish the independent scoring audit on frozen policies to determine how much of the learning gap comes from selecting weights with noisy scores before committing to loss-fitted stacking (LS-11). <a href="../breast_patient_agent/docs/BREAST_PATIENT_AGENT_SIMULATION_PLAN_20261023.md">W1 results, section 10</a> · <a href="TERMINAL_SCORE_AUDIT_RESULTS_20261023.md">Fixed-policy score audit</a>.</p>
+
+<h3 id="rec-persona">3. Measure what patient characteristics add to an observed history</h3>
+<p>Hiding fitness in W4 reduced the best attainable value by about 0.0003. Activity and symptom history may already reveal much of what fitness tells the policy. Test that explanation with the same synthetic patients, treatment mechanisms and random events under three information conditions: history alone, history plus measured constitution, and history plus constitution measured with error.</p>
+<p>Repeat the comparison with sparse and frequent clinical observations, defined before the experiment. Report how often the treatment changes, the mean benefit or loss from those changes, and which patient groups lose value. This makes a small persona effect interpretable: the report can show which other observations were already sufficient for the decision. <a href="../breast_patient_agent/docs/BREAST_PATIENT_AGENT_SIMULATION_PLAN_20261023.md">Patient characteristics and hidden-fitness findings, sections 3A and 10</a>.</p>
+
+<h3 id="rec-abstention">4. Test confident errors in small training cohorts</h3>
+<p>In the interval screen, ordinary bootstrap lowered the pooled share with material expected loss from 0.79% to 0.26%, but harm appeared in only 6 of 80 cohorts. Confirm the decision at N = 300 and 500 with fresh seeds and prespecified criteria. Track recommendation frequency, loss per wrong recommendation, the population share with expected B24 loss of at least 0.01, and the worst cohort.</p>
+<p>On the same cases, compare usual care throughout, execution of every feasible model-preferred action under the common safety rules, and the assisted system. To isolate the cost and benefit of abstention, also compare two assisted policies with the same clinician acceptance and fallback rules, changing only whether the agent can abstain. <a href="../breast_patient_agent/docs/BREAST_PATIENT_AGENT_INTERACTION_ARCHITECTURE_20261114.md">Interval selection and confirmation priorities, section 7b</a>.</p>
+
+<h3 id="rec-slides">5. Give pathology imaging one complete first task</h3>
+<p>Start with residual invasive carcinoma in surgical tissue after neoadjuvant treatment. Have a breast pathologist verify access to matched slides, specimen sites, signed pathology reports and report-release times. Compare the usual signed-report workflow with pathologist review aided by a model overlay on the same eligible cases.</p>
+<p>Measure missed small foci, indeterminate findings, review time and downstream changes in simulated postoperative decisions. When both workflows deliver the same reviewed finding at the same time, the replay should yield the same action under otherwise identical conditions. Faster review could still justify the imaging component. Use specimen and label availability to decide whether to invest in annotation and model training. <a href="#pathology">Pathology pilot, specimen requirements and validation plan</a>.</p>
+
+<p class="banner"><strong>Priority for the professor meeting.</strong> Settle the primary comparator first. It determines the claim the paper can support. In parallel, the team can assemble the policy-value comparison from existing results and check pathology data feasibility with a clinical collaborator.</p>
+</section>
+
+<h2 id="glance">At a glance</h2>
+<div class="grid">
+  <div class="card"><div class="k">Clinical gates</div><div class="v"><span class="tag bad">All closed</span></div>
+    <p>Breast is registered closed, so a breast record is refused and nothing is scored.</p></div>
+  <div class="card"><div class="k">Professor's gate</div><div class="v"><span class="tag bad">Not met</span></div>
+    <p>A learner combination beats the best single learner only where learners are complementary.</p></div>
+  <div class="card"><div class="k">Main bottleneck</div><div class="v"><span class="tag warn">Noisy scoring</span></div>
+    <p>Cross-validated value scores overstate gains, and selection rewards that noise.</p></div>
+  <div class="card"><div class="k">Waiting on people</div><div class="v"><span class="tag hold">Professor, oncologist</span></div>
+    <p>Three decisions await professor input. Public evidence is available. A clinical partner and access to linked treatment histories are pending.</p></div>
+  <div class="card"><div class="k">Tests</div><div class="v"><span class="tag ok">1,613 + 77</span></div>
+    <p>Test inventory across the main package and patient sub-project. Core code runs on Python 3.9 with the standard library.</p></div>
+  <div class="card"><div class="k">Newest result</div><div class="v"><span class="tag info">Interval change</span></div>
+    <p>The patient-agent research loop’s default interval is now the ordinary bootstrap (Section 7b, 2026-11-17).</p></div>
+</div>
+
+<h2 id="arch">TreatmentRx architecture</h2>
+<p>One package with six layers, in one direction. The orchestrator only sequences them, and <code>service.py</code> is HTTP transport only.</p>
+<p class="note">Hover for detail, or select a node to keep its explanation open.</p>
+<div class="flow">
+  <details><summary class="step"><b>1 Data</b><span>FHIR subset → <code>PatientState</code>; units and contract checked</span></summary><div class="bubble">Check timestamps, units and missing required fields. The policy can use only results available by the decision time.</div></details>
+  <details><summary class="step"><b>2 Estimation</b><span>Q-learning / dWOLS ensemble → <code>RegimeEstimate[]</code></span></summary><div class="bubble">Each estimator assigns an expected long-term outcome to each feasible action. At early stages this depends on the assumed future policy.</div></details>
+  <details><summary class="step"><b>3 Decision</b><span>Simultaneous candidate set, 1.25× guard → <code>Decision</code></span></summary><div class="bubble">Compare the leading action with every alternative. The lower bound must also exceed the minimum worthwhile benefit. The 1.25× widening applies to designated interval methods.</div></details>
+  <details><summary class="step"><b>4 Safety</b><span>Hard rules → <code>SafeDecision</code></span></summary><div class="bubble">A hard exclusion can block a modeled action. Safety rules and clinical eligibility need review for each intended population.</div></details>
+  <details><summary class="step"><b>5 Agent</b><span>Deterministic card → <code>Recommendation</code></span></summary><div class="bubble">The card reports the decision status and its reasons. Its text comes from the structured result.</div></details>
+  <details><summary class="step"><b>6 Feedback</b><span>Audit store → <code>FeedbackReceipt</code></span></summary><div class="bubble">Store the decision and its inputs so a reviewer can reconstruct what the agent knew at the visit.</div></details>
+</div>
+<div class="two">
+  <div>
+    <h3>Serving rule</h3>
+    <ul>
+      <li>RECOMMEND needs a single-arm simultaneous candidate set and a lower bound above the care-goal threshold. Otherwise the agent returns EQUIPOISE, REVIEW or BLOCKED.</li>
+      <li><code>Q-Pooled</code> and <code>dWOLS-Shared</code> are averaged only at the final visit. Before it, <code>Q-Pooled</code> decides alone.</li>
+      <li>Served intervals undercover at stage 1, because the blip basis cannot represent current ALT.</li>
+    </ul>
+  </div>
+  <div>
+    <h3>Hard constraints</h3>
+    <ul>
+      <li>Python 3.9 and zero dependencies. The only exception is numpy/sklearn, lazily imported in the terminal research modules.</li>
+      <li>Deterministic: the cohort is seeded, so the same commit gives the same recommendation.</li>
+      <li>Long studies run on python 3.9 or 3.11, detached, from a frozen commit. Completed artifacts are immutable.</li>
+      <li>89 recorded invariants, indexed in <code>CLAUDE.md</code>.</li>
+    </ul>
+  </div>
+</div>
+<h3>Disease registry</h3>
+<div class="tbl"><table>
+  <tr><th>Disease</th><th>State</th><th>What is missing</th></tr>
+  <tr><td>Breast cancer (only target)</td><td><span class="tag bad">Closed</span></td><td>12 clinical choices, 3 reviewer records, an eligible longitudinal cohort, and any workflow implementation. The one-decision breast fixture is degenerate (compared policies agreed in 78 of 80 simulated datasets).</td></tr>
+  <tr><td>RA (legacy)</td><td><span class="tag hold">Reference only</span></td><td>Reachable only through <code>legacy_ra()</code> or <code>serve --legacy-ra</code>. Six open clinical decisions.</td></tr>
+</table></div>
+
+<p>The main registry’s provisional breast question concerns a metastatic line transition. The patient-agent project below studies a separate, non-metastatic pathway. Registry approval requires defined patient eligibility, actions, outcomes and data support, plus review by an oncologist, a biostatistician and a data custodian.</p>
+<h2 id="pa">Patient-agent sub-project (<code>breast_patient_agent/</code>)</h2>
+<p>Fictional breast cancer patients who differ in constitution and lifestyle. From TreatmentRx it imports only the seeded streams and linear algebra. TreatmentRx imports nothing from it.</p>
+<div class="tbl"><table>
+  <tr><th>Part</th><th>What it is</th><th>Status</th></tr>
+  <tr><td>Two-decision worlds W0–W4</td><td>Persona and hidden traits; exact policy values; best same-information policy and an oracle</td><td><span class="tag ok">Built</span> The simple rule already captures about 90% of the gain.</td></tr>
+  <tr><td>Headroom worlds H1, H4</td><td>Declared escalation benefit and harm</td><td><span class="tag bad">Missed targets</span> Final round met 0 of 4 targets, so they are not used for the gate.</td></tr>
+  <tr><td>Four-decision worlds S0, S1, S4</td><td>The professor's design: decisions at months 0, 6, 12 and 18; a finite underlying B24 score with continuous measurement noise. Expected policy value is computed exactly</td><td><span class="tag warn">Draft</span> The engine passes its checks; the headroom targets were not met in 3 rounds.</td></tr>
+  <tr><td>Learning from data</td><td>Two logging clinicians; a ridge backward Q-learner</td><td><span class="tag ok">Built</span> At N = 1,000 it rarely beats the simple rule.</td></tr>
+  <tr><td>Real-data evidence, Tier 1</td><td>METABRIC plus the posted results of KATHERINE and EA1131; evidence matrix</td><td><span class="tag ok">Downloaded</span> Phase A searches are done. Nothing is a simulator parameter yet.</td></tr>
+  <tr><td>Calibrated worlds K and C</td><td>HER2+ residual disease (KATHERINE) and TNBC (CREATE-X), with in-silico replication planned for each trial</td><td><span class="tag hold">Proposed</span> Phases B–F have not started; this needs an oncologist.</td></tr>
+  <tr><td><code>agent_loop</code></td><td>The closed loop between the TreatmentRx agent and patient agents</td><td><span class="tag ok">Built</span> Replicated, with intervals tested (see below).</td></tr>
+</table></div>
+
+<figure><figcaption>How much of the available gain does the simple rule capture?</figcaption><div class="axis">W1 · Mean R24 gain over the fixed protocol · scale 0 to +0.050</div><div class="plotrow"><span>Fixed protocol</span><div class="track" aria-hidden="true"><div class="bar" style="--w:0.0000%"></div></div><strong class="num">0.000</strong></div><div class="plotrow"><span>Simple rule</span><div class="track" aria-hidden="true"><div class="bar" style="--w:82.0000%"></div></div><strong class="num">+0.041</strong></div><div class="plotrow"><span>Observable optimum</span><div class="track" aria-hidden="true"><div class="bar" style="--w:90.0000%"></div></div><strong class="num">+0.045</strong></div><p class="note">The absolute scores are 0.490, 0.531 and 0.535. The simple rule captures about 91% of the available improvement. R24 combines event-free status and function at 24 months. The observable optimum uses only information available at each visit.</p></figure>
+<h2 id="loop">Agent loop: architecture and workflow</h2>
+<div class="two">
+  <div>
+    <h3>Actors</h3>
+    <ul>
+      <li><b>Patient agent:</b> holds the hidden truth and responds to the treatment it receives.</li>
+      <li><b>Clinician:</b> usual care, or assisted care that accepts a RECOMMEND with probability 0.9. Every order carries its exact propensity.</li>
+      <li><b>TreatmentRx agent:</b> sees protocol messages only. Its Layer 3 is TreatmentRx's own <code>DecisionLayer</code>.</li>
+      <li><b>Evaluator:</b> the only part that sees truth. It values any policy or the whole system exactly, and nothing it computes flows back.</li>
+    </ul>
+    <p class="note">Protocol v1 has four messages: Observation → Recommendation → Order → Outcome. Hidden fields are rejected at intake. Patients share random numbers by patient, visit and event, so twins differ only in what was decided.</p>
+  </div>
+  <div>
+    <h3>Agent layers in the loop</h3>
+    <ul>
+      <li><b>L2:</b> a library of 4 learners (markov, history, persona, tabular), combined with weights chosen by cross-validation from 35 weightings.</li>
+      <li><b>Interval:</b> the ordinary bootstrap over trajectories, 100 draws. The sandwich and HC3 are options.</li>
+      <li><b>L3:</b> unchanged TreatmentRx rule. <b>L4:</b> declared hard rules. <b>L5:</b> a one-line card. <b>L6:</b> a feedback store.</li>
+    </ul>
+  </div>
+</div>
+<h3>Workflow</h3>
+<div class="flow">
+  <details><summary class="step"><b>P1 Retrospective</b><span>N = 1,000 under usual care</span></summary><div class="bubble">Usual care generates observed histories and outcomes. Each order records the probability that the clinician would choose that action.</div></details>
+  <details><summary class="step"><b>P2 Development</b><span>Fit and combine; the gate is valued exactly</span></summary><div class="bubble">Fit the four learners and select weights from observed records. An independent evaluator compares the resulting policy with each single learner using simulator truth.</div></details>
+  <details><summary class="step"><b>P3 Silent</b><span>N = 2,000; the agent's advice is shown to no one</span></summary><div class="bubble">Usual care treats the patients. Shadow recommendations show how often the agent would speak and where clinicians and the agent disagree.</div></details>
+  <details><summary class="step"><b>P4 In-silico trial</b><span>N = 2,000, 1:1, with a usual-care twin for each assisted patient</span></summary><div class="bubble">Randomize patients to assisted or usual care. Compare the observed trial estimate with the exact system effect and examine paired synthetic outcomes.</div></details>
+  <details><summary class="step"><b>P5 Learning rounds</b><span>Assisted care, then refit</span></summary><div class="bubble">Each new assisted cohort adds trajectories to the feedback store. Refit, then evaluate how decisions change across rounds.</div></details>
+</div>
+<h3>What the loop has shown (world S1)</h3>
+<div class="tbl"><table>
+  <tr><th>Study</th><th>Finding</th></tr>
+  <tr><td>First run (§6)</td><td>83,004 messages, and message passing matches the exact value. The gate failed in every round: CV picked the persona learner on a score of 0.682 when the true value was 0.587. The system still beat usual care (+0.008), because the decision rule abstained.</td></tr>
+  <tr><td>Replication (§7, 20 cohorts)</td><td>The gate passed in only 3 of 20 cohorts at both N = 1,000 and 4,000. System − usual care was +0.0074 and +0.0209, with no cohort below usual care. CV optimism was +0.031 and +0.010.</td></tr>
+  <tr><td>Small cohorts (§7)</td><td>3 of 41 cohorts at N = 300–500 fell below usual care. The worst cohort harmed a third of its patient classes by at least 0.01.</td></tr>
+  <tr><td>Interval honesty (§7a)</td><td>With its guard, the sandwich covers the learners' limit at 95–99% on average. The m-out-of-n bootstrap is not honest here. The sandwich stayed the default.</td></tr>
+  <tr><td>Where it speaks (§7b)</td><td>Where the agent recommends, coverage drops to 80% at N = 300: it is selecting on intervals that are too narrow. On a fresh seed, the ordinary bootstrap cut pooled harm from 0.79% to 0.26% with no loss of value, so it became the default. Harm appeared in only 6 of 80 cohorts, so this is a screen, not a confirmation.</td></tr>
+</table></div>
+
+<h3>Two comparisons in the same S1 cohorts</h3>
+<div class="tbl"><table><tr><th>Mean difference in synthetic B24</th><th>N = 1,000</th><th>N = 4,000</th></tr>
+<tr><td>Combination minus best single learner</td><td>−0.0142</td><td>−0.0017</td></tr>
+<tr><td>Assisted system minus usual care</td><td>+0.0074</td><td>+0.0209</td></tr></table></div>
+<p>Each column averages 20 independently trained cohorts. The model comparison evaluates which policy chooses better actions. The system comparison also includes abstention, the clinician’s acceptance probability and fallback care. In the first simulated trial the observed difference was +0.026 (95% interval −0.006 to +0.057), consistent with its exact system effect of +0.008.</p><figure><figcaption>How often did the interval choice lead to material loss?</figcaption><div class="axis">S1 · Pooled mean share across 80 cohorts · scale 0 to 1%</div><div class="plotrow"><span>Sandwich</span><div class="track" aria-hidden="true"><div class="bar" style="--w:79.0000%"></div></div><strong class="num">0.79%</strong></div><div class="plotrow"><span>HC3 sandwich</span><div class="track" aria-hidden="true"><div class="bar" style="--w:67.0000%"></div></div><strong class="num">0.67%</strong></div><div class="plotrow"><span>Ordinary bootstrap</span><div class="track" aria-hidden="true"><div class="bar" style="--w:26.0000%"></div></div><strong class="num">0.26%</strong></div><p class="note">Material loss means a patient class has an expected B24 at least 0.01 below usual care. Each class is weighted by its population share. The ordinary bootstrap reduced this share by 0.53 percentage points versus sandwich. The envelope interval missed the system-value criterion. Harm occurred in only six cohorts.</p></figure>
+<p>Section 7a assessed coverage of each learner’s large-sample target across decision positions. Section 7b also examined positions where the system actually recommended treatment and judged the interval by its decision consequences. Ordinary bootstrap coverage of the learner target was about 90–92%. Its new default applies only in this loop. Resampling holds the chosen weights and ridge penalties fixed.</p>
+<h2 id="results">Research tracks: TreatmentRx methods</h2>
+<div class="tbl"><table>
+  <tr><th>Track</th><th>Question</th><th>Result</th><th>State</th></tr>
+  <tr><td>Terminal selectors</td><td>Do ensembles, selection, cross-fitting or folds beat one learner?</td><td>No (2026-10-17 to 10-20). Gains appear only in the stage-specialist world.</td><td><span class="tag hold">Stopped</span></td></tr>
+  <tr><td>Headroom screen</td><td>Could Stack-11 beat the best learner?</td><td>Yes, by .022–.060, in 4 of 8 worlds.</td><td><span class="tag ok">Done</span></td></tr>
+  <tr><td>Learned Stack-11 weights</td><td>Do CV-learned weights beat every single learner?</td><td>Over 1,680 datasets, 4 of 8 hypotheses passed and the statistical gate failed. Against a CV-chosen learner (post hoc) the difference is −0.005 to +0.053.</td><td><span class="tag bad">Gate failed</span></td></tr>
+  <tr><td>Score audit</td><td>Is the shortfall score error or refitting?</td><td>Score error. The CV gain error is 0.010–0.104; independent scoring is accurate to 0.003–0.007.</td><td><span class="tag ok">Done 10-25</span></td></tr>
+  <tr><td>Loss-fitted stacking (LS-11)</td><td>Fit the weights to a smooth contrast loss instead of choosing by CV value</td><td>Protocol drafted 2026-11-16; no code yet.</td><td><span class="tag hold">Waits on Decision 1</span></td></tr>
+  <tr><td>Stage sharing</td><td>When does sharing a contrast across stages pay?</td><td>The crossover moves with N. A 4,540-dataset confirmation is frozen. The simulator was found to share immediate effects, not Q-contrasts.</td><td><span class="tag hold">Not launched</span></td></tr>
+  <tr><td>Coverage and inference</td><td>Are served intervals honest?</td><td>Stage 1 undercovers. Frozen-policy inference is qualified at every stage at N = 800.</td><td><span class="tag warn">Known gap</span></td></tr>
+</table></div>
+
+<h2 id="pathology">Breast pathology images in treatment research</h2>
+<p><span class="tag hold">Proposed pilot</span> Start with a single question after neoadjuvant therapy and surgery. Can a pathologist use a slide overlay to identify residual invasive carcinoma, and can TreatmentRx carry the reviewed finding into a simulated postoperative decision at the correct time?</p>
+<h3>From specimen to decision-time evidence</h3>
+<div class="flow"><details><summary class="step"><b>Specimen</b><span>Link the slide to a visit</span></summary><div class="bubble">Record pseudonymous patient, specimen and slide IDs, breast or node site, biopsy or resection, collection date, stain, scanner, pixel scale and report release time. Group all slides from one patient.</div></details><details><summary class="step"><b>Slide quality</b><span>Screen for artifacts</span></summary><div class="bubble">Check tissue coverage, focus, folds, pen marks, staining and scale. Flag unusable slides for rescan or manual review. Preserve the reason and affected regions.</div></details><details><summary class="step"><b>Morphology</b><span>Mark candidate invasive tumor</span></summary><div class="bubble">Tile the H&amp;E whole slide at calibrated magnification and reconstruct a slide-level overlay. Retain tissue context. Label invasive carcinoma, in-situ disease, benign tissue, treatment bed and uncertain regions separately.</div></details><details><summary class="step"><b>Pathology review</b><span>Sign out the finding</span></summary><div class="bubble">A breast pathologist inspects the source slides, additional sections and reports, adjudicates disagreement and records specimen-level residual invasive disease as present, absent or indeterminate.</div></details><details><summary class="step"><b>TreatmentRx</b><span>Build an observation</span></summary><div class="bubble">Pass the reviewed result, specimen site, source report, review status and release time through a proposed research adapter. Keep the model score and overlay available for audit.</div></details><details><summary class="step"><b>Policy replay</b><span>Compare feasible actions</span></summary><div class="bubble">Combine the observation with reviewed biomarkers, stage, prior treatment, toxicity, patient goals and action eligibility. Compare standard versus escalated care only in the declared research world. Missing decision-critical evidence routes the case to REVIEW.</div></details></div>
+<h3>What each image can contribute</h3><div class="tbl"><table>
+<tr><th>Input</th><th>Recognition task</th><th>Decision context and limits</th></tr>
+<tr><td>Isolated cells or cytology fields</td><td>Explore cell detection, nuclear features and image quality against expert annotations.</td><td>These fields lack the tissue architecture and sampling needed to establish invasion or specimen-wide residual burden. Keep this track exploratory.</td></tr>
+<tr><td>H&amp;E tissue sections</td><td>Localize invasive tumor in its tissue context. On a post-treatment resection, distinguish viable invasive tumor from tumor bed, in-situ disease and benign tissue.</td><td>A negative patch cannot establish complete response. A specimen conclusion requires appropriate sampling and review of breast and relevant node findings. A baseline core biopsy cannot supply a postoperative residual-disease label.</td></tr>
+<tr><td>Immunohistochemistry and ISH</td><td>Link validated ER, PR and HER2 assay reports to the correct invasive specimen. Candidate stain quantification would require a separate validation.</td><td>Use signed receptor results. Equivocal HER2 IHC 2+ requires resolution according to the testing algorithm. Preserve the unresolved state. H&amp;E morphology alone cannot supply an actionable receptor result.</td></tr></table></div>
+<p>Clinical grounding comes from the <a href="https://www.cancer.gov/types/breast/diagnosis/breast-cancer-biomarker-tests">NCI biomarker overview</a>, <a href="https://documents.cap.org/documents/her2_breast_update_algorithms_2023.pdf">ASCO/CAP HER2 testing algorithm</a> and <a href="https://www.cancer.gov/types/breast/hp/breast-treatment-pdq">NCI treatment evidence review</a>.</p>
+<h3>A worked research case</h3><p>A baseline biopsy has a signed HER2-positive result. After preoperative treatment, an H&amp;E model flags a small focus in the surgical specimen. Until pathology signs out the finding, the postoperative residual-disease field stays pending. Once confirmed, a research adapter records <code>residual_invasive = present</code> with its site and availability time. An eligible K-world policy can now evaluate the prespecified postoperative contrast. Earlier decisions cannot see this result. If slide and signed report disagree, route the discrepancy to a reviewer. The model confidence measures uncertainty about the image finding, not the benefit of changing treatment.</p>
+<h3>Data, evaluation and deliverables</h3><ol class="plan">
+<li><b>Audit feasibility.</b> Request de-identified post-treatment breast resection slides, corresponding signed pathology and biomarker reports, prior therapy, visit times and, where applicable, nodal findings. Have a breast pathologist and oncologist define eligibility and adjudication. Confirm permitted use and remove identifiers from slide labels and metadata. Public <a href="https://www.cancerimagingarchive.net/collection/her2-tumor-rois/">HER2 tumor-region annotations</a> can exercise the localization pipeline on pretreatment biopsies. Audit <a href="https://www.cancerimagingarchive.net/collection/cmb-brca/">CMB-BRCA</a> for specimen timing and linkage. Neither listing establishes a matched postoperative validation cohort.</li>
+<li><b>Validate the measurement.</b> Keep all tiles, serial sections and visits for a patient in one split. Reserve a separate site or time period before model selection. Compare overlays with adjudicated region annotations (Dice) and reviewed specimen calls with independent reference pathology (sensitivity, specificity, indeterminate rate and confidence intervals). Report missed small foci, scanner and stain effects, and reviewer disagreement. Agree on tolerable miss rates and review workload before opening the test set.</li>
+<li><b>Replay the decision.</b> In silent research mode compare the current signed-report workflow with the image-assisted review workflow on the same eligible cases. Measure when a result becomes available, how often the action or REVIEW status changes, and whether changes agree with blinded clinical adjudication. Report false escalations and missed escalations separately. If both workflows produce the same timely observation, expect the same action.</li>
+<li><b>Decide whether to advance.</b> The first deliverable is a reviewed observation, overlay and decision audit. Estimating treatment benefit requires appropriate comparative evidence, actual exposure, dated outcomes and independent validation. If linked specimens or reliable labels are unavailable, finish the technical localization study and defer treatment-policy claims.</li></ol>
+<h2 id="blocked">Open decisions</h2>
+<div class="tbl"><table>
+  <tr><th>Owner</th><th>Decision</th><th>Proposed answer</th></tr>
+  <tr><td>Professor (Decision 1)</td><td>What the gate compares against</td><td>A CV-chosen single learner: never worse by more than 0.01, and better where learners are complementary. Tested in one fresh prespecified run.</td></tr>
+  <tr><td>Professor (Decision 2)</td><td>How realistic the simulation should be</td><td>(a) Keep the simple benchmark for now; move to (b), an evidence table reviewed by an oncologist, once one is involved.</td></tr>
+  <tr><td>Professor (Decision 3)</td><td>The first step toward real data</td><td>Check the MSK-CHORD and GENIE BPC dictionaries for dated observations, actions and outcomes. Count eligible sequences using permitted patient-level tables or a custodian query. Identify a breast oncologist.</td></tr>
+  <tr><td>Oncologist and reviewers</td><td>Breast clinical choices and gates</td><td>Not started: 12 clinical choices and 3 reviewer records.</td></tr>
+  <tr><td>You</td><td>Sending the professor email</td><td>On hold. The draft is in <code>docs/PROFESSOR_EMAIL_DECISIONS_20261113.md</code>.</td></tr>
+</table></div>
+
+<h2 id="plan">Plan, in order</h2>
+<ol class="plan">
+  <li><b>Get the professor's three decisions.</b> They unblock the LS-11 freeze, the simulation scope and the first data step.</li>
+  <li><b>Method, after Decision 1:</b> freeze and run LS-11 against the agreed gate. Before that, finish the score-audit follow-ups: matched scoring roles and regularized FQE on fixed policies.</li>
+  <li><b>Agent loop:</b>
+    <ul>
+      <li>Confirm the interval choice at N ≤ 500 with more cohorts on a new seed.</li>
+      <li>Prespecify a fictional world where different learners have complementary strengths. Retain simple and null worlds as controls.</li>
+      <li>Use a less noisy combination score, such as FQE with the policy frozen.</li>
+      <li>Add Stack-11 as Layer 2 members.</li>
+    </ul></li>
+  <li><b>Breast:</b> involve an oncologist, review the Phase A evidence matrix, then build the calibrated K and C worlds (Phases B–F).</li>
+  <li><b>Pathology pilot.</b> Ask a breast pathologist and oncologist to review the postoperative question and specimen availability before investing in slide annotation. <a href="#pathology">Pilot design</a></li>
+<li><b>On hold:</b> the stage-sharing confirmation; it runs only if the professor wants it as a secondary study.</li>
+</ol>
+
+
+
+<h2 id="limits">What none of this establishes</h2>
+<ul>
+  <li>Any clinical efficacy or safety. All worlds and parameters are fictional, and the care-goal thresholds are placeholders.</li>
+  <li>General ensemble superiority. In W1 the simple rule nearly reaches the observable optimum. H and S development worlds missed the joint targets for a useful comparison.</li>
+  <li>Calibrated individual intervals. No interval carries the uncertainty of choosing the weights or penalties.</li>
+  <li>A system value under real clinicians. Acceptance and usual care are declared, not measured.</li>
+</ul>
+<h3>Project records</h3><ul><li><a href="RESEARCH_STATUS.md">Main research status</a></li><li><a href="PROFESSOR_EMAIL_DECISIONS_20261113.md">Professor decision draft</a></li><li><a href="TERMINAL_LOSS_STACK_PROTOCOL_20261116.md">Loss-fitted stacking protocol</a></li><li><a href="TERMINAL_SCORE_AUDIT_RESULTS_20261023.md">Score audit and recovery record</a></li><li><a href="../breast_patient_agent/docs/BREAST_PATIENT_AGENT_INTERACTION_ARCHITECTURE_20261114.md">Loop protocol and results, sections 6–7b</a></li><li><a href="../breast_patient_agent/docs/BREAST_PATIENT_AGENT_SIMULATION_PLAN_20261023.md">Patient simulation design</a></li><li><a href="../breast_patient_agent/docs/BREAST_PATIENT_AGENT_EVIDENCE_AND_DATA_PLAN_20261112.md">Clinical evidence and data plan</a></li></ul>
+
+</main>
+<script>
+const nodes = [...document.querySelectorAll('.flow details')];
+let pinned;
+function closeNodes(keep) {
+  for (const n of nodes) if (n !== keep) n.open = false;
+}
+for (const n of nodes) {
+  const summary = n.querySelector('summary');
+  n.addEventListener('pointerenter', e => {
+    if (e.pointerType === 'mouse' && !pinned) { closeNodes(n); n.open = true; }
+  });
+  n.addEventListener('pointerleave', () => { if (pinned !== n) n.open = false; });
+  summary.addEventListener('keydown', e => {
+    if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); if (!e.repeat) summary.click(); }
+  });
+  summary.addEventListener('click', e => {
+    e.preventDefault();
+    pinned = pinned === n ? null : n;
+    closeNodes(pinned);
+    if (pinned) pinned.open = true;
+  });
+}
+document.addEventListener('keydown', e => { if (e.key === 'Escape') { pinned = null; closeNodes(); } });
+document.addEventListener('click', e => { if (!e.target.closest('.flow details')) { pinned = null; closeNodes(); } });
+</script>
+</body>
+</html>

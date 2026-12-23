@@ -1,0 +1,502 @@
+{
+  "clinical_release": false,
+  "confirmatory": false,
+  "predictions": {
+    "T1": true,
+    "T2": false,
+    "T3": false,
+    "T4": true,
+    "T5": true,
+    "T6": true
+  },
+  "protocol": {
+    "alpha_per_pair": 0.0033333333333333335,
+    "blocks": {
+      "auxiliary_burden_shift": 204750091,
+      "auxiliary_followup": 204710091,
+      "auxiliary_response_slope": 204730091
+    },
+    "bootstrap_failure_rule": "any_failed_draw_makes_interval_unavailable",
+    "bootstrap_replicates": 40,
+    "calibration_slope_penalty": 0.1,
+    "clinical_release": false,
+    "cohort_size": 800,
+    "confirmatory": false,
+    "datasets": 40,
+    "integration_nodes": 64,
+    "methods": [
+      "integrated_retained_full",
+      "integrated_retained_aux_stage",
+      "integrated_retained_aux_calibrated",
+      "integrated_retained_aux_calibrated_slope"
+    ],
+    "normal_critical": 2.9351994688666982,
+    "observation_window_id": "synthetic_ra_next_decision_variable_intervals_v1",
+    "predictions": {
+      "T1_followup_cal_intercept_over_raw_stage1_probe_rmse_at_most": 0.5,
+      "T2_slope_cal_slope_over_cal_intercept_stage1_probe_rmse_at_most": 0.67,
+      "T2_slope_cal_slope_value_rmse_below_cal_intercept": true,
+      "T3_burden_calibrated_over_target_only_stage1_probe_rmse_at_least": 1.5,
+      "T4_slope_cal_slope_over_target_only_median_halfwidth_at_most": 0.9,
+      "T5_target_only_family_coverage_at_least_every_world": 0.94,
+      "T6_burden_target_only_minus_cal_intercept_coverage_at_least": 0.05
+    },
+    "primary_interval": "bootstrap_t",
+    "probe_responses": [
+      0.3,
+      0.5,
+      0.7,
+      0.9
+    ],
+    "probe_stages": [
+      0,
+      1
+    ],
+    "reference_protocol": {
+      "block": 204510091,
+      "panel_patients": 30,
+      "panel_seed": 204510092,
+      "policy_id": "q_snapshot:8c57327a69a50b1b8ff4ee2ec50761e846be7121e08cbbff731220a6039f25b9",
+      "policy_seed": 204510091,
+      "reference_draws": 32000
+    },
+    "resampling": "target_and_source_patients_resampled_independently",
+    "retention_probability_floor": 0.05,
+    "retention_stage_response_penalty": 0.1,
+    "scope": "auxiliary_retention_transport_no_selection",
+    "source_seed_offset": 3,
+    "source_size": 3200,
+    "stage": 1,
+    "t_critical": 3.126868707352969,
+    "version": "transport-calibration-v1",
+    "worlds": [
+      "auxiliary_followup",
+      "auxiliary_response_slope",
+      "auxiliary_burden_shift"
+    ]
+  },
+  "selected_model": null,
+  "worker_failures": [],
+  "worlds": {
+    "auxiliary_burden_shift": {
+      "candidates": {
+        "aux_cal_intercept": {
+          "dataset_signed_error_mcse": 0.00042669548440352445,
+          "datasets_with_point": 40,
+          "family_coverage_normal": {
+            "dataset_mcse": 0.025317077555563477,
+            "mean": 0.2516666666666666
+          },
+          "family_coverage_t": {
+            "dataset_mcse": 0.027580173212218125,
+            "mean": 0.3091666666666666
+          },
+          "intervals_available": 40,
+          "mean_signed_error": -0.0007905094588651382,
+          "median_halfwidth_t": 0.03863084092187316,
+          "probe_rmse": {
+            "0": 0.07161943977195342,
+            "1": 0.0752052381795596
+          },
+          "probe_signed_error": {
+            "0": -0.006551280046309827,
+            "1": -0.0036124909521017745
+          },
+          "value_rmse": 0.030114182473584144
+        },
+        "aux_cal_slope": {
+          "dataset_signed_error_mcse": 0.0004218500435336245,
+          "datasets_with_point": 40,
+          "family_coverage_normal": {
+            "dataset_mcse": 0.029366228156257248,
+            "mean": 0.2891666666666667
+          },
+          "family_coverage_t": {
+            "dataset_mcse": 0.03055050463303893,
+            "mean": 0.34333333333333327
+          },
+          "intervals_available": 40,
+          "mean_signed_error": -0.0005251007429698061,
+          "median_halfwidth_t": 0.040001496979820375,
+          "probe_rmse": {
+            "0": 0.07697878194923934,
+            "1": 0.07810037148530126
+          },
+          "probe_signed_error": {
+            "0": -0.012661251650025955,
+            "1": -0.00566103000821863
+          },
+          "value_rmse": 0.029853195861177444
+        },
+        "aux_raw": {
+          "dataset_signed_error_mcse": 0.0004719947470673595,
+          "datasets_with_point": 40,
+          "family_coverage_normal": {
+            "dataset_mcse": 0.024590303951619808,
+            "mean": 0.2658333333333333
+          },
+          "family_coverage_t": {
+            "dataset_mcse": 0.025401336977173467,
+            "mean": 0.31833333333333336
+          },
+          "intervals_available": 40,
+          "mean_signed_error": -0.001299035651341872,
+          "median_halfwidth_t": 0.04206749055923932,
+          "probe_rmse": {
+            "0": 0.09468884777511083,
+            "1": 0.09620792465720322
+          },
+          "probe_signed_error": {
+            "0": -0.043455081604604914,
+            "1": -0.044392354436305355
+          },
+          "value_rmse": 0.03467682927598954
+        },
+        "target_only": {
+          "dataset_signed_error_mcse": 0.0006282178273810401,
+          "datasets_with_point": 40,
+          "family_coverage_normal": {
+            "dataset_mcse": 0.009999999999999995,
+            "mean": 0.9566666666666664
+          },
+          "family_coverage_t": {
+            "dataset_mcse": 0.009152086306448586,
+            "mean": 0.97
+          },
+          "intervals_available": 40,
+          "mean_signed_error": 0.00010354560697685594,
+          "median_halfwidth_t": 0.055231275190983156,
+          "probe_rmse": {
+            "0": 0.08176285401450528,
+            "1": 0.0872211683413577
+          },
+          "probe_signed_error": {
+            "0": -0.006941187949799033,
+            "1": -0.005168169513170091
+          },
+          "value_rmse": 0.01856287184787223
+        }
+      },
+      "datasets_completed": 40,
+      "datasets_requested": 40,
+      "minimum_stage2_target_support": 62.5,
+      "paired": {
+        "aux_cal_intercept_over_aux_raw": {
+          "datasets": 40,
+          "probe_ratio_jackknife_se": 0.012978730484179198,
+          "stage1_probe_rmse_ratio": 0.781694839042849,
+          "value_ratio_jackknife_se": 0.00857900835711517,
+          "value_rmse_ratio": 0.8684237602552471
+        },
+        "aux_cal_intercept_over_target_only": {
+          "datasets": 40,
+          "probe_ratio_jackknife_se": 0.06309162951103053,
+          "stage1_probe_rmse_ratio": 0.8622360788063325,
+          "value_ratio_jackknife_se": 0.05664586873592056,
+          "value_rmse_ratio": 1.6222803626711415
+        },
+        "aux_cal_slope_over_aux_cal_intercept": {
+          "datasets": 40,
+          "probe_ratio_jackknife_se": 0.013181570181820593,
+          "stage1_probe_rmse_ratio": 1.0384964315760834,
+          "value_ratio_jackknife_se": 0.008775254303224626,
+          "value_rmse_ratio": 0.9913334319257852
+        },
+        "aux_cal_slope_over_target_only": {
+          "datasets": 40,
+          "probe_ratio_jackknife_se": 0.06560044943955005,
+          "stage1_probe_rmse_ratio": 0.8954290910165309,
+          "value_ratio_jackknife_se": 0.05677859398870089,
+          "value_rmse_ratio": 1.60822075947259
+        },
+        "aux_raw_over_target_only": {
+          "datasets": 40,
+          "probe_ratio_jackknife_se": 0.08795513800413153,
+          "stage1_probe_rmse_ratio": 1.1030341198901898,
+          "value_ratio_jackknife_se": 0.06432994764743513,
+          "value_rmse_ratio": 1.8680745932081828
+        }
+      }
+    },
+    "auxiliary_followup": {
+      "candidates": {
+        "aux_cal_intercept": {
+          "dataset_signed_error_mcse": 0.00046760544796982183,
+          "datasets_with_point": 40,
+          "family_coverage_normal": {
+            "dataset_mcse": 0.015858616790115288,
+            "mean": 0.9383333333333331
+          },
+          "family_coverage_t": {
+            "dataset_mcse": 0.013085299814107094,
+            "mean": 0.9566666666666664
+          },
+          "intervals_available": 40,
+          "mean_signed_error": 0.00016796592265717273,
+          "median_halfwidth_t": 0.0372076431510674,
+          "probe_rmse": {
+            "0": 0.033820226227135576,
+            "1": 0.03660787877620598
+          },
+          "probe_signed_error": {
+            "0": -0.0015600647482453551,
+            "1": -0.004069855765672274
+          },
+          "value_rmse": 0.012368672105768391
+        },
+        "aux_cal_slope": {
+          "dataset_signed_error_mcse": 0.0004700962147115928,
+          "datasets_with_point": 40,
+          "family_coverage_normal": {
+            "dataset_mcse": 0.014916672635246856,
+            "mean": 0.9433333333333331
+          },
+          "family_coverage_t": {
+            "dataset_mcse": 0.012718181346094128,
+            "mean": 0.9616666666666663
+          },
+          "intervals_available": 40,
+          "mean_signed_error": 0.0005523170708200954,
+          "median_halfwidth_t": 0.0385600321980855,
+          "probe_rmse": {
+            "0": 0.04242510409743795,
+            "1": 0.043822355692609366
+          },
+          "probe_signed_error": {
+            "0": -0.00487223348475011,
+            "1": -0.007719722070962575
+          },
+          "value_rmse": 0.012691554684536125
+        },
+        "aux_raw": {
+          "dataset_signed_error_mcse": 0.0005751837094564238,
+          "datasets_with_point": 40,
+          "family_coverage_normal": {
+            "dataset_mcse": 0.030933943038494654,
+            "mean": 0.6916666666666665
+          },
+          "family_coverage_t": {
+            "dataset_mcse": 0.027137601776859914,
+            "mean": 0.7491666666666668
+          },
+          "intervals_available": 40,
+          "mean_signed_error": -0.000553733950154787,
+          "median_halfwidth_t": 0.04474032319579574,
+          "probe_rmse": {
+            "0": 0.12181129552075332,
+            "1": 0.13099289652599122
+          },
+          "probe_signed_error": {
+            "0": -0.10364850888601601,
+            "1": -0.11276039956479526
+          },
+          "value_rmse": 0.019500380727915538
+        },
+        "target_only": {
+          "dataset_signed_error_mcse": 0.0008178644871929316,
+          "datasets_with_point": 40,
+          "family_coverage_normal": {
+            "dataset_mcse": 0.021232920067359894,
+            "mean": 0.9341666666666665
+          },
+          "family_coverage_t": {
+            "dataset_mcse": 0.01894238904056461,
+            "mean": 0.9525
+          },
+          "intervals_available": 40,
+          "mean_signed_error": 0.00013259877609425537,
+          "median_halfwidth_t": 0.05423626825382777,
+          "probe_rmse": {
+            "0": 0.07610351792229314,
+            "1": 0.0804133690687357
+          },
+          "probe_signed_error": {
+            "0": -0.010356797476520812,
+            "1": -0.008854358795311969
+          },
+          "value_rmse": 0.01921995587074369
+        }
+      },
+      "datasets_completed": 40,
+      "datasets_requested": 40,
+      "minimum_stage2_target_support": 65.5,
+      "paired": {
+        "aux_cal_intercept_over_aux_raw": {
+          "datasets": 40,
+          "probe_ratio_jackknife_se": 0.016441081164453572,
+          "stage1_probe_rmse_ratio": 0.2794646102732944,
+          "value_ratio_jackknife_se": 0.01657764477580657,
+          "value_rmse_ratio": 0.6342784932430684
+        },
+        "aux_cal_intercept_over_target_only": {
+          "datasets": 40,
+          "probe_ratio_jackknife_se": 0.04548107468384259,
+          "stage1_probe_rmse_ratio": 0.4552461761043061,
+          "value_ratio_jackknife_se": 0.021746627360628004,
+          "value_rmse_ratio": 0.6435328045989851
+        },
+        "aux_cal_slope_over_aux_cal_intercept": {
+          "datasets": 40,
+          "probe_ratio_jackknife_se": 0.06509849584792259,
+          "stage1_probe_rmse_ratio": 1.1970744319961102,
+          "value_ratio_jackknife_se": 0.011475882587547769,
+          "value_rmse_ratio": 1.0261048701110893
+        },
+        "aux_cal_slope_over_target_only": {
+          "datasets": 40,
+          "probe_ratio_jackknife_se": 0.0643547066352167,
+          "stage1_probe_rmse_ratio": 0.5449635576784635,
+          "value_ratio_jackknife_se": 0.023633374051801787,
+          "value_rmse_ratio": 0.6603321448752666
+        },
+        "aux_raw_over_target_only": {
+          "datasets": 40,
+          "probe_ratio_jackknife_se": 0.10402503866181823,
+          "stage1_probe_rmse_ratio": 1.6289940098644733,
+          "value_ratio_jackknife_se": 0.04365992085745908,
+          "value_rmse_ratio": 1.0145902966197062
+        }
+      }
+    },
+    "auxiliary_response_slope": {
+      "candidates": {
+        "aux_cal_intercept": {
+          "dataset_signed_error_mcse": 0.00043711668372237644,
+          "datasets_with_point": 40,
+          "family_coverage_normal": {
+            "dataset_mcse": 0.02375084343981417,
+            "mean": 0.8333333333333333
+          },
+          "family_coverage_t": {
+            "dataset_mcse": 0.02066168605548131,
+            "mean": 0.8874999999999998
+          },
+          "intervals_available": 40,
+          "mean_signed_error": 0.0032179420605850054,
+          "median_halfwidth_t": 0.04045442765623223,
+          "probe_rmse": {
+            "0": 0.07786072046246297,
+            "1": 0.0697551465849208
+          },
+          "probe_signed_error": {
+            "0": -0.030542030886778055,
+            "1": -0.015219820890150167
+          },
+          "value_rmse": 0.016163131622980217
+        },
+        "aux_cal_slope": {
+          "dataset_signed_error_mcse": 0.000484555502030937,
+          "datasets_with_point": 40,
+          "family_coverage_normal": {
+            "dataset_mcse": 0.01687054784573947,
+            "mean": 0.9199999999999997
+          },
+          "family_coverage_t": {
+            "dataset_mcse": 0.013670939502996374,
+            "mean": 0.9433333333333331
+          },
+          "intervals_available": 40,
+          "mean_signed_error": 0.0015777206408233622,
+          "median_halfwidth_t": 0.04117469630881028,
+          "probe_rmse": {
+            "0": 0.05500703214754197,
+            "1": 0.05314732103539754
+          },
+          "probe_signed_error": {
+            "0": -0.008219436697474413,
+            "1": 0.00103898525244656
+          },
+          "value_rmse": 0.014331433927241035
+        },
+        "aux_raw": {
+          "dataset_signed_error_mcse": 0.0004337996493806601,
+          "datasets_with_point": 40,
+          "family_coverage_normal": {
+            "dataset_mcse": 0.02426960100132535,
+            "mean": 0.8341666666666665
+          },
+          "family_coverage_t": {
+            "dataset_mcse": 0.021857721095987378,
+            "mean": 0.8774999999999998
+          },
+          "intervals_available": 40,
+          "mean_signed_error": 0.0031688005241741874,
+          "median_halfwidth_t": 0.039644374175412445,
+          "probe_rmse": {
+            "0": 0.061622594460488914,
+            "1": 0.06559691129015605
+          },
+          "probe_signed_error": {
+            "0": -0.011532548990565331,
+            "1": -0.00993488854523887
+          },
+          "value_rmse": 0.015702766618684767
+        },
+        "target_only": {
+          "dataset_signed_error_mcse": 0.0006791700803675537,
+          "datasets_with_point": 40,
+          "family_coverage_normal": {
+            "dataset_mcse": 0.018239854925199035,
+            "mean": 0.9216666666666665
+          },
+          "family_coverage_t": {
+            "dataset_mcse": 0.014660813711709816,
+            "mean": 0.9474999999999998
+          },
+          "intervals_available": 40,
+          "mean_signed_error": 0.0009772063523304226,
+          "median_halfwidth_t": 0.05464754010337041,
+          "probe_rmse": {
+            "0": 0.07537996395799822,
+            "1": 0.08223309744292238
+          },
+          "probe_signed_error": {
+            "0": -0.0043657765865245,
+            "1": -0.0019935542801798305
+          },
+          "value_rmse": 0.019430667826967184
+        }
+      },
+      "datasets_completed": 40,
+      "datasets_requested": 40,
+      "minimum_stage2_target_support": 62.0,
+      "paired": {
+        "aux_cal_intercept_over_aux_raw": {
+          "datasets": 40,
+          "probe_ratio_jackknife_se": 0.03368702392006995,
+          "stage1_probe_rmse_ratio": 1.0633907178399222,
+          "value_ratio_jackknife_se": 0.00982695551505063,
+          "value_rmse_ratio": 1.0293174454842693
+        },
+        "aux_cal_intercept_over_target_only": {
+          "datasets": 40,
+          "probe_ratio_jackknife_se": 0.060649653316510815,
+          "stage1_probe_rmse_ratio": 0.8482612081265369,
+          "value_ratio_jackknife_se": 0.037205939432482404,
+          "value_rmse_ratio": 0.831836134862433
+        },
+        "aux_cal_slope_over_aux_cal_intercept": {
+          "datasets": 40,
+          "probe_ratio_jackknife_se": 0.053079950550551036,
+          "stage1_probe_rmse_ratio": 0.7619125417605621,
+          "value_ratio_jackknife_se": 0.018128542437922165,
+          "value_rmse_ratio": 0.8866743315302263
+        },
+        "aux_cal_slope_over_target_only": {
+          "datasets": 40,
+          "probe_ratio_jackknife_se": 0.04896180595131225,
+          "stage1_probe_rmse_ratio": 0.646300853160575,
+          "value_ratio_jackknife_se": 0.03315409824634117,
+          "value_rmse_ratio": 0.7375677488218351
+        },
+        "aux_raw_over_target_only": {
+          "datasets": 40,
+          "probe_ratio_jackknife_se": 0.060584870420203094,
+          "stage1_probe_rmse_ratio": 0.7976947643944267,
+          "value_ratio_jackknife_se": 0.03519913240470791,
+          "value_rmse_ratio": 0.8081434337985732
+        }
+      }
+    }
+  }
+}

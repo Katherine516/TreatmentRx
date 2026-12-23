@@ -1,0 +1,8 @@
+{
+  "schema_version": "breast-decision-audit-v1",
+  "protocol_id": "breast-focus-20261020",
+  "provenance": "synthetic",
+  "catalog_version": "fictional-example-not-a-clinical-catalog",
+  "action_catalog": ["fictional_A_low", "fictional_A_high", "fictional_B"],
+  "records": []
+}

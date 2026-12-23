@@ -34,6 +34,21 @@ class SafetyLayer:
         self.feasible_set = FeasibleSet()
         self.rules = SafetyRules()
 
+    def feasible_arm_names(self, state: PatientState, arms: list[str]) -> list[str]:
+        """Pre-decision feasible menu, using the same composite filter as Layer 4.
+
+        This does not promote a different top-scored treatment: an infeasible
+        leader is still blocked by ``apply`` with its clinical reason. It only
+        prevents contraindicated alternatives from entering the benefit test.
+        """
+        candidates = self.action_space.candidates(arms, state.stages)
+        feasibility = self.feasible_set.filter(candidates, state.stages, state.allergies)
+        feasible = set(feasibility.feasible)
+        return [
+            arm for arm in arms
+            if any(option in feasible for option in candidates[arm])
+        ]
+
     def apply(self, decision: Decision, state: PatientState) -> SafeDecision:
         candidates = self.action_space.candidates(list(decision.q_values), state.stages)
         feasibility = self.feasible_set.filter(candidates, state.stages, state.allergies)

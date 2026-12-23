@@ -23,13 +23,19 @@ The service exposes the patient workflow and two statistically separate research
 surfaces:
 
     GET  /health      is the process up, and are the models fitted
-    GET  /capabilities which diseases this process is allowed to score
-    GET  /model       the RA model card: what it was fit on, what it scores, what
-                      it will not tell you
+    GET  /capabilities which diseases are registered, and which may score
+    GET  /model       the model card: by default the breast target's open gates;
+                      under --legacy-ra, what the RA model was fit on, what it
+                      scores, and what it will not tell you
     GET  /biomarkers  frozen external prognostic artifacts; empty means none
     POST /recommend   a FHIR bundle in, a Recommendation out
     POST /trial/precision  randomized continuous-outcome precision comparison
     POST /trial/power      deterministic precision-adjustment simulation
+
+Breast cancer is the only target and is registered closed, so by default
+`/recommend` refuses a breast record with the gates still open (422) and refuses
+any other diagnosis as unsupported. The legacy RA reference workflow is served
+only when asked for (`serve --legacy-ra`).
 
 `/model` exists because this agent abstains on roughly two in three patients it
 sees, and a consumer that does not know that will read equipoise as a failure.
@@ -89,10 +95,12 @@ class RecommendationService:
     thread-safe and the request itself is milliseconds.
     """
 
-    def __init__(self) -> None:
+    def __init__(self, legacy_ra: bool = False) -> None:
         from treatmentrx.orchestrator import TreatmentRxOrchestrator
 
-        self._orchestrator = TreatmentRxOrchestrator()
+        self.legacy_ra = legacy_ra
+        self._orchestrator = (TreatmentRxOrchestrator.legacy_ra() if legacy_ra
+                              else TreatmentRxOrchestrator())
         self._lock = threading.Lock()
 
     def warm(self) -> None:
@@ -104,7 +112,9 @@ class RecommendationService:
         """
         from treatmentrx.estimation import training
 
-        training.fitted()
+        # Only the legacy RA workflow has a model to fit; a closed target has none.
+        if self.legacy_ra:
+            training.fitted()
 
     def health(self) -> dict[str, Any]:
         from treatmentrx.contracts import VersionSet
@@ -114,6 +124,8 @@ class RecommendationService:
             "status": "ok",
             "models_fitted": training._FITTED is not None,
             "supported_diseases": self._orchestrator.registry.supported_ids(),
+            "scoreable_diseases": self._scoreable(),
+            "legacy_ra": self.legacy_ra,
             "versions": VersionSet().__dict__,
             "disclaimer": DISCLAIMER,
             "limitations": list(LIMITATIONS),
@@ -140,10 +152,14 @@ class RecommendationService:
             "disclaimer": DISCLAIMER,
         }
 
+    def _scoreable(self) -> list[str]:
+        registry = self._orchestrator.registry
+        return [disease_id for disease_id in registry.supported_ids() if registry.get(disease_id).ready()]
+
     def biomarkers(self) -> dict[str, Any]:
         """Frozen predictors this process can apply; no artifact is the default."""
         artifacts = []
-        for disease_id in self._orchestrator.registry.supported_ids():
+        for disease_id in self._scoreable():
             definition = self._orchestrator.registry.get(disease_id)
             workflow = self._orchestrator._workflow(definition)
             artifacts.extend(workflow.biomarkers.capabilities())
@@ -166,7 +182,13 @@ class RecommendationService:
         rate, the interval coverage, or that four confounders are unadjusted, and
         those are the facts that decide whether the number in front of them means
         anything.
+
+        Without --legacy-ra there is no fitted model to describe, so the card is
+        the breast target's readiness: what is still open, read from the
+        checklist at request time.
         """
+        if not self.legacy_ra:
+            return self._target_card()
         from treatmentrx.data.dag import CausalDAGRegistry
         from treatmentrx.domain import ValidationRung
         from treatmentrx.estimation import training
@@ -176,6 +198,8 @@ class RecommendationService:
         )
 
         fit = training.fitted()
+        from treatmentrx.feedback.subgroups import abstention_model_card
+
         specification = training.basis_specification()
         readiness = training.deployment_readiness()
         dag = CausalDAGRegistry()._ra_v1()
@@ -263,80 +287,14 @@ class RecommendationService:
                 "instrumentation": instrumentation_coverage(readiness),
             },
             "known_limitations": {
-                "abstention": {
-                    "pooled_rate": 0.66,
-                    # The prose below has always said the pooled rate does not
-                    # transfer. These fields say it in the only form a consumer
-                    # that reads numbers will see: `pooled_rate` was the single
-                    # machine-readable figure here, so the structure invited
-                    # exactly the reading the strings warn against. All three
-                    # are measured, not padded — `cli transfer` for the
-                    # population range, `cli subgroups` for the stratum one, and
-                    # `cli power` for the training-cohort one.
-                    "population_range": [0.54, 0.89],
-                    "stratum_range": [0.38, 0.97],
-                    # What a *different training cohort of the same size* gives,
-                    # which is the uncertainty nothing here used to carry.
-                    # Measured over four draws at n=400 (`cli power`): .663 .563
-                    # .604 .688. It is not patient sampling — that is about
-                    # 0.03 on a rate this size, and these span 0.125 — and it
-                    # cannot be reduced by scoring more patients, because every
-                    # patient shares the one fitted ensemble. See invariant 78.
-                    "training_draw_range": [0.563, 0.688],
-                    "what_it_means": (
-                        "The agent declines to separate arms for ~66% of "
-                        "patients at this training size after simultaneous "
-                        "all-pairs multiplicity correction. Equipoise is a "
-                        "measured result, not a failure: see `cli power`. "
-                        "Read `population_range`, `stratum_range` and "
-                        "`training_draw_range` before quoting the pooled "
-                        "figure: it describes this training population, this "
-                        "case mix and this one draw of the training cohort, "
-                        "and nothing else."
-                    ),
-                    "why_the_published_figures_differ": (
-                        "Three commands report a pooled rate for the deployed "
-                        "fit and they do not agree to the digit: `cli power` "
-                        "0.663 over its 240-patient reference set, "
-                        "`cli subgroups` 0.683, `cli audit` 0.692 over 120. "
-                        "That 3-point spread is patient sampling on a rate this "
-                        "size (about 0.03) and none of them is wrong. The "
-                        "spread worth knowing is four times larger and is "
-                        "`training_draw_range`: redraw the training cohort and "
-                        "the same size gives 0.563 to 0.688."
-                    ),
-                    # The pooled rate is the number a consumer will quote, but a
-                    # clinician seeing equipoise for a seronegative patient is
-                    # seeing the common case, not an unlucky one.
-                    # Measured at seven simulated sites (`cli transfer`): the
-                    # rate is a property of the population at least as much as
-                    # of the method, and a consumer reading 66% as a property of
-                    # the tool will be wrong by tens of points.
-                    "varies_by_population": (
-                        "54%-89% across seven simulated sites differing in case "
-                        "mix, prescribing and retention (`cli transfer`). The "
-                        "quoted rate describes this training population."
-                    ),
-                    "not_uniform": (
-                        "Abstention ranges from 38% to 97% across strata "
-                        "(`cli subgroups`: 37.5% for mid-range disease activity "
-                        "to 96.7% for seronegative patients, 68.3% pooled over "
-                        "that run). It is highest for seronegative patients and "
-                        "for the top disease-activity tertile (96.3%). It is "
-                        "earned in every stratum — declined patients really do "
-                        "have closer arms."
-                    ),
-                },
+                "abstention": abstention_model_card(),
                 "interval_coverage": (
-                    "The reported contrast interval covers 95.0% against a "
-                    "nominal 95% on a six-patient grid at n=280, at SE/spread "
-                    "1.04 (`cli coverage`). That figure is measured at the "
-                    "terminal decision, which is the only stage where both "
-                    "serving estimators target the same quantity. Swept over "
-                    "stages (`cli coverage --stages`) it holds at 96.7% for the "
-                    "other stage a patient can present at, and falls to 77.5% at "
-                    "stage 0 — which Layer 1 never produces, because it appends "
-                    "the pending visit."
+                    "Historical cli coverage measured fixed-probe pointwise contrasts "
+                    "with fixed weights, not the full selection-and-decision pipeline. "
+                    "Run treatmentrx.feedback.pipeline_validation for independent refits "
+                    "of the actual six-layer workflow and all-pair coverage. Full-family "
+                    "validity is not established; observed-outcome calibration does not "
+                    "validate treatment-effect intervals or authorize clinical release."
                 ),
                 # A partition that has set the averaging weights, selected the
                 # estimator, supplied the calibration and produced the headline
@@ -392,6 +350,24 @@ class RecommendationService:
             },
         }
 
+    def _target_card(self) -> dict[str, Any]:
+        registry = self._orchestrator.registry
+        targets = [registry.get(disease_id).capability() for disease_id in registry.supported_ids()]
+        return {
+            "disclaimer": DISCLAIMER,
+            "targets": targets,
+            "fitted_model": None,
+            "can_recommend_individual_treatment": any(t["can_score"] for t in targets),
+            "research_only_artifacts": [
+                "feedback/breast_readiness.py: single-decision structural audit",
+                "simulation/breast_pilot.py: fictional one-decision engineering fixture",
+            ],
+            "legacy_reference": (
+                "The rheumatoid-arthritis workflow is kept as the reference "
+                "implementation; run `treatmentrx serve --legacy-ra` for its model card."
+            ),
+        }
+
     def recommend(self, bundle: dict[str, Any]) -> dict[str, Any]:
         with self._lock:
             recommendation = self._orchestrator.run(bundle)
@@ -415,11 +391,14 @@ class RecommendationService:
         for index, raw in enumerate(raw_records):
             if not isinstance(raw, dict):
                 raise ValueError(f"records[{index}] must be an object")
+            treatment = raw.get("treatment")
+            if type(treatment) is not int or treatment not in (0, 1):
+                raise ValueError(f"records[{index}].treatment must be the integer 0 or 1")
             try:
                 records.append(
                     ContinuousTrialRecord(
                         outcome=float(raw["outcome"]),
-                        treatment=int(raw["treatment"]),
+                        treatment=treatment,
                         prognostic_score=float(raw["prognostic_score"]),
                     )
                 )
@@ -449,6 +428,11 @@ class RecommendationService:
             raise ValueError(
                 "prognostic_artifact.externally_validated must be a boolean"
             )
+        if externally_validated:
+            raise ValueError(
+                "caller-declared external validation is not accepted; no "
+                "server-verified external validation record is registered"
+            )
         try:
             prognostic_contract = PrognosticAdjustmentContract(
                 artifact_id=str(raw_artifact["artifact_id"]),
@@ -457,7 +441,7 @@ class RecommendationService:
                 horizon_days=int(raw_artifact["horizon_days"]),
                 reference_treatment=str(raw_artifact["reference_treatment"]),
                 independence_strategy=str(raw_artifact["independence_strategy"]),
-                externally_validated=externally_validated,
+                externally_validated=False,
             )
         except (KeyError, TypeError, ValueError) as error:
             raise ValueError(
@@ -586,10 +570,22 @@ class _Handler(BaseHTTPRequestHandler):
         with no field name is not actionable.
         """
         from treatmentrx.data import DataContractError, LeakageError
-        from treatmentrx.diseases import UnsupportedDiseaseError
+        from treatmentrx.diseases import DiseaseNotReadyError, UnsupportedDiseaseError
 
         try:
             self._send(200, self.service.recommend(bundle))
+        except DiseaseNotReadyError as error:
+            # Before the generic case: it is a subclass, and the open gates are
+            # the actionable part of the answer.
+            self._send(
+                422,
+                {
+                    "error": "disease workflow not ready",
+                    "disease": error.disease_id,
+                    "open_gates": error.open_gates,
+                    "can_recommend_individual_treatment": False,
+                },
+            )
         except UnsupportedDiseaseError as error:
             self._send(
                 422,
@@ -671,10 +667,11 @@ class _Handler(BaseHTTPRequestHandler):
 
 
 def build_server(
-    host: str = DEFAULT_HOST, port: int = DEFAULT_PORT, warm: bool = True
+    host: str = DEFAULT_HOST, port: int = DEFAULT_PORT, warm: bool = True,
+    legacy_ra: bool = False,
 ) -> ThreadingHTTPServer:
     """A configured server, not yet serving. Split out so tests can drive it."""
-    service = RecommendationService()
+    service = RecommendationService(legacy_ra=legacy_ra)
     if warm:
         service.warm()
 
@@ -712,11 +709,17 @@ def exposure_warning(host: str) -> str | None:
     )
 
 
-def serve(host: str = DEFAULT_HOST, port: int = DEFAULT_PORT) -> None:
+def serve(host: str = DEFAULT_HOST, port: int = DEFAULT_PORT, legacy_ra: bool = False) -> None:
     warning = exposure_warning(host)
     if warning:
         _notice(warning)
-    server = build_server(host, port)
+    server = build_server(host, port, legacy_ra=legacy_ra)
+    _notice(
+        "Serving the legacy RA reference workflow (--legacy-ra)."
+        if legacy_ra else
+        "Breast cancer is the only registered target and is not ready to score; "
+        "/recommend refuses it with the open gates."
+    )
     _notice(
         f"TreatmentRx on http://{host}:{port}  "
         "(GET /health, GET /capabilities, GET /model, GET /biomarkers, "

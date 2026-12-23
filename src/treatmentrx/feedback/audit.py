@@ -166,6 +166,7 @@ def audit_ingestion(n: int = 40, seed: int = AUDIT_SEED) -> Section:
         # only thing they can report is that the fixture is well formed. This is
         # the one Layer 1 number scored on records built to fail.
         "identification_matches_the_features": _identification_against_the_features(),
+        "stage_reconstruction_refuses_corruption": _stage_reconstruction_gate(),
         "leakage_assertions": {
             "patients": ingested,
             **leakage_fired,
@@ -210,8 +211,8 @@ def audit_ingestion(n: int = 40, seed: int = AUDIT_SEED) -> Section:
         "precision are separate because a certificate that refused every record "
         "would score perfect recall. "
         f"{identification['cases_the_data_contract_warned_about']} of "
-        f"{identification['cases']} of these records draw any contract "
-        "diagnostic at all — the family check accepts an ESR for a CRP and a "
+        f"{identification['cases']} of these records draw an observation-contract "
+        "diagnostic — diagnosis verification warnings are outside this metric. The family check accepts an ESR for a CRP and a "
         "rheumatoid factor for an anti-CCP, so the covariate is missing and "
         "Layer 1 says nothing."
     )
@@ -379,7 +380,7 @@ def _identification_against_the_features() -> dict[str, object]:
         identified = state.dag_validation.identified
         reason = state.dag_validation.blocked_reason or ""
         if any(
-            diagnostic.name.startswith("data_contract")
+            diagnostic.name.startswith("data_contract:observations.")
             for diagnostic in state.diagnostics
         ):
             contract_warned += 1
@@ -457,7 +458,7 @@ def audit_estimation() -> Section:
     )
     section.notes.append(
         "Every estimator's gain over the behaviour policy excludes zero, so the "
-        "improvement is real. Their values overlap each other, so the *ordering* is "
+        "improvement estimate is positive in this synthetic experiment, not independently validated. Their values overlap each other, so the *ordering* is "
         "not — `selected_estimator` is then an interpretability tie-break, not a "
         "measurement, and `estimator_ranking_resolved` says which of the two happened."
         if not training.ranking_is_resolved()
@@ -520,15 +521,15 @@ def audit_decision(n: int = AUDIT_PATIENTS, seed: int = AUDIT_SEED) -> Section:
     4000 rollouts it scores 2.134 against 2.149 for the agent's own policy, so
     the agent was being charged regret against a rule it beats, and the companion
     "optimal arm rate" rewarded whichever estimator was most myopic. Both are now
-    measured against `oracle_arm`, the backward-induction optimum under the
-    generating process (2.155). The myopic agreement rate is still reported,
+    measured against `oracle_arm`, a legacy mean-path approximation (historical
+    rollout value 2.155), NOT the exact stochastic optimum. The agreement rate is reported,
     under a name that says what it is.
 
     The equipoise check is the one that matters clinically: when the agent
     declines to separate two arms, the arms should actually be close. An agent
     that abstains at random is useless however well calibrated its Q-values are.
     """
-    orchestrator = TreatmentRxOrchestrator()
+    orchestrator = TreatmentRxOrchestrator.legacy_ra()
     horizon = training.fitted().pooled.n_stages
     statuses: dict[str, int] = {}
     gaps: dict[str, list[float]] = {}
@@ -618,6 +619,9 @@ def audit_decision(n: int = AUDIT_PATIENTS, seed: int = AUDIT_SEED) -> Section:
 
     section = Section("3 decision")
     section.metrics = {
+        "reference_qualification": "legacy_mean_path_noise_free_clamp_not_exact_stochastic_truth",
+        "clinical_accuracy_claim_authorized": False,
+        "full_system_fallback_value_identified": False,
         "status_distribution": statuses,
         # Named for the denominator, so neither can be read as the other.
         "when_it_commits": _regret_block(scored, oracle_hits, regrets),
@@ -656,10 +660,11 @@ def audit_decision(n: int = AUDIT_PATIENTS, seed: int = AUDIT_SEED) -> Section:
         "section read as a flawless decision layer."
     )
     section.notes.append(
-        "Regret is against the backward-induction optimum under the generating "
-        "process, which charges for delayed toxicity and lost visits. The myopic "
-        "agreement rate is reported for continuity and is not an accuracy score: "
-        "the myopic rule is itself worse than the agent's policy."
+        "Regret uses the legacy mean-transition, noise-free-clamped, retention-weighted "
+        "reference, NOT exact stochastic optimal value. The oracle-named metric keys "
+        "are retained for compatibility, not a clinical accuracy claim. Abstention "
+        "prices are hypothetical fallback sensitivities; actual clinician actions "
+        "are unavailable, so complete human-agent value is not identified."
     )
     return section
 
@@ -923,7 +928,7 @@ def audit_safety() -> Section:
     kidneys" survives, and `tests/test_coverage.py` pins both that the check
     catches the crossed wire and that recall and precision do not.
     """
-    orchestrator = TreatmentRxOrchestrator()
+    orchestrator = TreatmentRxOrchestrator.legacy_ra()
     # (label, bundle, arms that must be removed, token that must not survive)
     # (label, bundle, arms that must go, allergen that must not survive,
     #  substring every removal reason must contain)
@@ -1210,7 +1215,7 @@ def audit_explanation(n: int = 30, seed: int = AUDIT_SEED) -> Section:
     returned in the served provenance block, which is a different question from
     this one: that block is addressed to the caller who supplied the record.
     """
-    orchestrator = TreatmentRxOrchestrator()
+    orchestrator = TreatmentRxOrchestrator.legacy_ra()
     faithful = checked = 0
     worst_residual = 0.0
     matched_source = source_checked = 0
@@ -1433,7 +1438,7 @@ def _narrative_with_memory() -> tuple[int, int]:
     """
     from treatmentrx.agent.memory import EpisodicItem
 
-    orchestrator = TreatmentRxOrchestrator()
+    orchestrator = TreatmentRxOrchestrator.legacy_ra()
     bundle = sample_ra_bundle()
     recommendation = orchestrator.run(bundle)
     orchestrator.agent.memory.record(
@@ -1490,7 +1495,7 @@ def audit_governance(n: int = 60, seed: int = AUDIT_SEED) -> Section:
     and could silently return; none of them has a denominator, because a
     structural assertion does not have one.
     """
-    orchestrator = TreatmentRxOrchestrator()
+    orchestrator = TreatmentRxOrchestrator.legacy_ra()
     estimand_sets: dict[tuple, int] = {}
     values: dict[str, float] = {}
     scored = coincident = 0
@@ -1597,7 +1602,7 @@ def audit_governance(n: int = 60, seed: int = AUDIT_SEED) -> Section:
 # ---------------------------------------------------------------- runtime
 
 def audit_runtime(repeats: int = 30) -> Section:
-    orchestrator = TreatmentRxOrchestrator()
+    orchestrator = TreatmentRxOrchestrator.legacy_ra()
     training.fitted()  # exclude the fit from the warm measurement
     start = time.time()
     for _ in range(repeats):
@@ -1614,6 +1619,106 @@ def audit_runtime(repeats: int = 30) -> Section:
         "deterministic_across_runs": first == second,
     }
     return section
+
+
+def _stage_reconstruction_gate() -> dict[str, object]:
+    """Does Layer 1 refuse a medication list that would mis-reconstruct?
+
+    `stage_count_exact` and `visit_interval_exact` sit at 1.0 and are honest
+    round-trip identities — the reconstruction recovers a record the fixture
+    built correctly. What they cannot see is the other direction, and that is
+    where the defect was: of six malformed medication lists, **five were
+    accepted**, and a duplicated FHIR resource silently produced a fourth
+    stage. `stage_index` moves with the stage count, and with it the remaining
+    horizon `q_values` divides by (invariant 9) and the block the blip is read
+    from — so a duplicated resource reached a number.
+
+    Scored the way invariant 64 scores identification, with recall and
+    precision separate: a gate that refused every record would post perfect
+    recall, and the legitimate rows are what stop that reading. `reverse order`
+    is the negative control the adapter's sort is supposed to handle, and
+    `missing stop day` is ordinary (the builder derives the end from the next
+    start).
+
+    Overlap is deliberately a **warning** rather than a refusal: combination
+    and concomitant therapy overlap legitimately, and only *line* overlap is a
+    problem for a one-arm-per-stage regime. That is a judgement about real
+    extracts, so it is reported and served.
+    """
+    import copy
+
+    from treatmentrx.demo_data import sample_ra_bundle
+
+    def _medications(bundle):
+        return [
+            entry["resource"] for entry in bundle["entry"]
+            if entry["resource"].get("resourceType") == "MedicationRequest"
+        ]
+
+    def _stop_before_start(bundle):
+        meds = _medications(bundle)
+        meds[0]["stopDay"] = meds[0]["authoredOnDay"] - 50
+
+    def _duplicate(bundle):
+        bundle["entry"].append({"resource": dict(_medications(bundle)[0])})
+
+    def _reversed(bundle):
+        bundle["entry"].reverse()
+
+    def _no_stop_day(bundle):
+        _medications(bundle)[0].pop("stopDay", None)
+
+    # (label, mutation, must be refused)
+    cases = (
+        ("unmodified", lambda bundle: None, False),
+        ("stop day before start day", _stop_before_start, True),
+        ("duplicated medication resource", _duplicate, True),
+        ("entries in reverse order", _reversed, False),
+        ("no stop day on a completed line", _no_stop_day, False),
+    )
+
+    layer = DataLayer()
+    corrupt = legitimate = refused_corrupt = refused_legitimate = 0
+    accepted_corrupt: dict[str, int] = {}
+    refused_good: dict[str, str] = {}
+    for label, mutate, must_refuse in cases:
+        bundle = copy.deepcopy(sample_ra_bundle())
+        mutate(bundle)
+        try:
+            state = layer.build_patient_state(bundle)
+            refused = None
+        except DataContractError as error:
+            state, refused = None, str(error)
+        if must_refuse:
+            corrupt += 1
+            if refused is not None:
+                refused_corrupt += 1
+            else:
+                accepted_corrupt[label] = len(state.stages)
+        else:
+            legitimate += 1
+            if refused is not None:
+                refused_legitimate += 1
+                refused_good[label] = refused[:80]
+    return {
+        "cases": len(cases),
+        "corrupt_records": corrupt,
+        "refusal_recall": _rate(refused_corrupt, corrupt),
+        "legitimate_records": legitimate,
+        "refusal_precision": _rate(legitimate - refused_legitimate, legitimate),
+        "accepted_but_corrupt": accepted_corrupt,
+        "refused_but_legitimate": refused_good,
+        "note": (
+            "The companion to `stage_count_exact`, which is a round-trip "
+            "identity on a correct record and so can only report that the "
+            "fixture is correct. This asks the other direction. Before the "
+            "contract gained these checks, recall here was 0.0 and a "
+            "duplicated resource reconstructed as a fourth stage, moving "
+            "`stage_index` and the horizon that `q_values` divides by. "
+            "Overlapping treatment lines are a warning rather than a refusal "
+            "and are deliberately absent from the corrupt set."
+        ),
+    }
 
 
 def _rate(numerator: int, denominator: int) -> float | None:

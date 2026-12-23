@@ -75,14 +75,20 @@ class PropensityModel:
         cohort: list[CohortTrajectory],
         arms: tuple[str, ...] = TREATMENT_ARMS,
         ridge: float = _RIDGE,
+        basis_fn=None,
+        feasible_fn=None,
     ) -> None:
         if not cohort:
             raise ValueError("Cannot fit a propensity model on an empty cohort")
         self.arms = arms
         self.reference = arms[0]
         self.ridge = ridge
+        self.basis_fn = basis_fn or blip_basis
+        self.feasible_fn = feasible_fn
+        self._menus = [tuple(feasible_fn(s.features)) if feasible_fn else arms
+                       for p in cohort for s in p.stages]
         self._rows = [
-            (blip_basis(stage.features), stage.arm)
+            (self.basis_fn(stage.features), stage.arm)
             for trajectory in cohort
             for stage in trajectory.stages
         ]
@@ -123,12 +129,17 @@ class PropensityModel:
             # the number already sitting here. Measured, that was half of every
             # dot product in the fit — 204,845 of 409,690.
             scores = [self._linear_scores(row, coefficients) for row in design]
-            probabilities = [self._softmax(score) for score in scores]
+            probabilities = [self._masked_softmax(score, menu)
+                             for score, menu in zip(scores, self._menus)]
             for arm in active:
                 beta = coefficients[arm]
                 targets: list[float] = []
                 weights: list[float] = []
                 for observed, probability, score in zip(observed_arms, probabilities, scores):
+                    if probability[arm] == 0.0:
+                        targets.append(score[arm])
+                        weights.append(0.0)
+                        continue
                     p = clamp(probability[arm], 1e-6, 1 - 1e-6)
                     weight = p * (1.0 - p)
                     eta = score[arm]
@@ -177,9 +188,18 @@ class PropensityModel:
     def _probabilities(self, row: list[float], coefficients) -> dict[str, float]:
         return self._softmax(self._linear_scores(row, coefficients))
 
+    def _masked_softmax(self, scores, menu):
+        if not menu or any(a not in self.arms for a in menu):
+            raise ValueError("Invalid propensity action menu")
+        values = self._softmax({a: scores[a] for a in menu})
+        return {a: values.get(a, 0.0) for a in self.arms}
+
     def probabilities(self, features: dict[str, float]) -> dict[str, float]:
         """Estimated P(arm | X) for every arm on the menu."""
-        return self._probabilities(blip_basis(features), self.fit.coefficients)
+        if self.feasible_fn is not None:
+            return self._masked_softmax(self._linear_scores(self.basis_fn(features), self.fit.coefficients),
+                                        self.feasible_fn(features))
+        return self._probabilities(self.basis_fn(features), self.fit.coefficients)
 
     def propensity(self, features: dict[str, float], arm: str) -> float:
         """Estimated probability that this patient received `arm`, clipped."""

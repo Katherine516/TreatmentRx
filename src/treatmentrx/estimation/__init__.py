@@ -1,10 +1,15 @@
 """Layer 2 — `PatientState` to a set of `RegimeEstimate`s.
 
+Current behavior: adapters declare their actual score targets. Intermediate
+immediate-outcome dWOLS estimates are excluded from the sequential Q score and
+its uncertainty calculation. Terminal members may combine only after semantic
+matching. The historical rationale below is NOT an inference-validity claim.
+
 Two estimators score the same arm menu on the same scale, fit once per process on
 the same training split (`training.py`). They are kept deliberately different in
 their failure modes: stage-specific Q-learning is an outcome-model method, dWOLS
 is doubly-robust. Averaging them is only informative because they can fail
-differently — and only *valid* because they estimate the same quantity.
+differently. Matching targets is necessary, not sufficient for valid inference.
 
 That second condition is why the shared-blip fit is not here. It is still fitted
 and still scored; `training.SERVING_ENSEMBLE` carries the membership and the
@@ -23,9 +28,8 @@ comes from the estimator's own class — and the "BIC" it selected on was
 degenerate: the stage-specific term was `sum((outcome - stage.outcome) ** 2)`
 over the same sequence twice, which is identically zero, so one side of the
 comparison was a constant. The shared-versus-stage-specific question it purported
-to answer is answered better by fitting both and averaging them, which is what
-`cli misspecification` justifies: they trade accuracy against robustness in
-opposite directions, so choosing one is the thing to avoid.
+to answer is not resolved by unconditional averaging. Stage-specific score
+compatibility now takes precedence over historical ensemble membership.
 """
 
 from __future__ import annotations
@@ -35,7 +39,8 @@ from dataclasses import replace
 from treatmentrx.contracts import LayerDiagnostic, PatientState, RegimeEstimate
 from treatmentrx.estimation.dwols import DWOLSSharedEstimator
 from treatmentrx.estimation.estimators import PooledQEstimator
-from treatmentrx.scientific import ScientificMode
+from treatmentrx.scientific import ScientificMode, ra_dtr_estimand
+from treatmentrx.arms import TREATMENT_ARMS
 
 
 class EstimationLayer:
@@ -52,6 +57,18 @@ class EstimationLayer:
             )
         if state.estimand_contract is None:
             raise ValueError("PatientState is missing its estimand contract")
+        incompatible_sources = sorted({
+            stage.outcome_source
+            for stage in state.stages
+            if stage.end_day is not None
+            and stage.outcome_source not in {"response_text", "missing_default"}
+        })
+        if incompatible_sources:
+            raise ValueError(
+                "the serving synthetic RA estimators have not been validated "
+                "with this history outcome definition: "
+                + ", ".join(incompatible_sources)
+            )
         menu = tuple(state.feasible_arms)
         # The menu about to be scored must be the one the contract declares.
         #
@@ -79,7 +96,10 @@ class EstimationLayer:
                 "estimators are fit on one arm vocabulary and must not be asked "
                 "about another."
             )
-        return [
+        # The model is bound to its training target, not merely to arm names.
+        # Relabeling a cancer endpoint with the RA menu must not bypass isolation.
+        ra_dtr_estimand(TREATMENT_ARMS).assert_compatible(state.estimand_contract)
+        estimates = [
             self._with_diagnostic(
                 replace(
                     estimator.fit_predict(state.stages, menu),
@@ -88,6 +108,24 @@ class EstimationLayer:
             )
             for estimator in self.estimators
         ]
+        # Q's sequential value and dWOLS's immediate response are different
+        # estimands before the terminal stage. Keep the latter out of both the
+        # score and its uncertainty calculation, with an explicit audit reason.
+        target = estimates[0].score_target
+        included, excluded = [], []
+        for estimate in estimates:
+            try:
+                target.assert_compatible(estimate.score_target)
+            except ValueError as exc:
+                excluded.append(LayerDiagnostic(
+                    name=f"excluded_incompatible_estimator:{estimate.estimator}",
+                    passed=False, severity="warning", message=str(exc),
+                ))
+            else:
+                included.append(estimate)
+        if excluded:
+            included[0] = replace(included[0], diagnostics=included[0].diagnostics + excluded)
+        return included
 
     def _with_diagnostic(self, estimate: RegimeEstimate) -> RegimeEstimate:
         return replace(

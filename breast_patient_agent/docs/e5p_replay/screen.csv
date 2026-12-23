@@ -1,0 +1,21 @@
+vector,policy,service,activity,value,transfer_clear,adverse_vs_DDD,review
+equal,CW,base,True,False,,,False
+equal,CW,rolling,False,False,,,False
+equal,DCW,base,True,False,,,False
+equal,DCW,rolling,True,False,,,False
+6to12,CW,base,True,False,False,,False
+6to12,CW,rolling,False,False,False,advanced_12_slow advanced_12_other persistent_slow,False
+6to12,DCW,base,True,False,False,advanced_12_slow advanced_12_other,False
+6to12,DCW,rolling,True,False,False,advanced_12_slow advanced_12_other persistent_slow,False
+6to18,CW,base,True,False,False,,False
+6to18,CW,rolling,False,False,False,advanced_12_slow advanced_12_other,False
+6to18,DCW,base,True,False,False,advanced_12_slow advanced_12_other,False
+6to18,DCW,rolling,True,False,False,advanced_12_slow advanced_12_other,False
+12to6,CW,base,True,False,False,,False
+12to6,CW,rolling,False,False,False,,False
+12to6,DCW,base,True,False,False,,False
+12to6,DCW,rolling,True,False,False,,False
+18to6,CW,base,True,False,False,,False
+18to6,CW,rolling,False,False,False,,False
+18to6,DCW,base,True,False,False,,False
+18to6,DCW,rolling,True,False,False,,False

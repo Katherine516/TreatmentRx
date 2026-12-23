@@ -129,11 +129,18 @@ class PrecisionComparison:
                 "estimated from this sample rather than assumed."
             ),
             "can_recommend_individual_treatment": False,
-            "biomarker_promotion_eligible": self.prognostic_contract.externally_validated,
+            # A caller's metadata cannot establish independent validation.
+            "biomarker_promotion_eligible": False,
+            "external_validation_verified": False,
+            "score_independence_verified": False,
             "interpretation": (
                 "The prognostic score is a baseline precision covariate. This "
-                "analysis estimates a randomized marginal treatment effect, "
-                "not an individualized treatment effect."
+                "analysis estimates a complete-case randomized contrast, "
+                "not an individualized effect or a verified ITT effect. "
+                "An ITT claim needs the randomized denominator and a "
+                "prespecified missing-outcome and intercurrent-event plan. "
+                "Supplied score values and their independence metadata have "
+                "not been verified by this analyzer."
             ),
         }
 
@@ -145,10 +152,10 @@ def continuous_trial_estimand(
     reference_label: str = "control",
 ) -> EstimandContract:
     return EstimandContract(
-        estimand_id="randomized_continuous_itt",
+        estimand_id="randomized_continuous_complete_case",
         version="trial-estimand-v1",
         mode=ScientificMode.RANDOMIZED_TRIAL,
-        target_population="all randomized trial participants with defined outcome handling",
+        target_population="randomized participants with observed continuous outcomes",
         treatment_strategies=(reference_label, treatment_label),
         reference_action=reference_label,
         outcome=outcome,
@@ -162,9 +169,9 @@ def continuous_trial_estimand(
         intercurrent_event_strategy=(
             ("treatment_discontinuation", "treatment-policy strategy"),
             ("rescue_therapy", "treatment-policy strategy"),
-            ("missing_outcome", "must be declared before analysis"),
+            ("missing_outcome", "not handled; complete-case analysis only"),
         ),
-        value_scope="marginal intention-to-treat effect",
+        value_scope="complete-case randomized contrast; not a verified ITT effect",
     )
 
 
@@ -249,8 +256,8 @@ class RandomizedTrialPrecisionAnalyzer:
             raise TrialPrecisionError("at least eight randomized records are required")
         counts = {0: 0, 1: 0}
         for record in records:
-            if record.treatment not in counts:
-                raise TrialPrecisionError("treatment must be coded 0 or 1")
+            if type(record.treatment) is not int or record.treatment not in counts:
+                raise TrialPrecisionError("treatment must be coded as integer 0 or 1")
             counts[record.treatment] += 1
             values = (record.outcome, record.prognostic_score)
             if not all(math.isfinite(float(value)) for value in values):

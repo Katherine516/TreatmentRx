@@ -1,0 +1,3 @@
+source,service,arm,reference,month,slow_reach,slow_advanced,gap_advanced,passes
+fresh,base,DHH,HHH,6,True,True,True,True
+fresh,rolling,DHH,HHH,6,True,False,True,False

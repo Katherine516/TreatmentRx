@@ -25,6 +25,13 @@ import unittest
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 CLAUDE_MD = ROOT / "CLAUDE.md"
 README = ROOT / "README.md"
+# The defect record moved out of CLAUDE.md on 2026-10-08; the index that points
+# into it stayed. Checks on quoted constants follow the prose that quotes them.
+INVARIANTS_MD = ROOT / "docs" / "INVARIANTS.md"
+# CLAUDE.md is loaded into every agent session. At 267 KB it cost about 65,000
+# tokens a session; split, it is about 13 KB. The bound leaves room to grow and
+# fails long before the old size.
+CLAUDE_MD_MAX_BYTES = 40_000
 
 
 def _documented_commands(text: str) -> set[str]:
@@ -74,7 +81,7 @@ class QuotedConstantTests(unittest.TestCase):
         self.assertAlmostEqual(
             simultaneous_alpha(len(TREATMENT_ARMS)), DEFAULT_ALPHA / 15
         )
-        for source in (CLAUDE_MD, README):
+        for source in (INVARIANTS_MD, README):
             with self.subTest(doc=source.name):
                 self.assertIn("15 unordered pairs", source.read_text())
 
@@ -84,7 +91,7 @@ class QuotedConstantTests(unittest.TestCase):
 
         deployed = int(training.COHORT_SIZE * (1.0 - training.HOLDOUT_FRACTION))
         self.assertEqual(deployed, DEPLOYED_N)
-        for source in (CLAUDE_MD, README):
+        for source in (INVARIANTS_MD, README):
             with self.subTest(doc=source.name):
                 self.assertIn(f"n={deployed}", source.read_text())
 
@@ -92,18 +99,19 @@ class QuotedConstantTests(unittest.TestCase):
         from treatmentrx.feedback import coverage
 
         self.assertEqual(coverage.SERVED_STAGE_INDICES, (1, 2))
-        self.assertIn("SERVED_STAGE_INDICES", CLAUDE_MD.read_text())
+        self.assertIn("SERVED_STAGE_INDICES", INVARIANTS_MD.read_text())
 
 
 class ZeroDependencyTests(unittest.TestCase):
-    """`dependencies = []` is a hard constraint, and nothing asserted it.
+    """Core runtime stays stdlib-only; one explicit research extra is allowed.
 
-    CLAUDE.md calls it deliberate — it is what keeps the prototype auditable and
-    installable anywhere — and `pyproject.toml` declares it, but declaring is not
-    checking. This walks every module and resolves each top-level import, which
-    also pins the claim `AgentLayer`'s docstring makes: there is no model call
-    here, and a package that imports only the standard library cannot acquire one
-    quietly.
+    The user authorized optional numerical/forest learners for the terminal study
+    on 2026-10-17. Only that module may import numpy/sklearn, lazily. The
+    2026-10-21 headroom screen adds one lazy scikit-learn import, its pinned
+    boosting recipe, in `estimation/terminal_headroom.py`, because its protocol
+    keeps the frozen ensemble module unchanged. All other package modules retain
+    the original dependency restriction. Terminal-study isolation tests
+    separately verify that importing either module does not load the extras.
     """
 
     @classmethod
@@ -146,6 +154,8 @@ class ZeroDependencyTests(unittest.TestCase):
             name: sorted(files)
             for name, files in self.imports.items()
             if name != "treatmentrx" and not self._is_stdlib(name)
+            and not (name == "numpy" and files == {"terminal_ensemble.py"})
+            and not (name == "sklearn" and files <= {"terminal_ensemble.py", "terminal_headroom.py"})
         }
         self.assertEqual(
             third_party,
@@ -192,7 +202,7 @@ class InvariantIndexTests(unittest.TestCase):
         ("`linalg`",
          ("linalg", "weighted_least_squares", "gauss_jordan_inverse",
           "sandwich_product", "matmul", "cholesky_inverse")),
-        ("the serving ensemble", ("SERVING_ENSEMBLE", "BayesianModelAverager")),
+        ("the serving ensemble", ("SERVING_ENSEMBLE", "BayesianModelAverager", "PolicyScoreEnsemble")),
         ("the candidate set and the abstention rate",
          ("candidate_arms", "robustly_distinguishable", "simultaneous_alpha",
           "SANDWICH_INFLATION")),
@@ -214,14 +224,17 @@ class InvariantIndexTests(unittest.TestCase):
 
     @classmethod
     def setUpClass(cls):
+        # The index and its coverage claim are in CLAUDE.md; the bodies they are
+        # derived from are in docs/INVARIANTS.md.
         cls.text = CLAUDE_MD.read_text()
+        record = INVARIANTS_MD.read_text()
         heads = sorted(
             (int(m.group(1)), m.start())
-            for m in re.finditer(r"^(\d+)\. \*\*", cls.text, re.M)
+            for m in re.finditer(r"^(\d+)\. \*\*", record, re.M)
         )
-        end = cls.text.index("\n## What is real")
+        end = record.index("\n## What is real")
         cls.bodies = {
-            n: cls.text[a:b]
+            n: record[a:b]
             for (n, a), (_, b) in zip(heads, heads[1:] + [(0, end)])
         }
         cls.table = {
@@ -284,6 +297,28 @@ class InvariantIndexTests(unittest.TestCase):
         self.assertGreaterEqual(counts[busiest], 10)
 
 
+class ClaudeMdSizeTests(unittest.TestCase):
+    """CLAUDE.md is read in every session, so its size is a recurring cost.
+
+    It grew to 267 KB by appending one invariant and one study note at a time,
+    each defensible alone. The record now lives in docs/INVARIANTS.md and the
+    study notes in docs/RESEARCH_STATUS.md; this keeps them there.
+    """
+
+    def test_claude_md_stays_short(self):
+        size = len(CLAUDE_MD.read_bytes())
+        self.assertLess(size, CLAUDE_MD_MAX_BYTES,
+                        "CLAUDE.md is growing back: put new invariants in docs/INVARIANTS.md "
+                        "and study notes in docs/RESEARCH_STATUS.md")
+
+    def test_the_moved_record_is_where_claude_md_says(self):
+        text = CLAUDE_MD.read_text()
+        for moved in ("docs/INVARIANTS.md", "docs/RESEARCH_STATUS.md"):
+            with self.subTest(document=moved):
+                self.assertIn(moved, text)
+                self.assertTrue((ROOT / moved).exists())
+
+
 class TestCountTests(unittest.TestCase):
     """The count in `CLAUDE.md` is an instruction, so it has to be right.
 
@@ -324,7 +359,7 @@ class StaleFigureTests(unittest.TestCase):
     def test_the_model_card_does_not_quote_the_pre_covariance_abstention(self):
         from treatmentrx.service import RecommendationService
 
-        card = RecommendationService().model_card()
+        card = RecommendationService(legacy_ra=True).model_card()
         self.assertNotIn("0.78,", repr(card))
 
     def test_the_model_card_and_the_docs_quote_the_same_abstention(self):
@@ -338,11 +373,11 @@ class StaleFigureTests(unittest.TestCase):
         """
         from treatmentrx.service import RecommendationService
 
-        served = RecommendationService().model_card()["known_limitations"][
+        served = RecommendationService(legacy_ra=True).model_card()["known_limitations"][
             "abstention"
         ]["pooled_rate"]
         self.assertIsInstance(served, float)
-        for document in (CLAUDE_MD, README):
+        for document in (INVARIANTS_MD, README):
             quoted = re.search(r"abstains on ~(\d+)% of patients", document.read_text())
             with self.subTest(document=document.name):
                 self.assertIsNotNone(
@@ -389,7 +424,7 @@ class DeploymentContractTests(unittest.TestCase):
         self.assertIn(f"**{MIN_OPE_EFFECTIVE_SAMPLE:.0f}**", self.section)
 
     def test_it_lists_exactly_the_silent_criteria(self):
-        """Six keys, each able to close the gate alone. A doc that lists five
+        """Seven keys, each able to close the gate alone. A doc that lists six
         tells a reader one of them does not matter."""
         from treatmentrx.feedback.validation_ladder import _SILENT_KEYS
 

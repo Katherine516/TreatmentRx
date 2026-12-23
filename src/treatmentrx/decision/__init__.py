@@ -14,7 +14,7 @@ This layer decides; it does not gate. `status` here is a statistical reading
 from __future__ import annotations
 
 from treatmentrx.contracts import Decision, PatientState, RegimeEstimate
-from treatmentrx.decision.bma import BayesianModelAverager
+from treatmentrx.decision.policy_score_ensemble import PolicyScoreEnsemble
 from treatmentrx.decision.uncertainty import UncertaintyDecomposer
 from treatmentrx.domain import RecommendationStatus, Uncertainty
 from treatmentrx.estimation import training
@@ -36,7 +36,7 @@ OOD_REVIEW_THRESHOLD = 0.75
 
 class DecisionLayer:
     def __init__(self) -> None:
-        self.bma = BayesianModelAverager()
+        self.bma = PolicyScoreEnsemble()
         self.competing_endpoint = CompetingRiskEndpoint()
         self.belief_adjuster = BeliefAwareAdjuster()
         self.goal_thresholds = GoalConditionedThresholds()
@@ -46,7 +46,12 @@ class DecisionLayer:
         # the same ensemble the Q-values came from.
         self.estimators = (PooledQEstimator(), DWOLSSharedEstimator())
 
-    def decide(self, state: PatientState, estimates: list[RegimeEstimate]) -> Decision:
+    def decide(
+        self,
+        state: PatientState,
+        estimates: list[RegimeEstimate],
+        feasible_arms: list[str] | None = None,
+    ) -> Decision:
         if not estimates:
             return self._no_estimate_decision()
 
@@ -55,6 +60,11 @@ class DecisionLayer:
         selected = self.bma.aggregate(estimates, model_features(state.stages))
         selected = self.competing_endpoint.adjust(selected, state.stages, state.competing_risk_incidence)
         selected = self.belief_adjuster.adjust(selected, state.stages)
+        if feasible_arms is not None and selected.recommended_arm not in feasible_arms:
+            # Keep the original candidate set for Layer 4's established
+            # no-substitution review/block path. No infeasible leader can be
+            # recommended, regardless of the statistical verdict here.
+            feasible_arms = None
 
         model_weights = {
             name.split(":", 1)[1]: value
@@ -66,15 +76,12 @@ class DecisionLayer:
         # the why-not gaps are its differences. Each of those used to derive its
         # own quantity — two of them from the clamped, rounded `q_values` — and
         # the card printed the three side by side.
-        candidate_arms, candidate_contrasts = self._candidate_set(state, selected, model_weights)
+        candidate_arms, candidate_contrasts = self._candidate_set(
+            state, selected, model_weights, feasible_arms=feasible_arms
+        )
         contrast = self._contrast(candidate_contrasts)
         # The care-goal bar judges the same difference the interval brackets, so
         # it is handed that difference rather than re-deriving one.
-        goal_decision = self.goal_thresholds.decide(
-            selected,
-            state.care_goal,
-            observed_gap=contrast.difference if contrast is not None else None,
-        )
         uncertainty = self.uncertainty.decompose(
             state.stages,
             selected,
@@ -90,7 +97,14 @@ class DecisionLayer:
             arm_contrasts=candidate_contrasts,
         )
 
-        status, rationale = self._status(state, uncertainty, goal_decision, contrast)
+        goal_decision, candidate_arms, contrast, status, rationale = self.assess_contrasts(
+            state, selected, uncertainty, candidate_contrasts,
+            expected_comparators=(
+                len(feasible_arms) - 1 if feasible_arms is not None
+                else len(selected.q_values) - 1
+            ),
+            candidate_arms=candidate_arms,
+        )
         return Decision(
             recommended_arm=selected.recommended_arm,
             q_values=selected.q_values,
@@ -107,6 +121,32 @@ class DecisionLayer:
             candidate_arms=candidate_arms,
             candidate_contrasts=candidate_contrasts,
         )
+
+    def assess_contrasts(self, state, selected, uncertainty, contrasts, expected_comparators, candidate_arms=None):
+        """One decision rule for serving and precision-sensitivity diagnostics.
+
+        The caller may perturb interval widths, but must not substitute a
+        top-two-only test for the full family or drop the care-goal threshold.
+        """
+        contrast = self._contrast(contrasts)
+        candidates = tuple([selected.recommended_arm] + [
+            arm for arm, test in contrasts.items() if not test.robustly_distinguishable
+        ])
+        # Preserve untested options rather than shrinking a missing-interval set.
+        if candidate_arms is not None:
+            candidates = candidate_arms
+        goal = self.goal_thresholds.decide(
+            selected, state.care_goal,
+            observed_gap=contrast.difference if contrast else None,
+            lower_bound=min(test.lower for test in contrasts.values()) if contrasts else None,
+            require_interval=True,
+        )
+        status, rationale = self._status(
+            state, uncertainty, goal, contrast, candidates,
+            expected_comparators=expected_comparators,
+            observed_comparators=len(contrasts),
+        )
+        return goal, candidates, contrast, status, rationale
 
     @staticmethod
     def _contrast(arm_contrasts: dict):
@@ -136,17 +176,16 @@ class DecisionLayer:
         already builds it for every arm, and computing the runner-up's twice was
         how the two could differ in the first place.
 
-        **It does not make RECOMMEND mean "separated from every arm", and that
-        would be the easy thing to assume.** The smallest *difference* is not the
+        **This contrast alone does not establish separation from every arm.**
+        The smallest *difference* is not the
         smallest z: an arm further away but less precisely estimated can be the
         one the data cannot exclude. Measured over 240 patients, 3 of 71
         recommendations are exactly that — TNF-inhibitor at +0.049 with SE 0.0144
         (z 3.41, separable) is the comparator, while IL-6 inhibitor at +0.050
         with SE 0.0176 (z 2.86) is not. Reporting the z-minimum instead would
         hand the care-goal bar the *larger* of two near-identical gaps, which is
-        the permissive direction. The candidate set is what covers every arm, and
-        `RationaleGenerator._not_excluded` is the card block that says so when
-        the two differ.
+        the permissive direction. The candidate set covers every arm, and
+        `_status` now requires it to be a singleton before saying RECOMMEND.
 
         The decision uses the model-averaged Q-values, so the interval has to
         describe the *averaged* contrast. Taking the widest of the three
@@ -180,6 +219,10 @@ class DecisionLayer:
         the only other stage Layer 1 can produce — and falls to 77.5% at stage 0,
         which is fitted and never served because `build_patient_state` appends
         the pending visit.
+
+        These are historical fixed-probe measurements, not current all-pair
+        coverage. The corrected-horizon pipeline diagnostic finds undercoverage;
+        target compatibility away from the terminal block remains unresolved.
         """
         if not arm_contrasts:
             return None
@@ -220,7 +263,8 @@ class DecisionLayer:
         return ordered
 
     def _candidate_set(
-        self, state: PatientState, selected: RegimeEstimate, weights: dict[str, float]
+        self, state: PatientState, selected: RegimeEstimate, weights: dict[str, float],
+        feasible_arms: list[str] | None = None,
     ):
         """Every arm the data cannot separate from the leader, and why.
 
@@ -236,10 +280,9 @@ class DecisionLayer:
         set contains the truly optimal arm in 240/240 draws at mean size 1.97.
 
         **What it is not.** It is not a way to recommend more often. The action
-        bar is untouched, `status` is unchanged, and an arm inside this set has
-        *not* been recommended — the set is what the agent can say when it cannot
-        recommend. Collapsing it toward one arm to raise the recommend rate would
-        be the tuning CLAUDE.md forbids, wearing a new name.
+        bar is untouched, but the final status now requires a singleton set:
+        an arm inside a multi-arm set has *not* been recommended. Collapsing the
+        set toward one arm to raise the recommend rate would be post-hoc tuning.
 
         The rule is the one Layer 3 already applies to the runner-up:
         `robustly_distinguishable`, on the same model-averaged interval. An arm is
@@ -247,11 +290,17 @@ class DecisionLayer:
         excludes zero.
         """
         arms = self._ranked(selected)
+        if feasible_arms is not None:
+            allowed = set(feasible_arms)
+            arms = [arm for arm in arms if arm in allowed]
         if len(arms) < 2:
             return tuple(arms), {}
 
         leader = arms[0]
-        alpha = self._simultaneous_alpha(len(arms))
+        # Keep the prespecified all-menu family even when patient-specific
+        # safety removes some arms. The audit's multiplicity denominator then
+        # describes exactly the intervals used for the remaining comparisons.
+        alpha = self._simultaneous_alpha(len(selected.q_values))
         candidates = [leader]
         contrasts: dict[str, object] = {}
         for arm in arms[1:]:
@@ -285,25 +334,30 @@ class DecisionLayer:
         """
         tests: dict[str, object] = {}
         for estimator in self.estimators:
+            if weights.get(estimator.method_name, 0.0) <= 0:
+                continue
             try:
                 tests[estimator.method_name] = estimator.contrast(
                     state.stages, arm, comparator, alpha
                 )
             except (KeyError, ValueError):
-                continue
+                return None  # never silently renormalize away a selected member
         if not tests:
             return None
 
         total = sum(weights.get(name, 0.0) for name in tests)
-        if total <= 0.0:  # no averaging weights available; fall back to equal ones
-            weights = {name: 1.0 for name in tests}
-            total = float(len(tests))
+        if total <= 0.0:
+            return None
 
         # If the estimators have been resampled together, their covariance is
         # measured and the bound is unnecessary.
         joint = self._joint_contrast(state, arm, comparator, weights, alpha)
         if joint is not None:
             return joint
+
+        if len(tests) == 1:
+            # Preserve the member's inference limitations/inflation flags.
+            return next(iter(tests.values()))
 
         difference = sum(weights.get(n, 0.0) * t.difference for n, t in tests.items()) / total
         standard_error = sum(weights.get(n, 0.0) * t.standard_error for n, t in tests.items()) / total
@@ -367,7 +421,7 @@ class DecisionLayer:
         }
         loadings = {
             name: build() for name, build in available.items()
-            if name in training.SERVING_ENSEMBLE
+            if name in training.SERVING_ENSEMBLE and weights.get(name, 0.0) > 0
         }
         try:
             return bootstrap.contrast(
@@ -394,7 +448,12 @@ class DecisionLayer:
 
         return simultaneous_alpha(number_of_arms, DEFAULT_ALPHA)
 
-    def _status(self, state, uncertainty: Uncertainty, goal_decision, contrast):
+    def _status(
+        self, state, uncertainty: Uncertainty, goal_decision, contrast,
+        candidate_arms: tuple[str, ...] = (),
+        expected_comparators: int | None = None,
+        observed_comparators: int | None = None,
+    ):
         from treatmentrx.estimation.inference import confidence_label
 
         if not state.diagnostics_passed:
@@ -407,11 +466,28 @@ class DecisionLayer:
                 RecommendationStatus.REVIEW,
                 "Patient is outside the current training support; manual review is required.",
             )
-        # Two independent conditions, and both must hold. The care goal sets how
-        # large a difference is worth acting on; the interval decides whether the
-        # data can resolve a difference that size at all. A gap that clears the
-        # clinical bar but sits inside its own confidence interval is equipoise,
-        # not a recommendation.
+        if not uncertainty.calibrated:
+            return (
+                RecommendationStatus.REVIEW,
+                "Held-out outcome calibration is absent or failed; no treatment is recommended.",
+            )
+        if (
+            expected_comparators is not None
+            and observed_comparators != expected_comparators
+        ):
+            return (
+                RecommendationStatus.REVIEW,
+                "A simultaneous treatment contrast is unavailable for at least one feasible option; "
+                "the minimum-benefit decision cannot be verified.",
+            )
+        if contrast is None and expected_comparators is not None:
+            return (
+                RecommendationStatus.REVIEW,
+                "No feasible treatment contrast is available; comparative benefit cannot be established.",
+            )
+        # The goal rule now compares the *smallest lower confidence bound* across
+        # all feasible alternatives with the prespecified benefit threshold. A
+        # large point gap alone is never sufficient.
         if contrast is not None and not contrast.robustly_distinguishable:
             if contrast.distinguishable:
                 # The interval excludes zero, but only because the sandwich is
@@ -434,6 +510,12 @@ class DecisionLayer:
                     f"[{contrast.lower:+.3f}, {contrast.upper:+.3f}] includes zero: the data cannot "
                     "separate these arms for this patient."
                 ),
+            )
+        if len(candidate_arms) != 1:
+            return (
+                RecommendationStatus.EQUIPOISE,
+                "At least one alternative remains in the simultaneous confidence "
+                "candidate set; no single treatment is sufficiently separated.",
             )
         if not goal_decision.act:
             return RecommendationStatus.EQUIPOISE, goal_decision.rationale

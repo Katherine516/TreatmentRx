@@ -1,5 +1,12 @@
 """Deterministic synthetic survival cohort with *known* per-arm hazard ratios.
 
+Reference qualification: the closed-form single-line event-time mean is not
+restricted mean survival under competing death and a finite administrative
+horizon. The legacy sequential oracle sums those means without integrating
+those stopping events. It is an unqualified sensitivity reference, not an
+exact OS/PFS treatment-value oracle. The separate exact_two_stage laboratory
+tests absorbing death and loss but does not validate this survival model.
+
 `ra_cohort` is trustworthy because `TRUE_BLIPS` is known and every estimator is
 scored against it. This is the same contract for a **time-to-event** endpoint,
 which is what an oncology workflow would need and what the RA endpoint cannot
@@ -398,22 +405,15 @@ def advance_line(features: dict[str, float], arm: str) -> dict[str, float]:
 def oracle_action_value(
     features: dict[str, float], arm: str, lines_remaining: int
 ) -> float:
-    """Expected remaining months from taking `arm` now and acting optimally after.
+    """Legacy sum of unrestricted line means, excluding death and horizon.
 
-    Backward induction on expected time, which is the survival analogue of
-    `ra_cohort.oracle_action_value`'s expected response. It is exact because
-    `expected_months` is closed-form and `advance_line` is deterministic — no
-    Monte Carlo enters the oracle, so a regret measured against it is not
-    carrying the oracle's own sampling error.
-
-    The competing risk and censoring are deliberately **absent** here. This is
-    the value of the treatment decision — expected time to progression, summed
-    over the lines a patient would reach — and folding in a death rate that does
-    not depend on the arm would charge every arm the same constant while making
-    the number harder to interpret. `rollout_value` reports what a patient
-    actually accrues once both are simulated, and the gap between them is
-    retention rather than error; that is invariant 43's distinction, on this
-    scale.
+    This is arithmetic for an artificial no-death, unlimited-follow-up process,
+    NOT exact value under the generated competing-risk process. An arm-invariant
+    death hazard is not an arm-invariant additive penalty: treatment changes
+    exposure time and the probability of reaching later lines. The discrepancy
+    with rollout value is an estimand difference, not merely retention noise.
+    Keep this diagnostic for historical reproduction; do not use it to certify
+    OS, PFS, RMST, or calibrated sequential treatment-benefit intervals.
     """
     value = expected_months(features, arm)
     if lines_remaining > 1:

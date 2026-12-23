@@ -106,8 +106,12 @@ def top_tailoring_variables(
 def stage_index(stages: list[StageRecord], n_fitted_stages: int) -> int:
     """Zero-based fitted-stage index for the patient's current decision point.
 
-    Patients with a longer history than the fitted horizon are held at the last
-    fitted stage rather than extrapolating to a stage the model never saw.
+    A history beyond the fitted horizon is unsupported, not another terminal
+    stage. Silently clamping would change both the target and treatment history.
     """
-    current = stages[-1].stage if stages else 1
-    return max(0, min(current - 1, n_fitted_stages - 1))
+    if not stages or n_fitted_stages < 1:
+        raise ValueError("A nonempty history and positive fitted horizon are required")
+    current = stages[-1].stage
+    if isinstance(current, bool) or not isinstance(current, int) or not 1 <= current <= n_fitted_stages:
+        raise ValueError("Patient decision stage is outside the fitted horizon; a new protocol/model is required")
+    return current - 1

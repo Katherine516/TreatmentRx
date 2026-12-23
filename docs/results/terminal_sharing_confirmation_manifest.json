@@ -1,0 +1,22 @@
+{
+  "cells": 24,
+  "datasets": 4540,
+  "frozen_commit": "b06bdb1",
+  "frozen_on": "2026-10-22",
+  "launch_requires": "explicit go-ahead; run from a worktree at frozen_commit with --launch",
+  "launched": false,
+  "loss_tolerance": 0.25,
+  "prespecified_likely_failure": [
+    "constant",
+    0.25,
+    0.6,
+    300
+  ],
+  "protocol": "docs/TERMINAL_SHARING_CONFIRMATION_PROTOCOL_20261022.md",
+  "protocol_commit": "de37081",
+  "protocol_sha256": "50fa715224b0749a48f09aaa65a64f6d689588a36aedd0f602b84c717555a1f4",
+  "seed_phase": "confirmation",
+  "selector": "cv_argmax",
+  "source_identity": "05f614a680f6f4da0952a8c4c7559f4b9e0b72d009dcfac662e5745ba218a9a3",
+  "study": "terminal-sharing-v1 confirmation"
+}

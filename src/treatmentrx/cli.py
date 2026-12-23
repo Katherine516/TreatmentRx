@@ -2,6 +2,7 @@ from __future__ import annotations
 
 import argparse
 import json
+import sys
 from dataclasses import asdict, is_dataclass
 from enum import Enum
 from typing import Any
@@ -25,6 +26,12 @@ def build_parser() -> argparse.ArgumentParser:
     subparsers = parser.add_subparsers(dest="command")
     subparsers.add_parser("demo", help="Run a synthetic RA patient through all six layers")
     subparsers.add_parser("evaluate", help="Score every estimator on the held-out cohort")
+    regimen = subparsers.add_parser("regimens", help="Synthetic dose-aware model-selection study and HTML case report")
+    regimen.add_argument("--patients", type=int, default=360)
+    regimen.add_argument("--seed", type=int, default=42)
+    regimen.add_argument("--bootstrap", type=int, default=20)
+    regimen.add_argument("--skip-nested", action="store_true", help="Development smoke test only; skip outer validation")
+    regimen.add_argument("--output", default="artifacts/dose_case_study.html")
     subparsers.add_parser("stability", help="Re-fit across seeds and folds to test the ranking")
     bootstrap = subparsers.add_parser(
         "inference", help="Compare sandwich and m-out-of-n bootstrap intervals"
@@ -37,6 +44,8 @@ def build_parser() -> argparse.ArgumentParser:
     service = subparsers.add_parser("serve", help="Run the HTTP service (stdlib only)")
     service.add_argument("--host", default=None)
     service.add_argument("--port", type=int, default=None)
+    service.add_argument("--legacy-ra", action="store_true",
+                         help="Serve the legacy RA reference workflow instead of the breast target")
     transfer = subparsers.add_parser(
         "transfer", help="Does any of it survive data it was not fit on?"
     )
@@ -95,6 +104,17 @@ def main(argv: list[str] | None = None) -> None:
     parser = build_parser()
     args = parser.parse_args(argv)
 
+    if args.command == "regimens":
+        from pathlib import Path
+        from treatmentrx.estimation.regimen_study import train_study, write_report
+        if Path(args.output).suffix.lower() != ".html":
+            parser.error("--output must end in .html")
+        study = train_study(args.patients, args.seed, args.bootstrap, not args.skip_nested)
+        report = write_report(study, args.output)
+        print(json.dumps({"report": str(report.resolve()), "study_id": study.manifest["study_id"],
+                          "winner": study.manifest["winner"], "clinical_release": False}, indent=2))
+        return
+
     if args.command == "audit":
         from treatmentrx.feedback.audit import full_audit
 
@@ -104,7 +124,8 @@ def main(argv: list[str] | None = None) -> None:
     if args.command == "serve":
         from treatmentrx.service import DEFAULT_HOST, DEFAULT_PORT, serve
 
-        serve(host=args.host or DEFAULT_HOST, port=args.port or DEFAULT_PORT)
+        serve(host=args.host or DEFAULT_HOST, port=args.port or DEFAULT_PORT,
+              legacy_ra=args.legacy_ra)
         return
 
     if args.command == "specification":
@@ -213,7 +234,11 @@ def main(argv: list[str] | None = None) -> None:
         print(json.dumps(stability_report(), indent=2, sort_keys=True))
         return
 
-    recommendation = TreatmentRxOrchestrator().run(sample_ra_bundle())
+    # The only end-to-end workflow is the legacy RA reference; say so on stderr
+    # so the JSON on stdout is unchanged.
+    print("demo: legacy RA reference workflow; breast cancer is the only target "
+          "and is not ready to score", file=sys.stderr)
+    recommendation = TreatmentRxOrchestrator.legacy_ra().run(sample_ra_bundle())
     print(json.dumps(_to_json(recommendation), indent=2, sort_keys=True))
 
 

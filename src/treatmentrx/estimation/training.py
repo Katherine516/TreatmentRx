@@ -60,6 +60,11 @@ DWOLS_SHARED = DWOLS_METHOD
 STAGE_SPECIFIC = STAGE_SPECIFIC_METHOD
 Q_POOLED = Q_POOLED_METHOD
 
+# Historical numbers in the rationale below are fixed-profile development
+# benchmarks, not the corrected-horizon full-pipeline coverage results. Scale
+# normalization does not establish nonterminal target compatibility. See
+# feedback.target_alignment and docs/TARGET_ALIGNMENT_DIAGNOSTIC.md.
+#
 # The estimators that serve a patient. Four are fitted and scored — `cli
 # evaluate`, `stability`, `misspecification` and `coverage` all need the
 # endpoints to compare against — but only these two are averaged into a
@@ -593,12 +598,13 @@ def deployment_readiness() -> dict[str, object]:
         "expected_calibration_error": calibration.expected_calibration_error,
         "blip_basis_unflagged": not basis_is_flagged(),
         "flagged_modifiers": list(fitted().specification.get("flagged", [])),
+        "independent_final_test": evaluation_partition().has_final_test,
         "live_data": False,
     }
 
 
 def holdout_estimands() -> dict[str, tuple[float, float]]:
-    """ITT / per-protocol / as-treated for the best-scoring estimator's policy.
+    """Policy-matching Hajek and descriptive summaries for one selected model.
 
     Model-level and measured on held-out patients, cached because the estimands
     describe the policy rather than the patient in front of you.

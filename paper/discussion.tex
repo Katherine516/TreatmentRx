@@ -1,0 +1,36 @@
+\section{Discussion}
+Advice tracing turns one comparison into three answers. For TreatmentRx in S1 they are these. Nearly all of its gain came from speaking at all, and a one-line rule offered at random would have supplied that part. Its timing added a small gain, about two thirds of it specific to its own actions. Those actions added nothing we could detect at the moments it chose, and did worse than the rule at random moments. The usual comparison would have reported a system that beats usual care in 99 of 100 cohorts, and would have hidden all of this.
+
+The answers point to different repairs. In this world a better learner would help little, because the best policy is only slightly better than the rule. The agent loses more by staying silent: the rule offered at every two-option visit beat it in all 100 fits. There was no observed cost per interruption, and any limit on advice should rest on measured workload. 
+
+The second agent shows that the method does not always give this answer. Where the reference rule was weak, tracing credited most of the agent's gain to its timing and actions, and credited more to its actions as the room for them grew. The trace also found the next thing to fix. Its silence rule, whose thresholds were set for TreatmentRx, prevented most of the harm but gave up most of the available gain.
+
+Silence was worth most when data were scarce. With 300 or 500 training patients, selective advice fell below usual care in 20 of 800 cohorts and forced advice in 267. Speaking less, at random, avoided most of the same expected loss. Choosing when to speak kept more of the benefit.
+
+Tracing harm mattered as much as tracing benefit. Timing raised the composite score by preserving function while allowing more advanced disease. A trace of the score alone would have called this a plain improvement.
+
+\subsection{Limitations}
+\paragraph{The method.} It was tested where every policy can be valued exactly, in finite worlds we designed. We have not shown that it works when the four values must be estimated from records. Two of the seven checks are identities that test the code more than the idea. The planted skills were built from exact treatment effects, and the test used one kind of clinician and one rate of speaking. The shares depend on the reference action, so a different rule would give a different account. This matters most in the late-report worlds, which were chosen because the reference is weak there: across the 96 screened worlds, no policy gains as much as 0.02 over the best rule that also asks one yes-or-no question about the patient (largest gain 0.0195). That rule was chosen with full knowledge of each world, which no clinic has. Random timing is matched on rates, but total offers can still differ slightly, because each system creates its own histories.
+
+\paragraph{The simulation.} S1 was developed through three tuning rounds and failed to meet all intended targets for improvement over simple rules. It has complete observation, known ordering probabilities, perfect receipt, no death or censoring, binary actions and one fixed acceptance model. Its synthetic usual care creates much of the opportunity for improvement. The threshold for offering advice, loss threshold and disease weights are illustrative. Advanced disease and zero function both score zero. Recovery can conceal earlier functional losses. Neither clinical importance nor safety follows from a higher score. Human evaluation would require a separate study \citep{vasey2022}.
+
+The ensemble benchmark addresses a separate question. With eleven learners in eight disease-neutral worlds, the original criterion failed (four of eight hypotheses met). On 1,295 new datasets both combinations passed a revised, easier criterion. Smooth loss fitting gained 0.0094 (SE 0.0007) over value-based weighting in those units. These experiments cannot establish a gain in the four-learner system (Appendix~\ref{app:bench}).
+
+\subsection{Exploratory extensions and next steps}\label{sec:next}
+The natural next step is a less cautious silence rule for the second agent, limited by the class loss share and tested on fresh cohorts. Whether it needs eleven learners is a separate question. In the development pilot of 20 cohorts in each late-report world, with no abstention, the combination scored higher than the reference rule in all three (by 0.0075, 0.0339 and 0.0641 in worlds A, B and C). Advanced disease changed by $+2.1$, $+0.7$ and $-1.4$ percentage points, so in two worlds the higher score came with more advanced disease. The combination stayed 0.011 to 0.021 below the best one-question rule. Averaged over the three worlds, one single learner scored 0.0022 higher, so that study stopped before confirmation and these are development results.
+
+A transparent timing rule with simple actions, matched to SG's visit workloads in the 20 development fits, gained 0.001023 over SG and reduced advanced disease by 1.24 percentage points while lowering function by 0.0372. A separate variable-delay experiment found that a guarded eleven-learner adaptation increased advanced disease by 1.195 percentage points over simple advice on the last report. Restoring timely information to both participants reduced it by 1.812 points under simple advice. This idealized information comparison assumes no acquisition cost.
+
+An isolated refusal experiment allowed an intensified order to lead to standard exposure. With acceptance reduced after a recent functional fall, mean benefit under simple advice fell by 0.00579 versus full receipt across 100,000 paired synthetic patients. Mean function rose and advanced disease increased. Refusal may reflect preferences, and the score contains no measure of preference alignment. A future analysis must distinguish recommendation, clinician order, actual exposure and reasons for changes. Order probabilities alone cannot identify the effects of receipt.
+
+\input{extensions}
+
+\section{Conclusion}
+Advice tracing separates the benefit of speaking, timing and action in a multi-stage decision agent, and does the same for harm. It recovered every planted skill in four simulated worlds. Applied to TreatmentRx, it showed that most of the gain over usual care needed no learned agent, that timing helped by a small amount at the cost of some disease control, and that silence protected patients from the agent's own mistakes. Applied to a second agent where better actions were possible, it found real timing and action skill, and a silence rule that gave up most of the gain. A result against usual care alone would have shown none of this. Whether the method works on real records is open.
+
+\section*{Acknowledgements}
+This discussion draft used Claude (Anthropic) and Codex (OpenAI) for software, analysis and manuscript assistance. Author verification and journal-specific declarations remain pending.
+\section*{Conflict of interest}
+Author declarations are pending.
+\section*{Data availability}
+The policy experiments used synthetic populations. The accompanying project contains the manuscript inputs. The research workspace holds separate protocols, simulation code and archived results. The raw second interval-screen file was unavailable for this revision, so its table was checked against the archived report. A public research archive has yet to be deposited.

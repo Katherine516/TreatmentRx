@@ -1,0 +1,9 @@
+category,reported_percent,reported_proportion,rounding_normalized_sampling_weight,distribution_status,source_url,source_table_id,source_period,registry,population,joint_age_sex_available
+<20,0.0,0.0,0.0,usable_with_rounding_normalization,https://seer.cancer.gov/statfacts/html/breast.html,scrapeTable_03,2019-2023,SEER 21,female incident breast cancer,True
+20–34,2.0,0.02,0.01998001998001998,usable_with_rounding_normalization,https://seer.cancer.gov/statfacts/html/breast.html,scrapeTable_03,2019-2023,SEER 21,female incident breast cancer,True
+35–44,8.6,0.086,0.08591408591408592,usable_with_rounding_normalization,https://seer.cancer.gov/statfacts/html/breast.html,scrapeTable_03,2019-2023,SEER 21,female incident breast cancer,True
+45–54,17.7,0.177,0.17682317682317683,usable_with_rounding_normalization,https://seer.cancer.gov/statfacts/html/breast.html,scrapeTable_03,2019-2023,SEER 21,female incident breast cancer,True
+55–64,24.3,0.243,0.24275724275724278,usable_with_rounding_normalization,https://seer.cancer.gov/statfacts/html/breast.html,scrapeTable_03,2019-2023,SEER 21,female incident breast cancer,True
+65–74,27.5,0.275,0.27472527472527475,usable_with_rounding_normalization,https://seer.cancer.gov/statfacts/html/breast.html,scrapeTable_03,2019-2023,SEER 21,female incident breast cancer,True
+75–84,15.1,0.151,0.15084915084915085,usable_with_rounding_normalization,https://seer.cancer.gov/statfacts/html/breast.html,scrapeTable_03,2019-2023,SEER 21,female incident breast cancer,True
+>84,4.9,0.049,0.04895104895104896,usable_with_rounding_normalization,https://seer.cancer.gov/statfacts/html/breast.html,scrapeTable_03,2019-2023,SEER 21,female incident breast cancer,True

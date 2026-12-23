@@ -1,0 +1,52 @@
+\section{Advice tracing}\label{sec:tracing}
+
+\subsection{The question}
+Suppose the assisted system does better than usual care. That gain can come from three places. The agent may help simply by \emph{speaking}, because almost any reasonable advice would improve on usual care. It may help through \emph{timing}, by speaking at visits where its advice is worth more. Or it may help through its \emph{actions}, by naming better treatments than a simple rule would. The comparison with usual care gives one number and cannot separate them. Nor can a comparison with an agent that always speaks, which changes how often the agent speaks and when, both at once.
+
+\subsection{Four systems and a baseline}
+Advice tracing needs the agent, a declared \emph{reference action} rule, and usual care (U). The reference should be something a clinician could use without the agent. We use ``intensify if disease is active''. Two parts of the agent are then swapped, one at a time (Table~\ref{tab:cells}).
+
+\begin{table}[htbp]
+\caption{The four systems that advice tracing compares. The first letter is the action and the second is the timing.}
+\label{tab:cells}
+\begin{threeparttable}
+\begin{tabular}{lcc}
+\headrow
+ & \thead{Agent's action (L)} & \thead{Reference action (S)}\\
+Agent's timing (G) & LG, the agent itself & SG\\
+Random timing (R) & LR & SR\\
+\hline
+\end{tabular}
+\end{threeparttable}
+\end{table}
+
+Random timing offers advice by chance, whatever the patient's state. It copies the agent's own rate \emph{at each visit}, which is the expected number of offers divided by the expected number of visits where advice was possible. A single overall rate would give the agent credit for timing if it merely spoke more at the visits where everyone's advice matters more. Every system keeps the same clinician, who may decline, and every system follows the later histories that its own advice creates.
+
+\subsection{What is read from them}
+Write $V$ for the exact mean of an outcome. Two \emph{skill effects} judge the agent on its own terms:
+\begin{equation}
+\text{timing skill}=V(\mathrm{LG})-V(\mathrm{LR}),\qquad \text{action skill}=V(\mathrm{LG})-V(\mathrm{SG}).
+\label{eq:skill}
+\end{equation}
+Timing skill asks whether the agent picks moments when \emph{its own} advice helps more than it would at random. An agent with poor actions can still have good timing if it stays silent where its advice would do most damage. Action skill asks whether, at the moments it picks, its action beats the reference. The two share $V(\mathrm{LG})$, so they must not be added.
+
+A second set of numbers does add up. It splits the whole gain into three shares,
+\begin{equation}
+V(\mathrm{LG})-V(\mathrm{U})=\underbrace{V(\mathrm{SR})-V(\mathrm{U})}_{\text{speaking}}+\;T\;+\;A ,
+\label{eq:account}
+\end{equation}
+with the timing share $T$ and the action share $A$ each averaged over the two orders in which the swaps can be made:
+\begin{align}
+T&=\tfrac12\bigl[V(\mathrm{LG})-V(\mathrm{LR})+V(\mathrm{SG})-V(\mathrm{SR})\bigr],\\
+A&=\tfrac12\bigl[V(\mathrm{LG})-V(\mathrm{SG})+V(\mathrm{LR})-V(\mathrm{SR})\bigr].
+\end{align}
+This is the Shapley division of the last two factors \citep{shapley1953}. \emph{Speaking} is what anyone would gain by offering the reference action at random moments, as often as the agent speaks. The interaction, $V(\mathrm{LG})-V(\mathrm{SG})-V(\mathrm{LR})+V(\mathrm{SR})$, is always reported, because a large one means the split depends on the order.
+
+\subsection{Tracing harm}
+The same account applies to any outcome that can be averaged. We apply it to function and to advanced disease as well as to benefit, since a composite can rise while one part gets worse. We also apply it within patient groups, including groups defined by hidden traits, which only a simulator can do. Finally we report, for each system, the share of patients in classes whose expected benefit falls by at least 0.01 (the class loss share of Section~\ref{sec:value}).
+
+\subsection{What the method needs}
+Advice tracing requires the value of policies that were never used. Patient agents with a finite set of states make that value exact, so a contrast that should be zero is zero to rounding, and no simulated trial has to be large enough to detect it. With real records the four values would have to be estimated, and the method makes no claim about how well that would work.
+
+\subsection{What is new}
+The parts are known. Work on action advising in reinforcement learning separates when to advise from what to advise \citep{fachantidis2017}. Randomly timed advice has served as a comparison for people making single decisions \citep{noti2023}. Learning to defer has been extended to several decisions \citep{joshi2021}. These methods mainly \emph{build} a policy for advising. Advice tracing instead \emph{audits} a finished agent. It combines the two swaps with visit-matched random timing, lets each system's history unfold through a clinician who can decline, and divides benefit and harm into shares that add up. In a brief, unsystematic search we found no earlier method that does all of this.

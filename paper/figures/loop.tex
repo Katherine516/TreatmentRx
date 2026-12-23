@@ -1,0 +1,17 @@
+\begin{tikzpicture}
+\begin{axis}[
+  width=11.6cm, height=6.6cm, xmin=.5, xmax=4.5, ymin=-.052, ymax=.052,
+  xtick={1,2,3,4}, xticklabels={300,500,{1,000},{4,000}}, xlabel={Training patients},
+  ytick={-.04,-.02,0,.02,.04}, yticklabels={$-0.04$,$-0.02$,0,0.02,0.04}, scaled y ticks=false,
+  ylabel={Mean benefit minus usual care},
+  axis x line*=bottom, axis y line*=left, axis line style={cgray}, tick style={cgray},
+  ymajorgrids, grid style={cgrid}, label style={font=\footnotesize}, tick label style={font=\footnotesize},
+  legend style={at={(0.5,1.03)},anchor=south,draw=none,font=\footnotesize,legend columns=2,column sep=6pt}]
+\draw[cgray,line width=.8pt] (axis cs:.5,0) -- (axis cs:4.5,0);
+\draw[cgray,dashed] (axis cs:.5,.0404) -- (axis cs:4.5,.0404);
+\node[font=\scriptsize,anchor=south west,text=black!70] at (axis cs:.5,.0406) {best attainable};
+\addplot[only marks,mark=square*,mark size=1.9pt,corange,fill opacity=.75,draw opacity=.9] table[x=x_model,y=model]{data/loop.dat};
+\addplot[only marks,mark=*,mark size=2pt,cblue,fill opacity=.75,draw opacity=.9] table[x=x_system,y=system]{data/loop.dat};
+\legend{Model followed without abstention,Assisted system (agent may abstain)}
+\end{axis}
+\end{tikzpicture}

@@ -1,0 +1,1601 @@
+{
+  "cells": {
+    "integrated_complete/stage1": {
+      "bias": {
+        "max_abs_standardized": 0.11885810305681717,
+        "median_abs_standardized": 0.02371132577635105,
+        "monte_carlo_se_in_sd_units": 0.044721359549995794,
+        "share_abs_standardized_over_0_1": 0.008888888888888889,
+        "share_abs_standardized_over_0_25": 0.0,
+        "share_abs_standardized_over_0_5": 0.0
+      },
+      "bootstrap_draw_failures": 0,
+      "contrast_rmse": 0.009314599319908114,
+      "coverage": {
+        "bootstrap_200_normal": {
+          "dataset_mcse": 0.01086902950907466,
+          "family_coverage": 0.9403333333333334
+        },
+        "bootstrap_200_t": {
+          "dataset_mcse": 0.010340716380587409,
+          "family_coverage": 0.945
+        },
+        "bootstrap_40_normal": {
+          "dataset_mcse": 0.011404756130746324,
+          "family_coverage": 0.9323333333333333
+        },
+        "bootstrap_40_t": {
+          "dataset_mcse": 0.009504916324904402,
+          "family_coverage": 0.9506666666666667
+        },
+        "oracle_sd_normal": {
+          "dataset_mcse": 0.008679089775235608,
+          "family_coverage": 0.9593333333333335
+        }
+      },
+      "datasets_requested": 100,
+      "datasets_with_point": 100,
+      "oracle_fits_completed": 500,
+      "oracle_fits_requested": 500,
+      "oracle_sd_median": 0.00887592772589928,
+      "oracle_standardized_error": {
+        "normal_expectation": 0.0033333333333333335,
+        "note": "in-sample: oracle SD and errors share fits; includes reference Monte Carlo error",
+        "quantiles": {
+          "0.005": -2.5593428248375627,
+          "0.025": -1.9557957337190353,
+          "0.5": -0.011916933287576668,
+          "0.975": 1.9736657056327616,
+          "0.995": 2.5863615750192332
+        },
+        "share_beyond_normal_critical": 0.00316
+      },
+      "paired_differences": {
+        "bootstrap_200_normal_minus_bootstrap_40_normal": {
+          "dataset_mcse": 0.005299556341679062,
+          "difference": 0.008000000000000002
+        },
+        "bootstrap_200_normal_minus_oracle_sd_normal": {
+          "dataset_mcse": 0.00572969503226293,
+          "difference": -0.019
+        },
+        "bootstrap_200_t_minus_bootstrap_40_normal": {
+          "dataset_mcse": 0.005141761413923291,
+          "difference": 0.012666666666666666
+        },
+        "bootstrap_200_t_minus_oracle_sd_normal": {
+          "dataset_mcse": 0.005344579892863507,
+          "difference": -0.014333333333333332
+        },
+        "bootstrap_40_t_minus_bootstrap_200_t": {
+          "dataset_mcse": 0.004809619056200693,
+          "difference": 0.005666666666666666
+        }
+      },
+      "profiles": [
+        {
+          "alt": 18.026829659764037,
+          "coverage_bootstrap_200_t": 0.94,
+          "coverage_oracle_sd_normal": 0.96,
+          "das28": 3.7824920951032714,
+          "max_abs_standardized_bias": 0.07053615674136089,
+          "median_oracle_sd": 0.008728803647940068,
+          "patient": 0
+        },
+        {
+          "alt": 28.500524766062995,
+          "coverage_bootstrap_200_t": 0.95,
+          "coverage_oracle_sd_normal": 0.97,
+          "das28": 1.8548413892671989,
+          "max_abs_standardized_bias": 0.051608024046057674,
+          "median_oracle_sd": 0.009496571138884025,
+          "patient": 1
+        },
+        {
+          "alt": 66.92678916817364,
+          "coverage_bootstrap_200_t": 0.95,
+          "coverage_oracle_sd_normal": 0.95,
+          "das28": 5.123984105790772,
+          "max_abs_standardized_bias": 0.04745064254950385,
+          "median_oracle_sd": 0.008221137914688648,
+          "patient": 2
+        },
+        {
+          "alt": 6.3010733066211975,
+          "coverage_bootstrap_200_t": 0.95,
+          "coverage_oracle_sd_normal": 0.95,
+          "das28": 2.729149731051009,
+          "max_abs_standardized_bias": 0.07365579348670145,
+          "median_oracle_sd": 0.007767342823941988,
+          "patient": 3
+        },
+        {
+          "alt": 60.033316400091756,
+          "coverage_bootstrap_200_t": 0.95,
+          "coverage_oracle_sd_normal": 0.95,
+          "das28": 2.173655938614945,
+          "max_abs_standardized_bias": 0.07001998028977426,
+          "median_oracle_sd": 0.010384934628096087,
+          "patient": 4
+        },
+        {
+          "alt": 13.832899243893884,
+          "coverage_bootstrap_200_t": 0.96,
+          "coverage_oracle_sd_normal": 0.98,
+          "das28": 6.662020919447614,
+          "max_abs_standardized_bias": 0.05822818015767192,
+          "median_oracle_sd": 0.008852986443680736,
+          "patient": 5
+        },
+        {
+          "alt": 47.232584486987164,
+          "coverage_bootstrap_200_t": 0.96,
+          "coverage_oracle_sd_normal": 0.99,
+          "das28": 8.041978875561536,
+          "max_abs_standardized_bias": 0.04943181783930494,
+          "median_oracle_sd": 0.010756266016592476,
+          "patient": 6
+        },
+        {
+          "alt": 18.44154628618146,
+          "coverage_bootstrap_200_t": 0.95,
+          "coverage_oracle_sd_normal": 0.97,
+          "das28": 2.570188653912751,
+          "max_abs_standardized_bias": 0.07890339652049314,
+          "median_oracle_sd": 0.012036394157106781,
+          "patient": 7
+        },
+        {
+          "alt": 15.532371227936764,
+          "coverage_bootstrap_200_t": 0.94,
+          "coverage_oracle_sd_normal": 0.95,
+          "das28": 5.846055568566064,
+          "max_abs_standardized_bias": 0.0271728395732264,
+          "median_oracle_sd": 0.008051427188621077,
+          "patient": 8
+        },
+        {
+          "alt": 12.213136997629544,
+          "coverage_bootstrap_200_t": 0.95,
+          "coverage_oracle_sd_normal": 0.97,
+          "das28": 3.086182327614785,
+          "max_abs_standardized_bias": 0.09613766403360034,
+          "median_oracle_sd": 0.012101323439947069,
+          "patient": 9
+        },
+        {
+          "alt": 40.48529487783519,
+          "coverage_bootstrap_200_t": 0.92,
+          "coverage_oracle_sd_normal": 0.93,
+          "das28": 4.531581991199871,
+          "max_abs_standardized_bias": 0.04768705805108528,
+          "median_oracle_sd": 0.008262889274281034,
+          "patient": 10
+        },
+        {
+          "alt": 14.281505653869116,
+          "coverage_bootstrap_200_t": 0.95,
+          "coverage_oracle_sd_normal": 0.94,
+          "das28": 6.928618229144354,
+          "max_abs_standardized_bias": 0.08121757206222686,
+          "median_oracle_sd": 0.009386021292599377,
+          "patient": 11
+        },
+        {
+          "alt": 23.947312464064705,
+          "coverage_bootstrap_200_t": 0.93,
+          "coverage_oracle_sd_normal": 0.92,
+          "das28": 4.955709734531238,
+          "max_abs_standardized_bias": 0.04709044481184968,
+          "median_oracle_sd": 0.007907446620437913,
+          "patient": 12
+        },
+        {
+          "alt": 23.357125901635037,
+          "coverage_bootstrap_200_t": 0.95,
+          "coverage_oracle_sd_normal": 0.95,
+          "das28": 7.554078656764718,
+          "max_abs_standardized_bias": 0.055675547081794986,
+          "median_oracle_sd": 0.010186713253266616,
+          "patient": 13
+        },
+        {
+          "alt": 32.43124622557657,
+          "coverage_bootstrap_200_t": 0.94,
+          "coverage_oracle_sd_normal": 0.99,
+          "das28": 4.0627961475940415,
+          "max_abs_standardized_bias": 0.07091098051164929,
+          "median_oracle_sd": 0.010460104933518247,
+          "patient": 14
+        },
+        {
+          "alt": 59.51157378804913,
+          "coverage_bootstrap_200_t": 0.95,
+          "coverage_oracle_sd_normal": 0.94,
+          "das28": 6.335413031875045,
+          "max_abs_standardized_bias": 0.041240503828162134,
+          "median_oracle_sd": 0.00883877247292923,
+          "patient": 15
+        },
+        {
+          "alt": 18.850322854898494,
+          "coverage_bootstrap_200_t": 0.94,
+          "coverage_oracle_sd_normal": 0.95,
+          "das28": 5.131668710144032,
+          "max_abs_standardized_bias": 0.1044223009192207,
+          "median_oracle_sd": 0.007610956528922773,
+          "patient": 16
+        },
+        {
+          "alt": 15.066382590661263,
+          "coverage_bootstrap_200_t": 0.95,
+          "coverage_oracle_sd_normal": 0.98,
+          "das28": 3.5200578696038822,
+          "max_abs_standardized_bias": 0.08615469710812104,
+          "median_oracle_sd": 0.008966837150237687,
+          "patient": 17
+        },
+        {
+          "alt": 69.30634396459077,
+          "coverage_bootstrap_200_t": 0.94,
+          "coverage_oracle_sd_normal": 0.99,
+          "das28": 3.8104738239184752,
+          "max_abs_standardized_bias": 0.07305497254519966,
+          "median_oracle_sd": 0.010823128851307186,
+          "patient": 18
+        },
+        {
+          "alt": 27.50234998331849,
+          "coverage_bootstrap_200_t": 0.95,
+          "coverage_oracle_sd_normal": 0.97,
+          "das28": 4.062725530637646,
+          "max_abs_standardized_bias": 0.11885810305681717,
+          "median_oracle_sd": 0.009259887615701652,
+          "patient": 19
+        },
+        {
+          "alt": 72.75767715501736,
+          "coverage_bootstrap_200_t": 0.94,
+          "coverage_oracle_sd_normal": 0.98,
+          "das28": 5.9946562784492645,
+          "max_abs_standardized_bias": 0.04760886379322762,
+          "median_oracle_sd": 0.008579434180474523,
+          "patient": 20
+        },
+        {
+          "alt": 53.58491758915569,
+          "coverage_bootstrap_200_t": 0.96,
+          "coverage_oracle_sd_normal": 0.95,
+          "das28": 5.458187357617538,
+          "max_abs_standardized_bias": 0.04037685136910538,
+          "median_oracle_sd": 0.008240227655391803,
+          "patient": 21
+        },
+        {
+          "alt": 16.340408685950436,
+          "coverage_bootstrap_200_t": 0.95,
+          "coverage_oracle_sd_normal": 0.95,
+          "das28": 6.372830988331522,
+          "max_abs_standardized_bias": 0.09020903895279651,
+          "median_oracle_sd": 0.008660481527873144,
+          "patient": 22
+        },
+        {
+          "alt": 59.28461553016921,
+          "coverage_bootstrap_200_t": 0.95,
+          "coverage_oracle_sd_normal": 0.97,
+          "das28": 6.026768112764828,
+          "max_abs_standardized_bias": 0.045207553301221386,
+          "median_oracle_sd": 0.00859529817204136,
+          "patient": 23
+        },
+        {
+          "alt": 10.146919925700814,
+          "coverage_bootstrap_200_t": 0.93,
+          "coverage_oracle_sd_normal": 0.97,
+          "das28": 2.331496735599034,
+          "max_abs_standardized_bias": 0.09164487468011881,
+          "median_oracle_sd": 0.00890396343378397,
+          "patient": 24
+        },
+        {
+          "alt": 63.38222055464562,
+          "coverage_bootstrap_200_t": 0.95,
+          "coverage_oracle_sd_normal": 0.94,
+          "das28": 6.174156470104213,
+          "max_abs_standardized_bias": 0.04075826321428282,
+          "median_oracle_sd": 0.008647387375148799,
+          "patient": 25
+        },
+        {
+          "alt": 30.164092131420436,
+          "coverage_bootstrap_200_t": 0.92,
+          "coverage_oracle_sd_normal": 0.95,
+          "das28": 4.242440748566619,
+          "max_abs_standardized_bias": 0.06037193413794442,
+          "median_oracle_sd": 0.008196668298707122,
+          "patient": 26
+        },
+        {
+          "alt": 11.577435632656742,
+          "coverage_bootstrap_200_t": 0.93,
+          "coverage_oracle_sd_normal": 0.94,
+          "das28": 5.6538543485643515,
+          "max_abs_standardized_bias": 0.10032807725921594,
+          "median_oracle_sd": 0.00790255762881873,
+          "patient": 27
+        },
+        {
+          "alt": 66.89248869074923,
+          "coverage_bootstrap_200_t": 0.95,
+          "coverage_oracle_sd_normal": 0.95,
+          "das28": 5.354286208450342,
+          "max_abs_standardized_bias": 0.04323009496382793,
+          "median_oracle_sd": 0.008216156562810828,
+          "patient": 28
+        },
+        {
+          "alt": 13.821600384081673,
+          "coverage_bootstrap_200_t": 0.95,
+          "coverage_oracle_sd_normal": 0.98,
+          "das28": 5.149536880256431,
+          "max_abs_standardized_bias": 0.07727516791447282,
+          "median_oracle_sd": 0.008221342238156978,
+          "patient": 29
+        }
+      ],
+      "reference": {
+        "halfwidth_3_5_se_within_budget": true,
+        "max_monte_carlo_se": 0.00012267320095895947
+      },
+      "se_ratio_to_oracle_sd": {
+        "bootstrap_200_normal": {
+          "intervals_available": 100,
+          "median": 0.981901090470414,
+          "p10": 0.9507122371359763,
+          "p90": 1.0128968886253997
+        },
+        "bootstrap_200_t": {
+          "intervals_available": 100,
+          "median": 0.981901090470414,
+          "p10": 0.9507122371359763,
+          "p90": 1.0128968886253997
+        },
+        "bootstrap_40_normal": {
+          "intervals_available": 100,
+          "median": 0.9747536348550252,
+          "p10": 0.940261025906111,
+          "p90": 1.010219522443602
+        },
+        "bootstrap_40_t": {
+          "intervals_available": 100,
+          "median": 0.9747536348550252,
+          "p10": 0.940261025906111,
+          "p90": 1.010219522443602
+        }
+      }
+    },
+    "integrated_complete/stage2": {
+      "bias": {
+        "max_abs_standardized": 0.10093590655486913,
+        "median_abs_standardized": 0.02802492723294207,
+        "monte_carlo_se_in_sd_units": 0.044721359549995794,
+        "share_abs_standardized_over_0_1": 0.0022222222222222222,
+        "share_abs_standardized_over_0_25": 0.0,
+        "share_abs_standardized_over_0_5": 0.0
+      },
+      "bootstrap_draw_failures": 0,
+      "contrast_rmse": 0.016055978355553134,
+      "coverage": {
+        "bootstrap_200_normal": {
+          "dataset_mcse": 0.01023248277319359,
+          "family_coverage": 0.951
+        },
+        "bootstrap_200_t": {
+          "dataset_mcse": 0.009934182956908158,
+          "family_coverage": 0.9543333333333334
+        },
+        "bootstrap_40_normal": {
+          "dataset_mcse": 0.012494263554659327,
+          "family_coverage": 0.9323333333333335
+        },
+        "bootstrap_40_t": {
+          "dataset_mcse": 0.009999775530589538,
+          "family_coverage": 0.9506666666666668
+        },
+        "oracle_sd_normal": {
+          "dataset_mcse": 0.006641281636347649,
+          "family_coverage": 0.9670000000000001
+        }
+      },
+      "datasets_requested": 100,
+      "datasets_with_point": 100,
+      "oracle_fits_completed": 500,
+      "oracle_fits_requested": 500,
+      "oracle_sd_median": 0.015760361281321286,
+      "oracle_standardized_error": {
+        "normal_expectation": 0.0033333333333333335,
+        "note": "in-sample: oracle SD and errors share fits; includes reference Monte Carlo error",
+        "quantiles": {
+          "0.005": -2.61004358861148,
+          "0.025": -1.9484762575555787,
+          "0.5": 0.012416861890647064,
+          "0.975": 1.94540355514938,
+          "0.995": 2.5688643876625687
+        },
+        "share_beyond_normal_critical": 0.0038266666666666666
+      },
+      "paired_differences": {
+        "bootstrap_200_normal_minus_bootstrap_40_normal": {
+          "dataset_mcse": 0.005885552704693981,
+          "difference": 0.018666666666666668
+        },
+        "bootstrap_200_normal_minus_oracle_sd_normal": {
+          "dataset_mcse": 0.006607141665474885,
+          "difference": -0.015999999999999993
+        },
+        "bootstrap_200_t_minus_bootstrap_40_normal": {
+          "dataset_mcse": 0.006034320100863537,
+          "difference": 0.022000000000000002
+        },
+        "bootstrap_200_t_minus_oracle_sd_normal": {
+          "dataset_mcse": 0.006281464011156701,
+          "difference": -0.012666666666666665
+        },
+        "bootstrap_40_t_minus_bootstrap_200_t": {
+          "dataset_mcse": 0.004687663203294331,
+          "difference": -0.0036666666666666688
+        }
+      },
+      "profiles": [
+        {
+          "alt": 42.513885730283306,
+          "coverage_bootstrap_200_t": 0.97,
+          "coverage_oracle_sd_normal": 0.97,
+          "das28": 2.566951304582565,
+          "max_abs_standardized_bias": 0.06553723343205319,
+          "median_oracle_sd": 0.016805386971352414,
+          "patient": 0
+        },
+        {
+          "alt": 30.682013131122517,
+          "coverage_bootstrap_200_t": 0.95,
+          "coverage_oracle_sd_normal": 0.94,
+          "das28": 1.5,
+          "max_abs_standardized_bias": 0.08579461503647835,
+          "median_oracle_sd": 0.017541468543864742,
+          "patient": 1
+        },
+        {
+          "alt": 65.10438073498649,
+          "coverage_bootstrap_200_t": 0.97,
+          "coverage_oracle_sd_normal": 0.97,
+          "das28": 4.5923197969420215,
+          "max_abs_standardized_bias": 0.03599893875575357,
+          "median_oracle_sd": 0.0139828397421594,
+          "patient": 2
+        },
+        {
+          "alt": 5.0,
+          "coverage_bootstrap_200_t": 0.98,
+          "coverage_oracle_sd_normal": 0.98,
+          "das28": 1.5,
+          "max_abs_standardized_bias": 0.09726983158824049,
+          "median_oracle_sd": 0.016670188892075458,
+          "patient": 3
+        },
+        {
+          "alt": 87.20041987988844,
+          "coverage_bootstrap_200_t": 0.96,
+          "coverage_oracle_sd_normal": 0.98,
+          "das28": 1.5,
+          "max_abs_standardized_bias": 0.07476954255190713,
+          "median_oracle_sd": 0.020192229669341442,
+          "patient": 4
+        },
+        {
+          "alt": 12.490761842804355,
+          "coverage_bootstrap_200_t": 0.94,
+          "coverage_oracle_sd_normal": 0.95,
+          "das28": 6.480116142073551,
+          "max_abs_standardized_bias": 0.09065342729145233,
+          "median_oracle_sd": 0.016125409976697126,
+          "patient": 5
+        },
+        {
+          "alt": 80.94590666383975,
+          "coverage_bootstrap_200_t": 0.91,
+          "coverage_oracle_sd_normal": 0.96,
+          "das28": 8.08028583825569,
+          "max_abs_standardized_bias": 0.10093590655486913,
+          "median_oracle_sd": 0.020540072129795105,
+          "patient": 6
+        },
+        {
+          "alt": 13.960778783640471,
+          "coverage_bootstrap_200_t": 0.98,
+          "coverage_oracle_sd_normal": 0.98,
+          "das28": 1.977151515790753,
+          "max_abs_standardized_bias": 0.04120067075838163,
+          "median_oracle_sd": 0.021827813352180595,
+          "patient": 7
+        },
+        {
+          "alt": 15.597908577191458,
+          "coverage_bootstrap_200_t": 0.98,
+          "coverage_oracle_sd_normal": 0.98,
+          "das28": 5.067063835578624,
+          "max_abs_standardized_bias": 0.04155833901860869,
+          "median_oracle_sd": 0.014071576815390651,
+          "patient": 8
+        },
+        {
+          "alt": 11.672335655448828,
+          "coverage_bootstrap_200_t": 0.97,
+          "coverage_oracle_sd_normal": 0.99,
+          "das28": 2.5462160214672065,
+          "max_abs_standardized_bias": 0.049454421435270506,
+          "median_oracle_sd": 0.019467699071878144,
+          "patient": 9
+        },
+        {
+          "alt": 35.30583933185324,
+          "coverage_bootstrap_200_t": 0.97,
+          "coverage_oracle_sd_normal": 0.97,
+          "das28": 4.589584458855999,
+          "max_abs_standardized_bias": 0.03603849195934133,
+          "median_oracle_sd": 0.013983020276612428,
+          "patient": 10
+        },
+        {
+          "alt": 9.317645383483583,
+          "coverage_bootstrap_200_t": 0.96,
+          "coverage_oracle_sd_normal": 0.95,
+          "das28": 7.0322011291590645,
+          "max_abs_standardized_bias": 0.0549180654973298,
+          "median_oracle_sd": 0.016505345959615978,
+          "patient": 11
+        },
+        {
+          "alt": 25.928295911528757,
+          "coverage_bootstrap_200_t": 0.97,
+          "coverage_oracle_sd_normal": 0.97,
+          "das28": 4.423283667517413,
+          "max_abs_standardized_bias": 0.03845502643747639,
+          "median_oracle_sd": 0.01403024076212993,
+          "patient": 12
+        },
+        {
+          "alt": 17.717904746164407,
+          "coverage_bootstrap_200_t": 0.95,
+          "coverage_oracle_sd_normal": 0.97,
+          "das28": 7.258707994439005,
+          "max_abs_standardized_bias": 0.05596955589823614,
+          "median_oracle_sd": 0.017776703322188833,
+          "patient": 13
+        },
+        {
+          "alt": 63.83987392378981,
+          "coverage_bootstrap_200_t": 0.96,
+          "coverage_oracle_sd_normal": 0.98,
+          "das28": 3.7065911918048426,
+          "max_abs_standardized_bias": 0.06441017298656655,
+          "median_oracle_sd": 0.01808208071676119,
+          "patient": 14
+        },
+        {
+          "alt": 54.07350458523456,
+          "coverage_bootstrap_200_t": 0.94,
+          "coverage_oracle_sd_normal": 0.96,
+          "das28": 5.880726026872856,
+          "max_abs_standardized_bias": 0.05091167681393499,
+          "median_oracle_sd": 0.013180835263435043,
+          "patient": 15
+        },
+        {
+          "alt": 48.8392459871189,
+          "coverage_bootstrap_200_t": 0.94,
+          "coverage_oracle_sd_normal": 0.96,
+          "das28": 5.278421319194311,
+          "max_abs_standardized_bias": 0.05100585086797025,
+          "median_oracle_sd": 0.012273934946075322,
+          "patient": 16
+        },
+        {
+          "alt": 13.896765396197388,
+          "coverage_bootstrap_200_t": 0.95,
+          "coverage_oracle_sd_normal": 0.95,
+          "das28": 3.368316468443365,
+          "max_abs_standardized_bias": 0.07641552282701147,
+          "median_oracle_sd": 0.014550604283278291,
+          "patient": 17
+        },
+        {
+          "alt": 104.86510056973495,
+          "coverage_bootstrap_200_t": 0.97,
+          "coverage_oracle_sd_normal": 0.98,
+          "das28": 3.5375896646721294,
+          "max_abs_standardized_bias": 0.06080679289124966,
+          "median_oracle_sd": 0.018309003284101264,
+          "patient": 18
+        },
+        {
+          "alt": 25.899043817157406,
+          "coverage_bootstrap_200_t": 0.96,
+          "coverage_oracle_sd_normal": 0.96,
+          "das28": 4.007340117022,
+          "max_abs_standardized_bias": 0.06264774329742008,
+          "median_oracle_sd": 0.016376540186986154,
+          "patient": 19
+        },
+        {
+          "alt": 104.45517377096778,
+          "coverage_bootstrap_200_t": 0.93,
+          "coverage_oracle_sd_normal": 0.98,
+          "das28": 5.6455534259573215,
+          "max_abs_standardized_bias": 0.09655656274241836,
+          "median_oracle_sd": 0.01643980956889121,
+          "patient": 20
+        },
+        {
+          "alt": 48.93881953189245,
+          "coverage_bootstrap_200_t": 0.97,
+          "coverage_oracle_sd_normal": 0.97,
+          "das28": 4.550529998783328,
+          "max_abs_standardized_bias": 0.0366046208487137,
+          "median_oracle_sd": 0.013990986522295532,
+          "patient": 21
+        },
+        {
+          "alt": 50.60403344242176,
+          "coverage_bootstrap_200_t": 0.94,
+          "coverage_oracle_sd_normal": 0.96,
+          "das28": 5.8094493184586735,
+          "max_abs_standardized_bias": 0.05085586871129836,
+          "median_oracle_sd": 0.013013756512514407,
+          "patient": 22
+        },
+        {
+          "alt": 59.923626967337064,
+          "coverage_bootstrap_200_t": 0.92,
+          "coverage_oracle_sd_normal": 0.97,
+          "das28": 5.495324828734842,
+          "max_abs_standardized_bias": 0.09514041362316024,
+          "median_oracle_sd": 0.016352116642877793,
+          "patient": 23
+        },
+        {
+          "alt": 6.746909219972817,
+          "coverage_bootstrap_200_t": 0.94,
+          "coverage_oracle_sd_normal": 0.95,
+          "das28": 1.5,
+          "max_abs_standardized_bias": 0.0886477345684043,
+          "median_oracle_sd": 0.01820257591044283,
+          "patient": 24
+        },
+        {
+          "alt": 58.57700297939571,
+          "coverage_bootstrap_200_t": 0.95,
+          "coverage_oracle_sd_normal": 0.96,
+          "das28": 6.128577855713212,
+          "max_abs_standardized_bias": 0.052004092926282726,
+          "median_oracle_sd": 0.013805340546909491,
+          "patient": 25
+        },
+        {
+          "alt": 25.699600780839365,
+          "coverage_bootstrap_200_t": 0.96,
+          "coverage_oracle_sd_normal": 0.96,
+          "das28": 2.268583104804039,
+          "max_abs_standardized_bias": 0.0917837032559165,
+          "median_oracle_sd": 0.01624963771120539,
+          "patient": 26
+        },
+        {
+          "alt": 10.08039717468193,
+          "coverage_bootstrap_200_t": 0.95,
+          "coverage_oracle_sd_normal": 0.97,
+          "das28": 4.9814711503589475,
+          "max_abs_standardized_bias": 0.05085843237050374,
+          "median_oracle_sd": 0.01218990081702823,
+          "patient": 27
+        },
+        {
+          "alt": 66.71700588985661,
+          "coverage_bootstrap_200_t": 0.97,
+          "coverage_oracle_sd_normal": 0.97,
+          "das28": 4.454288220878076,
+          "max_abs_standardized_bias": 0.038003913340497436,
+          "median_oracle_sd": 0.014019546181949772,
+          "patient": 28
+        },
+        {
+          "alt": 9.723529080571138,
+          "coverage_bootstrap_200_t": 0.92,
+          "coverage_oracle_sd_normal": 0.97,
+          "das28": 5.364558442215239,
+          "max_abs_standardized_bias": 0.09375983837510789,
+          "median_oracle_sd": 0.0163217804292309,
+          "patient": 29
+        }
+      ],
+      "reference": {
+        "halfwidth_3_5_se_within_budget": true,
+        "max_monte_carlo_se": 0.0
+      },
+      "se_ratio_to_oracle_sd": {
+        "bootstrap_200_normal": {
+          "intervals_available": 100,
+          "median": 0.9869016223799947,
+          "p10": 0.9461302580223128,
+          "p90": 1.0315028267616893
+        },
+        "bootstrap_200_t": {
+          "intervals_available": 100,
+          "median": 0.9869016223799947,
+          "p10": 0.9461302580223128,
+          "p90": 1.0315028267616893
+        },
+        "bootstrap_40_normal": {
+          "intervals_available": 100,
+          "median": 0.979515816702714,
+          "p10": 0.9357171279114267,
+          "p90": 1.0304751412602458
+        },
+        "bootstrap_40_t": {
+          "intervals_available": 100,
+          "median": 0.979515816702714,
+          "p10": 0.9357171279114267,
+          "p90": 1.0304751412602458
+        }
+      }
+    },
+    "integrated_retained_full/stage1": {
+      "bias": {
+        "max_abs_standardized": 0.1375375763459219,
+        "median_abs_standardized": 0.03395220784023987,
+        "monte_carlo_se_in_sd_units": 0.044721359549995794,
+        "share_abs_standardized_over_0_1": 0.04,
+        "share_abs_standardized_over_0_25": 0.0,
+        "share_abs_standardized_over_0_5": 0.0
+      },
+      "bootstrap_draw_failures": 0,
+      "contrast_rmse": 0.018293699184068365,
+      "coverage": {
+        "bootstrap_200_normal": {
+          "dataset_mcse": 0.0070068108600654915,
+          "family_coverage": 0.9613333333333332
+        },
+        "bootstrap_200_t": {
+          "dataset_mcse": 0.006001402754093001,
+          "family_coverage": 0.9676666666666663
+        },
+        "bootstrap_40_normal": {
+          "dataset_mcse": 0.007834139223535503,
+          "family_coverage": 0.9513333333333333
+        },
+        "bootstrap_40_t": {
+          "dataset_mcse": 0.005646130345536479,
+          "family_coverage": 0.9713333333333335
+        },
+        "oracle_sd_normal": {
+          "dataset_mcse": 0.00808894161376978,
+          "family_coverage": 0.9503333333333334
+        }
+      },
+      "datasets_requested": 100,
+      "datasets_with_point": 100,
+      "oracle_fits_completed": 500,
+      "oracle_fits_requested": 500,
+      "oracle_sd_median": 0.017905538795816592,
+      "oracle_standardized_error": {
+        "normal_expectation": 0.0033333333333333335,
+        "note": "in-sample: oracle SD and errors share fits; includes reference Monte Carlo error",
+        "quantiles": {
+          "0.005": -2.6899054723155627,
+          "0.025": -1.998303232901989,
+          "0.5": -0.01799765822364329,
+          "0.975": 1.9264573156675961,
+          "0.995": 2.5881267303358038
+        },
+        "share_beyond_normal_critical": 0.004533333333333334
+      },
+      "paired_differences": {
+        "bootstrap_200_normal_minus_bootstrap_40_normal": {
+          "dataset_mcse": 0.0038050117579469405,
+          "difference": 0.009999999999999998
+        },
+        "bootstrap_200_normal_minus_oracle_sd_normal": {
+          "dataset_mcse": 0.007476937980969765,
+          "difference": 0.010999999999999996
+        },
+        "bootstrap_200_t_minus_bootstrap_40_normal": {
+          "dataset_mcse": 0.004250701401156727,
+          "difference": 0.016333333333333328
+        },
+        "bootstrap_200_t_minus_oracle_sd_normal": {
+          "dataset_mcse": 0.007285734720346583,
+          "difference": 0.017333333333333326
+        },
+        "bootstrap_40_t_minus_bootstrap_200_t": {
+          "dataset_mcse": 0.003845938869930956,
+          "difference": 0.003666666666666667
+        }
+      },
+      "profiles": [
+        {
+          "alt": 18.026829659764037,
+          "coverage_bootstrap_200_t": 0.93,
+          "coverage_oracle_sd_normal": 0.93,
+          "das28": 3.7824920951032714,
+          "max_abs_standardized_bias": 0.1315875973360125,
+          "median_oracle_sd": 0.01631581188920957,
+          "patient": 0
+        },
+        {
+          "alt": 28.500524766062995,
+          "coverage_bootstrap_200_t": 0.99,
+          "coverage_oracle_sd_normal": 0.94,
+          "das28": 1.8548413892671989,
+          "max_abs_standardized_bias": 0.09343956347578766,
+          "median_oracle_sd": 0.019157597384699927,
+          "patient": 1
+        },
+        {
+          "alt": 66.92678916817364,
+          "coverage_bootstrap_200_t": 0.98,
+          "coverage_oracle_sd_normal": 0.93,
+          "das28": 5.123984105790772,
+          "max_abs_standardized_bias": 0.048547859256997034,
+          "median_oracle_sd": 0.020911879873417,
+          "patient": 2
+        },
+        {
+          "alt": 6.3010733066211975,
+          "coverage_bootstrap_200_t": 0.94,
+          "coverage_oracle_sd_normal": 0.91,
+          "das28": 2.729149731051009,
+          "max_abs_standardized_bias": 0.10640517506321844,
+          "median_oracle_sd": 0.016547676002027764,
+          "patient": 3
+        },
+        {
+          "alt": 60.033316400091756,
+          "coverage_bootstrap_200_t": 0.96,
+          "coverage_oracle_sd_normal": 0.95,
+          "das28": 2.173655938614945,
+          "max_abs_standardized_bias": 0.12963229806895732,
+          "median_oracle_sd": 0.024089524103032653,
+          "patient": 4
+        },
+        {
+          "alt": 13.832899243893884,
+          "coverage_bootstrap_200_t": 1.0,
+          "coverage_oracle_sd_normal": 0.95,
+          "das28": 6.662020919447614,
+          "max_abs_standardized_bias": 0.06236649296904415,
+          "median_oracle_sd": 0.016251295625395044,
+          "patient": 5
+        },
+        {
+          "alt": 47.232584486987164,
+          "coverage_bootstrap_200_t": 0.96,
+          "coverage_oracle_sd_normal": 0.97,
+          "das28": 8.041978875561536,
+          "max_abs_standardized_bias": 0.05946472833252118,
+          "median_oracle_sd": 0.027079028036711656,
+          "patient": 6
+        },
+        {
+          "alt": 18.44154628618146,
+          "coverage_bootstrap_200_t": 1.0,
+          "coverage_oracle_sd_normal": 0.98,
+          "das28": 2.570188653912751,
+          "max_abs_standardized_bias": 0.1375375763459219,
+          "median_oracle_sd": 0.01823028705698781,
+          "patient": 7
+        },
+        {
+          "alt": 15.532371227936764,
+          "coverage_bootstrap_200_t": 0.98,
+          "coverage_oracle_sd_normal": 0.97,
+          "das28": 5.846055568566064,
+          "max_abs_standardized_bias": 0.06460961918405536,
+          "median_oracle_sd": 0.01415512052383083,
+          "patient": 8
+        },
+        {
+          "alt": 12.213136997629544,
+          "coverage_bootstrap_200_t": 0.98,
+          "coverage_oracle_sd_normal": 0.96,
+          "das28": 3.086182327614785,
+          "max_abs_standardized_bias": 0.11003279537203756,
+          "median_oracle_sd": 0.017523582427520147,
+          "patient": 9
+        },
+        {
+          "alt": 40.48529487783519,
+          "coverage_bootstrap_200_t": 0.96,
+          "coverage_oracle_sd_normal": 0.97,
+          "das28": 4.531581991199871,
+          "max_abs_standardized_bias": 0.13018850429961382,
+          "median_oracle_sd": 0.01454772694341661,
+          "patient": 10
+        },
+        {
+          "alt": 14.281505653869116,
+          "coverage_bootstrap_200_t": 0.92,
+          "coverage_oracle_sd_normal": 0.92,
+          "das28": 6.928618229144354,
+          "max_abs_standardized_bias": 0.09224882212383692,
+          "median_oracle_sd": 0.01985383464730381,
+          "patient": 11
+        },
+        {
+          "alt": 23.947312464064705,
+          "coverage_bootstrap_200_t": 0.97,
+          "coverage_oracle_sd_normal": 0.96,
+          "das28": 4.955709734531238,
+          "max_abs_standardized_bias": 0.11845923432226779,
+          "median_oracle_sd": 0.01464898834057357,
+          "patient": 12
+        },
+        {
+          "alt": 23.357125901635037,
+          "coverage_bootstrap_200_t": 0.97,
+          "coverage_oracle_sd_normal": 0.95,
+          "das28": 7.554078656764718,
+          "max_abs_standardized_bias": 0.04187404833402068,
+          "median_oracle_sd": 0.01735012340768432,
+          "patient": 13
+        },
+        {
+          "alt": 32.43124622557657,
+          "coverage_bootstrap_200_t": 0.98,
+          "coverage_oracle_sd_normal": 0.97,
+          "das28": 4.0627961475940415,
+          "max_abs_standardized_bias": 0.11752558430227598,
+          "median_oracle_sd": 0.01598714616350551,
+          "patient": 14
+        },
+        {
+          "alt": 59.51157378804913,
+          "coverage_bootstrap_200_t": 0.98,
+          "coverage_oracle_sd_normal": 0.94,
+          "das28": 6.335413031875045,
+          "max_abs_standardized_bias": 0.03810466028095451,
+          "median_oracle_sd": 0.02013913318163571,
+          "patient": 15
+        },
+        {
+          "alt": 18.850322854898494,
+          "coverage_bootstrap_200_t": 0.97,
+          "coverage_oracle_sd_normal": 0.96,
+          "das28": 5.131668710144032,
+          "max_abs_standardized_bias": 0.06614834148620986,
+          "median_oracle_sd": 0.01413275017350415,
+          "patient": 16
+        },
+        {
+          "alt": 15.066382590661263,
+          "coverage_bootstrap_200_t": 0.98,
+          "coverage_oracle_sd_normal": 0.95,
+          "das28": 3.5200578696038822,
+          "max_abs_standardized_bias": 0.11680232307746916,
+          "median_oracle_sd": 0.016466899911347994,
+          "patient": 17
+        },
+        {
+          "alt": 69.30634396459077,
+          "coverage_bootstrap_200_t": 0.95,
+          "coverage_oracle_sd_normal": 0.95,
+          "das28": 3.8104738239184752,
+          "max_abs_standardized_bias": 0.082925189883353,
+          "median_oracle_sd": 0.025061171204021446,
+          "patient": 18
+        },
+        {
+          "alt": 27.50234998331849,
+          "coverage_bootstrap_200_t": 0.98,
+          "coverage_oracle_sd_normal": 0.98,
+          "das28": 4.062725530637646,
+          "max_abs_standardized_bias": 0.09183127154459834,
+          "median_oracle_sd": 0.014739535832352114,
+          "patient": 19
+        },
+        {
+          "alt": 72.75767715501736,
+          "coverage_bootstrap_200_t": 0.95,
+          "coverage_oracle_sd_normal": 0.96,
+          "das28": 5.9946562784492645,
+          "max_abs_standardized_bias": 0.10316633758856394,
+          "median_oracle_sd": 0.02568238678099695,
+          "patient": 20
+        },
+        {
+          "alt": 53.58491758915569,
+          "coverage_bootstrap_200_t": 0.98,
+          "coverage_oracle_sd_normal": 0.93,
+          "das28": 5.458187357617538,
+          "max_abs_standardized_bias": 0.050294897292256,
+          "median_oracle_sd": 0.01653878388899508,
+          "patient": 21
+        },
+        {
+          "alt": 16.340408685950436,
+          "coverage_bootstrap_200_t": 0.94,
+          "coverage_oracle_sd_normal": 0.91,
+          "das28": 6.372830988331522,
+          "max_abs_standardized_bias": 0.0730417265967337,
+          "median_oracle_sd": 0.016965962832249663,
+          "patient": 22
+        },
+        {
+          "alt": 59.28461553016921,
+          "coverage_bootstrap_200_t": 0.99,
+          "coverage_oracle_sd_normal": 0.94,
+          "das28": 6.026768112764828,
+          "max_abs_standardized_bias": 0.05216611180411288,
+          "median_oracle_sd": 0.021882572466341527,
+          "patient": 23
+        },
+        {
+          "alt": 10.146919925700814,
+          "coverage_bootstrap_200_t": 0.97,
+          "coverage_oracle_sd_normal": 0.91,
+          "das28": 2.331496735599034,
+          "max_abs_standardized_bias": 0.10670941955498624,
+          "median_oracle_sd": 0.01902295537841272,
+          "patient": 24
+        },
+        {
+          "alt": 63.38222055464562,
+          "coverage_bootstrap_200_t": 0.98,
+          "coverage_oracle_sd_normal": 0.95,
+          "das28": 6.174156470104213,
+          "max_abs_standardized_bias": 0.038412994447434214,
+          "median_oracle_sd": 0.02098738783301309,
+          "patient": 25
+        },
+        {
+          "alt": 30.164092131420436,
+          "coverage_bootstrap_200_t": 0.94,
+          "coverage_oracle_sd_normal": 0.96,
+          "das28": 4.242440748566619,
+          "max_abs_standardized_bias": 0.13232155227414052,
+          "median_oracle_sd": 0.015412845516705284,
+          "patient": 26
+        },
+        {
+          "alt": 11.577435632656742,
+          "coverage_bootstrap_200_t": 0.94,
+          "coverage_oracle_sd_normal": 0.96,
+          "das28": 5.6538543485643515,
+          "max_abs_standardized_bias": 0.06031394009146006,
+          "median_oracle_sd": 0.014815003947167869,
+          "patient": 27
+        },
+        {
+          "alt": 66.89248869074923,
+          "coverage_bootstrap_200_t": 0.98,
+          "coverage_oracle_sd_normal": 0.98,
+          "das28": 5.354286208450342,
+          "max_abs_standardized_bias": 0.05572670830398493,
+          "median_oracle_sd": 0.020132943011420663,
+          "patient": 28
+        },
+        {
+          "alt": 13.821600384081673,
+          "coverage_bootstrap_200_t": 0.98,
+          "coverage_oracle_sd_normal": 0.97,
+          "das28": 5.149536880256431,
+          "max_abs_standardized_bias": 0.08319271963276546,
+          "median_oracle_sd": 0.014495169093671462,
+          "patient": 29
+        }
+      ],
+      "reference": {
+        "halfwidth_3_5_se_within_budget": true,
+        "max_monte_carlo_se": 0.00014711052034508198
+      },
+      "se_ratio_to_oracle_sd": {
+        "bootstrap_200_normal": {
+          "intervals_available": 100,
+          "median": 1.0058565734700136,
+          "p10": 0.9702223967273026,
+          "p90": 1.047480727558067
+        },
+        "bootstrap_200_t": {
+          "intervals_available": 100,
+          "median": 1.0058565734700136,
+          "p10": 0.9702223967273026,
+          "p90": 1.047480727558067
+        },
+        "bootstrap_40_normal": {
+          "intervals_available": 100,
+          "median": 0.9977157296257223,
+          "p10": 0.9590179176364729,
+          "p90": 1.043328732679151
+        },
+        "bootstrap_40_t": {
+          "intervals_available": 100,
+          "median": 0.9977157296257223,
+          "p10": 0.9590179176364729,
+          "p90": 1.043328732679151
+        }
+      }
+    },
+    "integrated_retained_full/stage2": {
+      "bias": {
+        "max_abs_standardized": 0.10093590655486913,
+        "median_abs_standardized": 0.02802492723294207,
+        "monte_carlo_se_in_sd_units": 0.044721359549995794,
+        "share_abs_standardized_over_0_1": 0.0022222222222222222,
+        "share_abs_standardized_over_0_25": 0.0,
+        "share_abs_standardized_over_0_5": 0.0
+      },
+      "bootstrap_draw_failures": 0,
+      "contrast_rmse": 0.016055978355553134,
+      "coverage": {
+        "bootstrap_200_normal": {
+          "dataset_mcse": 0.01023248277319359,
+          "family_coverage": 0.951
+        },
+        "bootstrap_200_t": {
+          "dataset_mcse": 0.009934182956908158,
+          "family_coverage": 0.9543333333333334
+        },
+        "bootstrap_40_normal": {
+          "dataset_mcse": 0.012494263554659327,
+          "family_coverage": 0.9323333333333335
+        },
+        "bootstrap_40_t": {
+          "dataset_mcse": 0.009999775530589538,
+          "family_coverage": 0.9506666666666668
+        },
+        "oracle_sd_normal": {
+          "dataset_mcse": 0.006641281636347649,
+          "family_coverage": 0.9670000000000001
+        }
+      },
+      "datasets_requested": 100,
+      "datasets_with_point": 100,
+      "oracle_fits_completed": 500,
+      "oracle_fits_requested": 500,
+      "oracle_sd_median": 0.015760361281321286,
+      "oracle_standardized_error": {
+        "normal_expectation": 0.0033333333333333335,
+        "note": "in-sample: oracle SD and errors share fits; includes reference Monte Carlo error",
+        "quantiles": {
+          "0.005": -2.61004358861148,
+          "0.025": -1.9484762575555787,
+          "0.5": 0.012416861890647064,
+          "0.975": 1.94540355514938,
+          "0.995": 2.5688643876625687
+        },
+        "share_beyond_normal_critical": 0.0038266666666666666
+      },
+      "paired_differences": {
+        "bootstrap_200_normal_minus_bootstrap_40_normal": {
+          "dataset_mcse": 0.005885552704693981,
+          "difference": 0.018666666666666668
+        },
+        "bootstrap_200_normal_minus_oracle_sd_normal": {
+          "dataset_mcse": 0.006607141665474885,
+          "difference": -0.015999999999999993
+        },
+        "bootstrap_200_t_minus_bootstrap_40_normal": {
+          "dataset_mcse": 0.006034320100863537,
+          "difference": 0.022000000000000002
+        },
+        "bootstrap_200_t_minus_oracle_sd_normal": {
+          "dataset_mcse": 0.006281464011156701,
+          "difference": -0.012666666666666665
+        },
+        "bootstrap_40_t_minus_bootstrap_200_t": {
+          "dataset_mcse": 0.004687663203294331,
+          "difference": -0.0036666666666666688
+        }
+      },
+      "profiles": [
+        {
+          "alt": 42.513885730283306,
+          "coverage_bootstrap_200_t": 0.97,
+          "coverage_oracle_sd_normal": 0.97,
+          "das28": 2.566951304582565,
+          "max_abs_standardized_bias": 0.06553723343205319,
+          "median_oracle_sd": 0.016805386971352414,
+          "patient": 0
+        },
+        {
+          "alt": 30.682013131122517,
+          "coverage_bootstrap_200_t": 0.95,
+          "coverage_oracle_sd_normal": 0.94,
+          "das28": 1.5,
+          "max_abs_standardized_bias": 0.08579461503647835,
+          "median_oracle_sd": 0.017541468543864742,
+          "patient": 1
+        },
+        {
+          "alt": 65.10438073498649,
+          "coverage_bootstrap_200_t": 0.97,
+          "coverage_oracle_sd_normal": 0.97,
+          "das28": 4.5923197969420215,
+          "max_abs_standardized_bias": 0.03599893875575357,
+          "median_oracle_sd": 0.0139828397421594,
+          "patient": 2
+        },
+        {
+          "alt": 5.0,
+          "coverage_bootstrap_200_t": 0.98,
+          "coverage_oracle_sd_normal": 0.98,
+          "das28": 1.5,
+          "max_abs_standardized_bias": 0.09726983158824049,
+          "median_oracle_sd": 0.016670188892075458,
+          "patient": 3
+        },
+        {
+          "alt": 87.20041987988844,
+          "coverage_bootstrap_200_t": 0.96,
+          "coverage_oracle_sd_normal": 0.98,
+          "das28": 1.5,
+          "max_abs_standardized_bias": 0.07476954255190713,
+          "median_oracle_sd": 0.020192229669341442,
+          "patient": 4
+        },
+        {
+          "alt": 12.490761842804355,
+          "coverage_bootstrap_200_t": 0.94,
+          "coverage_oracle_sd_normal": 0.95,
+          "das28": 6.480116142073551,
+          "max_abs_standardized_bias": 0.09065342729145233,
+          "median_oracle_sd": 0.016125409976697126,
+          "patient": 5
+        },
+        {
+          "alt": 80.94590666383975,
+          "coverage_bootstrap_200_t": 0.91,
+          "coverage_oracle_sd_normal": 0.96,
+          "das28": 8.08028583825569,
+          "max_abs_standardized_bias": 0.10093590655486913,
+          "median_oracle_sd": 0.020540072129795105,
+          "patient": 6
+        },
+        {
+          "alt": 13.960778783640471,
+          "coverage_bootstrap_200_t": 0.98,
+          "coverage_oracle_sd_normal": 0.98,
+          "das28": 1.977151515790753,
+          "max_abs_standardized_bias": 0.04120067075838163,
+          "median_oracle_sd": 0.021827813352180595,
+          "patient": 7
+        },
+        {
+          "alt": 15.597908577191458,
+          "coverage_bootstrap_200_t": 0.98,
+          "coverage_oracle_sd_normal": 0.98,
+          "das28": 5.067063835578624,
+          "max_abs_standardized_bias": 0.04155833901860869,
+          "median_oracle_sd": 0.014071576815390651,
+          "patient": 8
+        },
+        {
+          "alt": 11.672335655448828,
+          "coverage_bootstrap_200_t": 0.97,
+          "coverage_oracle_sd_normal": 0.99,
+          "das28": 2.5462160214672065,
+          "max_abs_standardized_bias": 0.049454421435270506,
+          "median_oracle_sd": 0.019467699071878144,
+          "patient": 9
+        },
+        {
+          "alt": 35.30583933185324,
+          "coverage_bootstrap_200_t": 0.97,
+          "coverage_oracle_sd_normal": 0.97,
+          "das28": 4.589584458855999,
+          "max_abs_standardized_bias": 0.03603849195934133,
+          "median_oracle_sd": 0.013983020276612428,
+          "patient": 10
+        },
+        {
+          "alt": 9.317645383483583,
+          "coverage_bootstrap_200_t": 0.96,
+          "coverage_oracle_sd_normal": 0.95,
+          "das28": 7.0322011291590645,
+          "max_abs_standardized_bias": 0.0549180654973298,
+          "median_oracle_sd": 0.016505345959615978,
+          "patient": 11
+        },
+        {
+          "alt": 25.928295911528757,
+          "coverage_bootstrap_200_t": 0.97,
+          "coverage_oracle_sd_normal": 0.97,
+          "das28": 4.423283667517413,
+          "max_abs_standardized_bias": 0.03845502643747639,
+          "median_oracle_sd": 0.01403024076212993,
+          "patient": 12
+        },
+        {
+          "alt": 17.717904746164407,
+          "coverage_bootstrap_200_t": 0.95,
+          "coverage_oracle_sd_normal": 0.97,
+          "das28": 7.258707994439005,
+          "max_abs_standardized_bias": 0.05596955589823614,
+          "median_oracle_sd": 0.017776703322188833,
+          "patient": 13
+        },
+        {
+          "alt": 63.83987392378981,
+          "coverage_bootstrap_200_t": 0.96,
+          "coverage_oracle_sd_normal": 0.98,
+          "das28": 3.7065911918048426,
+          "max_abs_standardized_bias": 0.06441017298656655,
+          "median_oracle_sd": 0.01808208071676119,
+          "patient": 14
+        },
+        {
+          "alt": 54.07350458523456,
+          "coverage_bootstrap_200_t": 0.94,
+          "coverage_oracle_sd_normal": 0.96,
+          "das28": 5.880726026872856,
+          "max_abs_standardized_bias": 0.05091167681393499,
+          "median_oracle_sd": 0.013180835263435043,
+          "patient": 15
+        },
+        {
+          "alt": 48.8392459871189,
+          "coverage_bootstrap_200_t": 0.94,
+          "coverage_oracle_sd_normal": 0.96,
+          "das28": 5.278421319194311,
+          "max_abs_standardized_bias": 0.05100585086797025,
+          "median_oracle_sd": 0.012273934946075322,
+          "patient": 16
+        },
+        {
+          "alt": 13.896765396197388,
+          "coverage_bootstrap_200_t": 0.95,
+          "coverage_oracle_sd_normal": 0.95,
+          "das28": 3.368316468443365,
+          "max_abs_standardized_bias": 0.07641552282701147,
+          "median_oracle_sd": 0.014550604283278291,
+          "patient": 17
+        },
+        {
+          "alt": 104.86510056973495,
+          "coverage_bootstrap_200_t": 0.97,
+          "coverage_oracle_sd_normal": 0.98,
+          "das28": 3.5375896646721294,
+          "max_abs_standardized_bias": 0.06080679289124966,
+          "median_oracle_sd": 0.018309003284101264,
+          "patient": 18
+        },
+        {
+          "alt": 25.899043817157406,
+          "coverage_bootstrap_200_t": 0.96,
+          "coverage_oracle_sd_normal": 0.96,
+          "das28": 4.007340117022,
+          "max_abs_standardized_bias": 0.06264774329742008,
+          "median_oracle_sd": 0.016376540186986154,
+          "patient": 19
+        },
+        {
+          "alt": 104.45517377096778,
+          "coverage_bootstrap_200_t": 0.93,
+          "coverage_oracle_sd_normal": 0.98,
+          "das28": 5.6455534259573215,
+          "max_abs_standardized_bias": 0.09655656274241836,
+          "median_oracle_sd": 0.01643980956889121,
+          "patient": 20
+        },
+        {
+          "alt": 48.93881953189245,
+          "coverage_bootstrap_200_t": 0.97,
+          "coverage_oracle_sd_normal": 0.97,
+          "das28": 4.550529998783328,
+          "max_abs_standardized_bias": 0.0366046208487137,
+          "median_oracle_sd": 0.013990986522295532,
+          "patient": 21
+        },
+        {
+          "alt": 50.60403344242176,
+          "coverage_bootstrap_200_t": 0.94,
+          "coverage_oracle_sd_normal": 0.96,
+          "das28": 5.8094493184586735,
+          "max_abs_standardized_bias": 0.05085586871129836,
+          "median_oracle_sd": 0.013013756512514407,
+          "patient": 22
+        },
+        {
+          "alt": 59.923626967337064,
+          "coverage_bootstrap_200_t": 0.92,
+          "coverage_oracle_sd_normal": 0.97,
+          "das28": 5.495324828734842,
+          "max_abs_standardized_bias": 0.09514041362316024,
+          "median_oracle_sd": 0.016352116642877793,
+          "patient": 23
+        },
+        {
+          "alt": 6.746909219972817,
+          "coverage_bootstrap_200_t": 0.94,
+          "coverage_oracle_sd_normal": 0.95,
+          "das28": 1.5,
+          "max_abs_standardized_bias": 0.0886477345684043,
+          "median_oracle_sd": 0.01820257591044283,
+          "patient": 24
+        },
+        {
+          "alt": 58.57700297939571,
+          "coverage_bootstrap_200_t": 0.95,
+          "coverage_oracle_sd_normal": 0.96,
+          "das28": 6.128577855713212,
+          "max_abs_standardized_bias": 0.052004092926282726,
+          "median_oracle_sd": 0.013805340546909491,
+          "patient": 25
+        },
+        {
+          "alt": 25.699600780839365,
+          "coverage_bootstrap_200_t": 0.96,
+          "coverage_oracle_sd_normal": 0.96,
+          "das28": 2.268583104804039,
+          "max_abs_standardized_bias": 0.0917837032559165,
+          "median_oracle_sd": 0.01624963771120539,
+          "patient": 26
+        },
+        {
+          "alt": 10.08039717468193,
+          "coverage_bootstrap_200_t": 0.95,
+          "coverage_oracle_sd_normal": 0.97,
+          "das28": 4.9814711503589475,
+          "max_abs_standardized_bias": 0.05085843237050374,
+          "median_oracle_sd": 0.01218990081702823,
+          "patient": 27
+        },
+        {
+          "alt": 66.71700588985661,
+          "coverage_bootstrap_200_t": 0.97,
+          "coverage_oracle_sd_normal": 0.97,
+          "das28": 4.454288220878076,
+          "max_abs_standardized_bias": 0.038003913340497436,
+          "median_oracle_sd": 0.014019546181949772,
+          "patient": 28
+        },
+        {
+          "alt": 9.723529080571138,
+          "coverage_bootstrap_200_t": 0.92,
+          "coverage_oracle_sd_normal": 0.97,
+          "das28": 5.364558442215239,
+          "max_abs_standardized_bias": 0.09375983837510789,
+          "median_oracle_sd": 0.0163217804292309,
+          "patient": 29
+        }
+      ],
+      "reference": {
+        "halfwidth_3_5_se_within_budget": true,
+        "max_monte_carlo_se": 0.0
+      },
+      "se_ratio_to_oracle_sd": {
+        "bootstrap_200_normal": {
+          "intervals_available": 100,
+          "median": 0.9869016223799947,
+          "p10": 0.9461302580223128,
+          "p90": 1.0315028267616893
+        },
+        "bootstrap_200_t": {
+          "intervals_available": 100,
+          "median": 0.9869016223799947,
+          "p10": 0.9461302580223128,
+          "p90": 1.0315028267616893
+        },
+        "bootstrap_40_normal": {
+          "intervals_available": 100,
+          "median": 0.979515816702714,
+          "p10": 0.9357171279114267,
+          "p90": 1.0304751412602458
+        },
+        "bootstrap_40_t": {
+          "intervals_available": 100,
+          "median": 0.979515816702714,
+          "p10": 0.9357171279114267,
+          "p90": 1.0304751412602458
+        }
+      }
+    }
+  },
+  "clinical_release": false,
+  "confirmatory": false,
+  "integration_audit": {
+    "integrated_complete": {
+      "datasets": 10,
+      "maximum_absolute_contrast_change": 0.0008763218577670373,
+      "within_budget": true
+    },
+    "integrated_retained_full": {
+      "datasets": 10,
+      "maximum_absolute_contrast_change": 0.0007822591785405786,
+      "within_budget": true
+    }
+  },
+  "predictions": {
+    "integrated_complete": {
+      "P1_or_P2_oracle": true,
+      "P3_se_ratio": true,
+      "P4_t200_vs_oracle": true,
+      "P5_noise_share": true,
+      "P6_terminal_control": true
+    },
+    "integrated_retained_full": {
+      "P1_or_P2_oracle": true,
+      "P3_se_ratio": true,
+      "P4_t200_vs_oracle": true,
+      "P5_noise_share": true,
+      "P6_terminal_control": true
+    }
+  },
+  "protocol": {
+    "alpha_per_pair": 0.0033333333333333335,
+    "block": 204510091,
+    "bootstrap_failure_rule": "any_failed_draw_in_a_prefix_makes_that_methods_interval_unavailable",
+    "bootstrap_prefixes": [
+      40,
+      200
+    ],
+    "bootstrap_replicates": 200,
+    "clinical_release": false,
+    "cohort_size": 800,
+    "confirmatory": false,
+    "datasets": 100,
+    "integration_audit_datasets": 10,
+    "integration_audit_nodes": 256,
+    "integration_contrast_budget": 0.001,
+    "integration_nodes": 64,
+    "intervals": [
+      "bootstrap_40_normal",
+      "bootstrap_200_normal",
+      "bootstrap_40_t",
+      "bootstrap_200_t",
+      "oracle_sd_normal"
+    ],
+    "methods": [
+      "integrated_complete",
+      "integrated_retained_full"
+    ],
+    "normal_critical": 2.9351994688666982,
+    "observation_window_id": "synthetic_ra_next_decision_variable_intervals_v1",
+    "oracle_chunk": 10,
+    "oracle_datasets": 500,
+    "panel_patients": 30,
+    "panel_seed": 204510092,
+    "policy_id": "q_snapshot:8c57327a69a50b1b8ff4ee2ec50761e846be7121e08cbbff731220a6039f25b9",
+    "policy_seed": 204510091,
+    "predictions": {
+      "P1_complete_stage1_oracle_coverage_at_least": 0.94,
+      "P2_retained_stage1_oracle_coverage_at_least": 0.94,
+      "P3_stage1_bootstrap_200_se_ratio_median_within": [
+        0.95,
+        1.05
+      ],
+      "P4_stage1_bootstrap_200_t_minus_oracle_within": 0.02,
+      "P5_stage1_bootstrap_200_t_minus_40_normal_at_least": 0.01,
+      "P6_stage2_bootstrap_200_t_coverage_at_least": 0.94
+    },
+    "reference_draws": 32000,
+    "reference_error_budget": 0.002,
+    "reference_halfwidth_multiplier": 3.5,
+    "resampling": "simple_patient_bootstrap",
+    "retention_probability_floor": 0.05,
+    "retention_stage_response_penalty": 0.1,
+    "scope": "stage_one_interval_diagnosis_fixed_policy_no_selection",
+    "stages": [
+      1,
+      2
+    ],
+    "t_critical": {
+      "200": 2.971054289123913,
+      "40": 3.126868707352969
+    },
+    "version": "stage-inference-v1",
+    "world": "retention_worlds_baseline"
+  },
+  "selected_interval_rule": null,
+  "worker_failures": []
+}

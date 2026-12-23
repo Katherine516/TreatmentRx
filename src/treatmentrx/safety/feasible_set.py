@@ -9,6 +9,7 @@ set A_j is a set of safe {drug, dose, route, ...} tuples, not arm names.
 from __future__ import annotations
 
 from dataclasses import dataclass
+import math
 
 from treatmentrx import formulary
 from treatmentrx.domain import CompositeAction, StageRecord
@@ -55,6 +56,15 @@ def allergy_matches(allergy: str, *candidates: str) -> bool:
     return False
 
 
+def usable_safety_lab(value: object) -> bool:
+    """A missing, non-numeric or non-finite safety value is never normal."""
+    return (
+        isinstance(value, (int, float))
+        and not isinstance(value, bool)
+        and math.isfinite(float(value))
+    )
+
+
 @dataclass(frozen=True)
 class FeasibilityResult:
     feasible: list[CompositeAction]
@@ -69,8 +79,18 @@ class FeasibleSet:
         allergies: list[str],
     ) -> FeasibilityResult:
         latest = stages[-1].features
-        alt = self._feature(latest, "alt", 25.0)
-        egfr = self._feature(latest, "egfr", 90.0)
+        missing = [
+            name for name in ("alt", "egfr")
+            if not usable_safety_lab(latest.get(name))
+        ]
+        if missing:
+            reason = "missing safety lab value in latest stage: " + ", ".join(missing)
+            return FeasibilityResult(
+                feasible=[],
+                removed=[(action.label, reason) for options in candidates.values() for action in options],
+            )
+        alt = float(latest["alt"])
+        egfr = float(latest["egfr"])
         pregnant = bool(latest.get("pregnant", False))
         allergy_tokens = list(allergies)
 
@@ -144,7 +164,3 @@ class FeasibleSet:
             return float(digits) if digits else None
         except ValueError:
             return None
-
-    def _feature(self, features: dict[str, object], key: str, default: float) -> float:
-        value = features.get(key, default)
-        return float(value) if isinstance(value, (int, float)) and not isinstance(value, bool) else default

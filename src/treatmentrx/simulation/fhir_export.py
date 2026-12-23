@@ -173,10 +173,15 @@ def simulated_bundles(
     """A batch of ingestible patients, for exercising the pipeline end to end.
 
     `shift` describes a structurally different site (`feedback/transfer.py`).
-    Omitted, the batch is byte-identical to what it has always been.
+    Score at the last observed decision, withholding that treatment/outcome,
+    rather than append a fourth decision to a three-stage fitted model. A
+    one-stage trajectory retains the legacy next-decision representation so
+    ingestion can retain its completed history (there is no stage-zero service).
+    `trajectory_to_bundle` remains the full-history export for ingestion audits.
     """
     return [
-        trajectory_to_bundle(trajectory)
+        trajectory_to_bundle(trajectory, through_stage=len(trajectory.stages) - 1)
+        if len(trajectory.stages) >= 2 else trajectory_to_bundle(trajectory)
         for trajectory in generate_ra_cohort(n, seed, shift=shift)
     ]
 

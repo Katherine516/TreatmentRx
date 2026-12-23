@@ -1,0 +1,3 @@
+vector,rep,month,window,policy,retry,fallback,gain,incumbent,moved,fallback_moved
+12to6,1,18,3,CW,improved_0,no_witness_1,0.4576844806014444,0.2281969614122854,40,18
+12to6,1,18,3,DCW,improved_0,no_witness_1,0.4576844806014444,0.2281969614122854,40,18

@@ -12,11 +12,26 @@ requires-python = ">=3.9"
 authors = [{ name = "TreatmentRx" }]
 dependencies = []
 
+# Opt-in terminal-outcome experiments only; never imported by the service.
+[project.optional-dependencies]
+terminal-research = [
+    "numpy==1.26.4",
+    "scipy==1.13.1",
+    "scikit-learn==1.6.1",
+    "joblib==1.5.3",
+    "threadpoolctl==3.6.0",
+]
+
 [project.scripts]
 treatmentrx = "treatmentrx.cli:main"
 
 [tool.setuptools.packages.find]
 where = ["src"]
+
+# Versioned demographic aggregates are loaded with importlib.resources, so an
+# installed package has to carry them.
+[tool.setuptools.package-data]
+"treatmentrx.simulation.population" = ["tables/*.json"]
 
 [tool.pytest.ini_options]
 pythonpath = ["src"]

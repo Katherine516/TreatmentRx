@@ -174,6 +174,51 @@ def regularized_incomplete_beta(a: float, b: float, x: float) -> float:
     return 1.0 - front * _beta_continued_fraction(b, a, 1.0 - x) / b
 
 
+def chi_square_survival(statistic: float, degrees_of_freedom: int) -> float:
+    """P(X >= statistic) for X ~ chi-square(df), the p-value of a score test.
+
+    The regularized upper incomplete gamma Q(df/2, statistic/2): a power
+    series below a+1, Lentz's continued fraction above it, the standard split
+    that keeps both in their fast-converging regions. Written here rather than
+    imported for the same reason as the t quantile above: no dependencies.
+    """
+    if type(degrees_of_freedom) is not int or degrees_of_freedom < 1:
+        raise ValueError("degrees_of_freedom must be a positive integer")
+    if not math.isfinite(statistic) or statistic < 0.0:
+        raise ValueError("A finite nonnegative statistic is required")
+    if statistic == 0.0:
+        return 1.0
+    a, x = degrees_of_freedom/2.0, statistic/2.0
+    log_front = a*math.log(x)-x-math.lgamma(a)
+    if x < a+1.0:
+        term = total = 1.0/a
+        denominator = a
+        for _ in range(10000):
+            denominator += 1.0
+            term *= x/denominator
+            total += term
+            if abs(term) < abs(total)*1e-15:
+                break
+        return max(0.0, 1.0-total*math.exp(log_front))
+    tiny = 1e-300
+    b = x+1.0-a
+    c, d = 1.0/tiny, 1.0/b
+    h = d
+    for i in range(1, 10000):
+        an = -i*(i-a)
+        b += 2.0
+        d = an*d+b
+        d = tiny if abs(d) < tiny else d
+        c = b+an/c
+        c = tiny if abs(c) < tiny else c
+        d = 1.0/d
+        delta = d*c
+        h *= delta
+        if abs(delta-1.0) < 1e-15:
+            break
+    return min(1.0, h*math.exp(log_front))
+
+
 def student_t_critical_value(alpha: float, degrees_of_freedom: int) -> float:
     """Two-sided Student-t critical value.
 
@@ -425,6 +470,12 @@ class BootstrapDistribution:
     non_regularity: float
     alpha: float
     replicates: int
+    requested_replicates: int | None = None
+    failures: tuple[dict, ...] = ()
+
+    def accounting(self) -> dict:
+        return {"requested": self.requested_replicates, "completed": len(self.draws),
+                "failed": len(self.failures), "failures": list(self.failures)}
 
     @property
     def scale(self) -> float:
@@ -434,7 +485,7 @@ class BootstrapDistribution:
     def standard_error(self, loading: list[float]) -> float:
         values = [_dot_sparse(loading, draw) for draw in self.draws]
         if len(values) < 2:
-            return 0.0
+            raise ValueError("Bootstrap uncertainty needs at least two successful replicates")
         mean = sum(values) / len(values)
         variance = sum((value - mean) ** 2 for value in values) / (len(values) - 1)
         return math.sqrt(variance) * self.scale
@@ -446,6 +497,8 @@ class BootstrapDistribution:
         produces an asymmetric sampling distribution, and capturing that
         asymmetry is the whole reason for using a bootstrap here.
         """
+        if len(self.draws) < 2:
+            raise ValueError("Bootstrap interval needs at least two successful replicates")
         estimate = _dot_sparse(loading, self.point)
         root_m = math.sqrt(self.m)
         statistics = sorted(root_m * (_dot_sparse(loading, draw) - estimate) for draw in self.draws)
@@ -481,18 +534,19 @@ def m_out_of_n_bootstrap(
     """
     import random
 
+    _validate_bootstrap_request(cohort, point, replicates)
     n = len(cohort)
     m = adaptive_resample_size(n, non_regularity, alpha)
     rng = random.Random(seed)
-    draws = []
-    for _ in range(replicates):
+    draws, failures = [], []
+    for index in range(replicates):
         sample = [cohort[rng.randrange(n)] for _ in range(m)]
         try:
-            draws.append(refit(sample))
-        except (ValueError, ZeroDivisionError):
-            # A resample can omit an arm entirely; skip it rather than let one
-            # degenerate draw define the interval.
-            continue
+            draw = refit(sample)
+            _validate_bootstrap_draw(draw, point)
+            draws.append(draw)
+        except (ValueError, ArithmeticError) as exc:
+            failures.append({"replicate": index, "type": type(exc).__name__, "error": str(exc)})
     return BootstrapDistribution(
         draws=draws,
         point=list(point),
@@ -501,7 +555,21 @@ def m_out_of_n_bootstrap(
         non_regularity=non_regularity,
         alpha=alpha,
         replicates=len(draws),
+        requested_replicates=replicates,
+        failures=tuple(failures),
     )
+
+
+def _validate_bootstrap_draw(draw, point):
+    if not isinstance(draw, (list, tuple)) or len(draw) != len(point) or any(not isinstance(x, (int, float)) or not math.isfinite(x) for x in draw):
+        raise ValueError("Bootstrap refit returned a non-finite or incompatible parameter vector")
+
+
+def _validate_bootstrap_request(cohort, point, replicates):
+    if not cohort or type(replicates) is not int or replicates < 2:
+        raise ValueError("Bootstrap requires a nonempty cohort and at least two requested replicates")
+    if not point:
+        raise ValueError("Bootstrap needs a nonempty parameter vector")
 
 
 @dataclass(frozen=True)
@@ -526,6 +594,12 @@ class JointBootstrap:
     n: int
     m: int
     non_regularity: float
+    requested_replicates: int | None = None
+    failures: tuple[dict, ...] = ()
+
+    def accounting(self) -> dict:
+        return {"requested": self.requested_replicates, "completed": len(self.draws),
+                "failed": len(self.failures), "failures": list(self.failures)}
 
     @property
     def replicates(self) -> int:
@@ -605,18 +679,26 @@ def joint_bootstrap(
     """
     import random
 
+    _validate_bootstrap_request(cohort, point, replicates)
     n = len(cohort)
     m = adaptive_resample_size(n, non_regularity, alpha)
     rng = random.Random(seed)
     draws: list[dict[str, list[float]]] = []
-    for _ in range(replicates):
+    failures = []
+    for index in range(replicates):
         sample = [cohort[rng.randrange(n)] for _ in range(m)]
         try:
-            draws.append(refit_all(sample))
-        except (ValueError, ZeroDivisionError):
-            continue
+            draw = refit_all(sample)
+            if not isinstance(draw, dict) or set(draw) != set(point):
+                raise ValueError("Joint refit changed the estimator set")
+            for name in point:
+                _validate_bootstrap_draw(draw[name], point[name])
+            draws.append(draw)
+        except (ValueError, ArithmeticError) as exc:
+            failures.append({"replicate": index, "type": type(exc).__name__, "error": str(exc)})
     return JointBootstrap(
-        draws=draws, point=dict(point), n=n, m=m, non_regularity=non_regularity
+        draws=draws, point=dict(point), n=n, m=m, non_regularity=non_regularity,
+        requested_replicates=replicates, failures=tuple(failures),
     )
 
 

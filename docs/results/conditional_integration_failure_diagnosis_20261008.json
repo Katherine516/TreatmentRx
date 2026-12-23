@@ -1,0 +1,28 @@
+{
+  "scope": "posthoc_failure_reproduction_not_replacement_results",
+  "source_snapshot": "eedbf93_plus_67daf78_integration_files",
+  "source_sha256": "9d75911a5fa4ff425077fba37ba92a6501fd7426cd258090a78dbcb3159e54f2",
+  "data_reconstruction": "generate_ra_cohort(400, estimation_seed); reproduce ordinary patient bootstrap with random.Random(substream_seed(dataset_seed, 'conditional-bootstrap'))",
+  "support_failure": {
+    "dataset_seed": 202920101,
+    "estimation_seed": 202920102,
+    "replicates": [4, 30],
+    "stage": 1,
+    "arm": "TNF-inhibitor",
+    "prior_tnf": 1,
+    "original_independent_patients_in_successor_cell": 7,
+    "resampled_patients_in_successor_cell": 0
+  },
+  "shared_terminal_fit_failure": {
+    "dataset_seed": 202920171,
+    "estimation_seed": 202920172,
+    "component": "bounded_normal_terminal_reward",
+    "columns": 26,
+    "replicates": [
+      {"replicate": 8, "rows": 312, "iterations_300": "failed_convergence", "posthoc_iterations_1500": "failed_convergence"},
+      {"replicate": 10, "rows": 287, "iterations_300": "failed_convergence", "posthoc_iterations_1500": "failed_convergence"}
+    ]
+  },
+  "study_failures_replaced": false,
+  "terminal_bootstrap_contrasts_matching_exactly_on_common_successful_draws": 478800
+}

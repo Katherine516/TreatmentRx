@@ -1,0 +1,334 @@
+{
+  "clinical_release": false,
+  "confirmatory": false,
+  "datasets_without_support_bin": 0,
+  "predictions": {
+    "S1": true,
+    "S2": false,
+    "S2_lowest_scored_bin_label": "0-29",
+    "S3": false
+  },
+  "protocol": {
+    "alpha_per_pair": 0.0033333333333333335,
+    "blocks": {
+      "1200": 204670091,
+      "1600": 204690091,
+      "400": 204610091,
+      "600": 204630091,
+      "800": 204650091
+    },
+    "bootstrap_failure_rule": "any_failed_draw_makes_the_bootstrap_interval_unavailable",
+    "bootstrap_replicates": 200,
+    "bounded_solver": "newton",
+    "clinical_release": false,
+    "confirmatory": false,
+    "datasets": 150,
+    "estimator": "integrated_continuation.reward_regression_terminal_stage",
+    "intervals": [
+      "bootstrap_200_t",
+      "bootstrap_200_normal",
+      "oracle_sd_normal"
+    ],
+    "minimum_datasets_per_scored_bin": 10,
+    "normal_critical": 2.9351994688666982,
+    "oracle_chunk": 50,
+    "oracle_datasets": 600,
+    "oracle_offset": 5000,
+    "panel_patients": 60,
+    "panel_seed": 204330081,
+    "predictions": {
+      "S1_t_coverage_at_least_0_94_for_sizes_at_or_above": 800,
+      "S1_t_coverage_below_0_94_at_size": 400,
+      "S2_bins_from_support_60_t_coverage_at_least": 0.94,
+      "S2_lowest_bin_t_coverage_below": 0.93,
+      "S3_pair_miss_ratio_to_nominal_support_60_plus_at_most": 1.5,
+      "S3_pair_miss_ratio_to_nominal_support_under_30_at_least": 2.0
+    },
+    "resampling": "simple_patient_bootstrap",
+    "scope": "terminal_support_sizing_no_selection",
+    "sizes": [
+      400,
+      600,
+      800,
+      1200,
+      1600
+    ],
+    "support_bins": [
+      [
+        0,
+        30
+      ],
+      [
+        30,
+        45
+      ],
+      [
+        45,
+        60
+      ],
+      [
+        60,
+        90
+      ],
+      [
+        90,
+        1000000000
+      ]
+    ],
+    "t_critical": 2.971054289123913,
+    "version": "terminal-support-sizing-v1",
+    "world": "retention_worlds_baseline_default_transition"
+  },
+  "sizes": {
+    "1200": {
+      "bootstrap_intervals_available": 150,
+      "coverage": {
+        "bootstrap_200_normal": {
+          "dataset_mcse": 0.007355175029751955,
+          "family_coverage": 0.9524444444444446
+        },
+        "bootstrap_200_t": {
+          "dataset_mcse": 0.006797553087749818,
+          "family_coverage": 0.9565555555555555
+        },
+        "oracle_sd_normal": {
+          "dataset_mcse": 0.00648451759435648,
+          "family_coverage": 0.9576666666666667
+        }
+      },
+      "datasets_completed": 150,
+      "datasets_requested": 150,
+      "minimum_stage2_arm_support": {
+        "max": 117,
+        "median": 95.5,
+        "min": 76
+      },
+      "oracle_fits_completed": 600,
+      "se_ratio_to_oracle_sd_median": 1.0159641425659038
+    },
+    "1600": {
+      "bootstrap_intervals_available": 150,
+      "coverage": {
+        "bootstrap_200_normal": {
+          "dataset_mcse": 0.00687771820487669,
+          "family_coverage": 0.9566666666666667
+        },
+        "bootstrap_200_t": {
+          "dataset_mcse": 0.006471772138882471,
+          "family_coverage": 0.960888888888889
+        },
+        "oracle_sd_normal": {
+          "dataset_mcse": 0.006051235383327069,
+          "family_coverage": 0.9619999999999999
+        }
+      },
+      "datasets_completed": 150,
+      "datasets_requested": 150,
+      "minimum_stage2_arm_support": {
+        "max": 160,
+        "median": 130.0,
+        "min": 100
+      },
+      "oracle_fits_completed": 600,
+      "se_ratio_to_oracle_sd_median": 0.9905328768944692
+    },
+    "400": {
+      "bootstrap_intervals_available": 150,
+      "coverage": {
+        "bootstrap_200_normal": {
+          "dataset_mcse": 0.008205840544424256,
+          "family_coverage": 0.9313333333333335
+        },
+        "bootstrap_200_t": {
+          "dataset_mcse": 0.007730017417616802,
+          "family_coverage": 0.937
+        },
+        "oracle_sd_normal": {
+          "dataset_mcse": 0.007334604323455724,
+          "family_coverage": 0.9510000000000002
+        }
+      },
+      "datasets_completed": 150,
+      "datasets_requested": 150,
+      "minimum_stage2_arm_support": {
+        "max": 45,
+        "median": 31.5,
+        "min": 19
+      },
+      "oracle_fits_completed": 600,
+      "se_ratio_to_oracle_sd_median": 1.00368060848766
+    },
+    "600": {
+      "bootstrap_intervals_available": 150,
+      "coverage": {
+        "bootstrap_200_normal": {
+          "dataset_mcse": 0.008327246098882248,
+          "family_coverage": 0.9396666666666668
+        },
+        "bootstrap_200_t": {
+          "dataset_mcse": 0.007859109225133451,
+          "family_coverage": 0.9443333333333334
+        },
+        "oracle_sd_normal": {
+          "dataset_mcse": 0.006904105059069328,
+          "family_coverage": 0.9576666666666669
+        }
+      },
+      "datasets_completed": 150,
+      "datasets_requested": 150,
+      "minimum_stage2_arm_support": {
+        "max": 65,
+        "median": 47.0,
+        "min": 31
+      },
+      "oracle_fits_completed": 600,
+      "se_ratio_to_oracle_sd_median": 0.995516354318165
+    },
+    "800": {
+      "bootstrap_intervals_available": 150,
+      "coverage": {
+        "bootstrap_200_normal": {
+          "dataset_mcse": 0.00823332482959384,
+          "family_coverage": 0.9401111111111116
+        },
+        "bootstrap_200_t": {
+          "dataset_mcse": 0.007886745988272747,
+          "family_coverage": 0.945222222222223
+        },
+        "oracle_sd_normal": {
+          "dataset_mcse": 0.006958108853236571,
+          "family_coverage": 0.9528888888888889
+        }
+      },
+      "datasets_completed": 150,
+      "datasets_requested": 150,
+      "minimum_stage2_arm_support": {
+        "max": 80,
+        "median": 64.0,
+        "min": 43
+      },
+      "oracle_fits_completed": 600,
+      "se_ratio_to_oracle_sd_median": 0.9941549562562197
+    }
+  },
+  "sizing_statement": {
+    "caveat": "synthetic baseline world, terminal stage only; not a clinical sample-size rule",
+    "minimum_stage2_arm_support": 45,
+    "rule": "lowest bin edge from which every bin with >= 10 datasets has t(199) family coverage >= 94%"
+  },
+  "support_bins": {
+    "0-29": {
+      "bootstrap_200_normal_family_coverage": {
+        "dataset_mcse": 0.013572615677794336,
+        "mean": 0.9242424242424243
+      },
+      "bootstrap_200_t_family_coverage": {
+        "dataset_mcse": 0.01255562733780348,
+        "mean": 0.9306060606060607
+      },
+      "datasets": 55,
+      "oracle_sd_normal_family_coverage": {
+        "dataset_mcse": 0.011425309634083001,
+        "mean": 0.9487878787878788
+      },
+      "pair_miss_rate_t": 0.00853658536585366,
+      "pair_miss_ratio_to_nominal": 2.5609756097560976,
+      "pairs_by_smaller_arm_support": 17220,
+      "sizes": [
+        400
+      ]
+    },
+    "30-44": {
+      "bootstrap_200_normal_family_coverage": {
+        "dataset_mcse": 0.008502192516836161,
+        "mean": 0.9348993288590602
+      },
+      "bootstrap_200_t_family_coverage": {
+        "dataset_mcse": 0.008064967735565198,
+        "mean": 0.9399328859060403
+      },
+      "datasets": 149,
+      "oracle_sd_normal_family_coverage": {
+        "dataset_mcse": 0.0074261087487136725,
+        "mean": 0.9497762863534679
+      },
+      "pair_miss_rate_t": 0.005859969558599696,
+      "pair_miss_ratio_to_nominal": 1.7579908675799085,
+      "pairs_by_smaller_arm_support": 91980,
+      "sizes": [
+        400,
+        600,
+        800
+      ]
+    },
+    "45-59": {
+      "bootstrap_200_normal_family_coverage": {
+        "dataset_mcse": 0.008935986264745635,
+        "mean": 0.9400763358778629
+      },
+      "bootstrap_200_t_family_coverage": {
+        "dataset_mcse": 0.008511001997890769,
+        "mean": 0.945165394402036
+      },
+      "datasets": 131,
+      "oracle_sd_normal_family_coverage": {
+        "dataset_mcse": 0.007739832828275847,
+        "mean": 0.9578880407124685
+      },
+      "pair_miss_rate_t": 0.00602258469259724,
+      "pair_miss_ratio_to_nominal": 1.806775407779172,
+      "pairs_by_smaller_arm_support": 95640,
+      "sizes": [
+        400,
+        600,
+        800
+      ]
+    },
+    "60-89": {
+      "bootstrap_200_normal_family_coverage": {
+        "dataset_mcse": 0.008184091128566868,
+        "mean": 0.9354978354978353
+      },
+      "bootstrap_200_t_family_coverage": {
+        "dataset_mcse": 0.007708069675724445,
+        "mean": 0.9404761904761904
+      },
+      "datasets": 154,
+      "oracle_sd_normal_family_coverage": {
+        "dataset_mcse": 0.00703312466574427,
+        "mean": 0.9506493506493509
+      },
+      "pair_miss_rate_t": 0.005616538602268569,
+      "pair_miss_ratio_to_nominal": 1.6849615806805707,
+      "pairs_by_smaller_arm_support": 163980,
+      "sizes": [
+        600,
+        800,
+        1200
+      ]
+    },
+    "90+": {
+      "bootstrap_200_normal_family_coverage": {
+        "dataset_mcse": 0.005009630748271077,
+        "mean": 0.9604725415070239
+      },
+      "bootstrap_200_t_family_coverage": {
+        "dataset_mcse": 0.004685086778648265,
+        "mean": 0.9644316730523622
+      },
+      "datasets": 261,
+      "oracle_sd_normal_family_coverage": {
+        "dataset_mcse": 0.004376526338152772,
+        "mean": 0.9639846743295016
+      },
+      "pair_miss_rate_t": 0.003625318440133255,
+      "pair_miss_ratio_to_nominal": 1.0875955320399764,
+      "pairs_by_smaller_arm_support": 306180,
+      "sizes": [
+        1200,
+        1600
+      ]
+    }
+  },
+  "worker_failures": []
+}

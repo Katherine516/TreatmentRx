@@ -301,7 +301,7 @@ def oracle_action_value(
     stage_index: int = 0,
     stages: int = DEFAULT_STAGES,
 ) -> float:
-    """True value-to-go of taking `arm` now and playing optimally afterwards.
+    """Legacy mean-path reference; NOT exact stochastic value or a truth oracle.
 
     Backward induction over the *generating process*, with the transition taken
     at its conditional mean rather than integrated by Monte Carlo. The recursion
@@ -310,9 +310,10 @@ def oracle_action_value(
     policy that drives toxicity or burden is charged for the visits it costs,
     which is the whole reason the myopic blip argmax is not the oracle.
 
-    **It is a near-optimal reference, not a proven upper bound.** Certainty
-    equivalence moves the `max` inside the expectation, so the value it computes
-    sits below the true optimum by a Jensen gap. Measured over eight seeds at
+    **It is not a proven upper or lower bound.** Evaluating conditional-mean
+    states and noise-free clamped outcomes need not equal integration over
+    stochastic paths. Neither the sign nor size of the approximation error is
+    generally certified. Historical exploratory measurements over eight seeds at
     n=3000 rollouts each:
 
         oracle (this function)  2.1570      myopic blip argmax  2.1367
@@ -322,8 +323,8 @@ def oracle_action_value(
     usable regret reference. It clears the fitted Q-Shared policy by only +0.0016
     against a paired standard deviation of 0.0040 — that policy is at the
     certainty-equivalent optimum to within the noise, and on individual seeds it
-    can come out ahead. Read a small negative regret as "indistinguishable from
-    optimal", not as a bug.
+    can come out ahead. A negative reference-relative regret does not establish
+    optimality; approximation error and sampling error must be distinguished.
     """
     outcome = expected_outcome(features, arm)
     if stage_index >= stages - 1:
@@ -485,6 +486,8 @@ def generate_ra_cohort(
     curvature: float = DEFAULT_CURVATURE,
     blip_modifier: float = DEFAULT_BLIP_MODIFIER,
     shift: CohortShift | None = None,
+    transition_fn=None,
+    dropout_fn=None,
 ) -> list[CohortTrajectory]:
     """Generate `n` confounded multi-stage trajectories under the behaviour policy.
 
@@ -492,6 +495,9 @@ def generate_ra_cohort(
     toxicity and response — both consequences of the arm given — the censoring is
     informative, and the resulting cohort is what `estimation/censoring.py` is
     validated against. Pass `dropout=False` for the complete-data comparison.
+    An opt-in research `dropout_fn(X, Y, A, zero_based_stage)` overrides the
+    loss mechanism, including its recorded cumulative probability. Default
+    draws and metadata remain unchanged for historical reproducibility.
     """
     rng = random.Random(seed)
     cohort: list[CohortTrajectory] = []
@@ -514,10 +520,15 @@ def generate_ra_cohort(
                 0.0,
                 1.0,
             )
+            loss_probability = (dropout_fn(features, outcome, arm, stage-1)
+                                if dropout_fn is not None and stage < stages else None)
+            if loss_probability is not None and (not math.isfinite(loss_probability) or not 0<=loss_probability<=1):
+                raise ValueError("Research dropout mechanism returned an invalid probability")
             leaving = (
                 dropout
                 and stage < stages
-                and rng.random() < dropout_probability(features, outcome, arm, shift)
+                and rng.random() < (loss_probability if loss_probability is not None
+                                    else dropout_probability(features, outcome, arm, shift))
             )
             if leaving:
                 reason = dropout_reason(features, outcome)
@@ -538,10 +549,11 @@ def generate_ra_cohort(
                 censored = True
                 break
             if stage < stages:
-                survival *= 1.0 - dropout_probability(features, outcome, arm)
+                survival *= 1.0 - (loss_probability if loss_probability is not None
+                                   else dropout_probability(features, outcome, arm))
                 interval = visit_interval(features, rng)
                 day += interval
-                features = transition(features, arm, outcome, rng)
+                features = (transition_fn or transition)(features, arm, outcome, rng)
 
         cohort.append(
             CohortTrajectory(

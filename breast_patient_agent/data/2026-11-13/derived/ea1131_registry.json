@@ -1,0 +1,1464 @@
+{
+ "adverse_event_frequency_threshold_percent": 5.0,
+ "adverse_event_note": "Only patients who received protocol therapy and reported adverse events data were included in the analysis of adverse events. All randomized patients were included in the analysis of all-cause mortality. The two patients who were randomized to arm B prior to 6/22/2016 were also included in the safety analysis. The three patients enrolled in arm A did not receive any treatment as they were on observation so no adverse events were collected.",
+ "adverse_event_time_frame": "Assessed every 3 weeks (1 cycle=3 weeks) while on treatment and for 30 days after the end of treatment. During long-term follow-up period, adverse events were assessed every 3 months if <2 years from randomization, every 6 months if 2-5 years from randomization, and then annually until 10 years from randomization. The adverse event data reported in this section were collected up to 7 years from randomization.",
+ "adverse_event_totals": [
+  {
+   "arm": "Arm A (Observation)",
+   "deaths": 2,
+   "deaths_at_risk": 3,
+   "other_affected": 0,
+   "other_at_risk": 0,
+   "serious_affected": 0,
+   "serious_at_risk": 0
+  },
+  {
+   "arm": "Arm B (Cisplatin or Carboplatin)",
+   "deaths": 51,
+   "deaths_at_risk": 199,
+   "other_affected": 141,
+   "other_at_risk": 186,
+   "serious_affected": 50,
+   "serious_at_risk": 186
+  },
+  {
+   "arm": "Arm C (Capecitabine)",
+   "deaths": 45,
+   "deaths_at_risk": 213,
+   "other_affected": 165,
+   "other_at_risk": 201,
+   "serious_affected": 32,
+   "serious_at_risk": 201
+  }
+ ],
+ "adverse_events": [
+  {
+   "affected": 1,
+   "arm": "Arm B (Cisplatin or Carboplatin)",
+   "at_risk": 186,
+   "organ_system": "Ear and labyrinth disorders",
+   "proportion": 0.005376344086021506,
+   "serious": true,
+   "term": "Hearing impaired"
+  },
+  {
+   "affected": 0,
+   "arm": "Arm C (Capecitabine)",
+   "at_risk": 201,
+   "organ_system": "Ear and labyrinth disorders",
+   "proportion": 0.0,
+   "serious": true,
+   "term": "Hearing impaired"
+  },
+  {
+   "affected": 14,
+   "arm": "Arm B (Cisplatin or Carboplatin)",
+   "at_risk": 186,
+   "organ_system": "Blood and lymphatic system disorders",
+   "proportion": 0.07526881720430108,
+   "serious": true,
+   "term": "Anemia"
+  },
+  {
+   "affected": 0,
+   "arm": "Arm C (Capecitabine)",
+   "at_risk": 201,
+   "organ_system": "Blood and lymphatic system disorders",
+   "proportion": 0.0,
+   "serious": true,
+   "term": "Anemia"
+  },
+  {
+   "affected": 0,
+   "arm": "Arm B (Cisplatin or Carboplatin)",
+   "at_risk": 186,
+   "organ_system": "Blood and lymphatic system disorders",
+   "proportion": 0.0,
+   "serious": true,
+   "term": "Febrile neutropenia"
+  },
+  {
+   "affected": 1,
+   "arm": "Arm C (Capecitabine)",
+   "at_risk": 201,
+   "organ_system": "Blood and lymphatic system disorders",
+   "proportion": 0.004975124378109453,
+   "serious": true,
+   "term": "Febrile neutropenia"
+  },
+  {
+   "affected": 1,
+   "arm": "Arm B (Cisplatin or Carboplatin)",
+   "at_risk": 186,
+   "organ_system": "Blood and lymphatic system disorders",
+   "proportion": 0.005376344086021506,
+   "serious": true,
+   "term": "Thrombotic thrombocytopenic purpura"
+  },
+  {
+   "affected": 0,
+   "arm": "Arm C (Capecitabine)",
+   "at_risk": 201,
+   "organ_system": "Blood and lymphatic system disorders",
+   "proportion": 0.0,
+   "serious": true,
+   "term": "Thrombotic thrombocytopenic purpura"
+  },
+  {
+   "affected": 1,
+   "arm": "Arm B (Cisplatin or Carboplatin)",
+   "at_risk": 186,
+   "organ_system": "Blood and lymphatic system disorders",
+   "proportion": 0.005376344086021506,
+   "serious": true,
+   "term": "Blood and lymphatic system disorders - Other, specify"
+  },
+  {
+   "affected": 0,
+   "arm": "Arm C (Capecitabine)",
+   "at_risk": 201,
+   "organ_system": "Blood and lymphatic system disorders",
+   "proportion": 0.0,
+   "serious": true,
+   "term": "Blood and lymphatic system disorders - Other, specify"
+  },
+  {
+   "affected": 0,
+   "arm": "Arm B (Cisplatin or Carboplatin)",
+   "at_risk": 186,
+   "organ_system": "Cardiac disorders",
+   "proportion": 0.0,
+   "serious": true,
+   "term": "Cardiac disorders - Other, specify"
+  },
+  {
+   "affected": 1,
+   "arm": "Arm C (Capecitabine)",
+   "at_risk": 201,
+   "organ_system": "Cardiac disorders",
+   "proportion": 0.004975124378109453,
+   "serious": true,
+   "term": "Cardiac disorders - Other, specify"
+  },
+  {
+   "affected": 1,
+   "arm": "Arm B (Cisplatin or Carboplatin)",
+   "at_risk": 186,
+   "organ_system": "General disorders",
+   "proportion": 0.005376344086021506,
+   "serious": true,
+   "term": "Death NOS"
+  },
+  {
+   "affected": 2,
+   "arm": "Arm C (Capecitabine)",
+   "at_risk": 201,
+   "organ_system": "General disorders",
+   "proportion": 0.009950248756218905,
+   "serious": true,
+   "term": "Death NOS"
+  },
+  {
+   "affected": 4,
+   "arm": "Arm B (Cisplatin or Carboplatin)",
+   "at_risk": 186,
+   "organ_system": "General disorders",
+   "proportion": 0.021505376344086023,
+   "serious": true,
+   "term": "Fatigue"
+  },
+  {
+   "affected": 3,
+   "arm": "Arm C (Capecitabine)",
+   "at_risk": 201,
+   "organ_system": "General disorders",
+   "proportion": 0.014925373134328358,
+   "serious": true,
+   "term": "Fatigue"
+  },
+  {
+   "affected": 0,
+   "arm": "Arm B (Cisplatin or Carboplatin)",
+   "at_risk": 186,
+   "organ_system": "General disorders",
+   "proportion": 0.0,
+   "serious": true,
+   "term": "General disorders and administration site conditions - Other"
+  },
+  {
+   "affected": 1,
+   "arm": "Arm C (Capecitabine)",
+   "at_risk": 201,
+   "organ_system": "General disorders",
+   "proportion": 0.004975124378109453,
+   "serious": true,
+   "term": "General disorders and administration site conditions - Other"
+  },
+  {
+   "affected": 0,
+   "arm": "Arm B (Cisplatin or Carboplatin)",
+   "at_risk": 186,
+   "organ_system": "Skin and subcutaneous tissue disorders",
+   "proportion": 0.0,
+   "serious": true,
+   "term": "Palmar-plantar erythrodysesthesia syndrome"
+  },
+  {
+   "affected": 10,
+   "arm": "Arm C (Capecitabine)",
+   "at_risk": 201,
+   "organ_system": "Skin and subcutaneous tissue disorders",
+   "proportion": 0.04975124378109453,
+   "serious": true,
+   "term": "Palmar-plantar erythrodysesthesia syndrome"
+  },
+  {
+   "affected": 0,
+   "arm": "Arm B (Cisplatin or Carboplatin)",
+   "at_risk": 186,
+   "organ_system": "Gastrointestinal disorders",
+   "proportion": 0.0,
+   "serious": true,
+   "term": "Colitis"
+  },
+  {
+   "affected": 3,
+   "arm": "Arm C (Capecitabine)",
+   "at_risk": 201,
+   "organ_system": "Gastrointestinal disorders",
+   "proportion": 0.014925373134328358,
+   "serious": true,
+   "term": "Colitis"
+  },
+  {
+   "affected": 0,
+   "arm": "Arm B (Cisplatin or Carboplatin)",
+   "at_risk": 186,
+   "organ_system": "Gastrointestinal disorders",
+   "proportion": 0.0,
+   "serious": true,
+   "term": "Diarrhea"
+  },
+  {
+   "affected": 11,
+   "arm": "Arm C (Capecitabine)",
+   "at_risk": 201,
+   "organ_system": "Gastrointestinal disorders",
+   "proportion": 0.05472636815920398,
+   "serious": true,
+   "term": "Diarrhea"
+  },
+  {
+   "affected": 0,
+   "arm": "Arm B (Cisplatin or Carboplatin)",
+   "at_risk": 186,
+   "organ_system": "Gastrointestinal disorders",
+   "proportion": 0.0,
+   "serious": true,
+   "term": "Mucositis oral"
+  },
+  {
+   "affected": 1,
+   "arm": "Arm C (Capecitabine)",
+   "at_risk": 201,
+   "organ_system": "Gastrointestinal disorders",
+   "proportion": 0.004975124378109453,
+   "serious": true,
+   "term": "Mucositis oral"
+  },
+  {
+   "affected": 2,
+   "arm": "Arm B (Cisplatin or Carboplatin)",
+   "at_risk": 186,
+   "organ_system": "Gastrointestinal disorders",
+   "proportion": 0.010752688172043012,
+   "serious": true,
+   "term": "Nausea"
+  },
+  {
+   "affected": 1,
+   "arm": "Arm C (Capecitabine)",
+   "at_risk": 201,
+   "organ_system": "Gastrointestinal disorders",
+   "proportion": 0.004975124378109453,
+   "serious": true,
+   "term": "Nausea"
+  },
+  {
+   "affected": 1,
+   "arm": "Arm B (Cisplatin or Carboplatin)",
+   "at_risk": 186,
+   "organ_system": "Gastrointestinal disorders",
+   "proportion": 0.005376344086021506,
+   "serious": true,
+   "term": "Vomiting"
+  },
+  {
+   "affected": 0,
+   "arm": "Arm C (Capecitabine)",
+   "at_risk": 201,
+   "organ_system": "Gastrointestinal disorders",
+   "proportion": 0.0,
+   "serious": true,
+   "term": "Vomiting"
+  },
+  {
+   "affected": 1,
+   "arm": "Arm B (Cisplatin or Carboplatin)",
+   "at_risk": 186,
+   "organ_system": "Infections and infestations",
+   "proportion": 0.005376344086021506,
+   "serious": true,
+   "term": "Breast infection"
+  },
+  {
+   "affected": 0,
+   "arm": "Arm C (Capecitabine)",
+   "at_risk": 201,
+   "organ_system": "Infections and infestations",
+   "proportion": 0.0,
+   "serious": true,
+   "term": "Breast infection"
+  },
+  {
+   "affected": 1,
+   "arm": "Arm B (Cisplatin or Carboplatin)",
+   "at_risk": 186,
+   "organ_system": "Infections and infestations",
+   "proportion": 0.005376344086021506,
+   "serious": true,
+   "term": "Catheter related infection"
+  },
+  {
+   "affected": 0,
+   "arm": "Arm C (Capecitabine)",
+   "at_risk": 201,
+   "organ_system": "Infections and infestations",
+   "proportion": 0.0,
+   "serious": true,
+   "term": "Catheter related infection"
+  },
+  {
+   "affected": 1,
+   "arm": "Arm B (Cisplatin or Carboplatin)",
+   "at_risk": 186,
+   "organ_system": "Infections and infestations",
+   "proportion": 0.005376344086021506,
+   "serious": true,
+   "term": "Lung infection"
+  },
+  {
+   "affected": 0,
+   "arm": "Arm C (Capecitabine)",
+   "at_risk": 201,
+   "organ_system": "Infections and infestations",
+   "proportion": 0.0,
+   "serious": true,
+   "term": "Lung infection"
+  },
+  {
+   "affected": 0,
+   "arm": "Arm B (Cisplatin or Carboplatin)",
+   "at_risk": 186,
+   "organ_system": "Infections and infestations",
+   "proportion": 0.0,
+   "serious": true,
+   "term": "Sepsis"
+  },
+  {
+   "affected": 1,
+   "arm": "Arm C (Capecitabine)",
+   "at_risk": 201,
+   "organ_system": "Infections and infestations",
+   "proportion": 0.004975124378109453,
+   "serious": true,
+   "term": "Sepsis"
+  },
+  {
+   "affected": 1,
+   "arm": "Arm B (Cisplatin or Carboplatin)",
+   "at_risk": 186,
+   "organ_system": "Injury, poisoning and procedural complications",
+   "proportion": 0.005376344086021506,
+   "serious": true,
+   "term": "Wound complication"
+  },
+  {
+   "affected": 0,
+   "arm": "Arm C (Capecitabine)",
+   "at_risk": 201,
+   "organ_system": "Injury, poisoning and procedural complications",
+   "proportion": 0.0,
+   "serious": true,
+   "term": "Wound complication"
+  },
+  {
+   "affected": 0,
+   "arm": "Arm B (Cisplatin or Carboplatin)",
+   "at_risk": 186,
+   "organ_system": "Investigations",
+   "proportion": 0.0,
+   "serious": true,
+   "term": "Alanine aminotransferase increased"
+  },
+  {
+   "affected": 1,
+   "arm": "Arm C (Capecitabine)",
+   "at_risk": 201,
+   "organ_system": "Investigations",
+   "proportion": 0.004975124378109453,
+   "serious": true,
+   "term": "Alanine aminotransferase increased"
+  },
+  {
+   "affected": 0,
+   "arm": "Arm B (Cisplatin or Carboplatin)",
+   "at_risk": 186,
+   "organ_system": "Investigations",
+   "proportion": 0.0,
+   "serious": true,
+   "term": "Aspartate aminotransferase increased"
+  },
+  {
+   "affected": 1,
+   "arm": "Arm C (Capecitabine)",
+   "at_risk": 201,
+   "organ_system": "Investigations",
+   "proportion": 0.004975124378109453,
+   "serious": true,
+   "term": "Aspartate aminotransferase increased"
+  },
+  {
+   "affected": 2,
+   "arm": "Arm B (Cisplatin or Carboplatin)",
+   "at_risk": 186,
+   "organ_system": "Investigations",
+   "proportion": 0.010752688172043012,
+   "serious": true,
+   "term": "Lymphocyte count decreased"
+  },
+  {
+   "affected": 0,
+   "arm": "Arm C (Capecitabine)",
+   "at_risk": 201,
+   "organ_system": "Investigations",
+   "proportion": 0.0,
+   "serious": true,
+   "term": "Lymphocyte count decreased"
+  },
+  {
+   "affected": 7,
+   "arm": "Arm B (Cisplatin or Carboplatin)",
+   "at_risk": 186,
+   "organ_system": "Investigations",
+   "proportion": 0.03763440860215054,
+   "serious": true,
+   "term": "Neutrophil count decreased"
+  },
+  {
+   "affected": 1,
+   "arm": "Arm C (Capecitabine)",
+   "at_risk": 201,
+   "organ_system": "Investigations",
+   "proportion": 0.004975124378109453,
+   "serious": true,
+   "term": "Neutrophil count decreased"
+  },
+  {
+   "affected": 14,
+   "arm": "Arm B (Cisplatin or Carboplatin)",
+   "at_risk": 186,
+   "organ_system": "Investigations",
+   "proportion": 0.07526881720430108,
+   "serious": true,
+   "term": "Platelet count decreased"
+  },
+  {
+   "affected": 0,
+   "arm": "Arm C (Capecitabine)",
+   "at_risk": 201,
+   "organ_system": "Investigations",
+   "proportion": 0.0,
+   "serious": true,
+   "term": "Platelet count decreased"
+  },
+  {
+   "affected": 18,
+   "arm": "Arm B (Cisplatin or Carboplatin)",
+   "at_risk": 186,
+   "organ_system": "Investigations",
+   "proportion": 0.0967741935483871,
+   "serious": true,
+   "term": "White blood cell decreased"
+  },
+  {
+   "affected": 5,
+   "arm": "Arm C (Capecitabine)",
+   "at_risk": 201,
+   "organ_system": "Investigations",
+   "proportion": 0.024875621890547265,
+   "serious": true,
+   "term": "White blood cell decreased"
+  },
+  {
+   "affected": 1,
+   "arm": "Arm B (Cisplatin or Carboplatin)",
+   "at_risk": 186,
+   "organ_system": "Metabolism and nutrition disorders",
+   "proportion": 0.005376344086021506,
+   "serious": true,
+   "term": "Hypokalemia"
+  },
+  {
+   "affected": 1,
+   "arm": "Arm C (Capecitabine)",
+   "at_risk": 201,
+   "organ_system": "Metabolism and nutrition disorders",
+   "proportion": 0.004975124378109453,
+   "serious": true,
+   "term": "Hypokalemia"
+  },
+  {
+   "affected": 1,
+   "arm": "Arm B (Cisplatin or Carboplatin)",
+   "at_risk": 186,
+   "organ_system": "Nervous system disorders",
+   "proportion": 0.005376344086021506,
+   "serious": true,
+   "term": "Dizziness"
+  },
+  {
+   "affected": 0,
+   "arm": "Arm C (Capecitabine)",
+   "at_risk": 201,
+   "organ_system": "Nervous system disorders",
+   "proportion": 0.0,
+   "serious": true,
+   "term": "Dizziness"
+  },
+  {
+   "affected": 2,
+   "arm": "Arm B (Cisplatin or Carboplatin)",
+   "at_risk": 186,
+   "organ_system": "Nervous system disorders",
+   "proportion": 0.010752688172043012,
+   "serious": true,
+   "term": "Headache"
+  },
+  {
+   "affected": 0,
+   "arm": "Arm C (Capecitabine)",
+   "at_risk": 201,
+   "organ_system": "Nervous system disorders",
+   "proportion": 0.0,
+   "serious": true,
+   "term": "Headache"
+  },
+  {
+   "affected": 1,
+   "arm": "Arm B (Cisplatin or Carboplatin)",
+   "at_risk": 186,
+   "organ_system": "Nervous system disorders",
+   "proportion": 0.005376344086021506,
+   "serious": true,
+   "term": "Peripheral sensory neuropathy"
+  },
+  {
+   "affected": 1,
+   "arm": "Arm C (Capecitabine)",
+   "at_risk": 201,
+   "organ_system": "Nervous system disorders",
+   "proportion": 0.004975124378109453,
+   "serious": true,
+   "term": "Peripheral sensory neuropathy"
+  },
+  {
+   "affected": 0,
+   "arm": "Arm B (Cisplatin or Carboplatin)",
+   "at_risk": 186,
+   "organ_system": "Nervous system disorders",
+   "proportion": 0.0,
+   "serious": true,
+   "term": "Syncope"
+  },
+  {
+   "affected": 1,
+   "arm": "Arm C (Capecitabine)",
+   "at_risk": 201,
+   "organ_system": "Nervous system disorders",
+   "proportion": 0.004975124378109453,
+   "serious": true,
+   "term": "Syncope"
+  },
+  {
+   "affected": 1,
+   "arm": "Arm B (Cisplatin or Carboplatin)",
+   "at_risk": 186,
+   "organ_system": "Respiratory, thoracic and mediastinal disorders",
+   "proportion": 0.005376344086021506,
+   "serious": true,
+   "term": "Dyspnea"
+  },
+  {
+   "affected": 0,
+   "arm": "Arm C (Capecitabine)",
+   "at_risk": 201,
+   "organ_system": "Respiratory, thoracic and mediastinal disorders",
+   "proportion": 0.0,
+   "serious": true,
+   "term": "Dyspnea"
+  },
+  {
+   "affected": 1,
+   "arm": "Arm B (Cisplatin or Carboplatin)",
+   "at_risk": 186,
+   "organ_system": "Respiratory, thoracic and mediastinal disorders",
+   "proportion": 0.005376344086021506,
+   "serious": true,
+   "term": "Hypoxia"
+  },
+  {
+   "affected": 0,
+   "arm": "Arm C (Capecitabine)",
+   "at_risk": 201,
+   "organ_system": "Respiratory, thoracic and mediastinal disorders",
+   "proportion": 0.0,
+   "serious": true,
+   "term": "Hypoxia"
+  },
+  {
+   "affected": 1,
+   "arm": "Arm B (Cisplatin or Carboplatin)",
+   "at_risk": 186,
+   "organ_system": "Vascular disorders",
+   "proportion": 0.005376344086021506,
+   "serious": true,
+   "term": "Hypertension"
+  },
+  {
+   "affected": 0,
+   "arm": "Arm C (Capecitabine)",
+   "at_risk": 201,
+   "organ_system": "Vascular disorders",
+   "proportion": 0.0,
+   "serious": true,
+   "term": "Hypertension"
+  },
+  {
+   "affected": 0,
+   "arm": "Arm B (Cisplatin or Carboplatin)",
+   "at_risk": 186,
+   "organ_system": "Vascular disorders",
+   "proportion": 0.0,
+   "serious": true,
+   "term": "Thromboembolic event"
+  },
+  {
+   "affected": 1,
+   "arm": "Arm C (Capecitabine)",
+   "at_risk": 201,
+   "organ_system": "Vascular disorders",
+   "proportion": 0.004975124378109453,
+   "serious": true,
+   "term": "Thromboembolic event"
+  },
+  {
+   "affected": 102,
+   "arm": "Arm B (Cisplatin or Carboplatin)",
+   "at_risk": 186,
+   "organ_system": "Blood and lymphatic system disorders",
+   "proportion": 0.5483870967741935,
+   "serious": false,
+   "term": "Anemia"
+  },
+  {
+   "affected": 60,
+   "arm": "Arm C (Capecitabine)",
+   "at_risk": 201,
+   "organ_system": "Blood and lymphatic system disorders",
+   "proportion": 0.29850746268656714,
+   "serious": false,
+   "term": "Anemia"
+  },
+  {
+   "affected": 8,
+   "arm": "Arm B (Cisplatin or Carboplatin)",
+   "at_risk": 186,
+   "organ_system": "Skin and subcutaneous tissue disorders",
+   "proportion": 0.043010752688172046,
+   "serious": false,
+   "term": "Alopecia"
+  },
+  {
+   "affected": 11,
+   "arm": "Arm C (Capecitabine)",
+   "at_risk": 201,
+   "organ_system": "Skin and subcutaneous tissue disorders",
+   "proportion": 0.05472636815920398,
+   "serious": false,
+   "term": "Alopecia"
+  },
+  {
+   "affected": 0,
+   "arm": "Arm B (Cisplatin or Carboplatin)",
+   "at_risk": 186,
+   "organ_system": "Skin and subcutaneous tissue disorders",
+   "proportion": 0.0,
+   "serious": false,
+   "term": "Palmar-plantar erythrodysesthesia syndrome"
+  },
+  {
+   "affected": 113,
+   "arm": "Arm C (Capecitabine)",
+   "at_risk": 201,
+   "organ_system": "Skin and subcutaneous tissue disorders",
+   "proportion": 0.5621890547263682,
+   "serious": false,
+   "term": "Palmar-plantar erythrodysesthesia syndrome"
+  },
+  {
+   "affected": 35,
+   "arm": "Arm B (Cisplatin or Carboplatin)",
+   "at_risk": 186,
+   "organ_system": "Gastrointestinal disorders",
+   "proportion": 0.1881720430107527,
+   "serious": false,
+   "term": "Constipation"
+  },
+  {
+   "affected": 22,
+   "arm": "Arm C (Capecitabine)",
+   "at_risk": 201,
+   "organ_system": "Gastrointestinal disorders",
+   "proportion": 0.10945273631840796,
+   "serious": false,
+   "term": "Constipation"
+  },
+  {
+   "affected": 12,
+   "arm": "Arm B (Cisplatin or Carboplatin)",
+   "at_risk": 186,
+   "organ_system": "Gastrointestinal disorders",
+   "proportion": 0.06451612903225806,
+   "serious": false,
+   "term": "Diarrhea"
+  },
+  {
+   "affected": 90,
+   "arm": "Arm C (Capecitabine)",
+   "at_risk": 201,
+   "organ_system": "Gastrointestinal disorders",
+   "proportion": 0.44776119402985076,
+   "serious": false,
+   "term": "Diarrhea"
+  },
+  {
+   "affected": 86,
+   "arm": "Arm B (Cisplatin or Carboplatin)",
+   "at_risk": 186,
+   "organ_system": "Gastrointestinal disorders",
+   "proportion": 0.46236559139784944,
+   "serious": false,
+   "term": "Nausea"
+  },
+  {
+   "affected": 80,
+   "arm": "Arm C (Capecitabine)",
+   "at_risk": 201,
+   "organ_system": "Gastrointestinal disorders",
+   "proportion": 0.39800995024875624,
+   "serious": false,
+   "term": "Nausea"
+  },
+  {
+   "affected": 28,
+   "arm": "Arm B (Cisplatin or Carboplatin)",
+   "at_risk": 186,
+   "organ_system": "Gastrointestinal disorders",
+   "proportion": 0.15053763440860216,
+   "serious": false,
+   "term": "Vomiting"
+  },
+  {
+   "affected": 24,
+   "arm": "Arm C (Capecitabine)",
+   "at_risk": 201,
+   "organ_system": "Gastrointestinal disorders",
+   "proportion": 0.11940298507462686,
+   "serious": false,
+   "term": "Vomiting"
+  },
+  {
+   "affected": 105,
+   "arm": "Arm B (Cisplatin or Carboplatin)",
+   "at_risk": 186,
+   "organ_system": "Investigations",
+   "proportion": 0.5645161290322581,
+   "serious": false,
+   "term": "White blood cell decreased"
+  },
+  {
+   "affected": 50,
+   "arm": "Arm C (Capecitabine)",
+   "at_risk": 201,
+   "organ_system": "Investigations",
+   "proportion": 0.24875621890547264,
+   "serious": false,
+   "term": "White blood cell decreased"
+  },
+  {
+   "affected": 47,
+   "arm": "Arm B (Cisplatin or Carboplatin)",
+   "at_risk": 186,
+   "organ_system": "Nervous system disorders",
+   "proportion": 0.25268817204301075,
+   "serious": false,
+   "term": "Peripheral sensory neuropathy"
+  },
+  {
+   "affected": 55,
+   "arm": "Arm C (Capecitabine)",
+   "at_risk": 201,
+   "organ_system": "Nervous system disorders",
+   "proportion": 0.2736318407960199,
+   "serious": false,
+   "term": "Peripheral sensory neuropathy"
+  }
+ ],
+ "flow": [
+  {
+   "arm": "Arm A (Observation) (Closed to Accrual 05/16/2016)",
+   "count": 3.0,
+   "kind": "milestone",
+   "label": "STARTED"
+  },
+  {
+   "arm": "Arm B (Cisplatin or Carboplatin)",
+   "count": 199.0,
+   "kind": "milestone",
+   "label": "STARTED"
+  },
+  {
+   "arm": "Arm C (Capecitabine) (Open to Accrual 6/22/2016)",
+   "count": 213.0,
+   "kind": "milestone",
+   "label": "STARTED"
+  },
+  {
+   "arm": "Arm A (Observation) (Closed to Accrual 05/16/2016)",
+   "count": 0.0,
+   "kind": "milestone",
+   "label": "Concurrently randomized to arms B and C"
+  },
+  {
+   "arm": "Arm B (Cisplatin or Carboplatin)",
+   "count": 197.0,
+   "kind": "milestone",
+   "label": "Concurrently randomized to arms B and C"
+  },
+  {
+   "arm": "Arm C (Capecitabine) (Open to Accrual 6/22/2016)",
+   "count": 213.0,
+   "kind": "milestone",
+   "label": "Concurrently randomized to arms B and C"
+  },
+  {
+   "arm": "Arm A (Observation) (Closed to Accrual 05/16/2016)",
+   "count": 3.0,
+   "kind": "milestone",
+   "label": "Concurrently randomized to arms A and B"
+  },
+  {
+   "arm": "Arm B (Cisplatin or Carboplatin)",
+   "count": 2.0,
+   "kind": "milestone",
+   "label": "Concurrently randomized to arms A and B"
+  },
+  {
+   "arm": "Arm C (Capecitabine) (Open to Accrual 6/22/2016)",
+   "count": 0.0,
+   "kind": "milestone",
+   "label": "Concurrently randomized to arms A and B"
+  },
+  {
+   "arm": "Arm A (Observation) (Closed to Accrual 05/16/2016)",
+   "count": 0.0,
+   "kind": "milestone",
+   "label": "Started protocol therapy"
+  },
+  {
+   "arm": "Arm B (Cisplatin or Carboplatin)",
+   "count": 187.0,
+   "kind": "milestone",
+   "label": "Started protocol therapy"
+  },
+  {
+   "arm": "Arm C (Capecitabine) (Open to Accrual 6/22/2016)",
+   "count": 204.0,
+   "kind": "milestone",
+   "label": "Started protocol therapy"
+  },
+  {
+   "arm": "Arm A (Observation) (Closed to Accrual 05/16/2016)",
+   "count": 0.0,
+   "kind": "milestone",
+   "label": "Reported treatment data"
+  },
+  {
+   "arm": "Arm B (Cisplatin or Carboplatin)",
+   "count": 185.0,
+   "kind": "milestone",
+   "label": "Reported treatment data"
+  },
+  {
+   "arm": "Arm C (Capecitabine) (Open to Accrual 6/22/2016)",
+   "count": 199.0,
+   "kind": "milestone",
+   "label": "Reported treatment data"
+  },
+  {
+   "arm": "Arm A (Observation) (Closed to Accrual 05/16/2016)",
+   "count": 0.0,
+   "kind": "milestone",
+   "label": "Reported adverse event data"
+  },
+  {
+   "arm": "Arm B (Cisplatin or Carboplatin)",
+   "count": 186.0,
+   "kind": "milestone",
+   "label": "Reported adverse event data"
+  },
+  {
+   "arm": "Arm C (Capecitabine) (Open to Accrual 6/22/2016)",
+   "count": 201.0,
+   "kind": "milestone",
+   "label": "Reported adverse event data"
+  },
+  {
+   "arm": "Arm A (Observation) (Closed to Accrual 05/16/2016)",
+   "count": 3.0,
+   "kind": "milestone",
+   "label": "Reported mortality data"
+  },
+  {
+   "arm": "Arm B (Cisplatin or Carboplatin)",
+   "count": 199.0,
+   "kind": "milestone",
+   "label": "Reported mortality data"
+  },
+  {
+   "arm": "Arm C (Capecitabine) (Open to Accrual 6/22/2016)",
+   "count": 213.0,
+   "kind": "milestone",
+   "label": "Reported mortality data"
+  },
+  {
+   "arm": "Arm A (Observation) (Closed to Accrual 05/16/2016)",
+   "count": 3.0,
+   "kind": "milestone",
+   "label": "Basal-subtype disease"
+  },
+  {
+   "arm": "Arm B (Cisplatin or Carboplatin)",
+   "count": 150.0,
+   "kind": "milestone",
+   "label": "Basal-subtype disease"
+  },
+  {
+   "arm": "Arm C (Capecitabine) (Open to Accrual 6/22/2016)",
+   "count": 160.0,
+   "kind": "milestone",
+   "label": "Basal-subtype disease"
+  },
+  {
+   "arm": "Arm A (Observation) (Closed to Accrual 05/16/2016)",
+   "count": 0.0,
+   "kind": "milestone",
+   "label": "Basal-subtype disease randomized after 6/22/2016"
+  },
+  {
+   "arm": "Arm B (Cisplatin or Carboplatin)",
+   "count": 148.0,
+   "kind": "milestone",
+   "label": "Basal-subtype disease randomized after 6/22/2016"
+  },
+  {
+   "arm": "Arm C (Capecitabine) (Open to Accrual 6/22/2016)",
+   "count": 160.0,
+   "kind": "milestone",
+   "label": "Basal-subtype disease randomized after 6/22/2016"
+  },
+  {
+   "arm": "Arm A (Observation) (Closed to Accrual 05/16/2016)",
+   "count": 0.0,
+   "kind": "milestone",
+   "label": "Non basal-subtype disease"
+  },
+  {
+   "arm": "Arm B (Cisplatin or Carboplatin)",
+   "count": 42.0,
+   "kind": "milestone",
+   "label": "Non basal-subtype disease"
+  },
+  {
+   "arm": "Arm C (Capecitabine) (Open to Accrual 6/22/2016)",
+   "count": 46.0,
+   "kind": "milestone",
+   "label": "Non basal-subtype disease"
+  },
+  {
+   "arm": "Arm A (Observation) (Closed to Accrual 05/16/2016)",
+   "count": 0.0,
+   "kind": "milestone",
+   "label": "Intrinsic subtype unknown"
+  },
+  {
+   "arm": "Arm B (Cisplatin or Carboplatin)",
+   "count": 7.0,
+   "kind": "milestone",
+   "label": "Intrinsic subtype unknown"
+  },
+  {
+   "arm": "Arm C (Capecitabine) (Open to Accrual 6/22/2016)",
+   "count": 7.0,
+   "kind": "milestone",
+   "label": "Intrinsic subtype unknown"
+  },
+  {
+   "arm": "Arm A (Observation) (Closed to Accrual 05/16/2016)",
+   "count": 0.0,
+   "kind": "milestone",
+   "label": "Reported health-related quality of life data at 6 months assessment"
+  },
+  {
+   "arm": "Arm B (Cisplatin or Carboplatin)",
+   "count": 69.0,
+   "kind": "milestone",
+   "label": "Reported health-related quality of life data at 6 months assessment"
+  },
+  {
+   "arm": "Arm C (Capecitabine) (Open to Accrual 6/22/2016)",
+   "count": 84.0,
+   "kind": "milestone",
+   "label": "Reported health-related quality of life data at 6 months assessment"
+  },
+  {
+   "arm": "Arm A (Observation) (Closed to Accrual 05/16/2016)",
+   "count": 0.0,
+   "kind": "milestone",
+   "label": "Reported health-related quality of life data at 15 months assessment"
+  },
+  {
+   "arm": "Arm B (Cisplatin or Carboplatin)",
+   "count": 37.0,
+   "kind": "milestone",
+   "label": "Reported health-related quality of life data at 15 months assessment"
+  },
+  {
+   "arm": "Arm C (Capecitabine) (Open to Accrual 6/22/2016)",
+   "count": 54.0,
+   "kind": "milestone",
+   "label": "Reported health-related quality of life data at 15 months assessment"
+  },
+  {
+   "arm": "Arm A (Observation) (Closed to Accrual 05/16/2016)",
+   "count": 0.0,
+   "kind": "milestone",
+   "label": "COMPLETED"
+  },
+  {
+   "arm": "Arm B (Cisplatin or Carboplatin)",
+   "count": 146.0,
+   "kind": "milestone",
+   "label": "COMPLETED"
+  },
+  {
+   "arm": "Arm C (Capecitabine) (Open to Accrual 6/22/2016)",
+   "count": 141.0,
+   "kind": "milestone",
+   "label": "COMPLETED"
+  },
+  {
+   "arm": "Arm A (Observation) (Closed to Accrual 05/16/2016)",
+   "count": 3.0,
+   "kind": "milestone",
+   "label": "NOT COMPLETED"
+  },
+  {
+   "arm": "Arm B (Cisplatin or Carboplatin)",
+   "count": 53.0,
+   "kind": "milestone",
+   "label": "NOT COMPLETED"
+  },
+  {
+   "arm": "Arm C (Capecitabine) (Open to Accrual 6/22/2016)",
+   "count": 72.0,
+   "kind": "milestone",
+   "label": "NOT COMPLETED"
+  },
+  {
+   "arm": "Arm A (Observation) (Closed to Accrual 05/16/2016)",
+   "count": 3.0,
+   "kind": "not completed",
+   "label": "No active protocol treatment"
+  },
+  {
+   "arm": "Arm B (Cisplatin or Carboplatin)",
+   "count": 0.0,
+   "kind": "not completed",
+   "label": "No active protocol treatment"
+  },
+  {
+   "arm": "Arm C (Capecitabine) (Open to Accrual 6/22/2016)",
+   "count": 0.0,
+   "kind": "not completed",
+   "label": "No active protocol treatment"
+  },
+  {
+   "arm": "Arm A (Observation) (Closed to Accrual 05/16/2016)",
+   "count": 0.0,
+   "kind": "not completed",
+   "label": "Adverse Event"
+  },
+  {
+   "arm": "Arm B (Cisplatin or Carboplatin)",
+   "count": 21.0,
+   "kind": "not completed",
+   "label": "Adverse Event"
+  },
+  {
+   "arm": "Arm C (Capecitabine) (Open to Accrual 6/22/2016)",
+   "count": 12.0,
+   "kind": "not completed",
+   "label": "Adverse Event"
+  },
+  {
+   "arm": "Arm A (Observation) (Closed to Accrual 05/16/2016)",
+   "count": 0.0,
+   "kind": "not completed",
+   "label": "Alternative therapy"
+  },
+  {
+   "arm": "Arm B (Cisplatin or Carboplatin)",
+   "count": 0.0,
+   "kind": "not completed",
+   "label": "Alternative therapy"
+  },
+  {
+   "arm": "Arm C (Capecitabine) (Open to Accrual 6/22/2016)",
+   "count": 1.0,
+   "kind": "not completed",
+   "label": "Alternative therapy"
+  },
+  {
+   "arm": "Arm A (Observation) (Closed to Accrual 05/16/2016)",
+   "count": 0.0,
+   "kind": "not completed",
+   "label": "Disease progression"
+  },
+  {
+   "arm": "Arm B (Cisplatin or Carboplatin)",
+   "count": 7.0,
+   "kind": "not completed",
+   "label": "Disease progression"
+  },
+  {
+   "arm": "Arm C (Capecitabine) (Open to Accrual 6/22/2016)",
+   "count": 22.0,
+   "kind": "not completed",
+   "label": "Disease progression"
+  },
+  {
+   "arm": "Arm A (Observation) (Closed to Accrual 05/16/2016)",
+   "count": 0.0,
+   "kind": "not completed",
+   "label": "Complicating disease"
+  },
+  {
+   "arm": "Arm B (Cisplatin or Carboplatin)",
+   "count": 2.0,
+   "kind": "not completed",
+   "label": "Complicating disease"
+  },
+  {
+   "arm": "Arm C (Capecitabine) (Open to Accrual 6/22/2016)",
+   "count": 1.0,
+   "kind": "not completed",
+   "label": "Complicating disease"
+  },
+  {
+   "arm": "Arm A (Observation) (Closed to Accrual 05/16/2016)",
+   "count": 0.0,
+   "kind": "not completed",
+   "label": "Withdrawal by Subject"
+  },
+  {
+   "arm": "Arm B (Cisplatin or Carboplatin)",
+   "count": 4.0,
+   "kind": "not completed",
+   "label": "Withdrawal by Subject"
+  },
+  {
+   "arm": "Arm C (Capecitabine) (Open to Accrual 6/22/2016)",
+   "count": 9.0,
+   "kind": "not completed",
+   "label": "Withdrawal by Subject"
+  },
+  {
+   "arm": "Arm A (Observation) (Closed to Accrual 05/16/2016)",
+   "count": 0.0,
+   "kind": "not completed",
+   "label": "Financial issue"
+  },
+  {
+   "arm": "Arm B (Cisplatin or Carboplatin)",
+   "count": 0.0,
+   "kind": "not completed",
+   "label": "Financial issue"
+  },
+  {
+   "arm": "Arm C (Capecitabine) (Open to Accrual 6/22/2016)",
+   "count": 2.0,
+   "kind": "not completed",
+   "label": "Financial issue"
+  },
+  {
+   "arm": "Arm A (Observation) (Closed to Accrual 05/16/2016)",
+   "count": 0.0,
+   "kind": "not completed",
+   "label": "Still on treatment"
+  },
+  {
+   "arm": "Arm B (Cisplatin or Carboplatin)",
+   "count": 7.0,
+   "kind": "not completed",
+   "label": "Still on treatment"
+  },
+  {
+   "arm": "Arm C (Capecitabine) (Open to Accrual 6/22/2016)",
+   "count": 16.0,
+   "kind": "not completed",
+   "label": "Still on treatment"
+  },
+  {
+   "arm": "Arm A (Observation) (Closed to Accrual 05/16/2016)",
+   "count": 0.0,
+   "kind": "not completed",
+   "label": "Not start protocol therapy"
+  },
+  {
+   "arm": "Arm B (Cisplatin or Carboplatin)",
+   "count": 12.0,
+   "kind": "not completed",
+   "label": "Not start protocol therapy"
+  },
+  {
+   "arm": "Arm C (Capecitabine) (Open to Accrual 6/22/2016)",
+   "count": 9.0,
+   "kind": "not completed",
+   "label": "Not start protocol therapy"
+  }
+ ],
+ "nct_id": "NCT02445391",
+ "outcomes": [
+  {
+   "analyses": [
+    {
+     "ci_percent": 95.0,
+     "groups": [
+      "Arm B (Cisplatin or Carboplatin) (Enrolled While Arm C Was Open)",
+      "Arm C (Capecitabine) (Open to Accrual 6/22/2016)"
+     ],
+     "lower": 0.62,
+     "method": null,
+     "p_value": null,
+     "parameter": "Hazard Ratio (HR)",
+     "upper": 1.81,
+     "value": 1.06
+    }
+   ],
+   "dispersion": "95% Confidence Interval",
+   "measure": "3-year Invasive Disease-Free Survival (IDFS) Rate in Basal-Subtype Patients",
+   "parameter": "NUMBER",
+   "population": "The primary analysis population was all basal-subtype TNBC patients who were concurrently randomized to arms B and C after 6/22/2016 (intent-to-treat population).",
+   "rows": [
+    {
+     "arm": "Arm B (Cisplatin or Carboplatin) (Enrolled While Arm C Was Open)",
+     "category": null,
+     "class": null,
+     "lower": 30.5,
+     "n": 148.0,
+     "spread": null,
+     "upper": 53.1,
+     "value": 42.0
+    },
+    {
+     "arm": "Arm C (Capecitabine) (Open to Accrual 6/22/2016)",
+     "category": null,
+     "class": null,
+     "lower": 39.0,
+     "n": 160.0,
+     "spread": null,
+     "upper": 59.0,
+     "value": 49.4
+    }
+   ],
+   "time_frame": "No mandatory timeline, assessed at any time as a standard of care procedure or at the investigator's discretion; data reported every 3 months within 2 years from randomization, every 6 months if 2-3 years.",
+   "type": "PRIMARY",
+   "unit": "percentage of participants"
+  },
+  {
+   "analyses": [],
+   "dispersion": "95% Confidence Interval",
+   "measure": "3-year Recurrence-Free Survival (RFS) Rate in Basal-Subtype Patients",
+   "parameter": "NUMBER",
+   "population": "The primary analysis population was all basal-subtype TNBC patients who were concurrently randomized to arms B and C after 6/22/2016 (intent-to-treat population).",
+   "rows": [
+    {
+     "arm": "Arm B (Cisplatin or Carboplatin) (Enrolled While Arm C Was Open)",
+     "category": null,
+     "class": null,
+     "lower": 34.7,
+     "n": 148.0,
+     "spread": null,
+     "upper": 57.0,
+     "value": 46.2
+    },
+    {
+     "arm": "Arm C (Capecitabine) (Open to Accrual 6/22/2016)",
+     "category": null,
+     "class": null,
+     "lower": 38.9,
+     "n": 160.0,
+     "spread": null,
+     "upper": 58.9,
+     "value": 49.3
+    }
+   ],
+   "time_frame": "No mandatory timeline, assessed at any time as a standard of care procedure or at the investigator's discretion; data reported every 3 months within 2 years from randomization, every 6 months if 2-3 years.",
+   "type": "SECONDARY",
+   "unit": "percentage of participants"
+  },
+  {
+   "analyses": [],
+   "dispersion": "95% Confidence Interval",
+   "measure": "3-year Overall Survival (OS) Rate in Basal-Subtype Patients",
+   "parameter": "NUMBER",
+   "population": "The primary analysis population was all basal-subtype TNBC patients who were concurrently randomized to arms B and C after 6/22/2016 (intent-to-treat population).",
+   "rows": [
+    {
+     "arm": "Arm B (Cisplatin or Carboplatin) (Enrolled While Arm C Was Open)",
+     "category": null,
+     "class": null,
+     "lower": 45.2,
+     "n": 148.0,
+     "spread": null,
+     "upper": 68.4,
+     "value": 57.8
+    },
+    {
+     "arm": "Arm C (Capecitabine) (Open to Accrual 6/22/2016)",
+     "category": null,
+     "class": null,
+     "lower": 56.3,
+     "n": 160.0,
+     "spread": null,
+     "upper": 74.3,
+     "value": 66.2
+    }
+   ],
+   "time_frame": "Assessed every 3 months within 2 years from randomization, every 6 months if 2-3 years",
+   "type": "SECONDARY",
+   "unit": "percentage of participants"
+  },
+  {
+   "analyses": [],
+   "dispersion": "95% Confidence Interval",
+   "measure": "Proportion of Basal Subtype",
+   "parameter": "NUMBER",
+   "population": "Analysis population was all patients who were randomized to arms B and C after 6/22/2016 and had intrinsic subtype results. Before 6/22/2016, only basal subtype was randomized to arms A and B. After 6/22/2016, all eligible patients were randomized to arms B and C regardless of their intrinsic subtype. Proportion of basal subtype was calculated in the 396 patients who were randomized to arms B and C after 6/22/2016 and had intrinsic subtype assay results at the final analysis time.",
+   "rows": [
+    {
+     "arm": "All Patients Concurrently Randomized to Arms B and C",
+     "category": null,
+     "class": null,
+     "lower": 73.0,
+     "n": 396.0,
+     "spread": null,
+     "upper": 82.0,
+     "value": 78.0
+    }
+   ],
+   "time_frame": "Assessed at registration to step 0 (baseline)",
+   "type": "SECONDARY",
+   "unit": "percentage of participants"
+  },
+  {
+   "analyses": [],
+   "dispersion": "Standard Deviation",
+   "measure": "Health-related Quality of Life (HRQL) at 6-month Assessment",
+   "parameter": "MEAN",
+   "population": "All patients randomized to arms B and C and reported health-related quality of life data at 6-month assessment",
+   "rows": [
+    {
+     "arm": "Arm B (Cisplatin or Carboplatin)",
+     "category": null,
+     "class": null,
+     "lower": null,
+     "n": 69.0,
+     "spread": 1.8,
+     "upper": null,
+     "value": 14.7
+    },
+    {
+     "arm": "Arm C (Capecitabine) (Open to Accrual 6/22/2016)",
+     "category": null,
+     "class": null,
+     "lower": null,
+     "n": 84.0,
+     "spread": 1.7,
+     "upper": null,
+     "value": 14.6
+    }
+   ],
+   "time_frame": "Assessed at 6 months after randomization",
+   "type": "SECONDARY",
+   "unit": "score on a scale"
+  },
+  {
+   "analyses": [],
+   "dispersion": "Standard Deviation",
+   "measure": "Health-related Quality of Life (HRQL) at 15-month Assessment",
+   "parameter": "MEAN",
+   "population": "All patients randomized to arms B and C and reported health-related quality of life data at 15-month assessment",
+   "rows": [
+    {
+     "arm": "Arm B (Cisplatin or Carboplatin)",
+     "category": null,
+     "class": null,
+     "lower": null,
+     "n": 37.0,
+     "spread": 2.3,
+     "upper": null,
+     "value": 14.5
+    },
+    {
+     "arm": "Arm C (Capecitabine) (Open to Accrual 6/22/2016)",
+     "category": null,
+     "class": null,
+     "lower": null,
+     "n": 54.0,
+     "spread": 1.8,
+     "upper": null,
+     "value": 14.9
+    }
+   ],
+   "time_frame": "Assessed at 15 months after randomization",
+   "type": "SECONDARY",
+   "unit": "score on a scale"
+  }
+ ],
+ "raw_sha256": "c5df3b3911d4cead17428564acf3a0579ce8b3a908775e25a7f66c151954dc5b",
+ "source": "https://clinicaltrials.gov/api/v2/studies/NCT02445391",
+ "title": "Platinum in Treating Patients With Residual Triple-Negative Breast Cancer Following Neoadjuvant Chemotherapy"
+}

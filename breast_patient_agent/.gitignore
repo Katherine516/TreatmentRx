@@ -1,0 +1,3 @@
+# Public downloads stay local: METABRIC raw files are patient-level records.
+# Each snapshot's manifest.json and derived/ aggregate tables are tracked.
+data/*/raw/

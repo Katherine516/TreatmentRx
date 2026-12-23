@@ -1,0 +1,299 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TreatmentRx Project Checklist</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Newsreader:opsz,wght@6..72,500;6..72,600&family=Public+Sans:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap">
+<style>
+html { -webkit-text-size-adjust: 100%; } body { margin: 0; } *, *::before, *::after { box-sizing: border-box; }
+/* Layout: one reading column of numbered checklist sections; tables scroll inside their own frames. */
+:root {
+  --bg: #f6f7f7; --surface: #ffffff; --fg: #1b2326; --muted: #586469; --rule: #dce2e4;
+  --accent: #1f6a73; --accent-soft: #e3eff0;
+  --done: #2b7a4b; --done-bg: #e4f2e9; --part: #96600f; --part-bg: #fbf0dc;
+  --block: #a8363a; --block-bg: #f8e4e4; --run: #2a5597; --run-bg: #e3ebf7;
+  --display: "Newsreader", Georgia, "Times New Roman", serif;
+  --body: "Public Sans", "Segoe UI", system-ui, sans-serif;
+  --mono: "JetBrains Mono", ui-monospace, Menlo, monospace;
+}
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) {
+  --bg: #111517; --surface: #192023; --fg: #e4eaec; --muted: #9aa6ab; --rule: #2a3337;
+  --accent: #6bbcc5; --accent-soft: #1d3236;
+  --done: #7fcf9c; --done-bg: #183224; --part: #e6b660; --part-bg: #33270f;
+  --block: #f0908f; --block-bg: #3a1c1d; --run: #92b4ef; --run-bg: #1b2a44; color-scheme: dark } }
+:root[data-theme="dark"] {
+  --bg: #111517; --surface: #192023; --fg: #e4eaec; --muted: #9aa6ab; --rule: #2a3337;
+  --accent: #6bbcc5; --accent-soft: #1d3236;
+  --done: #7fcf9c; --done-bg: #183224; --part: #e6b660; --part-bg: #33270f;
+  --block: #f0908f; --block-bg: #3a1c1d; --run: #92b4ef; --run-bg: #1b2a44; color-scheme: dark }
+body { background: var(--bg); color: var(--fg); font: 15px/1.6 var(--body); }
+.wrap { max-width: 980px; margin: 0 auto; padding-block: 40px 72px;
+  padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px));
+  display: grid; gap: 44px; }
+header { display: grid; gap: 10px; }
+.eyebrow { font: 500 12px/1 var(--mono); letter-spacing: .08em; text-transform: uppercase; color: var(--accent); }
+h1 { font: 600 clamp(30px, 5vw, 42px)/1.1 var(--display); margin: 0; text-wrap: balance; }
+h2 { font: 600 26px/1.2 var(--display); margin: 0; text-wrap: balance; display: flex; gap: 12px; align-items: baseline; }
+h2 .n { font: 500 14px/1 var(--mono); color: var(--accent); }
+h3 { font: 600 16px/1.3 var(--body); margin: 0; }
+p { margin: 0; max-width: 68ch; }
+.lede { font-size: 17px; max-width: 70ch; }
+.meta { color: var(--muted); font-size: 13px; }
+section { display: grid; gap: 18px; }
+.legend { display: flex; flex-wrap: wrap; gap: 8px 16px; font-size: 13px; color: var(--muted); }
+.chip { display: inline-block; font: 500 11px/1 var(--mono); letter-spacing: .04em; text-transform: uppercase;
+  padding: 4px 7px; border-radius: 4px; white-space: nowrap; vertical-align: 1px; }
+.done { color: var(--done); background: var(--done-bg); } .part { color: var(--part); background: var(--part-bg); }
+.block { color: var(--block); background: var(--block-bg); } .run { color: var(--run); background: var(--run-bg); }
+.callout { background: var(--accent-soft); border-radius: 8px; padding: 16px 18px; display: grid; gap: 8px; }
+.decisions { list-style: none; margin: 0; padding: 0; display: grid; gap: 12px; counter-reset: d; }
+.decisions li { background: var(--surface); border: 1px solid var(--rule); border-radius: 8px; padding: 14px 16px;
+  display: grid; gap: 6px; counter-increment: d; }
+.decisions li h3::before { content: "D" counter(d) "  "; font: 500 13px var(--mono); color: var(--accent); }
+.decisions .why { color: var(--muted); font-size: 14px; }
+.checks { list-style: none; margin: 0; padding: 0; display: grid; gap: 2px; }
+.checks li { display: grid; grid-template-columns: 22px 1fr; gap: 10px; padding: 8px 4px; border-bottom: 1px solid var(--rule); }
+.checks li:last-child { border-bottom: 0; }
+.checks input { width: 16px; height: 16px; margin: 4px 0 0; accent-color: var(--accent); }
+.checks label { min-width: 0; cursor: pointer; }
+.checks input:checked + label { color: var(--muted); text-decoration: line-through; text-decoration-color: var(--rule); }
+.checks input:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.group { display: grid; gap: 10px; }
+.frame { overflow-x: auto; background: var(--surface); border: 1px solid var(--rule); border-radius: 8px; }
+table { border-collapse: collapse; width: 100%; min-width: 720px; font-size: 14px; }
+th, td { text-align: left; vertical-align: top; padding: 10px 12px; border-bottom: 1px solid var(--rule); }
+th { font: 600 12px/1.3 var(--body); letter-spacing: .03em; text-transform: uppercase; color: var(--muted); background: var(--bg); }
+tr:last-child td { border-bottom: 0; }
+td:first-child { font-weight: 600; white-space: nowrap; }
+code { font: 13px var(--mono); background: var(--bg); padding: 1px 4px; border-radius: 3px; overflow-wrap: anywhere; }
+.flow {  background: var(--surface); border: 1px solid var(--rule); border-radius: 8px; padding: 16px; }
+.two { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 16px; }
+.two > div { min-width: 0; background: var(--surface); border: 1px solid var(--rule); border-radius: 8px; padding: 16px; display: grid; gap: 10px; align-content: start; }
+ol.steps { margin: 0; padding-left: 20px; display: grid; gap: 6px; }
+.progress { font: 500 13px var(--mono); color: var(--muted); }
+footer { color: var(--muted); font-size: 13px; border-top: 1px solid var(--rule); padding-top: 16px; display: grid; gap: 6px; }
+.lane-cap { font: 500 12px/1 var(--mono); color: var(--muted); margin: 0 0 8px; }
+.lane { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 18px; }
+.node { position: relative; min-width: 0; display: grid; gap: 2px; align-content: center; padding: 10px 10px;
+  border: 1px solid var(--rule); border-radius: 6px; background: var(--bg); }
+.lane .node:not(:last-child)::after { content: "\2192"; position: absolute; right: -15px; top: 50%; transform: translateY(-50%);
+  color: var(--accent); font-size: 14px; }
+.node b { font: 600 14px/1.25 var(--body); } .node small { font: 12px/1.35 var(--mono); color: var(--muted); overflow-wrap: anywhere; }
+.side { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 8px; margin-top: 12px; }
+.node.reg { background: var(--block-bg); border-color: transparent; } .node.sim { background: var(--accent-soft); border-color: transparent; }
+@media (max-width: 760px) { .lane { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; } .lane .node::after { display: none; } }
+@media (max-width: 460px) { .lane { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
+</style>
+</head>
+<body>
+
+<div class="wrap">
+<header>
+  <div class="eyebrow">TreatmentRx · status for Friday 23 Oct 2026</div>
+  <h1>TreatmentRx project checklist</h1>
+  <p class="lede">TreatmentRx is a research engine for learning sequential treatment rules, with a working six-layer prototype for rheumatoid arthritis and breast cancer as the only target going forward. Almost all recent progress is in synthetic methods studies. The breast application is blocked on clinical decisions and data, not on code.</p>
+  <p class="meta">State as of Fri 23 Oct 2026, branch <code>review/next-steps-20261008</code>, commit <code>8eb2d83</code>. 1,599 tests. Not a medical device; nothing is clinically validated.</p>
+  <div class="legend">
+    <span><span class="chip done">Done</span> built and tested</span>
+    <span><span class="chip part">Partial</span> works, with a known gap</span>
+    <span><span class="chip run">Running</span> in progress now</span>
+    <span><span class="chip block">Blocked</span> waiting on a decision or data</span>
+  </div>
+  <p class="progress" id="progress" aria-live="polite"></p>
+</header>
+
+<section aria-labelledby="s1">
+  <h2 id="s1"><span class="n">01</span>Decide with the professor</h2>
+  <p>These six choices determine what gets built next. The first two are the most urgent.</p>
+  <ol class="decisions">
+    <li><h3>Which result is the headline, and what does the ensemble gate mean?</h3>
+      <p>Your gate: a weighted combination of learners must make better decisions than every individual learner. The learned-weight Stack-11 study (§4, finished 22 Oct) tested it as prespecified and <strong>failed, 4 of 8</strong>. With weights learned from 1,000 patients, stacking the learners' estimated treatment effects was superior to the learner with the best observed mean in all 4 worlds where combining has room (+0.004 to +0.029). In the other 4 it fell 0.009–0.016 short, and non-inferiority was not established in any of them. A claim against every learner needs a review of how that comparator was chosen and tested.</p>
+      <p class="why">The comparator is chosen in hindsight, and picking one learner by cross-validation also loses value against it (0.006–0.016). That does not show the whole shortfall is unavoidable: in the delayed world stacking loses a further 0.0045 against that cross-validated pick. A fresh matched-policy diagnostic suggests cross-validated score error, more than refitting, drives the gap, but it is formally inconclusive because 2 of 8 cohorts missed the precision budget. Across all 8 worlds (descriptive), stacking's worst shortfall is 0.016, against 0.080 for the best fixed learner and 0.12 or more for the rest. Two study records also missed the 3-SE reference check and need a documented disposition.</p>
+      <p class="why">Decide which reading the gate should use: (a) in each world, against its best fixed learner, with a valid prespecified comparator and testing strategy; (b) against any single learner fixed in advance, across worlds; or (c) against picking one learner by cross-validation (proposed). Also: is 0.01 the right margin, and what comes next? A revised gate needs a fresh prespecified study with new seeds. The unsent note <code>docs/PROFESSOR_NOTE_STACK_RESULTS_20261022.md</code> asks exactly these questions. Stage sharing remains the alternative headline, or both can go ahead as two papers.</p></li>
+    <li><h3>Launch the stage-sharing confirmation?</h3>
+      <p>Frozen at commit <code>b06bdb1</code>: 4,540 datasets, about 30 minutes on 12 workers. One cell (κ .25, omitted modifier, N 300) is a prespecified likely failure of the loss-tail test.</p>
+      <p class="why">Read <code>docs/SHARING_TARGET_CLARIFICATION_20261023.md</code> first: the study shares immediate effects, not necessarily continuation-value contrasts. If the headline is the ensemble gate, this becomes a secondary paper or appendix.</p></li>
+    <li><h3>Which breast data route?</h3>
+      <p>Candidates: GENIE BPC breast (1,130 patients, regimen start/stop intervals, no doses), MSK-CHORD (5,368 breast patients), CALGB 40502 through NCTN, or a clinical collaborator (ESME, Flatiron).</p>
+      <p class="why">No data access has been requested. Without doses, the question is regimen order, not dose optimization.</p></li>
+    <li><h3>Which breast clinical question?</h3>
+      <p>Candidate: one line transition in HR+/HER2− metastatic breast cancer. Population, line, comparators, endpoint and horizon are all still open: 12 choices in <code>examples/breast_focus_protocol_v1.json</code>.</p>
+      <p class="why">Who reviews: a breast oncologist, you, and a data custodian. Three reviewer records are pending.</p></li>
+    <li><h3>Park the breast virtual-population simulator?</h3>
+      <p>A mechanistic draft (sensitive/resistant tumor cells, drug exposure and toxicity, 1M-patient superpopulation) exists with four open design decisions, D1–D4.</p>
+      <p class="why">Your earlier advice was to keep the simulation simple, which suggests parking it. Confirm, or set D1–D4.</p></li>
+    <li><h3>What happens to the RA prototype?</h3>
+      <p>It is the only end-to-end, six-layer pipeline that runs (FHIR in, recommendation out), but RA is no longer a target. Since 22 Oct it is a legacy reference, off by default.</p>
+      <p class="why">Options: keep it as the reference implementation that breast will copy (the current setup), or freeze it.</p></li>
+  </ol>
+</section>
+
+<section aria-labelledby="s2">
+  <h2 id="s2"><span class="n">02</span>Architecture</h2>
+  <p>One package, six layers, data flowing in one direction. A disease registry binds each layer's clinical content to one disease and refuses any diagnosis it doesn't know. Breast cancer is the only registered disease, and it is registered closed: a breast record is refused with its list of open gates. RA is kept as a legacy reference, served only on request. Research studies live beside the layers and never touch the serving path; a test enforces that.</p>
+  <div class="flow" role="img" aria-label="Six layers from FHIR bundle to feedback, with the disease registry and research studies beside them">
+    <p class="lane-cap">FHIR bundle in &rarr;</p>
+    <div class="lane">
+      <div class="node"><b>1 Data</b><small>PatientState</small></div>
+      <div class="node"><b>2 Estimation</b><small>RegimeEstimate</small></div>
+      <div class="node"><b>3 Decision</b><small>Decision</small></div>
+      <div class="node"><b>4 Safety</b><small>SafeDecision</small></div>
+      <div class="node"><b>5 Agent</b><small>Recommendation</small></div>
+      <div class="node"><b>6 Feedback</b><small>FeedbackReceipt</small></div>
+    </div>
+    <div class="side">
+      <div class="node reg"><b>Disease registry</b><small>breast only, registered closed; RA is a legacy reference; unknown diagnoses fail closed</small></div>
+      <div class="node sim"><b>Simulators &rarr; research studies</b><small>known truth; opt-in, off the serving path; results inform layer 2</small></div>
+    </div>
+  </div>
+
+  <div class="frame"><table>
+    <thead><tr><th>Layer</th><th>State</th><th>What exists</th><th>Gap / what breast needs</th></tr></thead>
+    <tbody>
+      <tr><td>1 Data</td><td><span class="chip done">Done</span> RA</td><td>FHIR subset adapter, data contract, unit checks and conversion, endpoint seam, rejection rules (<code>docs/INPUT_DATA.md</code>). A breast structural audit exists, research-only.</td><td>Breast source adapter and data contract, once the dataset and fields are chosen. How old a lab value may be is an unmeasured default.</td></tr>
+      <tr><td>2 Estimation</td><td><span class="chip part">Partial</span></td><td>Serving: Q-Pooled and dWOLS-Shared, averaged only at the final visit. Fitted propensity. Research: an 11-learner library, voting and stacking with cross-validated weights, and the pooling dial. Survival dWOLS exists but isn't wired in.</td><td>Stage-1 intervals undercover because the blip basis has no current-ALT term. Learned stacking was superior to the best-observed learner where combining has room but fell 0.009–0.016 short elsewhere; research only, gate failed. Breast needs an endpoint (survival?) and a model family.</td></tr>
+      <tr><td>3 Decision</td><td><span class="chip done">Done</span> RA</td><td>Simultaneous candidate set. RECOMMEND requires a single candidate whose lower bound clears the care-goal threshold; otherwise it abstains.</td><td>Breast thresholds and the minimum meaningful benefit are clinical choices. Abstention is high, which is not the same as safe.</td></tr>
+      <tr><td>4 Safety</td><td><span class="chip done">Done</span> RA</td><td>Formulary hazards per molecule, lab-freshness checks, closed-gate rules.</td><td><span class="chip block">Blocked</span> No oncology safety library; it needs an oncologist's review.</td></tr>
+      <tr><td>5 Agent</td><td><span class="chip part">Partial</span></td><td>A templated Recommendation with explanation. No language-model call by design.</td><td>The proposal's multi-agent explanation layer isn't built. Persona testing (MatrAIx) is optional and presentation-only.</td></tr>
+      <tr><td>6 Feedback</td><td><span class="chip done">Done</span></td><td>FeedbackReceipt plus about 70 opt-in research modules: coverage, transport, policy reuse, terminal ensemble, sharing, headroom, learned stacking.</td><td>No real-world outcome loop; no cohort yet.</td></tr>
+      <tr><td>Orchestrator / service</td><td><span class="chip done">Done</span></td><td>Sequencing only; a standard-library HTTP service on 127.0.0.1:8371 (<code>/model</code>, <code>/recommend</code>).</td><td>By default it refuses breast records with their open gates; <code>--legacy-ra</code> serves the RA reference.</td></tr>
+      <tr><td>Disease registry</td><td><span class="chip part">Partial</span></td><td>Breast cancer is the only registered disease, registered closed (22 Oct): a breast record is refused before any layer runs, with its 17 open gates read live from the protocol checklist. RA is a legacy reference, served only with <code>--legacy-ra</code>. Unknown diagnoses fail closed.</td><td>Scoring opens only after every gate closes and a breast workflow exists.</td></tr>
+    </tbody>
+  </table></div>
+</section>
+
+<section aria-labelledby="s3">
+  <h2 id="s3"><span class="n">03</span>Workflow</h2>
+  <div class="two">
+    <div><h3>A patient request</h3>
+      <ol class="steps">
+        <li>FHIR bundle arrives at <code>/recommend</code>. A breast record is refused here with its open gates; the steps below run only in the legacy RA reference.</li>
+        <li>Layer 1 validates and converts it into a PatientState, or rejects it.</li>
+        <li>Layer 2 scores every arm with Q-Pooled and dWOLS-Shared, with uncertainty.</li>
+        <li>Layer 3 forms the candidate set and decides to recommend or abstain.</li>
+        <li>Layer 4 applies the safety rules.</li>
+        <li>Layer 5 writes the recommendation and explanation; Layer 6 logs an audit event.</li>
+      </ol></div>
+    <div><h3>A research study</h3>
+      <ol class="steps">
+        <li>Write the protocol and predictions; commit before any outcome exists.</li>
+        <li>Use a fresh, named seed namespace; tests use fixture seeds only.</li>
+        <li>Run detached, ideally from a worktree at the frozen commit.</li>
+        <li>Keep failures in the denominator; output folders are never overwritten.</li>
+        <li>Write a results document: which predictions held, and what it does not establish.</li>
+        <li>Promotion to serving needs a separate, explicit decision. None has happened.</li>
+      </ol></div>
+  </div>
+  <div class="group">
+    <h3>Workflow hygiene</h3>
+    <ul class="checks">
+      <li><input type="checkbox" id="w1" checked><label for="w1"><span class="chip done">Done</span> All of Codex's work from Oct 12–20 is committed (it had been uncommitted for 10 days).</label></li>
+      <li><input type="checkbox" id="w4" checked><label for="w4"><span class="chip done">Done</span> Confirmation frozen: all 1,553 tests pass on the frozen commit, and the launch manifest is committed (<code>5bc7976</code>). Launching still needs a go-ahead.</label></li>
+      <li><input type="checkbox" id="w5" checked><label for="w5"><span class="chip done">Done</span> Learned-weight Stack-11 study ran detached from a frozen worktree at <code>b4db4e9</code>: 1,680 of 1,680 datasets, no failures, 13.9 hours.</label></li>
+      <li><input type="checkbox" id="w6"><label for="w6"><span class="chip part">Partial</span> Note to the professor on the Stack-11 result: drafted, revised 23 Oct (<code>8eb2d83</code>), not sent. Fill in the names and send it yourself.</label></li>
+      <li><input type="checkbox" id="w7" checked><label for="w7"><span class="chip done">Done</span> Results document and reporting addendum for the Stack-11 study (<code>docs/TERMINAL_STACK_LEARNING_RESULTS_20261023.md</code>); status now separates the statistical gate from integrity checks.</label></li>
+      <li><input type="checkbox" id="w8"><label for="w8"><span class="chip part">Partial</span> Documented disposition of the two records that missed the 3-SE reference check.</label></li>
+    </ul>
+  </div>
+</section>
+
+<section aria-labelledby="s4">
+  <h2 id="s4"><span class="n">04</span>Research results so far</h2>
+  <div class="frame"><table>
+    <thead><tr><th>Track</th><th>State</th><th>Question</th><th>What it found</th><th>Next</th></tr></thead>
+    <tbody>
+      <tr><td>Learner ensemble</td><td><span class="chip done">Done</span></td><td>Does a weighted vote of 7 learners beat the best one? (your design: B24, 4 decisions, N 1,000)</td><td>No. It drops poor learners but trails or ties the best one in every world, over the 240-dataset evaluation and the follow-up screens.</td><td>Superseded by the headroom result.</td></tr>
+      <tr><td>Headroom screen</td><td><span class="chip done">Done</span> 160/160</td><td>With ideal weights (chosen using the simulator's truth, so not deployable), can stacking treatment effects instead of votes, or an 11-learner library, beat the best learner?</td><td><strong>Stacking: yes, broadly.</strong> Stack-7 beats the best of the 7 learners in 4 of 8 worlds: stage specialists +0.140, complementary +0.107, region specialists +0.053, nonlinear +0.017. Voting the same seven qualifies only in stage specialists (+0.084); voting all eleven qualifies in 3 worlds. No headroom in the shared, delayed or near-tie worlds. The larger library mostly helps because one new learner (gradient boosting) is better on its own, not because combining helps. 3 of 6 predictions held; zero failed fits.</td><td>Done: the learned-weight study in the next row. Results: <code>docs/TERMINAL_HEADROOM_RESULTS_20261022.md</code>.</td></tr>
+      <tr><td>Learned-weight stacking</td><td><span class="chip done">Done</span> 1,680/1,680</td><td>With weights learned by cross-validation from N = 1,000, does Stack-11 beat the best-observed single learner where combining has room, and stay within 0.01 elsewhere? Eight Holm-adjusted tests; the gate needs all eight.</td><td><strong>Gate failed, 4 of 8.</strong> Superior to the best-observed learner in all 4 room worlds: complementary +0.029, region specialists +0.018, stage specialists +0.004, nonlinear +0.004. Short by 0.009–0.016 in the 4 no-room worlds; non-inferiority not established. Picking one learner by cross-validation also loses value there, but not all of the shortfall is shown to be unavoidable. Learning kept 12–39% of the screen's headroom, and 12–28% of datasets lose more than 0.02. 1 of 5 predictions held. 2 of 1,680 records missed the 3-SE reference check; they need a documented disposition.</td><td>Settle the gate's meaning with the professor (D1); then a fresh prespecified study. Results: <code>docs/TERMINAL_STACK_LEARNING_RESULTS_20261023.md</code>.</td></tr>
+      <tr><td>Matched-policy diagnostic</td><td><span class="chip part">Partial</span> 8/8</td><td>Is the Stack-11 gap driven by cross-validated score error or by refitting on the full cohort?</td><td>Score error exceeds refit shift in all 4 sampled worlds, and refitting improved stacking's own value in all 8 cohorts. Formally <strong>inconclusive</strong>: both complementary-world cohorts missed the prespecified precision budget. Development evidence only; no selector changed.</td><td>Improve assessment precision and diagnose score error before changing the learners. Results: <code>docs/TERMINAL_STACK_DIAGNOSTIC_RESULTS_20261023.md</code>.</td></tr>
+      <tr><td>Stage sharing</td><td><span class="chip done">Done</span> pilot + probe</td><td>When does sharing the treatment effect across stages help, and can CV choose how much to share?</td><td>A crossover that moves with N; CV pooling recovers 58–99% of the gain beyond it. A wrong model raises sharing's cost structurally. 4/8 then 6/6 predictions held.</td><td>Confirmation frozen (D2).</td></tr>
+      <tr><td>RA inference</td><td><span class="chip part">Partial</span></td><td>Do the served 95% intervals cover?</td><td>Frozen-policy inference covers at every stage at N 800. The served intervals undercover at stage 1 because of the missing ALT term.</td><td>Parked: RA is no longer a target.</td></tr>
+    </tbody>
+  </table></div>
+</section>
+
+<section aria-labelledby="s5">
+  <h2 id="s5"><span class="n">05</span>Patient simulation</h2>
+  <p>Every simulator is fictional and seeded, and its truth is known exactly or computed on a reference population, so a learned rule can be scored against the best possible rule. None is calibrated to real patients.</p>
+  <div class="frame"><table>
+    <thead><tr><th>Simulator</th><th>State</th><th>What it is for</th></tr></thead>
+    <tbody>
+      <tr><td><code>terminal_benefit</code></td><td><span class="chip done">Done</span></td><td>Your design: decisions at months 0/6/12/18, benefit at month 24, no death or censoring, 6 worlds, exact optimal value. Used by the ensemble, headroom and learned-stacking studies.</td></tr>
+      <tr><td><code>terminal_revision</code></td><td><span class="chip done">Done</span></td><td>Adds stage-specialist and region-specialist stress worlds to the same design.</td></tr>
+      <tr><td><code>terminal_sharing</code></td><td><span class="chip done">Done</span></td><td>A continuous dial for how much the effect differs between stages, plus an omitted factor and a shifted population. Exact values, no simulation noise.</td></tr>
+      <tr><td><code>ra_cohort</code> + <code>fhir_export</code></td><td><span class="chip done">Done</span></td><td>Legacy RA cohort with known effects that trains the serving model; exports patients as FHIR so they re-enter through Layer 1.</td></tr>
+      <tr><td><code>exact_two_stage</code>, <code>uncertainty_scenarios</code></td><td><span class="chip done">Done</span></td><td>Small finite worlds with exactly enumerable truth for checking intervals and references.</td></tr>
+      <tr><td><code>retention_worlds</code>, <code>patient_benefit</code>, <code>dose_cohort</code></td><td><span class="chip done">Done</span></td><td>Dropout and retention stress worlds, a three-stage benefit world, and a fictional dose–toxicity study.</td></tr>
+      <tr><td><code>survival_cohort</code></td><td><span class="chip part">Partial</span></td><td>Time-to-event cohort with known hazard ratios; not wired to any study yet. Relevant if the breast endpoint is survival.</td></tr>
+      <tr><td><code>breast_pilot</code></td><td><span class="chip part">Partial</span></td><td>One decision, 4 patient types, 3 fictional actions. It exercises the breast interface but is too simple to compare methods: 78 of 80 policies were identical.</td></tr>
+      <tr><td><code>population/</code></td><td><span class="chip part">Partial</span></td><td>Independent seeded random streams per patient and layer, and a demographic-table loader. Only an illustrative adult age/sex table exists; there is no breast table.</td></tr>
+      <tr><td>Breast virtual population</td><td><span class="chip block">Blocked</span></td><td>Draft protocol only, no code: tumor cells that compete, drug exposure and toxicity, 7 worlds, a 1M-patient reference population, a 5-rung comparator ladder. D1–D4 open (D5).</td></tr>
+    </tbody>
+  </table></div>
+
+  <div class="group">
+    <h3>Simulation: what we still need</h3>
+    <ul class="checks">
+      <li><input type="checkbox" id="m1"><label for="m1"><span class="chip block">Blocked</span> Decide whether the breast virtual population goes ahead or is parked (D5).</label></li>
+      <li><input type="checkbox" id="m2"><label for="m2"><span class="chip block">Blocked</span> If it goes ahead: D1 fictional or named drug classes; D2 which decisions are stages (2–3 line starts recommended); D3 pure Python or numpy; D4 endpoint and horizon (restricted mean survival minus a toxicity penalty is the draft default).</label></li>
+      <li><input type="checkbox" id="m3"><label for="m3"><span class="chip part">Partial</span> A breast simulator with more than one decision. The current fixture can't separate methods.</label></li>
+      <li><input type="checkbox" id="m4"><label for="m4"><span class="chip part">Partial</span> A survival or time-to-event version of the benchmark if the breast endpoint isn't a continuous biomarker. <code>survival_cohort</code> is the starting point.</label></li>
+      <li><input type="checkbox" id="m5"><label for="m5"><span class="chip part">Partial</span> Observational (non-randomized) assignment in the terminal benchmark. It uses known randomization today, which is easier than real records.</label></li>
+      <li><input type="checkbox" id="m6"><label for="m6"><span class="chip part">Partial</span> Breast demographic tables, if the simulator should match a real population's age and subtype mix.</label></li>
+      <li><input type="checkbox" id="m7" checked><label for="m7"><span class="chip done">Done</span> Headroom screen on the existing benchmark: stacking has headroom in 4 of 8 worlds (§4).</label></li>
+      <li><input type="checkbox" id="m8" checked><label for="m8"><span class="chip done">Done</span> Learned-weight stacking on the same benchmark: superior to the best-observed learner where combining has room; the strict gate failed (§4).</label></li>
+    </ul>
+  </div>
+</section>
+
+<section aria-labelledby="s6">
+  <h2 id="s6"><span class="n">06</span>Breast application: what we still need</h2>
+  <ul class="checks">
+    <li><input type="checkbox" id="b1" checked><label for="b1"><span class="chip done">Done</span> Data catalog of 24 longitudinal breast resources with access routes, and a field audit of GENIE BPC and MSK-CHORD.</label></li>
+    <li><input type="checkbox" id="b2" checked><label for="b2"><span class="chip done">Done</span> A structural audit for a single-decision extract: chronology, doses, events, missing outcomes, patient splits.</label></li>
+    <li><input type="checkbox" id="b3"><label for="b3"><span class="chip block">Blocked</span> Clinical question: population, line and landmark, comparators, endpoint, horizon (12 choices).</label></li>
+    <li><input type="checkbox" id="b4"><label for="b4"><span class="chip block">Blocked</span> Reviewers: a breast oncologist, the professor, a data custodian (3 records).</label></li>
+    <li><input type="checkbox" id="b5"><label for="b5"><span class="chip block">Blocked</span> Data access request for the chosen source, its data dictionary, and aggregate eligible counts.</label></li>
+    <li><input type="checkbox" id="b6"><label for="b6"><span class="chip block">Blocked</span> Source adapter and outcome construction (after the dataset is chosen).</label></li>
+    <li><input type="checkbox" id="b7"><label for="b7"><span class="chip block">Blocked</span> Oncology safety library and treatment-regimen vocabulary, with oncologist review.</label></li>
+    <li><input type="checkbox" id="b8"><label for="b8"><span class="chip part">Partial</span> Registered closed in the disease registry (22 Oct). Scoring opens last, after everything above.</label></li>
+  </ul>
+  <div class="callout">
+    <h3>If no suitable treatment-choice data exists</h3>
+    <p>The protocol's fallback is a separately scoped paper, either response prediction (for example I-SPY2 neoadjuvant MRI) or a simulation-methods paper. That work should not be called a dynamic-treatment-regime study.</p>
+  </div>
+</section>
+
+<footer>
+  <p>Sources in the repository: <code>CLAUDE.md</code>, <code>docs/RESEARCH_STATUS.md</code>, <code>docs/BREAST_FOCUS_PROTOCOL_20261020.md</code>, <code>docs/BREAST_VIRTUAL_POPULATION_PROTOCOL_20261021.md</code>, <code>docs/TERMINAL_SHARING_*_20261021/22.md</code>, <code>docs/TERMINAL_HEADROOM_{PROTOCOL,RESULTS,AMENDMENT}_*.md</code>, <code>docs/TERMINAL_STACK_LEARNING_{PROTOCOL_20261022,RESULTS_20261023}.md</code>, <code>docs/TERMINAL_STACK_DIAGNOSTIC_{PROTOCOL,RESULTS}_20261023.md</code>, <code>docs/SHARING_TARGET_CLARIFICATION_20261023.md</code>, <code>docs/PROFESSOR_NOTE_STACK_RESULTS_20261022.md</code>, <code>artifacts/terminal-stack-learning-v1/summary.json</code>.</p>
+  <p>Checkbox ticks are saved in this browser only.</p>
+</footer>
+</div>
+
+<script>
+(function () {
+  var boxes = Array.prototype.slice.call(document.querySelectorAll('.checks input[type=checkbox]'));
+  var key = 'treatmentrx-checklist-v1';
+  var saved = {};
+  try { saved = JSON.parse(localStorage.getItem(key) || '{}') || {}; } catch (e) { saved = {}; }
+  boxes.forEach(function (b) { if (Object.prototype.hasOwnProperty.call(saved, b.id)) b.checked = !!saved[b.id]; });
+  function update() {
+    var done = boxes.filter(function (b) { return b.checked; }).length;
+    document.getElementById('progress').textContent = done + ' of ' + boxes.length + ' checklist items ticked';
+  }
+  boxes.forEach(function (b) {
+    b.addEventListener('change', function () {
+      saved[b.id] = b.checked;
+      try { localStorage.setItem(key, JSON.stringify(saved)); } catch (e) {}
+      update();
+    });
+  });
+  update();
+})();
+</script>
+
+</body>
+</html>

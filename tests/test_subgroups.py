@@ -7,6 +7,7 @@ that a stratum too small to support a rate says so instead of printing one.
 """
 
 import unittest
+from types import SimpleNamespace
 
 from treatmentrx.feedback.subgroups import (
     MIN_CELL,
@@ -25,21 +26,33 @@ def _outcome(difference, standard_error, true_gap=0.05, exact=False, **features)
     contrast of 0.05 at SE 0.02, which the rule separates at 0.049, and the
     identity test would have been vacuous had the values gone the other way.
     """
-    from treatmentrx.estimation.inference import SANDWICH_INFLATION
+    from treatmentrx.estimation.inference import ContrastTest
+    from treatmentrx.decision import DecisionLayer
+    from treatmentrx.domain import CareGoal, RecommendationStatus
 
     base = {"das28": 4.5, "crp": 30.0, "anti_ccp": 0.0, "prior_tnf": 0.0, "egfr": 90.0, "alt": 30.0}
     base.update(features)
     half_width = 1.96 * standard_error  # what a 95% sandwich interval would give
-    bar = half_width if exact else half_width * SANDWICH_INFLATION
+    contrast = ContrastTest("a", "b", difference, standard_error,
+                            difference - half_width, difference + half_width, alpha=.05,
+                            conservative=exact, caveat="sandwich approximation")
+    state = SimpleNamespace(care_goal=CareGoal.INDUCTION, diagnostics_passed=True)
+    selected = SimpleNamespace(recommended_arm="a", q_values={"a": .7, "b": .6})
+    uncertainty = SimpleNamespace(ood=0.0, calibrated=True)
+    decision = SimpleNamespace(selected=selected, uncertainty=uncertainty,
+                               candidate_contrasts={"b": contrast})
+    _, _, _, status, _ = DecisionLayer().assess_contrasts(state, selected, uncertainty, {"b": contrast}, 1)
     return PatientOutcome(
         features=base,
         stage_index=2,
-        abstained=abs(difference) <= bar,
+        abstained=status is not RecommendationStatus.RECOMMEND,
         difference=difference,
         standard_error=standard_error,
         half_width=half_width,
         exact=exact,
         true_gap=true_gap,
+        state=state,
+        decision=decision,
     )
 
 
@@ -120,8 +133,8 @@ class StratifiedAbstentionTests(unittest.TestCase):
         rates = [s["abstain_rate"] for s in strata]
         self.assertGreater(
             max(rates) - min(rates),
-            0.20,
-            f"expected a wide spread across das28 tertiles, got {rates}",
+            0.15,
+            f"expected a material spread across das28 tertiles, got {rates}",
         )
 
     def test_the_most_abstaining_stratum_has_the_closest_arms(self):

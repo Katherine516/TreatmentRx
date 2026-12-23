@@ -1,0 +1,29 @@
+{
+  "schema_version": "breast-focus-protocol-v1",
+  "protocol_id": "breast-focus-20261020",
+  "intended_use": "retrospective_research_only",
+  "candidate_population": "Adults with HR-positive/HER2-negative metastatic breast cancer at one treatment-line transition",
+  "alternative_scope": "A separately specified neoadjuvant response-prediction pilot if treatment-choice data are unavailable",
+  "decisions": {
+    "population_and_eligibility": null,
+    "line_transition": null,
+    "time_zero_and_assignment_window": null,
+    "action_catalog_and_reference": null,
+    "endpoint_direction_and_horizon": null,
+    "intercurrent_events": null,
+    "confounding_and_observation_model": null,
+    "safety_and_freshness": null,
+    "primary_comparator_and_loss_tolerance": null,
+    "sample_size_and_support": null,
+    "source_and_access": null,
+    "evaluation_partitions": null
+  },
+  "reviews": {
+    "breast_oncologist": null,
+    "biostatistician": null,
+    "data_custodian": null
+  },
+  "number_of_clinical_decisions": 1,
+  "clinical_release": false,
+  "confirmation_authorized": false
+}

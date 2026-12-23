@@ -1,0 +1,13 @@
+{
+  "version": "breast-engineering-study-v1",
+  "phase": "development_only",
+  "worlds": ["homogeneous", "effect_modification", "weak_support", "missing_followup"],
+  "replicates": 20,
+  "n": 1000,
+  "split": [600, 200, 200],
+  "target": "invented_terminal_marker_minus_0.5_times_toxicity",
+  "primary_comparison": "frozen_weighted_vote_minus_frozen_selected_single",
+  "primary_scorer": "aipw",
+  "clinical_release": false,
+  "confirmation_authorized": false
+}

@@ -4,6 +4,8 @@ from dataclasses import dataclass, field
 from enum import Enum
 from typing import Any
 
+from treatmentrx.regimens import DoseExposure
+
 
 class RegimeType(str, Enum):
     SPTR = "SPTR"
@@ -61,9 +63,30 @@ class OverrideChannel(str, Enum):
 @dataclass(frozen=True)
 class Observation:
     code: str
-    value: float | str | bool
+    value: float | str | bool | None
     unit: str | None = None
     days_from_baseline: int = 0
+    available_day: int | None = None
+    absent_reason: str | None = None
+    effective_timestamp: str | None = None
+    issued_timestamp: str | None = None
+
+
+@dataclass(frozen=True)
+class ConditionRecord:
+    """Source diagnosis metadata; excluded assertions remain auditable."""
+
+    display: str
+    coding: tuple[tuple[str, str], ...] = ()
+    verification_status: str | None = None
+    clinical_status: str | None = None
+    recorded_date: str | None = None
+
+    @property
+    def routing_eligible(self) -> bool:
+        # Missing status is accepted only for legacy research fixtures. An
+        # explicitly unconfirmed/refuted/unknown status must not become confirmed.
+        return self.verification_status in (None, "confirmed")
 
 
 @dataclass(frozen=True)
@@ -81,6 +104,7 @@ class TreatmentEvent:
     # missing measurement, an empty one is non-adherence.
     dispensed_name: str | None = None
     dispensed_days_supply: int | None = None
+    exposure: DoseExposure | None = None
 
 
 @dataclass(frozen=True)
@@ -94,6 +118,8 @@ class PatientRecord:
     observations: list[Observation]
     encounters: list[int]
     outcomes: dict[str, Any] = field(default_factory=dict)
+    realized_exposures: tuple[DoseExposure, ...] = ()
+    condition_records: tuple[ConditionRecord, ...] = ()
 
 
 @dataclass(frozen=True)
@@ -181,11 +207,21 @@ class StageRecord:
     features: dict[str, float | str | bool]
     response: str | None
     outcome: float
+    outcome_source: str = "unspecified"
+    # The day each entry of `features` was actually measured. Carry-forward is
+    # unbounded (a value recorded years ago wins if nothing newer exists), so
+    # without this the map cannot distinguish a lab drawn at the decision from
+    # one drawn before the patient's first visit. A safety rule that calls a
+    # value "current" needs the date to say so; see `safety/rules.py`.
+    # Empty means the builder did not record provenance, which is not the same
+    # as "measured today" and must never be read as fresh.
+    feature_days: dict[str, int] = field(default_factory=dict)
     care_goal: CareGoal = CareGoal.INDUCTION
     timing: TimingFeatures | None = None
     belief: BeliefState | None = None
     event: ClinicalEvent | None = None
     switching: SwitchingRecord | None = None
+    exposure: DoseExposure | None = None
 
 
 @dataclass(frozen=True)
@@ -227,7 +263,9 @@ class EncodedState:
 
 @dataclass(frozen=True)
 class Uncertainty:
-    """The four uncertainty types the safety and UI layers report separately."""
+    """Uncertainty diagnostics. `aleatoric` is a legacy trajectory-SD field,
+    not a fitted conditional noise estimate; its meaning is explicit on output.
+    """
 
     aleatoric: float
     epistemic: float
@@ -235,6 +273,7 @@ class Uncertainty:
     ood: float
     calibrated: bool
     flags: list[str]
+    aleatoric_semantics: str = "descriptive_completed_trajectory_sd_not_conditional_noise"
 
 
 @dataclass(frozen=True)
@@ -336,7 +375,7 @@ class ExplanationBundle:
 class EstimandResult:
     """v5.1 #3 — ITT / per-protocol / as-treated reported side by side."""
 
-    estimand: str  # "ITT" | "per_protocol" | "as_treated"
+    estimand: str  # Actual policy-value/descriptive target, never an implied ITT label.
     policy_value: float
     n_effective: float
     note: str

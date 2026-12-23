@@ -1,0 +1,1333 @@
+{
+  "clinical_grouping_approved": false,
+  "conditional_on_frozen_policy": true,
+  "descriptive": {
+    "integrated_complete": {
+      "failure_types": {},
+      "stages": {
+        "1": {
+          "assessments_requested": 100,
+          "below_margin_recommendations": 0,
+          "coverage_given_availability": 0.94,
+          "intervals_available": 100,
+          "median_halfwidth_available": 0.02637018294126578,
+          "recommendations": 29,
+          "reference_unqualified": 0,
+          "signed_mean_contrast_error": 0.00030846195115340273
+        },
+        "2": {
+          "assessments_requested": 100,
+          "below_margin_recommendations": 0,
+          "coverage_given_availability": 0.92,
+          "intervals_available": 100,
+          "median_halfwidth_available": 0.04573341216851459,
+          "recommendations": 29,
+          "reference_unqualified": 0,
+          "signed_mean_contrast_error": 0.0007429505392053845
+        }
+      }
+    },
+    "integrated_retained": {
+      "failure_types": {},
+      "stages": {
+        "1": {
+          "assessments_requested": 100,
+          "below_margin_recommendations": 0,
+          "coverage_given_availability": 0.84,
+          "intervals_available": 100,
+          "median_halfwidth_available": 0.05001291154350074,
+          "recommendations": 14,
+          "reference_unqualified": 0,
+          "signed_mean_contrast_error": -0.0010693875476510157
+        },
+        "2": {
+          "assessments_requested": 100,
+          "below_margin_recommendations": 0,
+          "coverage_given_availability": 0.92,
+          "intervals_available": 100,
+          "median_halfwidth_available": 0.04573341216851459,
+          "recommendations": 29,
+          "reference_unqualified": 0,
+          "signed_mean_contrast_error": 0.0007429505392053845
+        }
+      }
+    },
+    "integrated_retained_aux_large": {
+      "failure_types": {},
+      "stages": {
+        "1": {
+          "assessments_requested": 100,
+          "below_margin_recommendations": 0,
+          "coverage_given_availability": 0.93,
+          "intervals_available": 100,
+          "median_halfwidth_available": 0.03729277120831443,
+          "recommendations": 20,
+          "reference_unqualified": 0,
+          "signed_mean_contrast_error": 0.0009294979116181022
+        },
+        "2": {
+          "assessments_requested": 100,
+          "below_margin_recommendations": 0,
+          "coverage_given_availability": 0.92,
+          "intervals_available": 100,
+          "median_halfwidth_available": 0.04573341216851459,
+          "recommendations": 29,
+          "reference_unqualified": 0,
+          "signed_mean_contrast_error": 0.0007429505392053845
+        }
+      }
+    },
+    "integrated_retained_aux_small": {
+      "failure_types": {},
+      "stages": {
+        "1": {
+          "assessments_requested": 100,
+          "below_margin_recommendations": 0,
+          "coverage_given_availability": 0.95,
+          "intervals_available": 100,
+          "median_halfwidth_available": 0.050855441947950136,
+          "recommendations": 17,
+          "reference_unqualified": 0,
+          "signed_mean_contrast_error": 0.0008055363182579948
+        },
+        "2": {
+          "assessments_requested": 100,
+          "below_margin_recommendations": 0,
+          "coverage_given_availability": 0.92,
+          "intervals_available": 100,
+          "median_halfwidth_available": 0.04573341216851459,
+          "recommendations": 29,
+          "reference_unqualified": 0,
+          "signed_mean_contrast_error": 0.0007429505392053845
+        }
+      }
+    },
+    "integrated_retained_full": {
+      "failure_types": {},
+      "stages": {
+        "1": {
+          "assessments_requested": 100,
+          "below_margin_recommendations": 0,
+          "coverage_given_availability": 0.89,
+          "intervals_available": 100,
+          "median_halfwidth_available": 0.05128554265524787,
+          "recommendations": 16,
+          "reference_unqualified": 0,
+          "signed_mean_contrast_error": -0.0007063774456285329
+        },
+        "2": {
+          "assessments_requested": 100,
+          "below_margin_recommendations": 0,
+          "coverage_given_availability": 0.92,
+          "intervals_available": 100,
+          "median_halfwidth_available": 0.04573341216851459,
+          "recommendations": 29,
+          "reference_unqualified": 0,
+          "signed_mean_contrast_error": 0.0007429505392053845
+        }
+      }
+    },
+    "integrated_retained_grouped": {
+      "failure_types": {},
+      "stages": {
+        "1": {
+          "assessments_requested": 100,
+          "below_margin_recommendations": 0,
+          "coverage_given_availability": 0.95,
+          "intervals_available": 100,
+          "median_halfwidth_available": 0.03754246002410852,
+          "recommendations": 24,
+          "reference_unqualified": 0,
+          "signed_mean_contrast_error": 0.0006033050362280905
+        },
+        "2": {
+          "assessments_requested": 100,
+          "below_margin_recommendations": 0,
+          "coverage_given_availability": 0.92,
+          "intervals_available": 100,
+          "median_halfwidth_available": 0.04573341216851459,
+          "recommendations": 29,
+          "reference_unqualified": 0,
+          "signed_mean_contrast_error": 0.0007429505392053845
+        }
+      }
+    },
+    "integrated_retained_shrunk": {
+      "failure_types": {},
+      "stages": {
+        "1": {
+          "assessments_requested": 100,
+          "below_margin_recommendations": 0,
+          "coverage_given_availability": 0.9,
+          "intervals_available": 100,
+          "median_halfwidth_available": 0.04826787865722409,
+          "recommendations": 18,
+          "reference_unqualified": 0,
+          "signed_mean_contrast_error": -0.0012408532433726075
+        },
+        "2": {
+          "assessments_requested": 100,
+          "below_margin_recommendations": 0,
+          "coverage_given_availability": 0.92,
+          "intervals_available": 100,
+          "median_halfwidth_available": 0.04573341216851459,
+          "recommendations": 29,
+          "reference_unqualified": 0,
+          "signed_mean_contrast_error": 0.0007429505392053845
+        }
+      }
+    }
+  },
+  "paired_precision": {
+    "integrated_retained": {
+      "comparator": "integrated_retained_full",
+      "mean_dataset_median_halfwidth_ratio": {
+        "exploratory_dataset_jackknife_se": 0.023889432793881372,
+        "paired_datasets": 20,
+        "ratio": 0.9500838353695851
+      },
+      "probability_probe_rmse_ratio": {
+        "exploratory_dataset_jackknife_se": 0.07075693507524289,
+        "paired_datasets": 20,
+        "ratio": 1.016524313205787
+      },
+      "stage": 1,
+      "value_rmse_ratio": {
+        "exploratory_dataset_jackknife_se": 0.05996623405022757,
+        "paired_datasets": 20,
+        "ratio": 1.0083265848156255
+      }
+    },
+    "integrated_retained_aux_large": {
+      "comparator": "integrated_retained_aux_small",
+      "mean_dataset_median_halfwidth_ratio": {
+        "exploratory_dataset_jackknife_se": 0.015113761062392492,
+        "paired_datasets": 20,
+        "ratio": 0.7400261269804991
+      },
+      "probability_probe_rmse_ratio": {
+        "exploratory_dataset_jackknife_se": 0.06185775955356132,
+        "paired_datasets": 20,
+        "ratio": 0.49115170327503005
+      },
+      "stage": 1,
+      "value_rmse_ratio": {
+        "exploratory_dataset_jackknife_se": 0.03988734811844909,
+        "paired_datasets": 20,
+        "ratio": 0.7167644814752426
+      }
+    },
+    "integrated_retained_aux_small": {
+      "comparator": "integrated_retained_full",
+      "mean_dataset_median_halfwidth_ratio": {
+        "exploratory_dataset_jackknife_se": 0.022606053643841453,
+        "paired_datasets": 20,
+        "ratio": 0.9587032639590642
+      },
+      "probability_probe_rmse_ratio": {
+        "exploratory_dataset_jackknife_se": 0.07504413808571565,
+        "paired_datasets": 20,
+        "ratio": 0.97772830049165
+      },
+      "stage": 1,
+      "value_rmse_ratio": {
+        "exploratory_dataset_jackknife_se": 0.06534688245047426,
+        "paired_datasets": 20,
+        "ratio": 0.8909181410051711
+      }
+    },
+    "integrated_retained_grouped": {
+      "comparator": "integrated_retained_full",
+      "mean_dataset_median_halfwidth_ratio": {
+        "exploratory_dataset_jackknife_se": 0.019545483718829203,
+        "paired_datasets": 20,
+        "ratio": 0.7077110126241647
+      },
+      "probability_probe_rmse_ratio": {
+        "exploratory_dataset_jackknife_se": 0.06392550494037584,
+        "paired_datasets": 20,
+        "ratio": 0.6583707306197931
+      },
+      "stage": 1,
+      "value_rmse_ratio": {
+        "exploratory_dataset_jackknife_se": 0.03732791815762846,
+        "paired_datasets": 20,
+        "ratio": 0.6512549459325563
+      }
+    },
+    "integrated_retained_shrunk": {
+      "comparator": "integrated_retained_full",
+      "mean_dataset_median_halfwidth_ratio": {
+        "exploratory_dataset_jackknife_se": 0.008525385156029621,
+        "paired_datasets": 20,
+        "ratio": 0.9343756196484602
+      },
+      "probability_probe_rmse_ratio": {
+        "exploratory_dataset_jackknife_se": 0.03019924890499844,
+        "paired_datasets": 20,
+        "ratio": 0.9474795675622799
+      },
+      "stage": 1,
+      "value_rmse_ratio": {
+        "exploratory_dataset_jackknife_se": 0.018681625786145285,
+        "paired_datasets": 20,
+        "ratio": 0.9383322961206659
+      }
+    }
+  },
+  "prediction_checks": {
+    "P1": {
+      "coverage_operational": 0.9,
+      "met": false,
+      "pooled_median_halfwidth_ratio": 0.9411595580004066,
+      "refuted": false,
+      "rmse_ratio": 0.9383322961206659
+    },
+    "P2": {
+      "coverage_operational": 0.95,
+      "met": true,
+      "pooled_median_halfwidth_ratio": 0.7320281326937842,
+      "refuted": false,
+      "rmse_ratio": 0.6512549459325563
+    },
+    "P3": {
+      "met": true,
+      "pooled_median_halfwidth_ratio": 0.733309352546441,
+      "probe_rmse_ratio": 0.49115170327503005,
+      "refuted": false,
+      "value_rmse_ratio": 0.7167644814752426
+    }
+  },
+  "probability_probe_accuracy": {
+    "integrated_retained": {
+      "all": {
+        "floor_count": 0,
+        "mean_absolute_error": 0.05835228289363692,
+        "probes": 2400,
+        "rmse": 0.08875514145794174,
+        "signed_mean_error": 0.01689958828930816
+      },
+      "response_0.3": {
+        "floor_count": 0,
+        "mean_absolute_error": 0.12139452025516977,
+        "probes": 600,
+        "rmse": 0.1570399237970811,
+        "signed_mean_error": 0.079548144092517
+      },
+      "response_0.5": {
+        "floor_count": 0,
+        "mean_absolute_error": 0.043263110146822686,
+        "probes": 600,
+        "rmse": 0.054676012387956135,
+        "signed_mean_error": -0.00627352462871614
+      },
+      "response_0.7": {
+        "floor_count": 0,
+        "mean_absolute_error": 0.034507714240098276,
+        "probes": 600,
+        "rmse": 0.04454836689966127,
+        "signed_mean_error": -0.013721781063512666
+      },
+      "response_0.9": {
+        "floor_count": 0,
+        "mean_absolute_error": 0.03424378693245726,
+        "probes": 600,
+        "rmse": 0.04329364330486657,
+        "signed_mean_error": 0.00804551475694431
+      },
+      "synthetic_high_burden": {
+        "floor_count": 0,
+        "mean_absolute_error": 0.08184196606827968,
+        "probes": 800,
+        "rmse": 0.1285111181578823,
+        "signed_mean_error": 0.04970224596106569
+      },
+      "synthetic_other": {
+        "floor_count": 0,
+        "mean_absolute_error": 0.04660744130631581,
+        "probes": 1600,
+        "rmse": 0.05965449654245873,
+        "signed_mean_error": 0.0004982594534293938
+      }
+    },
+    "integrated_retained_aux_large": {
+      "all": {
+        "floor_count": 0,
+        "mean_absolute_error": 0.02592091692735874,
+        "probes": 2400,
+        "rmse": 0.04192852556704736,
+        "signed_mean_error": -0.0039060400525496213
+      },
+      "response_0.3": {
+        "floor_count": 0,
+        "mean_absolute_error": 0.054703041704477554,
+        "probes": 600,
+        "rmse": 0.07226650359355533,
+        "signed_mean_error": -0.012053423234791829
+      },
+      "response_0.5": {
+        "floor_count": 0,
+        "mean_absolute_error": 0.025444635345978614,
+        "probes": 600,
+        "rmse": 0.03501249794438836,
+        "signed_mean_error": -0.004668694268818566
+      },
+      "response_0.7": {
+        "floor_count": 0,
+        "mean_absolute_error": 0.012817284567075371,
+        "probes": 600,
+        "rmse": 0.018222962958978572,
+        "signed_mean_error": 0.0007234903489904472
+      },
+      "response_0.9": {
+        "floor_count": 0,
+        "mean_absolute_error": 0.01071870609190352,
+        "probes": 600,
+        "rmse": 0.015862096077086933,
+        "signed_mean_error": 0.0003744669444214947
+      },
+      "synthetic_high_burden": {
+        "floor_count": 0,
+        "mean_absolute_error": 0.032378259188285574,
+        "probes": 800,
+        "rmse": 0.054614621290451096,
+        "signed_mean_error": -0.00761997643045571
+      },
+      "synthetic_other": {
+        "floor_count": 0,
+        "mean_absolute_error": 0.022692245796895417,
+        "probes": 1600,
+        "rmse": 0.03384705976876168,
+        "signed_mean_error": -0.0020490718635965705
+      }
+    },
+    "integrated_retained_aux_small": {
+      "all": {
+        "floor_count": 0,
+        "mean_absolute_error": 0.05052361527017513,
+        "probes": 2400,
+        "rmse": 0.08536776985087378,
+        "signed_mean_error": 0.0015434344457920417
+      },
+      "response_0.3": {
+        "floor_count": 0,
+        "mean_absolute_error": 0.1066692449257522,
+        "probes": 600,
+        "rmse": 0.1499597987086178,
+        "signed_mean_error": 0.0027499305391201503
+      },
+      "response_0.5": {
+        "floor_count": 0,
+        "mean_absolute_error": 0.0495362504004146,
+        "probes": 600,
+        "rmse": 0.06588936766531434,
+        "signed_mean_error": 0.004653539677175201
+      },
+      "response_0.7": {
+        "floor_count": 0,
+        "mean_absolute_error": 0.02487205084147896,
+        "probes": 600,
+        "rmse": 0.034285832289045796,
+        "signed_mean_error": 0.0024462128639757114
+      },
+      "response_0.9": {
+        "floor_count": 0,
+        "mean_absolute_error": 0.02101691491305483,
+        "probes": 600,
+        "rmse": 0.033849020981858144,
+        "signed_mean_error": -0.003675945297102902
+      },
+      "synthetic_high_burden": {
+        "floor_count": 0,
+        "mean_absolute_error": 0.05922788064329244,
+        "probes": 800,
+        "rmse": 0.09994293215533849,
+        "signed_mean_error": 0.009687160287882692
+      },
+      "synthetic_other": {
+        "floor_count": 0,
+        "mean_absolute_error": 0.046171482583616565,
+        "probes": 1600,
+        "rmse": 0.0770531592477838,
+        "signed_mean_error": -0.0025284284752532878
+      }
+    },
+    "integrated_retained_full": {
+      "all": {
+        "floor_count": 1,
+        "mean_absolute_error": 0.05578168316334852,
+        "probes": 2400,
+        "rmse": 0.0873123645985767,
+        "signed_mean_error": -0.006991801433271965
+      },
+      "response_0.3": {
+        "floor_count": 1,
+        "mean_absolute_error": 0.11828491459639473,
+        "probes": 600,
+        "rmse": 0.1511791059696889,
+        "signed_mean_error": -0.01767739097643857
+      },
+      "response_0.5": {
+        "floor_count": 0,
+        "mean_absolute_error": 0.052285903531599745,
+        "probes": 600,
+        "rmse": 0.06992992783799579,
+        "signed_mean_error": -0.005524769047018487
+      },
+      "response_0.7": {
+        "floor_count": 0,
+        "mean_absolute_error": 0.02785266165815675,
+        "probes": 600,
+        "rmse": 0.03731813384957721,
+        "signed_mean_error": 2.4757089345365802e-05
+      },
+      "response_0.9": {
+        "floor_count": 0,
+        "mean_absolute_error": 0.024703252867242453,
+        "probes": 600,
+        "rmse": 0.0368216789940723,
+        "signed_mean_error": -0.00478980279897618
+      },
+      "synthetic_high_burden": {
+        "floor_count": 1,
+        "mean_absolute_error": 0.061505172141002304,
+        "probes": 800,
+        "rmse": 0.10176970148335655,
+        "signed_mean_error": 0.0015434129056185494
+      },
+      "synthetic_other": {
+        "floor_count": 0,
+        "mean_absolute_error": 0.052919938674521515,
+        "probes": 1600,
+        "rmse": 0.07909890926989092,
+        "signed_mean_error": -0.011259408602717229
+      }
+    },
+    "integrated_retained_grouped": {
+      "all": {
+        "floor_count": 0,
+        "mean_absolute_error": 0.035362087558011374,
+        "probes": 2400,
+        "rmse": 0.05748390527290657,
+        "signed_mean_error": -0.002832109957681849
+      },
+      "response_0.3": {
+        "floor_count": 0,
+        "mean_absolute_error": 0.07406332188935118,
+        "probes": 600,
+        "rmse": 0.09910413091428147,
+        "signed_mean_error": -0.011702772276541762
+      },
+      "response_0.5": {
+        "floor_count": 0,
+        "mean_absolute_error": 0.03551182136407175,
+        "probes": 600,
+        "rmse": 0.04759950121202883,
+        "signed_mean_error": -0.002576804425090798
+      },
+      "response_0.7": {
+        "floor_count": 0,
+        "mean_absolute_error": 0.018448195110227026,
+        "probes": 600,
+        "rmse": 0.026319103191496718,
+        "signed_mean_error": 0.0018908611683437597
+      },
+      "response_0.9": {
+        "floor_count": 0,
+        "mean_absolute_error": 0.01342501186839629,
+        "probes": 600,
+        "rmse": 0.02091795852812643,
+        "signed_mean_error": 0.0010602757025614717
+      },
+      "synthetic_high_burden": {
+        "floor_count": 0,
+        "mean_absolute_error": 0.04422751426949565,
+        "probes": 800,
+        "rmse": 0.07579706960794845,
+        "signed_mean_error": 0.0018052255542340679
+      },
+      "synthetic_other": {
+        "floor_count": 0,
+        "mean_absolute_error": 0.030929374202269436,
+        "probes": 1600,
+        "rmse": 0.04565086162999197,
+        "signed_mean_error": -0.005150777713639776
+      }
+    },
+    "integrated_retained_shrunk": {
+      "all": {
+        "floor_count": 0,
+        "mean_absolute_error": 0.052212601625507636,
+        "probes": 2400,
+        "rmse": 0.08272668145269965,
+        "signed_mean_error": -0.001409160950611978
+      },
+      "response_0.3": {
+        "floor_count": 0,
+        "mean_absolute_error": 0.11312404664085679,
+        "probes": 600,
+        "rmse": 0.14523175207287914,
+        "signed_mean_error": -0.0028055067136287656
+      },
+      "response_0.5": {
+        "floor_count": 0,
+        "mean_absolute_error": 0.049434157231868024,
+        "probes": 600,
+        "rmse": 0.0648180447294448,
+        "signed_mean_error": -0.001232555374217717
+      },
+      "response_0.7": {
+        "floor_count": 0,
+        "mean_absolute_error": 0.025660420253852803,
+        "probes": 600,
+        "rmse": 0.03460534355031775,
+        "signed_mean_error": -0.0004061791699066999
+      },
+      "response_0.9": {
+        "floor_count": 0,
+        "mean_absolute_error": 0.020631782375453253,
+        "probes": 600,
+        "rmse": 0.029726162916926865,
+        "signed_mean_error": -0.0011924025446947044
+      },
+      "synthetic_high_burden": {
+        "floor_count": 0,
+        "mean_absolute_error": 0.06071929564402781,
+        "probes": 800,
+        "rmse": 0.10024840074367447,
+        "signed_mean_error": 0.01937824284006693
+      },
+      "synthetic_other": {
+        "floor_count": 0,
+        "mean_absolute_error": 0.04795925461624772,
+        "probes": 1600,
+        "rmse": 0.07239257427687229,
+        "signed_mean_error": -0.011802862845951398
+      }
+    }
+  },
+  "probability_probe_scope": "Fixed response grid, not a population-weighted error or independent probe sample",
+  "protocol_sha256": "82d39241a235a81537dccc660f9f739cb61c4f286245579af33a3318d031fd49",
+  "selected_model": null,
+  "source_sha256": "2c914cafa6f8a0d853229100114f70981a1f1331524f13cfa7d0b8dbfa7bd923",
+  "summary": {
+    "clinical_release": false,
+    "confirmatory": false,
+    "integration_precision": {
+      "integrated_complete": {
+        "assessment_requested": 200,
+        "assessments": 200,
+        "maximum_absolute_contrast_change": 0.0005333523830879372,
+        "over_budget": 0
+      },
+      "integrated_retained": {
+        "assessment_requested": 200,
+        "assessments": 200,
+        "maximum_absolute_contrast_change": 0.0004801836869833265,
+        "over_budget": 0
+      },
+      "integrated_retained_aux_large": {
+        "assessment_requested": 200,
+        "assessments": 200,
+        "maximum_absolute_contrast_change": 0.0005046454188780691,
+        "over_budget": 0
+      },
+      "integrated_retained_aux_small": {
+        "assessment_requested": 200,
+        "assessments": 200,
+        "maximum_absolute_contrast_change": 0.0005259467059161027,
+        "over_budget": 0
+      },
+      "integrated_retained_full": {
+        "assessment_requested": 200,
+        "assessments": 200,
+        "maximum_absolute_contrast_change": 0.00046827229569257334,
+        "over_budget": 0
+      },
+      "integrated_retained_grouped": {
+        "assessment_requested": 200,
+        "assessments": 200,
+        "maximum_absolute_contrast_change": 0.0004971084345363197,
+        "over_budget": 0
+      },
+      "integrated_retained_shrunk": {
+        "assessment_requested": 200,
+        "assessments": 200,
+        "maximum_absolute_contrast_change": 0.0004832399842296109,
+        "over_budget": 0
+      }
+    },
+    "methods": {
+      "integrated_complete": {
+        "abstention_or_unavailable_share_operational": 0.71,
+        "assessment_completed": 200,
+        "assessment_requested": 200,
+        "below_margin_recommendations": 0,
+        "bootstrap_counts": {
+          "attempted": 1600,
+          "completed": 1600,
+          "failed": 0,
+          "not_attempted": 0,
+          "requested": 1600
+        },
+        "bootstrap_requested_in_failed_workers": 0,
+        "by_stage": {
+          "1": {
+            "assessment_completed": 100,
+            "assessment_requested": 100,
+            "clamp_bins": {
+              "1_to_10pct": {
+                "pairs": 64,
+                "rmse": 0.008883977454941704
+              },
+              "over_10pct": {
+                "pairs": 48,
+                "rmse": 0.008190267071932393
+              },
+              "under_1pct": {
+                "pairs": 1388,
+                "rmse": 0.009252738305483812
+              }
+            },
+            "contrast_rmse_completed": 0.00920514859372411,
+            "coverage_monte_carlo_se": 0.03276712087636501,
+            "mean_absolute_estimation_error": 0.007321147461028946,
+            "mean_absolute_policy_contrast_gap": null,
+            "point_reference_coverage_operational": 0.94,
+            "reference_band_coverage_operational": 0.93,
+            "reference_qualified_share_operational": 1.0
+          },
+          "2": {
+            "assessment_completed": 100,
+            "assessment_requested": 100,
+            "clamp_bins": {
+              "1_to_10pct": {
+                "pairs": 95,
+                "rmse": 0.01716419544967718
+              },
+              "over_10pct": {
+                "pairs": 114,
+                "rmse": 0.015091290408742667
+              },
+              "under_1pct": {
+                "pairs": 1291,
+                "rmse": 0.01657985736213378
+              }
+            },
+            "contrast_rmse_completed": 0.016509314985691904,
+            "coverage_monte_carlo_se": 0.042052598643027725,
+            "mean_absolute_estimation_error": 0.01288484528974847,
+            "mean_absolute_policy_contrast_gap": null,
+            "point_reference_coverage_operational": 0.92,
+            "reference_band_coverage_operational": 0.92,
+            "reference_qualified_share_operational": 1.0
+          }
+        },
+        "fit_failures": [],
+        "recommendations": 58,
+        "standardized_error": {
+          "1": {
+            "mean": 0.04852592424128917,
+            "pairs": 1500,
+            "sd": 1.0234203798386627
+          },
+          "2": {
+            "mean": 0.046187274051852585,
+            "pairs": 1500,
+            "sd": 1.0523774915901578
+          }
+        }
+      },
+      "integrated_retained": {
+        "abstention_or_unavailable_share_operational": 0.785,
+        "assessment_completed": 200,
+        "assessment_requested": 200,
+        "below_margin_recommendations": 0,
+        "bootstrap_counts": {
+          "attempted": 1600,
+          "completed": 1600,
+          "failed": 0,
+          "not_attempted": 0,
+          "requested": 1600
+        },
+        "bootstrap_requested_in_failed_workers": 0,
+        "by_stage": {
+          "1": {
+            "assessment_completed": 100,
+            "assessment_requested": 100,
+            "clamp_bins": {
+              "1_to_10pct": {
+                "pairs": 64,
+                "rmse": 0.02097838837811657
+              },
+              "over_10pct": {
+                "pairs": 48,
+                "rmse": 0.023124039037526817
+              },
+              "under_1pct": {
+                "pairs": 1388,
+                "rmse": 0.02168410771632911
+              }
+            },
+            "contrast_rmse_completed": 0.021702087252385992,
+            "coverage_monte_carlo_se": 0.04723959088908816,
+            "mean_absolute_estimation_error": 0.016755205888822493,
+            "mean_absolute_policy_contrast_gap": null,
+            "point_reference_coverage_operational": 0.84,
+            "reference_band_coverage_operational": 0.84,
+            "reference_qualified_share_operational": 1.0
+          },
+          "2": {
+            "assessment_completed": 100,
+            "assessment_requested": 100,
+            "clamp_bins": {
+              "1_to_10pct": {
+                "pairs": 95,
+                "rmse": 0.01716419544967718
+              },
+              "over_10pct": {
+                "pairs": 114,
+                "rmse": 0.015091290408742667
+              },
+              "under_1pct": {
+                "pairs": 1291,
+                "rmse": 0.01657985736213378
+              }
+            },
+            "contrast_rmse_completed": 0.016509314985691904,
+            "coverage_monte_carlo_se": 0.042052598643027725,
+            "mean_absolute_estimation_error": 0.01288484528974847,
+            "mean_absolute_policy_contrast_gap": null,
+            "point_reference_coverage_operational": 0.92,
+            "reference_band_coverage_operational": 0.92,
+            "reference_qualified_share_operational": 1.0
+          }
+        },
+        "fit_failures": [],
+        "recommendations": 43,
+        "standardized_error": {
+          "1": {
+            "mean": -0.0333483469236382,
+            "pairs": 1500,
+            "sd": 1.2147715520090394
+          },
+          "2": {
+            "mean": 0.046187274051852585,
+            "pairs": 1500,
+            "sd": 1.0523774915901578
+          }
+        }
+      },
+      "integrated_retained_aux_large": {
+        "abstention_or_unavailable_share_operational": 0.755,
+        "assessment_completed": 200,
+        "assessment_requested": 200,
+        "below_margin_recommendations": 0,
+        "bootstrap_counts": {
+          "attempted": 1600,
+          "completed": 1600,
+          "failed": 0,
+          "not_attempted": 0,
+          "requested": 1600
+        },
+        "bootstrap_requested_in_failed_workers": 0,
+        "by_stage": {
+          "1": {
+            "assessment_completed": 100,
+            "assessment_requested": 100,
+            "clamp_bins": {
+              "1_to_10pct": {
+                "pairs": 64,
+                "rmse": 0.01082034738563227
+              },
+              "over_10pct": {
+                "pairs": 48,
+                "rmse": 0.009447419491575628
+              },
+              "under_1pct": {
+                "pairs": 1388,
+                "rmse": 0.013987717496717211
+              }
+            },
+            "contrast_rmse_completed": 0.013744044921134874,
+            "coverage_monte_carlo_se": 0.029999999999999995,
+            "mean_absolute_estimation_error": 0.010559835997154817,
+            "mean_absolute_policy_contrast_gap": null,
+            "point_reference_coverage_operational": 0.93,
+            "reference_band_coverage_operational": 0.92,
+            "reference_qualified_share_operational": 1.0
+          },
+          "2": {
+            "assessment_completed": 100,
+            "assessment_requested": 100,
+            "clamp_bins": {
+              "1_to_10pct": {
+                "pairs": 95,
+                "rmse": 0.01716419544967718
+              },
+              "over_10pct": {
+                "pairs": 114,
+                "rmse": 0.015091290408742667
+              },
+              "under_1pct": {
+                "pairs": 1291,
+                "rmse": 0.01657985736213378
+              }
+            },
+            "contrast_rmse_completed": 0.016509314985691904,
+            "coverage_monte_carlo_se": 0.042052598643027725,
+            "mean_absolute_estimation_error": 0.01288484528974847,
+            "mean_absolute_policy_contrast_gap": null,
+            "point_reference_coverage_operational": 0.92,
+            "reference_band_coverage_operational": 0.92,
+            "reference_qualified_share_operational": 1.0
+          }
+        },
+        "fit_failures": [],
+        "recommendations": 49,
+        "standardized_error": {
+          "1": {
+            "mean": 0.06303917105946825,
+            "pairs": 1500,
+            "sd": 1.0102172633118656
+          },
+          "2": {
+            "mean": 0.046187274051852585,
+            "pairs": 1500,
+            "sd": 1.0523774915901578
+          }
+        }
+      },
+      "integrated_retained_aux_small": {
+        "abstention_or_unavailable_share_operational": 0.77,
+        "assessment_completed": 200,
+        "assessment_requested": 200,
+        "below_margin_recommendations": 0,
+        "bootstrap_counts": {
+          "attempted": 1600,
+          "completed": 1600,
+          "failed": 0,
+          "not_attempted": 0,
+          "requested": 1600
+        },
+        "bootstrap_requested_in_failed_workers": 0,
+        "by_stage": {
+          "1": {
+            "assessment_completed": 100,
+            "assessment_requested": 100,
+            "clamp_bins": {
+              "1_to_10pct": {
+                "pairs": 64,
+                "rmse": 0.01737019312627796
+              },
+              "over_10pct": {
+                "pairs": 48,
+                "rmse": 0.02029795432324505
+              },
+              "under_1pct": {
+                "pairs": 1388,
+                "rmse": 0.019214420206735295
+              }
+            },
+            "contrast_rmse_completed": 0.019175119968063876,
+            "coverage_monte_carlo_se": 0.019867985355975656,
+            "mean_absolute_estimation_error": 0.014934562360506613,
+            "mean_absolute_policy_contrast_gap": null,
+            "point_reference_coverage_operational": 0.95,
+            "reference_band_coverage_operational": 0.95,
+            "reference_qualified_share_operational": 1.0
+          },
+          "2": {
+            "assessment_completed": 100,
+            "assessment_requested": 100,
+            "clamp_bins": {
+              "1_to_10pct": {
+                "pairs": 95,
+                "rmse": 0.01716419544967718
+              },
+              "over_10pct": {
+                "pairs": 114,
+                "rmse": 0.015091290408742667
+              },
+              "under_1pct": {
+                "pairs": 1291,
+                "rmse": 0.01657985736213378
+              }
+            },
+            "contrast_rmse_completed": 0.016509314985691904,
+            "coverage_monte_carlo_se": 0.042052598643027725,
+            "mean_absolute_estimation_error": 0.01288484528974847,
+            "mean_absolute_policy_contrast_gap": null,
+            "point_reference_coverage_operational": 0.92,
+            "reference_band_coverage_operational": 0.92,
+            "reference_qualified_share_operational": 1.0
+          }
+        },
+        "fit_failures": [],
+        "recommendations": 46,
+        "standardized_error": {
+          "1": {
+            "mean": 0.05211953155057011,
+            "pairs": 1500,
+            "sd": 1.0408984913598607
+          },
+          "2": {
+            "mean": 0.046187274051852585,
+            "pairs": 1500,
+            "sd": 1.0523774915901578
+          }
+        }
+      },
+      "integrated_retained_full": {
+        "abstention_or_unavailable_share_operational": 0.775,
+        "assessment_completed": 200,
+        "assessment_requested": 200,
+        "below_margin_recommendations": 0,
+        "bootstrap_counts": {
+          "attempted": 1600,
+          "completed": 1600,
+          "failed": 0,
+          "not_attempted": 0,
+          "requested": 1600
+        },
+        "bootstrap_requested_in_failed_workers": 0,
+        "by_stage": {
+          "1": {
+            "assessment_completed": 100,
+            "assessment_requested": 100,
+            "clamp_bins": {
+              "1_to_10pct": {
+                "pairs": 64,
+                "rmse": 0.018032436662104436
+              },
+              "over_10pct": {
+                "pairs": 48,
+                "rmse": 0.018972845790378595
+              },
+              "under_1pct": {
+                "pairs": 1388,
+                "rmse": 0.021752503718414973
+              }
+            },
+            "contrast_rmse_completed": 0.021522875206502902,
+            "coverage_monte_carlo_se": 0.0446624768917406,
+            "mean_absolute_estimation_error": 0.016228235368956366,
+            "mean_absolute_policy_contrast_gap": null,
+            "point_reference_coverage_operational": 0.89,
+            "reference_band_coverage_operational": 0.89,
+            "reference_qualified_share_operational": 1.0
+          },
+          "2": {
+            "assessment_completed": 100,
+            "assessment_requested": 100,
+            "clamp_bins": {
+              "1_to_10pct": {
+                "pairs": 95,
+                "rmse": 0.01716419544967718
+              },
+              "over_10pct": {
+                "pairs": 114,
+                "rmse": 0.015091290408742667
+              },
+              "under_1pct": {
+                "pairs": 1291,
+                "rmse": 0.01657985736213378
+              }
+            },
+            "contrast_rmse_completed": 0.016509314985691904,
+            "coverage_monte_carlo_se": 0.042052598643027725,
+            "mean_absolute_estimation_error": 0.01288484528974847,
+            "mean_absolute_policy_contrast_gap": null,
+            "point_reference_coverage_operational": 0.92,
+            "reference_band_coverage_operational": 0.92,
+            "reference_qualified_share_operational": 1.0
+          }
+        },
+        "fit_failures": [],
+        "recommendations": 45,
+        "standardized_error": {
+          "1": {
+            "mean": -0.03221666645564762,
+            "pairs": 1500,
+            "sd": 1.0651258971080213
+          },
+          "2": {
+            "mean": 0.046187274051852585,
+            "pairs": 1500,
+            "sd": 1.0523774915901578
+          }
+        }
+      },
+      "integrated_retained_grouped": {
+        "abstention_or_unavailable_share_operational": 0.735,
+        "assessment_completed": 200,
+        "assessment_requested": 200,
+        "below_margin_recommendations": 0,
+        "bootstrap_counts": {
+          "attempted": 1600,
+          "completed": 1600,
+          "failed": 0,
+          "not_attempted": 0,
+          "requested": 1600
+        },
+        "bootstrap_requested_in_failed_workers": 0,
+        "by_stage": {
+          "1": {
+            "assessment_completed": 100,
+            "assessment_requested": 100,
+            "clamp_bins": {
+              "1_to_10pct": {
+                "pairs": 64,
+                "rmse": 0.012944784732799537
+              },
+              "over_10pct": {
+                "pairs": 48,
+                "rmse": 0.012912555238257914
+              },
+              "under_1pct": {
+                "pairs": 1388,
+                "rmse": 0.014100856082981488
+              }
+            },
+            "contrast_rmse_completed": 0.014016878928924215,
+            "coverage_monte_carlo_se": 0.035168766046922345,
+            "mean_absolute_estimation_error": 0.010587312551559733,
+            "mean_absolute_policy_contrast_gap": null,
+            "point_reference_coverage_operational": 0.95,
+            "reference_band_coverage_operational": 0.95,
+            "reference_qualified_share_operational": 1.0
+          },
+          "2": {
+            "assessment_completed": 100,
+            "assessment_requested": 100,
+            "clamp_bins": {
+              "1_to_10pct": {
+                "pairs": 95,
+                "rmse": 0.01716419544967718
+              },
+              "over_10pct": {
+                "pairs": 114,
+                "rmse": 0.015091290408742667
+              },
+              "under_1pct": {
+                "pairs": 1291,
+                "rmse": 0.01657985736213378
+              }
+            },
+            "contrast_rmse_completed": 0.016509314985691904,
+            "coverage_monte_carlo_se": 0.042052598643027725,
+            "mean_absolute_estimation_error": 0.01288484528974847,
+            "mean_absolute_policy_contrast_gap": null,
+            "point_reference_coverage_operational": 0.92,
+            "reference_band_coverage_operational": 0.92,
+            "reference_qualified_share_operational": 1.0
+          }
+        },
+        "fit_failures": [],
+        "recommendations": 53,
+        "standardized_error": {
+          "1": {
+            "mean": 0.04437760932076291,
+            "pairs": 1500,
+            "sd": 0.9922365261367069
+          },
+          "2": {
+            "mean": 0.046187274051852585,
+            "pairs": 1500,
+            "sd": 1.0523774915901578
+          }
+        }
+      },
+      "integrated_retained_shrunk": {
+        "abstention_or_unavailable_share_operational": 0.765,
+        "assessment_completed": 200,
+        "assessment_requested": 200,
+        "below_margin_recommendations": 0,
+        "bootstrap_counts": {
+          "attempted": 1600,
+          "completed": 1600,
+          "failed": 0,
+          "not_attempted": 0,
+          "requested": 1600
+        },
+        "bootstrap_requested_in_failed_workers": 0,
+        "by_stage": {
+          "1": {
+            "assessment_completed": 100,
+            "assessment_requested": 100,
+            "clamp_bins": {
+              "1_to_10pct": {
+                "pairs": 64,
+                "rmse": 0.016320911570726307
+              },
+              "over_10pct": {
+                "pairs": 48,
+                "rmse": 0.015369083548349155
+              },
+              "under_1pct": {
+                "pairs": 1388,
+                "rmse": 0.020501776335532136
+              }
+            },
+            "contrast_rmse_completed": 0.020195608911636437,
+            "coverage_monte_carlo_se": 0.04230217115244236,
+            "mean_absolute_estimation_error": 0.015210021808222689,
+            "mean_absolute_policy_contrast_gap": null,
+            "point_reference_coverage_operational": 0.9,
+            "reference_band_coverage_operational": 0.89,
+            "reference_qualified_share_operational": 1.0
+          },
+          "2": {
+            "assessment_completed": 100,
+            "assessment_requested": 100,
+            "clamp_bins": {
+              "1_to_10pct": {
+                "pairs": 95,
+                "rmse": 0.01716419544967718
+              },
+              "over_10pct": {
+                "pairs": 114,
+                "rmse": 0.015091290408742667
+              },
+              "under_1pct": {
+                "pairs": 1291,
+                "rmse": 0.01657985736213378
+              }
+            },
+            "contrast_rmse_completed": 0.016509314985691904,
+            "coverage_monte_carlo_se": 0.042052598643027725,
+            "mean_absolute_estimation_error": 0.01288484528974847,
+            "mean_absolute_policy_contrast_gap": null,
+            "point_reference_coverage_operational": 0.92,
+            "reference_band_coverage_operational": 0.92,
+            "reference_qualified_share_operational": 1.0
+          }
+        },
+        "fit_failures": [],
+        "recommendations": 47,
+        "standardized_error": {
+          "1": {
+            "mean": -0.053391459687719835,
+            "pairs": 1500,
+            "sd": 1.082287939250228
+          },
+          "2": {
+            "mean": 0.046187274051852585,
+            "pairs": 1500,
+            "sd": 1.0523774915901578
+          }
+        }
+      }
+    },
+    "paired_coverage": {
+      "integrated_retained_aux_large_vs_integrated_retained_full_stage_1": {
+        "difference": 0.04,
+        "monte_carlo_se": 0.04255027985559524
+      },
+      "integrated_retained_aux_large_vs_integrated_retained_full_stage_2": {
+        "difference": 0.0,
+        "monte_carlo_se": 0.0
+      },
+      "integrated_retained_aux_small_vs_integrated_retained_full_stage_1": {
+        "difference": 0.06000000000000001,
+        "monte_carlo_se": 0.04376973239219324
+      },
+      "integrated_retained_aux_small_vs_integrated_retained_full_stage_2": {
+        "difference": 0.0,
+        "monte_carlo_se": 0.0
+      },
+      "integrated_retained_grouped_vs_integrated_retained_full_stage_1": {
+        "difference": 0.06,
+        "monte_carlo_se": 0.029379548919900765
+      },
+      "integrated_retained_grouped_vs_integrated_retained_full_stage_2": {
+        "difference": 0.0,
+        "monte_carlo_se": 0.0
+      },
+      "integrated_retained_shrunk_vs_integrated_retained_full_stage_1": {
+        "difference": 0.01,
+        "monte_carlo_se": 0.01762175688714022
+      },
+      "integrated_retained_shrunk_vs_integrated_retained_full_stage_2": {
+        "difference": 0.0,
+        "monte_carlo_se": 0.0
+      },
+      "integrated_retained_vs_integrated_retained_full_stage_1": {
+        "difference": -0.05,
+        "monte_carlo_se": 0.035168766046922345
+      },
+      "integrated_retained_vs_integrated_retained_full_stage_2": {
+        "difference": 0.0,
+        "monte_carlo_se": 0.0
+      }
+    },
+    "protocol": {
+      "alpha": 0.05,
+      "auxiliary_retention_patients": 3200,
+      "auxiliary_seed_offset": 3,
+      "base_seed": 203310081,
+      "bootstrap_failure_rule": "any_failed_draw_makes_interval_unavailable",
+      "bootstrap_replicates": 80,
+      "bounded_solver": "newton",
+      "cohort_size": 800,
+      "comparison": "retention_precision_same_backbone_no_selection",
+      "family": "15_unordered_pairs_per_patient_stage",
+      "grouping_id": "synthetic_burden_v1_not_clinically_approved",
+      "integration_audit_nodes": 1024,
+      "integration_contrast_budget": 0.001,
+      "integration_nodes": 256,
+      "interval": "normal_interval_from_full_patient_bootstrap_sd",
+      "methods": [
+        "integrated_complete",
+        "integrated_retained",
+        "integrated_retained_full",
+        "integrated_retained_shrunk",
+        "integrated_retained_grouped",
+        "integrated_retained_aux_small",
+        "integrated_retained_aux_large"
+      ],
+      "minimum_benefit": 0.02,
+      "optimal_reference_computed": false,
+      "oracle_use": "feedback_probability_audit_only_not_fitted",
+      "patients": 5,
+      "policy": "independent_Q_pooled_greedy_snapshot",
+      "reference_draws": 3200,
+      "reference_error_budget": 0.002,
+      "reference_halfwidth_multiplier": 3.5,
+      "replications": 20,
+      "retention_arm_penalty": 0.1,
+      "retention_groups": {
+        "IL-6 inhibitor": "synthetic_high_burden",
+        "JAK-inhibitor": "synthetic_other",
+        "TNF-inhibitor": "synthetic_other",
+        "continue-current": "synthetic_other",
+        "methotrexate-optimization": "synthetic_other",
+        "rituximab": "synthetic_high_burden"
+      },
+      "retention_probability_floor": 0.05,
+      "scenario": "baseline",
+      "stages": [
+        1,
+        2
+      ],
+      "transition_alt_curve": 0.0,
+      "version": "integrated-continuation-development-v4"
+    },
+    "scope": "conditional_frozen_policy_development",
+    "worker_failures": [],
+    "workers_completed": 20,
+    "workers_requested": 20
+  },
+  "support": {
+    "datasets_without_finite_omission_plan": 0,
+    "maximum_empirical_omission_union_bound": 0.009389477152517547,
+    "maximum_planning_entry_n": 2886,
+    "median_planning_entry_n": 1622.5,
+    "minimum_independent_transition_cell": 9,
+    "terminal_nonempty_cells_without_interior_outcomes": 0
+  },
+  "terminal_bootstrap_check": {
+    "contrasts_compared": 720000,
+    "maximum_absolute_difference": 0.0
+  }
+}

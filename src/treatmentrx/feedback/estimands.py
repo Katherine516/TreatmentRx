@@ -1,14 +1,7 @@
-"""ITT, per-protocol and as-treated, reported side by side.
+"""Selected single-model policy value and descriptive holdout summaries.
 
-They answer different clinical questions and routinely disagree, so the system
-reports all three rather than silently picking the flattering one.
-
-All three are **model-level** quantities measured on held-out patients where the
-deviations are observed. An earlier build computed them by scaling the model's
-policy value by the current patient's adherence fraction, which is neither the
-effect of the regime nor the effect on that patient — it is a population number
-multiplied by an individual one. The patient's own deviation profile is still
-reported, as context alongside the estimands rather than mixed into them.
+These are not ITT or per-protocol effects and do not evaluate the full agent.
+The patient's deviation profile is context, never a multiplier on policy value.
 """
 
 from __future__ import annotations
@@ -16,13 +9,16 @@ from __future__ import annotations
 from treatmentrx.domain import EstimandResult, StageRecord
 
 _NOTES = {
-    "ITT": "Effect of the regime as assigned, deviations included.",
-    "per_protocol": (
+    "per_decision_policy_hajek": (
+        "Per-decision policy-matching Hajek value of the selected single model; "
+        "not a randomized ITT effect or full-system policy value."
+    ),
+    "no_arm_change_subset_hajek": (
         "Restricted to decision points with no switch away from the previous arm. "
         "Informative only if switching is not outcome-driven — on this cohort it is, "
-        "so read it as an upper bound, not an effect."
+        "so this is descriptive selection, not a causal effect or an upper bound."
     ),
-    "as_treated": "Value realised under whatever treatment was actually given.",
+    "observed_outcome_mean": "Observed mean outcome; no causal treatment contrast or adherence adjustment.",
 }
 
 
