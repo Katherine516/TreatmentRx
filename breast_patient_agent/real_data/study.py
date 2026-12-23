@@ -288,17 +288,32 @@ def _init(world):
     _WORLD = world
 
 
-def _system(agent, world, truth, usual):
+def _system(agent, world, truth, usual, detail=None):
+    """Value, recommended share and wrong share; if `detail` is a dict, it also receives where the
+    gain over usual care comes from: a recommendation of a gains (chance usual care gives the other
+    arm) x (true benefit of a), so few, large, likely switches can beat many small ones."""
     value, recommended, wrong = 0.0, 0, 0
+    by_arm, benefit, switch = [0, 0], [], []
     for r, t, u in zip(world.rows, truth, usual):
         d = agent.decide(r)
         if d["action"] is None:
             value += u
         else:
+            a = d["action"]
             recommended += 1
-            wrong += t[d["action"]] < t[1 - d["action"]]
-            value += t[d["action"]]
+            wrong += t[a] < t[1 - a]
+            value += t[a]
+            by_arm[a] += 1
+            benefit.append(t[a] - t[1 - a])
+            e = world.ps(r)
+            switch.append(1 - e if a == 1 else e)
     n = len(truth)
+    if detail is not None:
+        detail.update(
+            recommended_endocrine=by_arm[0] / n, recommended_chemo=by_arm[1] / n,
+            benefit=statistics.mean(benefit) if benefit else None,
+            switch_chance=statistics.mean(switch) if switch else None,
+            gain=sum(b * c for b, c in zip(benefit, switch)) / n)
     return value / n, recommended / n, (wrong / recommended if recommended else None)
 
 
@@ -325,7 +340,9 @@ def replicate(args):
     model = fit.combination
     for label, agent in (("gate off", ag.RealDataAgent(fit, causal_gate=False)),
                          ("gate on", ag.RealDataAgent(fit, rows=rows))):
-        v, rec, wrong = _system(agent, world, truth, usual)
+        detail = {}
+        v, rec, wrong = _system(agent, world, truth, usual, detail)
+        out["detail " + label] = detail
         out["system " + label] = v
         out["recommended " + label] = rec
         out["wrong " + label] = wrong
@@ -354,10 +371,19 @@ def _ms(values):
     return dict(mean=round(statistics.mean(values), 5), se=round(statistics.stdev(values) / math.sqrt(len(values)), 5))
 
 
-def gate(world, n, replicates, jobs):
+def run_replicates(world, n, replicates, jobs):
+    """Per-cohort results for `replicates` cohorts of size n; the seeds depend only on the index."""
     seeds = [(SEED + 1000 * i, n) for i in range(replicates)]
     with ProcessPoolExecutor(max_workers=jobs, initializer=_init, initargs=(world,)) as pool:
-        results = list(pool.map(replicate, seeds))
+        return list(pool.map(replicate, seeds))
+
+
+def gate(world, n, replicates, jobs):
+    return summarize(world, n, run_replicates(world, n, replicates, jobs))
+
+
+def summarize(world, n, results):
+    replicates = len(results)
     policies = list(ag.LEARNERS) + ["selector " + s for s in ag.SELECTORS] + ["cv_single", "system gate off",
                                                                              "system gate on", "usual_care"]
     regret = {p: _ms([r["oracle"] - r[p] for r in results]) for p in policies}

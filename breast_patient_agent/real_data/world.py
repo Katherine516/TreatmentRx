@@ -46,41 +46,45 @@ INTERACTION_GRID = (2.0, 8.0, 32.0, 128.0, 512.0, 1e6)
 VERSION = "msk1-v2"
 
 
-def _hazard_row(r, a, j, pieces):
-    phi = ag.features("full", r)[1:]  # the baseline dummies carry the intercept
+def full_columns(r):
+    return ag.features("full", r, tempo=False)
+
+
+def _hazard_row(r, a, j, pieces, columns=None):
+    phi = (columns or full_columns)(r)[1:]  # the baseline dummies carry the intercept
     base = [float(j == k) for k in range(pieces)]
     own = base + phi
     return own + [v if a else 0.0 for v in own]
 
 
-def _penalties(pieces, width, interaction):
+def _penalties(pieces, width, interaction, main=MAIN_PENALTY):
     """Baselines of both arms unpenalized (shrinking the treated baseline would shrink the arm effect);
     main effects MAIN_PENALTY; covariate-by-arm interactions `interaction`."""
-    return ([False] * pieces + [MAIN_PENALTY] * (width - pieces)
+    return ([False] * pieces + [main] * (width - pieces)
             + [False] * pieces + [interaction] * (width - pieces))
 
 
-def _pieces(rows):
+def _pieces(rows, columns=None):
     pieces = len(CUTS) - 1
     out = []
     for r in rows:
         time = min(r["time"], CUTS[-1])
         event = r["event"] if r["time"] <= CUTS[-1] else 0
-        out.append([(_hazard_row(r, r["a"], j, pieces), e, d) for j, e, d in sv.split(time, event, CUTS)])
+        out.append([(_hazard_row(r, r["a"], j, pieces, columns), e, d) for j, e, d in sv.split(time, event, CUTS)])
     return out
 
 
-def _fit(split_rows, interaction):
+def _fit(split_rows, interaction, main=MAIN_PENALTY):
     x = [p[0] for rows in split_rows for p in rows]
     e = [p[1] for rows in split_rows for p in rows]
     d = [p[2] for rows in split_rows for p in rows]
     width = len(x[0]) // 2
-    return sv.fit_poisson(x, e, d, _penalties(len(CUTS) - 1, width, interaction), 0.0)
+    return sv.fit_poisson(x, e, d, _penalties(len(CUTS) - 1, width, interaction, main), 0.0)
 
 
-def choose_interaction(rows, grid=INTERACTION_GRID):
+def choose_interaction(rows, grid=INTERACTION_GRID, columns=None):
     """5-fold held-out deviance per patient for each penalty; one-SE rule towards the larger penalty."""
-    split_rows = _pieces(rows)
+    split_rows = _pieces(rows, columns)
     folds = [ag.fold_of(r["key"]) for r in rows]
     table = {}
     for penalty in grid:
@@ -108,6 +112,7 @@ class World:
     interaction_penalty: float = 0.0
     label: str = VERSION
     cuts: tuple = CUTS
+    columns: object = field(default=None, hash=False, compare=False)  # None: the 17 primary features
 
     @property
     def pieces(self):
@@ -116,7 +121,7 @@ class World:
     def hazards(self, r, a):
         out = []
         for j in range(self.pieces):
-            x = _hazard_row(r, a, j, self.pieces)
+            x = _hazard_row(r, a, j, self.pieces, self.columns)
             out.append(math.exp(sum(b * v for b, v in zip(self.hazard_beta, x) if v)))
         return out
 
@@ -129,7 +134,8 @@ class World:
         return self.observed_rmst(r, a)
 
     def ps(self, r):
-        return ag.raw_propensity(self.propensity_beta, r)
+        columns = (self.columns or full_columns)(r)  # never the agent-only tempo columns
+        return _logistic(sum(b * v for b, v in zip(self.propensity_beta, columns)))
 
     def usual_care(self, r):
         """Expected outcome of a patient like r under the usual-care clinician."""
@@ -230,19 +236,28 @@ class ConfoundedWorld(World):
         return a, sv.piecewise_draw(self.u_hazards(base, a, u), self.cuts, 1.0 - rng.random())
 
 
-def fit_world(rows, interaction=None):
-    """msk1-v2 with the cross-validated interaction penalty, or a fixed one. Returns (world, deviance table)."""
+def fit_world(rows, interaction=None, columns=None, version=VERSION, main=MAIN_PENALTY):
+    """msk1-v2 with the cross-validated interaction penalty, or a fixed one; `columns` (a picklable
+    function whose first entry is the intercept) replaces the 17 primary features in both the hazard
+    model and the usual-care propensity. Returns (world, deviance table)."""
     table = None
     if interaction is None:
-        interaction, table = choose_interaction(rows)
-    beta = _fit(_pieces(rows), interaction)
+        interaction, table = choose_interaction(rows, columns=columns)
+    beta = _fit(_pieces(rows, columns), interaction, main)
     censoring = {a: sv.reverse_km([r["time"] for r in rows if r["a"] == a], [r["event"] for r in rows if r["a"] == a])
                  for a in (0, 1)}
-    label = VERSION if table is not None else "msk1-v2 interaction penalty {:g}".format(interaction)
-    world = World([dict(r) for r in rows], ag.fit_propensity(rows), tuple(beta), censoring, interaction, label)
+    label = version if table is not None else "{} interaction penalty {:g}".format(version, interaction)
+    if columns is None:
+        propensity = ag.fit_propensity(rows)
+    else:
+        propensity = ag.fit_logistic([columns(r) for r in rows], [r["a"] for r in rows], ag.PROPENSITY_PENALTY)
+    world = World([dict(r) for r in rows], tuple(propensity), tuple(beta), censoring, interaction, label,
+                  columns=columns)
     return world, table
 
 
 def confounded(world, gamma):
+    prefix = "MSK1" if world.columns is None else world.label.split(" ")[0]  # e.g. msk1-v3-U(1)
     return ConfoundedWorld(world.rows, world.propensity_beta, world.hazard_beta, world.censoring,
-                           world.interaction_penalty, "MSK1-U({:g})".format(gamma), world.cuts, gamma, {})
+                           world.interaction_penalty, "{}-U({:g})".format(prefix, gamma), world.cuts,
+                           columns=world.columns, gamma=gamma, cache={})

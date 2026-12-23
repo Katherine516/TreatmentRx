@@ -240,3 +240,403 @@ Rejected, with Fable's reasons:
 - **Bootstrap inside Layer 3:** too slow; coverage in the worlds answers the same question.
 - **Complete-case ECOG as primary:** it halves the cohort.
 - **Adherence or preference personas:** not identifiable from these data. A separate session is studying active patient agents.
+
+## 10. Step 1 (2026-12-23): where does the answer flip, and is confounding left over?
+
+Written before any of these numbers was computed. Code: `real_data/sensitivity.py`.
+Output: `artifacts/msk-chord-20261222/sensitivity-v1/` (git-ignored, source copied
+in). Aggregates only; cells under 11 suppressed. Exploratory: nothing here is a
+treatment-effect claim.
+
+### 10.1 Tipping point
+
+MSK1-U(γ) ties the hidden confounder's effect on treatment to its effect on death.
+This round separates them. **MSK1-U(γ_A, γ_Y)**: U ~ Bernoulli(0.5), independent of
+the covariates, multiplies the odds of chemotherapy by exp(γ_A) and every hazard by
+exp(γ_Y). As before, the assignment intercept and hazard scale are solved per
+patient, so the observed propensity and the observed RMST24 in each arm are
+unchanged. γ_A = γ_Y = γ reproduces MSK1-U(γ) exactly (tested).
+
+For each world, over the 698 real covariate rows, compute exactly:
+- **Δ**: the mean true contrast, chemotherapy minus endocrine-based, as a fraction
+  of 24 months;
+- the share of patients with true contrast below −0.02, for whom endocrine-based
+  therapy is better by at least the action bar.
+
+Reported:
+1. **On the diagonal** (γ_A = γ_Y), found by bisection to 0.001:
+   - γ₀, where Δ = 0;
+   - γ_bar, where Δ = −0.02.
+2. **A grid** γ_A, γ_Y ∈ {0, 0.25, …, 3}. Δ is tabulated, with the zero and −0.02
+   contours interpolated along each γ_A.
+3. **Benchmarks from measured covariates.** For each binary covariate with a
+   positive association with both chemotherapy and death:
+   - its log odds ratio in the fitted propensity (ridge 1, full features);
+   - its log hazard ratio in the msk1-v2 hazard model (main effect).
+
+   Report Δ at the point (γ_A, γ_Y) equal to that covariate's pair, and at twice
+   that pair. CDK4/6 course length enters as 12 months shorter. The comparison is
+   approximate: U has prevalence 0.5 and is independent of the covariates, while
+   these coefficients are conditional on the other covariates.
+
+**Reading, fixed now.** The answer is called *robust to a hidden confounder as
+strong as covariate k* if Δ stays below 0 at k's pair. It is *robust to twice k*
+if Δ stays below 0 at twice k's pair. None of this says such a confounder exists.
+
+### 10.2 Negative-control outcomes measured before time zero
+
+These are proxies for how fast the disease was moving. None is in the adjustment
+set, and none can be affected by the next line, because each is dated on or
+before time zero.
+- **P1.** log CEA, the latest value in the 90 days before time zero. Patients with
+  a value only.
+- **P2.** CA15-3 rise: log of the latest over the earliest value in the 180 days
+  before time zero, requiring two values at least 30 days apart. Patients with
+  such a pair only.
+- **P3.** A distant site first recorded in the 90 days before time zero.
+- **P4.** A visceral site first recorded in the 90 days before time zero.
+- **P5.** Radiation therapy starting in the 60 days before time zero, a proxy for
+  symptomatic disease.
+
+For each proxy, two quantities on the rows where it is defined:
+- the raw standardized mean difference, chemotherapy minus endocrine;
+- the cross-fitted AIPW "effect" of chemotherapy on the proxy under the primary
+  adjustment set, divided by the pooled SD.
+
+If adjustment were sufficient for this kind of confounding, the AIPW value would be
+near 0.
+
+**Reading, fixed now.** An adjusted standardized value whose absolute size exceeds
+0.10 (the cohort gate's SMD limit) is a residual-confounding signal for that proxy.
+No formal test across five proxies.
+
+### 10.3 Proxy-augmented contrast
+
+Add P1–P5 to the adjustment set. P1 and P2 are centred, with a missing indicator
+each and 0 where missing. Recompute:
+- the cross-fitted AIPW RMST24 contrast;
+- the cohort gate (ESS, largest weighted SMD over all features, clipped share).
+
+**Reading, fixed now.** If the contrast moves by more than B = 0.033, the bias
+allowance understated confounding that is measurable with these proxies.
+
+### 10.4 Laboratory proxies for visceral crisis
+
+The release has only two laboratory files: CA15-3 and CEA. Liver-function tests
+(bilirubin, transaminases), which would be the natural proxy for visceral crisis,
+are not in it. This is recorded, not worked around.
+
+### 10.5 What this does not establish
+
+- A tipping point is a property of these worlds. It measures how strong an unmeasured
+  cause would have to be. It does not say whether one exists.
+- Passing the negative controls would not rule confounding out, because the proxies
+  are imperfect. Failing them would show residual confounding, not its size.
+
+## 11. msk1-v3 (2026-12-23): a patient-agent world that knows disease tempo
+
+Written before msk1-v3 was fitted. Code: `real_data/world_v3.py`. Output:
+`artifacts/msk-chord-20261222/msk1-v3/` (git-ignored, source copied in).
+Aggregates only.
+
+**Why.** Step 1 (Section 10) found that five tempo proxies, P1–P5, remain
+imbalanced after adjustment. Adding them moves the contrast from −0.048 to
+−0.018. msk1-v2 was fitted without them, so its "truth" carries that confounding:
+endocrine-based therapy better by at least the bar for 97% of patients.
+
+**The world.** msk1-v3 is msk1-v2 with seven extra columns, defined as in
+Section 10.3, in both the hazard model and the usual-care propensity:
+- P1 and P2 centred, each with a missing indicator and 0 where missing;
+- P3, P4 and P5 as 0/1.
+
+Everything else is unchanged:
+- piecewise cuts;
+- main-effect ridge 2;
+- arm baselines unpenalized;
+- the interaction penalty chosen from the same grid by 5-fold deviance with the
+  one-SE rule;
+- per-arm reverse-KM censoring.
+
+A patient agent is still a whole real row, now carrying its proxies.
+
+**Reported for the world:**
+1. The deviance table and the chosen interaction penalty.
+2. Calibration against the observed Kaplan–Meier curves at 6, 12, 18 and 24
+   months, per arm (target: within 2 points), and the usual-care chemotherapy
+   share.
+3. The truth summary as for msk1-v2: average contrast, share with chemotherapy
+   better, share with |contrast| > 0.02, quartiles, oracle, usual care.
+4. The same summary for MSK1-U(γ) built on msk1-v3 at γ = 0.5, 1 and 1.5, so the
+   invented confounder now sits on top of the measured one.
+
+**Expectation, written now (not a gate).** The average contrast moves towards 0,
+to somewhere between −0.04 and 0, near the augmented AIPW value of −0.018. Fewer
+patients cross the bar than in msk1-v2's 97%.
+
+**The joint study in msk1-v3.**
+- The TreatmentRx agent is the deployed one, unchanged. It sees the 17 primary
+  features and not P1–P5.
+- So msk1-v3 is the first world whose hidden confounding comes from the data
+  rather than being invented: what the negative controls found, made real.
+- 40 cohorts of 698, seeds as in results-v2, plus 40 of 2,800.
+- Reported exactly as in results-v2:
+  - regret of every learner and selector;
+  - the professor's gate;
+  - the gated and ungated systems against usual care;
+  - the share of recommendations that are wrong;
+  - interval coverage of the true contrast.
+
+**Reading, fixed now:**
+- The bias allowance is called *adequate in msk1-v3* if the gated system's wrong
+  share is at most 5% and its value is not below usual care (mean − 2 SE ≥ 0 is
+  not required; mean ≥ 0 is).
+- The interval is called *honest in msk1-v3* if inflated coverage is at least 90%.
+
+**Not done this round:** an agent that also sees P1–P5. It would need the learners'
+feature sets changed, and it is the natural next comparison.
+
+## 12. The agent that sees disease tempo (2026-12-23)
+
+Written before the agent with the measures was fitted. Code:
+`real_data/agent.py` (optional tempo columns) and `real_data/tempo_agent.py`.
+Output: `artifacts/msk-chord-20261222/tempo-agent-v1/` (git-ignored, source copied
+in). Aggregates only.
+
+**The change.**
+- The seven tempo columns of Section 10.3 (P1 and P2 centred with missing
+  indicators, P3–P5 as 0/1) are added at the end of the **history** and **full**
+  learners' features.
+- They are also added to everything built on the full features: the propensity,
+  the AIPW nuisances, the balance check and positivity.
+- **core** and **tabular** are unchanged. Core is the minimal set by design, and
+  tabular's cells stay as they are.
+- The bias allowance gains five leave-one-group-out groups, P1 to P5. P1 and P2 each
+  drop their value and missing indicator together.
+- An agent sees the measures only when a row carries them under the key `tempo`.
+  The patient-agent worlds read their own columns and never that key, so a world's
+  truth cannot change with what the agent sees.
+
+**1. On the real cohort** (gate off; gate on at Γ = 0.5, 1, 2), reported as in
+results-v2:
+- status counts;
+- the cohort gate;
+- the AIPW contrast, which must equal Section 10.3's −0.018, a check;
+- the bias allowance by group;
+- nested value;
+- the selected weights.
+
+**2. Blind against seeing, in msk1-v3.**
+- The same 40 cohorts per size (n = 698 and 2,800, seeds as in results-v2) are
+  fitted twice: once by the deployed agent, which is blind to the measures, and
+  once by the agent that sees them.
+- The cohorts are identical, because the key does not touch the random stream.
+- Differences are paired by cohort (mean, SE, share positive) for:
+  - the gated system's value minus usual care;
+  - its recommended share and wrong share;
+  - the bias allowance;
+  - inflated coverage of the true contrast;
+  - the regret of the rule selector and of each learner.
+- The professor's gate is reported for the seeing agent.
+
+**Reading, fixed now:**
+- **The measures repair the interval** if the seeing agent's inflated coverage is
+  at least 90% at both sizes. The blind agent's was 92% and 84%.
+- **They cost nothing in safety** if the seeing agent's wrong share is at most 5%
+  and its gated value is at least usual care at both sizes.
+- **They help patients** if seeing − blind gated value has mean − 2 SE > 0 at
+  n = 2,800.
+
+None of this changes the deployed agent or serving.
+
+## 13. Why the world and the doubly robust estimate disagree (2026-12-23)
+
+Written before any of these numbers was computed. Code: `real_data/gap.py`.
+Output: `artifacts/msk-chord-20261222/gap-v1/` (git-ignored, source copied in).
+Aggregates only.
+
+**The gap.** The worlds' g-formula contrast is more negative than the cross-fitted
+AIPW contrast on pseudo-values:
+- primary set: −0.059 against −0.048;
+- primary set plus tempo: −0.039 against −0.018.
+
+Both estimate the same quantity, the mean over the cohort of the RMST24 contrast.
+Their disagreement decides how the seeing agent is judged (Section 12).
+
+**Estimators.** Each is computed on the real cohort, for both adjustment sets. All
+cross-fitted pieces use the same folds, propensity ridge 10 and clip as the agent.
+- **G-haz:** the world's g-formula, with the hazard model fitted on all rows.
+- **G-haz-cf:** the same, cross-fitted.
+- **A-haz:** AIPW with the cross-fitted hazard model as the outcome model, and
+  pseudo-value residuals.
+- **G-pv:** the g-formula of the AIPW's own linear outcome model on pseudo-values.
+- **IPW-pv:** Hájek inverse-probability weighting of pseudo-values.
+- **AIPW-pv:** the agent's estimator, with pooled pseudo-values.
+- **AIPW-pv-strat:** the same, with arm-stratified pseudo-values.
+- **IPW-KM:** Hájek-weighted Kaplan–Meier per arm, as an RMST24 difference. It uses
+  no pseudo-values.
+
+**World-form variants**, real cohort, G-haz only:
+- main-effect ridge 0.01, 2 (primary) and 10;
+- interaction penalty 128 (the deviance minimum in msk1-v3) against 1e6.
+
+**Where the world is true.**
+- Draw 40 cohorts of 698 from msk1-v2 and 40 from msk1-v3, under usual care and
+  with per-arm censoring as fitted. Seeds start at 20261224.
+- Apply every estimator with the matching adjustment set, refitting the hazard
+  model on each draw at the world's own penalties.
+- Truth is the world's exact contrast.
+
+**Censoring.** On the real cohort, report the share censored before 24 months by
+arm and by tertile of the msk1-v3 hazard model's predicted RMST24. Cells under 11
+are suppressed.
+
+**Readings, fixed now:**
+- **R1.** In the simulated cohorts, an estimator is *biased here* if its mean minus
+  the truth exceeds both 2 Monte Carlo SE and 0.005 in absolute value.
+- **R2.** On the real cohort, the size and sign of each estimator relative to
+  G-haz and AIPW-pv.
+- **R3, shrinkage.** G-haz at ridge 0.01 minus ridge 2.
+- **R4, form.** G-haz at interaction 128 minus 1e6.
+- **R5, misfit.** A-haz minus G-haz-cf: the doubly robust correction to the hazard
+  model.
+- **Attribution.** The gap is *explained by* a cause if either:
+  - fixing it moves G-haz to within 0.005 of AIPW-pv on the real cohort; or
+  - for the AIPW machinery, R1 finds AIPW-pv biased, towards 0, by at least half
+    the gap.
+
+  Causes are reported in this order: AIPW machinery, shrinkage, form, misfit,
+  censoring. More than one may contribute.
+
+## 14. msk1-v3c: a world recalibrated to the doubly robust contrast (2026-12-23)
+
+Written before msk1-v3c was built. Code: `real_data/world_v3c.py`. Output:
+`artifacts/msk-chord-20261222/msk1-v3c/` (git-ignored, source copied in).
+Aggregates only.
+
+**Why.** Section 13 found that msk1-v3's hazard model misfits the real data where
+the propensity weights look. Its g-formula contrast (−0.039) is about 0.02 more
+negative than the doubly robust estimates, which recover the truth wherever the
+model holds. That misfit rewards the blind agent (Section 12).
+
+**Why not a plain baseline shift.**
+- Multiplying every chemotherapy hazard by one constant also moves the observed
+  chemotherapy curve, which depends on exactly those hazards. So it cannot keep the
+  world calibrated.
+- It is still built, as the *baseline* variant, for comparison. It is expected to
+  miss the 2-point calibration target in the chemotherapy arm.
+
+**The world.** msk1-v3c is msk1-v3 with one extra term on the chemotherapy log
+hazard, along the propensity direction:
+
+  log h_chemo(x) = log h_chemo,v3(x) + δ · (logit e(x) − c)
+
+- e(x) is msk1-v3's usual-care propensity.
+- c is the mean of logit e(x) over the patients who received chemotherapy.
+- Centring at c leaves the treated patients' hazards nearly unchanged on average,
+  so the observed chemotherapy curve is approximately preserved. Endocrine hazards
+  are untouched, so that curve is exactly preserved.
+- The term changes the counterfactual chemotherapy hazard most for patients unlikely
+  to receive chemotherapy. That is where the doubly robust correction found the
+  misfit.
+- δ is solved by bisection so the world's exact contrast equals the cross-fitted
+  AIPW estimate on the real cohort with tempo: **−0.0178** (Section 10.3).
+- The baseline variant solves a constant multiplier to the same target.
+
+**Reported for each world:**
+- δ, and the implied hazard-ratio multipliers at the 10th and 90th percentiles of
+  logit e(x);
+- Kaplan–Meier calibration per arm at 6, 12, 18 and 24 months (target 2 points);
+- the usual-care chemotherapy share;
+- the truth summary, as in Section 11.
+
+**Where msk1-v3c is true.** Draw 40 cohorts of 698, with seeds from 20261225, and
+apply the Section 13 estimators with the tempo set.
+- **Expectation, written now:** AIPW-pv and A-haz recover the truth. G-haz, which
+  lacks the new term, is biased towards msk1-v3's −0.039. That is the real-data
+  pattern reproduced.
+- Biased is defined as in R1, Section 13.
+
+**Blind against seeing, in msk1-v3c.** The same design as Section 12: 40 cohorts per
+size, n = 698 and 2,800, seeds as in results-v2, paired by cohort.
+
+**Readings, fixed now:**
+- **msk1-v3c is adequate** if:
+  - both arms are within 2 points of the observed curves;
+  - the usual-care share is within 0.02;
+  - AIPW-pv is not biased where it is true.
+- The three Section 12 readings are applied unchanged in msk1-v3c:
+  - the measures *repair the interval* (inflated coverage at least 90% at both
+    sizes);
+  - they *cost nothing in safety* (wrong share at most 5%, gated value at least
+    usual care);
+  - they *help patients* (seeing − blind gated value, mean − 2 SE > 0 at
+    n = 2,800).
+- If msk1-v3c is not adequate, the joint results are reported but not read.
+
+### 14.1 Amendment: renormalize instead of centring (2026-12-23)
+
+Written after the first launch failed, and before msk1-v3c's calibration, its
+where-true check or any agent result was computed.
+
+**What failed.**
+- The centred term cannot reach the target.
+- As δ grows, the world's contrast rises from −0.039 to a peak of about −0.029
+  near δ = 1, then falls back. The multipliers for the extreme propensities
+  saturate.
+- The run stopped before writing a report.
+
+**What was looked at before this amendment.** Only the world's exact contrast, on
+a grid of δ, for three forms:
+- the centred term, which peaks at −0.029;
+- a one-sided term, which reaches the target;
+- the renormalized term below, which reaches the target monotonically, near
+  δ ≈ 0.45.
+
+No calibration, no where-true check and no agent result was computed for any form.
+
+**The amended world.**
+
+  log h_chemo(x) = log h_chemo,v3(x) + k(δ) + δ · (logit e(x) − c)
+
+- k(δ) is solved by bisection so that the mean exact chemotherapy RMST24 of the
+  patients who received chemotherapy equals msk1-v3's.
+- This targets the treated patients' outcome directly, instead of their mean log
+  hazard, which is what centring held fixed.
+- δ is then solved so that the cohort contrast equals −0.0178.
+- Everything else in Section 14 is unchanged: the baseline variant, the readings,
+  the seeds and the adequacy rule.
+
+### 14.2 Amendment: renormalize per hazard piece, msk1-v3p (2026-12-23)
+
+Written after msk1-v3c failed adequacy (its chemotherapy arm missed the observed
+curve by 3.9 points), and before anything about the new world was computed.
+Output: `artifacts/msk-chord-20261222/msk1-v3p/`.
+
+**The world.**
+
+  log h_chemo,j(x) = log h_chemo,v3,j(x) + k_j(δ) + δ · (logit e(x) − c)
+
+- There is one scale k_j for each of the five hazard pieces: 0–3, 3–6, 6–12, 12–18
+  and 18–24 months.
+- The scales are solved in order, by bisection. Each makes the mean exact survival,
+  at the end of its piece, of the patients who received chemotherapy equal to
+  msk1-v3's.
+- msk1-v3's chemotherapy curve was within 0.8 points of the observed one, so this
+  holds the treated patients' curve at every cut, not only its area.
+- δ is solved, as before, so that the cohort contrast equals −0.0178.
+- If no δ in [−4, 4] reaches the target, that is reported and nothing further is
+  run.
+
+**Everything else in Section 14 is unchanged:**
+- the adequacy rule: both arms within 2 points, share within 0.02, AIPW-pv not
+  biased where true;
+- the where-true check: 40 cohorts of 698, seeds from 20261225;
+- blind against seeing at 698 and 2,800, with seeds as in results-v2;
+- the three Section 12 readings, read only if msk1-v3p is adequate.
+
+No constant-multiplier comparison is run; Section 14's already stands.
+
+**Expectation, written now.** Both arms within 2 points. If seeing still delivers a
+lower gated value than blind while making fewer wrong recommendations, report how
+the recommendations differ: which patients each recommends to switch, and the
+true contrast among them.

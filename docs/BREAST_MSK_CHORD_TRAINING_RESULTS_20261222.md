@@ -198,6 +198,39 @@ covers the biased quantity, not the truth.
    differently.
 4. **Selector tuning stops here**, as Fable required.
 
+## Follow-up (2026-12-23)
+
+Step 1 found leftover confounding by disease tempo. With five tempo proxies added
+to the adjustment, the contrast is −0.018 (SE 0.025). A hidden confounder with an
+odds ratio and hazard ratio of about 3.3 would flip the average answer. See
+[BREAST_MSK_CHORD_SENSITIVITY_RESULTS_20261223.md](BREAST_MSK_CHORD_SENSITIVITY_RESULTS_20261223.md).
+
+The patient-agent world refitted with those proxies (msk1-v3) has an average
+contrast of −0.039, against −0.059 in msk1-v2. In msk1-v3 the deployed agent stays
+safe, but its interval undercovers at 4× the cohort. See
+[BREAST_MSK_CHORD_MSK1_V3_RESULTS_20261223.md](BREAST_MSK_CHORD_MSK1_V3_RESULTS_20261223.md).
+
+An agent that also sees the tempo measures has no nested gain over usual care on
+the real cohort (+0.0008, SE 0.020). In msk1-v3 it covers better but gains less
+than the blind agent. See
+[BREAST_MSK_CHORD_TEMPO_AGENT_RESULTS_20261223.md](BREAST_MSK_CHORD_TEMPO_AGENT_RESULTS_20261223.md).
+
+The world's contrast is more negative than the doubly robust estimates because
+its hazard model misfits the real data where the weights look. In cohorts drawn
+from the world itself, the agent's AIPW recovers the truth. See
+[BREAST_MSK_CHORD_GAP_RESULTS_20261223.md](BREAST_MSK_CHORD_GAP_RESULTS_20261223.md).
+
+A world recalibrated to the doubly robust contrast (msk1-v3c) reproduces that
+disagreement in simulation. It misses the observed chemotherapy curve by 3.9
+points, so its agent results are reported but not read. See
+[BREAST_MSK_CHORD_MSK1_V3C_RESULTS_20261223.md](BREAST_MSK_CHORD_MSK1_V3C_RESULTS_20261223.md).
+
+msk1-v3p renormalizes per hazard piece. It is the first adequate world with the
+doubly robust contrast: both arms are within 0.7 points. In it the tempo measures
+cut wrong recommendations from 3.2% to 0.9%, but the gated value is 0.002 lower
+than blind, the interval is not repaired, and the professor's gate fails. See
+[BREAST_MSK_CHORD_MSK1_V3P_RESULTS_20261223.md](BREAST_MSK_CHORD_MSK1_V3P_RESULTS_20261223.md).
+
 ## Reproduce
 
 ```bash

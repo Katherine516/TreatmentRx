@@ -45,7 +45,14 @@ CAVEAT = ("Sandwich interval on a ridge stage fitted to jackknife RMST pseudo-va
           "penalty held fixed; too narrow.")
 
 
-def features(kind, r):
+def _tempo(r, on):
+    """The seven disease-tempo columns (protocol Section 12), only for a row that carries them under `tempo`."""
+    return [float(v) for v in r["tempo"]] if on and "tempo" in r else []
+
+
+def features(kind, r, tempo=True):
+    """The learner's columns; `tempo=False` gives the 17 primary features whatever the row carries, which
+    is what the patient-agent worlds use, so their truth never depends on what the agent sees."""
     ca = r["log_ca153"]
     x = [1.0, float(r["ecog"] == "1"), float(r["ecog"] == "2+"), float(r["ecog"] == "missing"),
          float(r["visceral"]), 0.0 if ca is None else ca - CA_CENTER, float(ca is None)]
@@ -54,10 +61,10 @@ def features(kind, r):
     x += [r["cdk_months"] / 12.0, float(r["progression"]), float(r["prior_chemo"]),
           float(r["prior_endocrine"]), float(r["de_novo"])]
     if kind == "history":
-        return x
+        return x + _tempo(r, tempo)
     age = r["age"]
     return x + [float(r["liver"]), float(r["cns"]), float(r["outside"] == "yes"),
-                float(r["outside"] == "unknown"), 0.0 if age is None else (age - 60.0) / 10.0]
+                float(r["outside"] == "unknown"), 0.0 if age is None else (age - 60.0) / 10.0] + _tempo(r, tempo)
 
 
 def cell(r):
@@ -195,6 +202,9 @@ def weight_grid(names=LEARNERS, steps=WEIGHT_STEPS):
 GROUPS = {"ECOG": (1, 2, 3), "visceral": (4,), "CA15-3": (5, 6), "CDK4/6 length": (7,), "progression": (8,),
           "prior therapy": (9, 10), "de novo": (11,), "liver+CNS": (12, 13), "outside treatment": (14, 15),
           "age": (16,)}
+# The tempo columns follow the 17 primary features (indices 17-23) when a row carries them.
+TEMPO_GROUPS = {"P1 CEA": (17, 18), "P2 CA15-3 rise": (19, 20), "P3 new distant site": (21,),
+                "P4 new visceral site": (22,), "P5 recent radiation": (23,)}
 NUISANCE_PENALTY = 10.0
 POSITIVITY = (0.10, 0.90)
 ESS_MIN = 0.50
@@ -327,9 +337,12 @@ def _columns(r, drop):
     return [v for j, v in enumerate(features("full", r)) if j not in drop]
 
 
-def aipw_contrast(rows, y, drop=(), penalty=NUISANCE_PENALTY, clip=CLIP):
+def aipw_contrast(rows, y, drop=(), penalty=NUISANCE_PENALTY, clip=CLIP, columns=None):
     """Cross-fitted AIPW estimate of E[Y(1) - Y(0)] with ridge outcome and propensity nuisances on the
-    full features minus `drop`; the same folds and clip as the selection. Returns (estimate, se)."""
+    full features minus `drop` (or on `columns(r)`, whose first entry must be the intercept); the same
+    folds and clip as the selection. Returns (estimate, se)."""
+    if columns is None:
+        columns = lambda r: _columns(r, drop)  # noqa: E731
     keys = [r["key"] for r in rows]
     scores = []
     for f in range(FOLDS):
@@ -337,12 +350,12 @@ def aipw_contrast(rows, y, drop=(), penalty=NUISANCE_PENALTY, clip=CLIP):
         held = [i for i, k in enumerate(keys) if fold_of(k) == f]
         if not train or not held:
             continue
-        x = [_columns(rows[i], drop) for i in train]
+        x = [columns(rows[i]) for i in train]
         gram, rhs = moments([design(xi, rows[i]["a"]) for xi, i in zip(x, train)], [y[i] for i in train])
         beta = ridge_solve(gram, rhs, penalty)
         ps = fit_logistic(x, [rows[i]["a"] for i in train], penalty)
         for i in held:
-            xi = _columns(rows[i], drop)
+            xi = columns(rows[i])
             m0 = sum(b * v for b, v in zip(beta, design(xi, 0)))
             m1 = sum(b * v for b, v in zip(beta, design(xi, 1)))
             e = min(max(1.0 / (1.0 + math.exp(-sum(b * v for b, v in zip(ps, xi)))), clip), 1.0 - clip)
@@ -384,7 +397,8 @@ def causal_diagnostics(rows, y, held_ps):
     clipped = sum(1 for e in held_ps.values() if e <= CLIP or e >= 1 - CLIP) / len(held_ps)
     smd = balance(rows, held_ps)
     full, full_se = aipw_contrast(rows, y)
-    loo = {g: abs(aipw_contrast(rows, y, drop)[0] - full) for g, drop in GROUPS.items()}
+    groups = dict(GROUPS, **(TEMPO_GROUPS if "tempo" in rows[0] else {}))
+    loo = {g: abs(aipw_contrast(rows, y, drop)[0] - full) for g, drop in groups.items()}
     passed = min(ess.values()) >= ESS_MIN and smd <= SMD_MAX and clipped <= CLIPPED_MAX
     return dict(passed=passed, ess_ratio=ess, max_weighted_smd=smd, clipped_share=clipped,
                 aipw=full, aipw_se=full_se, loo=loo, b_loo=max(loo.values()))
