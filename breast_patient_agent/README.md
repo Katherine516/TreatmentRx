@@ -9,6 +9,8 @@ TreatmentRx serving.
 
 ## December 2026 research documents
 
+- [Active patient agents on MSK-CHORD](docs/ACTIVE_PATIENT_AGENTS_RESULTS_20261223.md) · Patients who pause, stop, switch or miss follow-up, fitted to timelines; adherence to advice is assumed and swept. It scales value by rho and leaves the gate and abstention unchanged; the IPCW per-protocol target loses. [Protocol](docs/ACTIVE_PATIENT_AGENTS_PROTOCOL_20261222.md); code in `active_patients/`, which needs the uncommitted `real_data` package.
+
 - [E5q paired trajectories](docs/STUDY_E5Q_RESULTS_20261215.md) · Many early benefits persisted in individual trajectories while other patients lost later access.
 - [Recovery-group pathways and month-6 retraining](docs/STUDY_E5Q_EARLY_RESULTS_20261215.md) · [Main protocol](docs/STUDY_E5Q_PROTOCOL_20261215.md), [reproduction](e5q/README.md) and [supplement guide](e5q_early/README.md)
 
